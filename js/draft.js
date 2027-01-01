@@ -173,8 +173,8 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
   return{c,t:A(y)-A(x)+c,v:e(id(f),f),w:e(y[f],f),f}},
  // Vorschau beim Ziehen: beide Spieler mit Stärke und Chemie vor und nach dem Tausch, dazu das ganze Team
  vor(g,i,a,b){const n=g.n,F=this.fr(g,i).f,q=g.sq[i],x=this.ids(g,i),y=[...x],id=k=>q[k]?.[0]??-1;if(a<n)y[a]=id(b);if(b<n)y[b]=id(a);
-  const fest=!!this.elf0(g,i),c=z=>this.chem(g,z,F,i),p0=this.chemR(g,x,F,i),p1=this.chemR(g,y,F,i),c0=c(x),c1=c(y),r0=this.rating(g,i),t=q[a];let r1;q[a]=q[b];q[b]=t;try{r1=this.rating(g,i)}finally{q[b]=q[a];q[a]=t}
-  const ra=k=>'◆'.repeat(k)+'◇'.repeat(3-k),bn=n+BANK[n][0],wo=k=>k<n?F[k]:k<bn?'Bank':'Reserve',pl=(k,z)=>{const v=id(k),P=PLAYERS[v];if(v===-1)return '';const e=m=>m<n?this.er(g,v,F[m]):P?.r??55,ch=m=>fest||m>=n?'':`<i>${ra((m===k?p0:p1)[m])}</i>`,cl=z<n&&P?poK(P,F[z]):'';
+  const el=this.elf0(g,i)?.ids,fest=!!el,c=z=>this.chem(g,z,F,i),p0=this.chemR(g,x,F,i),p1=this.chemR(g,y,F,i),c0=c(x),c1=c(y),r0=this.rating(g,i),t=q[a];let r1;q[a]=q[b];q[b]=t;try{r1=this.rating(g,i)}finally{q[b]=q[a];q[a]=t}
+  const ra=k=>'◆'.repeat(k)+'◇'.repeat(3-k),bn=n+BANK[n][0],wo=k=>k<n?F[k]:k<bn?'Bank':'Reserve',pl=(k,z)=>{const v=id(k),P=PLAYERS[v];if(v===-1)return '';const e=m=>m<n?this.er(g,v,F[m])+(el&&v>=0&&!el.includes(v)?FRISCH:0):P?.r??55,ch=m=>fest||m>=n?'':`<i>${ra((m===k?p0:p1)[m])}</i>`,cl=z<n&&P?poK(P,F[z]):'';
    return `<div>${xk(P)}<b>${esc(P?short(P.n):'Jugend')}</b><span>${wo(k)} ${e(k)} ${ch(k)}</span><u>→</u><span class="nw ${cl}">${wo(z)} <strong>${e(z)}</strong> ${ch(z)}</span></div>`};
   const tm=(t,u,v,m='')=>`<span><small>${t}</small><b>${u===v?v+m:`${u} → <strong class="${v>u?'g':'r'}">${v}${m}</strong>`}</b>${u===v?'':`<em class="${v>u?'g':'r'}">${v>u?'+':'−'}${Math.abs(v-u)}</em>`}</span>`;
   return `${pl(a,b)}${pl(b,a)}<p>${tm('Team-Chemie',c0,c1)}${tm('Rating',r0,r1)}${tm('Gesamt',r0+c0,r1+c1)}</p>${fest&&(a<n)!==(b<n)?'<small class="fs">Im laufenden Spiel bleibt die Team-Chemie gleich</small>':''}`},
