@@ -71,10 +71,12 @@ function face(x,cls=''){const o=typeof x==='object'&&x,name=o?o.n:x,ph=o&&o.fr?'
   return `<span class="face ${cls} nf">${p?flag(p.nat):''}${jersey(NCOL[p?.nat]||'#8a7440',({ABW:'AB',MIT:'MF',FL:'FL'})[p?.pos?.[0]]||p?.pos?.[0]||'','0')}</span>`}
 function pic(x,name){if(x==='p')return face(name,'sm');if(x==='n'&&natKey[name])return `<span class="face sm fl">${flag(natKey[name])}</span>`;if(x==='c')return `<span class="face sm cr">${crest(name)}</span>`;return ''}
 
-const pn=i=>esc(PT()[i]?.n||'?');
+// Partei i: Spieler oder Team, dahinter die Gegner im Klau-Draft
+const TP=i=>PT()[i]||S.g?.bt?.[i-N()];
+const pn=i=>esc(TP(i)?.n||'?');
 // Mannschaftsfarbe. Wer das Detail-Kings-Trikot trägt, ist schwarz-gold
 const DKC='#e2b94e';COL.dk=DKC;COLN.dk='Schwarz-Gold';COL.go='#f3ead2';COLN.go='Weiß-Gold';const ci=q=>+q?.pat===DK?'dk':+q?.pat===GO?'go':q?.c??0,tc=q=>vtOf(q)?.[5]||COL[ci(q)];
-const pc=i=>tc(PT()[i]);
+const pc=i=>tc(TP(i));
 const heart=on=>`<svg class="heart ${on?'on':''}" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 11 2.5C23 11 19 15 12 21z"/></svg>`;
 function tiles(f){return `<div class="tiles n${N()} ${N()>4?'many':''}">${PT().map((p,i)=>{const o=f(i)||{};
   return `<div class="tile ${o.hl?'hl':''} ${o.out?'out':''} ${o.win?'win':''}" style="--c:${tc(p)}" data-k="t${i}">

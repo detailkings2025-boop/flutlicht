@@ -62,33 +62,78 @@ G.bossk={...G.duo,name:'Boss zusammen',tag:'Ein Spiel, volle Kraft, keine Hilfe'
  erg(g){const e=G.duo.erg.call(this,g);return{...e,w:g.wn?4:g.old?.length?1:0,z:!!g.wn,boss:1,l:g.old?.length?g.wn?BKL:['gold']:[]}},
  right:()=>'Boss'};
 
-// ===== Klau-Draft gegeneinander =====
-G.raub={...G.draft,name:'Klau-Draft',tag:'Wer gewinnt, klaut dem Gegner einen Spieler',max:2,
- rules:['Jeder baut Startelf und Bank aus Fünfer-Auswahlen. Der erste Spieler, den du setzt, ist dein Kapitän.','Ihr spielt, bis einer zwei Siege hat, höchstens drei Spiele. Nach jedem Sieg klaut der Sieger einen Spieler vom Gegner und gibt ihm dafür seinen schwächsten Bankspieler.','Der Kapitän ist sicher, ihn kann niemand klauen. Nach einem Unentschieden wird nicht geklaut.'],
- opts:[['z','Zeit',[[120,'2 Minuten'],[180,'3 Minuten'],[300,'5 Minuten']],1]],
+// ===== Klau-Draft: jeder spielt gegen eigene Gegner, wer am höchsten gewinnt, klaut einem Mitspieler einen Spieler =====
+// Parteien 0..N-1 sind die Spieler, N..2N-1 ihre Gegner (g.bt). g.mt enthält nur die laufende Runde, Spiel i gehört Spieler i.
+// Online laufen alle Spiele gleichzeitig, und jedes Handy zeigt seins (li). An einem Gerät laufen sie nacheinander (g.mi).
+const RRU=4;
+G.raub={...G.draft,name:'Klau-Draft',tag:'Jeder gegen eigene Gegner. Wer am höchsten gewinnt, klaut',max:4,
+ rules:['Jeder baut Startelf und Bank aus Fünfer-Auswahlen. Der erste Spieler, den du setzt, ist dein Kapitän. Ihn kann niemand klauen.','Dann spielt jeder vier Runden gegen eigene Gegner, alle gleichzeitig. Die Gegner sind für alle gleich stark und werden von Runde zu Runde besser.','Wer mit der höchsten Tordifferenz gewinnt, klaut einem Mitspieler einen Spieler und hat ihn sofort im Team. Bei gleicher Differenz zählen die Tore.','Der Beklaute zieht Ersatz aus drei verdeckten Karten. Eine ist ein Glücksgriff und meist besser als der Geklaute, eine ist schwächer, eine ist Pech.','Ein Sieg bringt 3 Punkte, ein Unentschieden 1. Die letzte Runde zählt doppelt.'],
+ opts:[['st','Gegner',[[0,'Leicht'],[1,'Mittel'],[2,'Schwer'],[3,'Profi']],1],['z','Zeit',[[120,'2 Minuten'],[180,'3 Minuten'],[300,'5 Minuten']],1]],
  tot:()=>18,top:g=>g.n+BANK[g.n][0],
- start(g,o){G.draft.start.call(this,g,{n:11,z:o.z});g.kl=[];g.si=[0,0]},
- sim(g){g.fl=[[0,1],[1,0],[0,1]];g.mt=g.fl.map(f=>[...f,[],[],[]]);g.tb=PT().map(()=>[0,0,0]);g.old=[];g.mi=0;this.kick(g)},
- adv(g){const w=[...g.mt[g.mi].slice(0,2)];if(!g.hf)return this.brk(g,'h',w);this.book(g);const [a,b,x,y]=g.old.at(-1),s=x>y?a:y>x?b:-1;if(s>=0)g.si[s]++;g.mi++;
-  if(g.mi>2||Math.max(...g.si)>1){g.mt=g.mt.slice(0,g.mi);g.fl=g.fl.slice(0,g.mi);g.ph='table';g.c=null;g.r=mk(30000);return}
-  if(s<0)return this.brk(g,'m',[0,1]);g.kw=s;g.ph='klau';g.c=mk(LOCAL?120000:40000);fx(g,'titel2')},
- // Diese Spieler darf der Sieger nehmen: nicht den Kapitän, niemanden, den er selbst hat, und nicht den einzigen Torwart
- beute(g){const w=g.kw,l=1-w,im=new Set(g.sq[w].filter(Boolean).map(x=>PLAYERS[x[0]]?.n)),q=g.sq[l].filter(x=>x&&x[0]>=0).map(x=>PLAYERS[x[0]]),tw=q.filter(p=>p.pos[0]==='TW').length;
-  return q.filter(p=>p.id!==g.cap[l]&&!im.has(p.n)&&(p.pos[0]!=='TW'||tw>1)).sort((a,b)=>b.r-a.r)},
- klaue(g,id){const w=g.kw,l=1-w,A=g.sq[w],B=g.sq[l],r=k=>A[k]?PLAYERS[A[k][0]]?.r??55:-1,tw=PLAYERS[id].pos[0]==='TW',
-   fr=range(7).map(i=>11+i).filter(k=>tw||PLAYERS[A[k]?.[0]]?.pos[0]!=='TW'||!A[k]),k=(fr.length?fr:[17]).sort((a,b)=>r(a)-r(b))[0],j=B.findIndex(x=>x&&x[0]===id),d=A[k];
-  A[k]=[id,0];const weg=d&&d[0]>=0&&!B.some(x=>x&&PLAYERS[x[0]]?.n===PLAYERS[d[0]].n)?d:null;B[j]=null;
-  if(j<11){const pos=this.fr(g,l).f[j];let b=-1;for(let n=11;n<18;n++)if(B[n]&&this.er(g,B[n][0],pos)>=60&&(b<0||this.er(g,B[n][0],pos)>this.er(g,B[b][0],pos)))b=n;if(b>=0){B[j]=B[b];B[b]=weg}else B[j]=weg||[-1,0]}else B[j]=weg;
-  g.kl.push([w,id,weg?.[0]??-1])},
+ li(g,i){return LOCAL||!(i>=0)||!g.mt?g:new Proxy(g,{get:(o,k)=>k==='mi'?i%N():o[k]})},
+ ich(g){return LOCAL?g:this.li(g,Math.max(0,MU()))},
+ start(g,o){G.draft.start.call(this,g,{n:11,z:o.z});Object.assign(g,{st:o.st,rd:0,kl:[],vs:[],bn:[],bt:[]})},
+ next(g){if(g.ph==='show'){g.ba=range(N()).reduce((a,i)=>{const s=this.str(g,i);return a+s.f+(28-s.ch)/11},0)/N();g.tb=range(2*N()).map(()=>[0,0,0]);return this.vor(g)}
+  if(g.ph==='erg'){if(g.rd>=RRU-1)return finish(g);if(g.kw>=0){g.ph='klau';g.r=null;g.c=mk(LOCAL?120000:45000);fx(g,'titel2');return}g.rd++;return this.vor(g)}
+  if(g.ph==='zz'){g.rd++;return this.vor(g)}finish(g)},
+ // Gegner dieser Runde: gleiche Stärke für alle, gemessen am Schnitt eurer Teams zu Beginn. Wer klaut, hat es also wirklich leichter
+ vor(g){const n=N(),T=clamp(g.ba+STUFE[g.st][g.rd+1],66,96.5);g.fo.length=g.sq.length=n;g.bt=[];
+  for(let i=0;i<n;i++){const u=S.un,z={fo:[],sq:[],bn:g.bn};S.un=[PT()[i],{}];try{G.duo.setz.call(G.duo,z,G.cup.bau(T,g.bn));g.bt.push({...S.un[1],m:undefined})}finally{S.un=u}g.fo.push(z.fo[1]);g.sq.push(z.sq[1])}
+  g.mi=0;g.fl=[0];g.mt=range(n).map(i=>[i,n+i,[],[],[]]);g.r=null;this.brk(g,'m',range(n))},
+ go(g){if(g.bk==='m'){g.mi=0;return this.kick(g)}g.hf=1;this.hz2(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle')},
+ hz2(g,h){for(const i of LOCAL?[g.mi]:range(N()))this.half(this.li(g,i),h)},
+ kick(g){g.hf=0;this.hz2(g,0);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle')},
+ // Gemeinsame Uhr: Das Spiel mit der längsten Nachspielzeit gibt den Takt vor
+ dur(g){return LOCAL?G.kader.dur.call(this,g):Math.max(...range(N()).map(i=>G.kader.dur.call(this,this.li(g,i))))},
+ tore:M=>{const x=M[2].filter(e=>!e[1]).length;return[x,M[2].length-x]},
+ adv(g){if(!g.hf)return this.brk(g,'h',LOCAL?[g.mi]:range(N()));if(LOCAL&&g.mi<N()-1){g.mi++;return this.kick(g)}
+  const w=g.rd===RRU-1?2:1;g.vs.push(g.mt.map((M,i)=>{const [x,y]=this.tore(M),t=g.tb[i];t[0]+=(x>y?3:x===y?1:0)*w;t[1]+=x-y;t[2]+=x;return[g.bt[i].n,x,y]}));
+  const l=g.vs.at(-1).map((v,i)=>[v[1]-v[2],v[1],i]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  g.kw=w>1||l[0][0]<1?-1:l[1]&&l[1][0]===l[0][0]&&l[1][1]===l[0][1]?-2:l[0][2];g.ph='erg';g.c=null;g.r=mk(18000);fx(g,'schluss')},
+ // Klauen darf der Sieger jeden, außer den Kapitänen und wen er selbst schon hat
+ beute(g,o){const im=new Set(g.sq[g.kw].filter(Boolean).map(x=>PLAYERS[x[0]]?.n));return g.sq[o].filter(x=>x&&x[0]>=0&&x[0]!==g.cap[o]).map(x=>PLAYERS[x[0]]).filter(p=>!im.has(p.n)).sort((a,b)=>b.r-a.r)},
+ // Was bringt er mir? Bester Platz in der Startelf, an dem er stärker ist als der Mann dort. Mein Kapitän bleibt
+ platz(g,i,p){const F=this.fr(g,i).f,A=g.sq[i];return range(11).filter(k=>A[k]?.[0]!==g.cap[i]&&(kann(p,F[k])||p.pos[0]==='TW'&&F[k]==='TW')).map(k=>[this.er(g,p.id,F[k])-this.er(g,A[k]?.[0]??-1,F[k]),k]).sort((a,b)=>b[0]-a[0])[0]||[0,-1]},
+ klaue(g,o,id){const w=g.kw,A=g.sq[w],B=g.sq[o],r=k=>A[k]?PLAYERS[A[k][0]]?.r??55:-1,tw=id=>PLAYERS[id]?.pos[0]==='TW',[pl,k]=this.platz(g,w,PLAYERS[id]),
+   bank=x=>{const j=tw(x[0])?11:range(6).map(i=>12+i).sort((a,b)=>r(a)-r(b))[0];if(r(j)<(PLAYERS[x[0]]?.r??55))A[j]=x};
+  const d=pl>0?A[k]:null;if(pl>0){A[k]=[id,0];if(d)bank(d)}else{const j=tw(id)?11:range(6).map(i=>12+i).sort((a,b)=>r(a)-r(b))[0];A[j]=[id,0]}
+  const j=B.findIndex(x=>x&&x[0]===id);B[j]=[-1,0];g.kv=o;g.kj=j;g.ka=id;g.zi=this.ziehe(g,o,j,PLAYERS[id]);g.zw=null;g.kl.push([g.rd,w,o,id])},
+ // Drei verdeckte Karten: Glücksgriff (gern eine Sonderkarte), etwas schwächer, deutlich schwächer
+ ziehe(g,o,j,p){const pos=j<11?this.fr(g,o).f[j]:p.pos[0],nm=new Set(g.sq.slice(0,N()).flat().filter(x=>x?.[0]>=0).map(x=>PLAYERS[x[0]].n));nm.add(p.n);
+  const nimm=(l,f,z)=>{const a=l.filter(q=>!nm.has(q.n)&&(pos==='TW'?q.pos[0]==='TW':isMain(q,pos)||q.pos[0]!=='TW'&&effR(q,pos)>=q.r-3)),b=a.filter(f),c=nahe(b.length?b:a,z),q=c[rnd(c.length)];nm.add(q.n);return q.id};
+  const K1=KARTE.filter(q=>!q.w&&q.ev!=='goat'),P=PLAYERS.filter(q=>!q.x);
+  // Hat er keinen besseren auf genau dieser Position, darf es auch eine Nebenposition sein
+  const G1=K1.filter(q=>q.r>p.r&&!nm.has(q.n)&&(pos==='TW'?q.pos[0]==='TW':kann(q,pos)&&effR(q,pos)>p.r));let gl;if(G1.length){const c=nahe(G1,p.r+1+rnd(4));gl=c[rnd(c.length)];nm.add(gl.n);gl=gl.id}else gl=nimm(K1,q=>q.r>=p.r-2,p.r);
+  return shuffle([gl,nimm(P,q=>q.r<p.r,p.r-3-rnd(3)),nimm(P,q=>q.r<p.r-5,p.r-9-rnd(5))])},
+ zieh(g,k){g.zw=k;g.sq[g.kv][g.kj]=[g.zi[k],0];g.ph='zz';g.c=null;g.r=mk(14000);fx(g,g.zi.every(x=>PLAYERS[x].r<=PLAYERS[g.zi[k]].r)?'titel2':'no')},
  act(g,p,t,v){if(t==='again')return false;
-  if(g.ph==='klau'){if(t!=='klau'||p!==g.kw||!this.beute(g).some(x=>x.id===v))return false;this.klaue(g,v);fx(g,'bid');this.brk(g,'m',[0,1]);return}
+  if(g.ph==='klau'){if(t!=='klau'||p!==g.kw||!Array.isArray(v)||v[0]===p||!(v[0]>=0&&v[0]<N())||!this.beute(g,v[0]).some(x=>x.id===v[1]))return false;this.klaue(g,...v);g.ph='zieh';g.c=mk(LOCAL?120000:30000);fx(g,'bid');return}
+  if(g.ph==='zieh'){if(t!=='zieh'||p!==g.kv||![0,1,2].includes(v))return false;return this.zieh(g,v)}
   return G.draft.act.call(this,g,p,t,v)},
- tick(g){if(g.ph==='klau'){if(!due(g.c)&&PT()[g.kw].on)return false;const b=this.beute(g)[0];if(b)this.klaue(g,b.id);this.brk(g,'m',[0,1]);return true}return G.draft.tick.call(this,g)},
- right:g=>g.ph==='klau'?'Klauen':G.draft.right.call(G.raub,g),
- view(g){const st=g.old?.length?`<p class="kst"><b style="color:${pc(0)}">${pn(0)}</b><strong>${g.si[0]} : ${g.si[1]}</strong><b style="color:${pc(1)}">${pn(1)}</b></p>`:'';
-  if(g.ph==='klau'){const w=g.kw,ich=LOCAL||MU()===w;return `${st}<div class="bdt"><b>${ich&&!LOCAL?'Greif zu':`${pn(w)} klaut`}</b>${bar(g.c)}<span>${secs(g.c)}</span></div><p class="hint">${ich?`Nimm ${pn(1-w)} einen Spieler weg. Er kommt auf deine Bank.`:`${pn(w)} nimmt dir gleich einen Spieler weg. Dein Kapitän ist sicher.`}</p><div class="kgr klg">${this.beute(g).map(p=>`<button data-a="klau" data-v="${p.id}" data-p="${w}" data-k="kl${p.id}" ${ich?'':'disabled'}>${karte(p,'p')}<span>${p.pos.slice(0,3).join(', ')}</span></button>`).join('')}</div>`}
-  const k=g.ph==='brk'&&g.bk==='m'&&g.kl.at(-1),neu=k&&g.old.at(-1)&&g.kl.length===g.si[0]+g.si[1]&&g.old.at(-1)[2]!==g.old.at(-1)[3],x=neu?`<p class="kln"><b>${pn(k[0])}</b> hat ${esc(PLAYERS[k[1]].n)} geklaut${k[2]>=0?`, dafür kommt ${esc(PLAYERS[k[2]].n)} zu ${pn(1-k[0])}`:''}.</p>`:'';
-  return (g.ph==='brk'&&g.bk==='m'?st+x:'')+G.draft.view.call(this,g).replace(/<div class="nextrow"><button[^>]*data-a="again".*?<\/div>/,'')}};
+ tick(g){if(g.ph==='klau'){if(!due(g.c)&&(LOCAL||PT()[g.kw].on))return false;const l=range(N()).filter(o=>o!==g.kw).flatMap(o=>this.beute(g,o).map(p=>[o,p])).sort((a,b)=>this.platz(g,g.kw,b[1])[0]-this.platz(g,g.kw,a[1])[0])[0];this.klaue(g,l[0],l[1].id);g.ph='zieh';g.c=mk(LOCAL?120000:30000);return true}
+  if(g.ph==='zieh'){if(!due(g.c)&&(LOCAL||PT()[g.kv].on))return false;this.zieh(g,rnd(3));return true}
+  return G.draft.tick.call(this,g)},
+ final(g){return range(N()).map(i=>g.tb?.[i]?+(g.tb[i][0]*1e4+g.tb[i][1]*100+g.tb[i][2]+this.str(g,i).f/1000).toFixed(3):0)},
+ right:g=>g.ph==='build'||!g.mt?'Team bauen':`Runde ${g.rd+1} / ${RRU}`,
+ // --- Anzeige ---
+ // Verlauf: je Spieler eine Zeile mit seinen Ergebnissen und Punkten
+ lauf(g){return `<div class="rbl">${range(N()).sort((a,b)=>g.tb[b][0]-g.tb[a][0]||g.tb[b][1]-g.tb[a][1]||g.tb[b][2]-g.tb[a][2]).map(i=>`<div style="--c:${pc(i)}"><b>${pn(i)}</b>${range(RRU).map(r=>{const v=g.vs[r]?.[i],k=g.kl.find(x=>x[0]===r);return `<i class="${v?v[1]>v[2]?'s':v[1]<v[2]?'n':'u':r===g.rd?'on':''}">${v?v[1]+':'+v[2]:r===RRU-1?'×2':r+1}${k&&k[1]===i?'<u class="g">▲</u>':k&&k[2]===i?'<u class="r">▼</u>':''}</i>`}).join('')}<strong>${g.tb[i][0]}</strong></div>`).join('')}</div>`},
+ view(g){const me=LOCAL?-1:MU();
+  if(g.ph==='erg'){const w=g.kw,V=g.vs[g.rd],e=g.rd===RRU-1;return `<h2 class="ct">${e?'Endstand':`Runde ${g.rd+1}`}</h2><div class="rbe">${V.map((v,i)=>`<div class="${i===w?'w':''}" style="--c:${pc(i)}"><b>${pn(i)}</b><strong>${v[1]}:${v[2]}</strong><span>${esc(v[0])}</span><em>${v[1]-v[2]>0?'+':''}${v[1]-v[2]}</em></div>`).join('')}</div><p class="kln">${e?'Die letzte Runde zählte doppelt.':w>=0?`Höchster Sieg der Runde. <b>${w===me?'Du':pn(w)}</b> ${w===me?'darfst':'darf'} klauen.`:w===-2?'Gleich hoch gewonnen. Niemand klaut.':'Keiner hat gewonnen. Niemand klaut.'}</p>${this.lauf(g)}${waitRev(g)}`}
+  if(g.ph==='klau'){const w=g.kw,ich=LOCAL||me===w,os=range(N()).filter(o=>o!==w);return `<div class="bdt"><b>${ich&&!LOCAL?'Greif zu':`${pn(w)} klaut`}</b>${bar(g.c)}<span>${secs(g.c)}</span></div><p class="hint">${ich?'Er spielt ab sofort für dich. Die grüne Zahl zeigt, wie viel stärker er einen Platz in deiner Startelf macht.':me>=0?`${pn(w)} sucht sich einen Spieler aus. Dein Kapitän ist sicher.`:`${pn(w)} sucht sich einen Spieler aus.`}</p>${os.map(o=>`<h3 class="rbo" style="--c:${pc(o)}">${o===me?'Dein Team':`Team ${pn(o)}`}</h3><div class="kgr klg">${this.beute(g,o).map(p=>{const [x,k]=this.platz(g,w,p);return `<button data-a="klau" data-v="[${o},${p.id}]" data-p="${w}" data-k="kl${o}.${p.id}" ${ich?'':'disabled'}>${karte(p,'p')}<span>${p.pos.slice(0,3).join(', ')}</span>${x>0?`<em>+${x} ${this.fr(g,w).f[k]}</em>`:'<em class="b">Bank</em>'}</button>`}).join('')}</div>`).join('')}`}
+  if(g.ph==='zieh'||g.ph==='zz'){const o=g.kv,ich=LOCAL||me===o,a=PLAYERS[g.ka],z=g.ph==='zz',n=z&&PLAYERS[g.zi[g.zw]],d=z?n.r-a.r:0;
+   return `<div class="bdt"><b>${z?g.zi.every(x=>PLAYERS[x].r<=n.r)?'Glücksgriff!':d>-7?'Geht so':'Pech gehabt':ich&&!LOCAL?'Zieh deinen Ersatz':`${pn(o)} zieht Ersatz`}</b>${z?'':`${bar(g.c)}<span>${secs(g.c)}</span>`}</div><div class="rbk">${karte(a,'m')}<p><b>${pn(g.kw)}</b> hat ${o===me?'dir':pn(o)} <b>${esc(a.n)}</b> geklaut.${z?` Dafür kommt <b>${esc(n.n)}</b>.`:g.zi.some(x=>PLAYERS[x].r>a.r)?' Eine Karte ist besser als er, eine schwächer, eine deutlich schwächer.':' Besser als er ist auf dieser Position kaum einer. Eine Karte ist stark, eine ordentlich, eine schwach.'}</p></div>
+   <div class="rbz ${z?'auf':''}">${g.zi.map((id,k)=>`<button data-a="zieh" data-v="${k}" data-p="${o}" data-k="zi${g.rd}.${k}" class="${z&&k===g.zw?'w':''}" aria-label="Karte ${k+1}" ${ich&&!z?'':'disabled'}>${z?karte(PLAYERS[id],'p'):`<i class="vdk"><b>${k+1}</b></i>`}</button>`).join('')}</div>${z?`${this.lauf(g)}${waitRev(g)}`:''}`}
+  if(g.ph==='brk'||g.ph==='sim'){const L=this.ich(g),i=LOCAL?g.ph==='sim'||g.bk==='h'?g.mi:g.who.find(x=>!g.rdy[x])??0:Math.max(0,me),b=N()+i,sb=g.ph==='brk'&&g.bk==='m'&&this.str(g,b);
+   const kopf=sb?`${this.lauf(g)}<div class="rbg"><small>${g.rd===RRU-1?'Letzte Runde, zählt doppelt':`Runde ${g.rd+1}`}, Gegner${LOCAL?' von '+pn(i):''}</small>${clubKey[TP(b).n]?`<span class="crg">${crest(TP(b).n)}</span>`:jersey(pc(b),TP(b).num,TP(b).pat)}<b>${pn(b)}</b><span>Rating ${sb.avg} · Chemie ${sb.ch}</span></div>`:'';
+   return kopf+(g.ph==='sim'&&!LOCAL?'<div id="rlv" data-keep data-k="rlv"></div>':'')+G.draft.view.call(this,L)}
+  return G.draft.view.call(this,g)},
+ // Während des eigenen Spiels stehen oben die Zwischenstände der anderen
+ frame(g){const L=this.ich(g);G.draft.frame.call(this,L);const e=g.ph==='sim'&&$('#rlv');if(!e)return;const [ta,tb]=this.span(g),mm=ta+(tb-ta)*clamp(el(g.c)/(this.dur(g)-2200),0,1);
+  const t=range(N()).map(i=>{const l=g.mt[i][2].filter(v=>v[0]<=mm),x=l.filter(v=>!v[1]).length,y=l.length-x;return{i,x,y}}),m=Math.max(...t.map(a=>(a.x-a.y)*100+a.x)),f=t.filter(a=>(a.x-a.y)*100+a.x===m),h=t.map(a=>`<span class="${f.length===1&&f[0].i===a.i&&a.x>a.y?'w':''}" style="--c:${pc(a.i)}">${a.i===MU()?'Du':pn(a.i)} <b>${a.x}:${a.y}</b></span>`).join('');if(this.rk!==h||!e.firstChild){this.rk=h;e.innerHTML=h}}};
+// Werte aus der laufenden Partie kommen immer aus dem Spiel dieses Spielers
+for(const k of ['subs','nt','chg','swap','opts2','tgt','sheet','slot','board'])G.raub[k]=function(g,i,...a){return G.draft[k].call(this,this.li(g,i),i,...a)};
+G.raub.chemP=function(g,ids,F,i){return G.draft.chemP.call(this,i==null?g:this.li(g,i),ids,F,i)};
 
 // ===== Turnier: mehrere Spiele am Stück, das letzte zählt doppelt =====
 // S.to = {l: Spiele, i: welches gerade, p: Punkte je Gerät, f: Punkte im Finale}. Bei Gleichstand entscheidet das Finale

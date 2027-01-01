@@ -29,7 +29,7 @@ const Live={key:'',n:[],
   // Ballbesitz je Schritt, Statistik, Noten und Kommentar entstehen alle aus demselben Ablauf
   this.po=[];const c=[0,0];this.H.forEach(q=>q.cu.forEach(j=>{if(j>=0)c[j<g.n?0:1]++;this.po.push([c[0],c[1]])}));
   const e=this.ev=[],r=seeded(M[3][0]),tk=[],say=(x,s,t,p)=>{const l=tk.at(-1);if(l&&x.m-l[0]<(l[3]>p?2.6:.9)&&l[3]>=p)return;tk.push([x.m,s,t,p])};
-  this.n.forEach(x=>{const s=x.s,o=1-s,F=this.T[hz(x.m,this.T.length)][o].f,N=(s,q)=>this.nm(g,s,q,x.m),T=s=>PT()[M[s]].n;
+  this.n.forEach(x=>{const s=x.s,o=1-s,F=this.T[hz(x.m,this.T.length)][o].f,N=(s,q)=>this.nm(g,s,q,x.m),T=s=>TP(M[s]).n;
    if(x.goal!=null){e.push([x.m,s,x.goal,1.2],[x.m,o,0,-.4]);F.forEach((p,q)=>/[ILR]V/.test(p)&&e.push([x.m,o,q,-.25]));if(x.as>=0)e.push([x.m,s,x.as,.7]);const cold=kraft(PLAYERS[this.L(g,x.m).i[s][x.goal]])[1]>=6;say(x,s,`Tor für ${T(s)}! ${N(s,x.goal)}${({chip:' lupft ihn rein',rd:' schiebt ins leere Tor',tap:' drückt den Querpass rein',reb:' staubt ab',head:' köpft ein'})[x.kind]||(cold?' bleibt eiskalt':'')}${x.as>=0?`, Vorlage ${N(s,x.as)}`:''}`,9)}
    else if(x.save){e.push([x.m,s,0,.25+x.v],[x.m,o,x.by,.1]);say(x,s,x.v>=.3?`Glanzparade! ${N(s,0)} hält gegen ${N(o,x.by)}`:`${N(s,0)} hält den Schuss von ${N(o,x.by)}`,x.v>=.3?6:4)}
    else if(x.miss){e.push([x.m,s,x.by,x.v>=.3?-.35:-.05]);say(x,s,x.miss[0]==='P'?`Pfosten! Pech für ${N(s,x.by)}`:x.v>=.3?`Riesenchance! ${N(s,x.by)} schießt vorbei`:`${N(s,x.by)} zielt daneben`,x.v>=.3||x.miss[0]==='P'?6:4)}
@@ -77,7 +77,7 @@ const Live={key:'',n:[],
   const now=this.pos(m),P2=now.P,[bx,by,bh]=now.b,[a,b]=g.mt[g.mi],R=clamp(w*.024,8,14),j=now.j,cur=j>=0?{s:j<g.n?0:1,q:j%g.n}:{s:-1,q:-1},T=this.T[hz(m,this.T.length)],NO=[0,1].map(s=>this.nos(T[s].no,this.L(g,m).i[s]));
   c.textAlign='center';c.textBaseline='middle';
   let tag=null;for(const s of [0,1]){const t=s?b:a;range(g.n).forEach(q=>{const [x,y]=P2[s][q];const px=X(100-y),py=Y(x),has=cur.s===s&&cur.q===q;
-    c.fillStyle='#0006';c.beginPath();c.ellipse(px,py+R*.75,R*.95,R*.45,0,0,7);c.fill();const dk=+PT()[t].pat===DK,go=+PT()[t].pat===GO,vt=vtOf(PT()[t]);let zf='';if(vt)zf=vtKreis(c,vt,px,py,R,!q);else{c.fillStyle=dk?'#0b0907':go?'#fbf9f3':pc(t);c.beginPath();c.arc(px,py,R,0,7);c.fill()}c.strokeStyle=has?'#fff':dk||go?q?DKC:'#fff3c4':q?'#14110d':'#f3df9a';c.lineWidth=has?2.5:dk?2.2:q?1.5:2.5;c.stroke();
+    c.fillStyle='#0006';c.beginPath();c.ellipse(px,py+R*.75,R*.95,R*.45,0,0,7);c.fill();const dk=+TP(t).pat===DK,go=+TP(t).pat===GO,vt=vtOf(TP(t));let zf='';if(vt)zf=vtKreis(c,vt,px,py,R,!q);else{c.fillStyle=dk?'#0b0907':go?'#fbf9f3':pc(t);c.beginPath();c.arc(px,py,R,0,7);c.fill()}c.strokeStyle=has?'#fff':dk||go?q?DKC:'#fff3c4':q?'#14110d':'#f3df9a';c.lineWidth=has?2.5:dk?2.2:q?1.5:2.5;c.stroke();
     c.fillStyle=zf||(dk?'#f3d77c':go?'#8f6a12':'#14110d');c.font=`800 ${R*1.05}px "Barlow Condensed",sans-serif`;if(vt&&q&&/[sm]/.test(vt[2])){c.strokeStyle='#0d0c0bcc';c.lineWidth=2.6;c.lineJoin='round';c.strokeText(NO[s][q],px,py+.5)}c.fillText(NO[s][q],px,py+.5);if(has)tag=[px,py,s,q]})}
   if(tag){const s=this.nm(g,tag[2],tag[3],m);c.font='700 13px "Barlow Condensed",sans-serif';const tw=c.measureText(s).width+10,ty=tag[1]>h-40?tag[1]-R-12:tag[1]+R+11,tx=clamp(tag[0],tw/2+2,w-tw/2-2);c.fillStyle='#0c0a08cc';c.fillRect(tx-tw/2,ty-9,tw,18);c.fillStyle='#fff';c.fillText(s,tx,ty)}
   for(let i=5;i>0;i--){const [x,y,z]=this.pos(m,i*.8).b,d=Math.abs(x-bx)+Math.abs(y-by);if(d>1.5&&d<16){c.fillStyle=`rgba(255,255,255,${.22-i*.035})`;c.beginPath();c.arc(X(100-y),Y(x)-z*R*1.1,R*.36,0,7);c.fill()}}
@@ -94,7 +94,7 @@ const Live={key:'',n:[],
   else if(L?.t==='abs'&&d<1.5){const x=X(100-L.y);c.strokeStyle='#ffe14d';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(x,Y(0));c.lineTo(x,Y(100));c.stroke();c.setLineDash([]);c.font='800 17px "Barlow Condensed",sans-serif';const tx=clamp(x,48,w-48);c.fillStyle='#0c0a08d0';c.fillRect(tx-40,Y(0)+5,80,25);c.fillStyle='#ffe14d';c.fillText('Abseits',tx,Y(0)+18)}
   else if(g.hv&&!g.hf&&m>=45)big('Halbzeit','#f3df9a','Gleich könnt ihr wechseln')
   else if(m>=90&&g.hf===1&&G[g.k]?.gleich?.(g))big('Unentschieden','#f3df9a','Es geht in die Verlängerung')
-  else if(m>=45*this.H.length&&m>=90)big('Abpfiff','#f3df9a',PT()[a].n+' gegen '+PT()[b].n)
+  else if(m>=45*this.H.length&&m>=90)big('Abpfiff','#f3df9a',TP(a).n+' gegen '+TP(b).n)
   else if(L&&(L.save||L.miss)&&d<1.1){const lf=L.save?!L.s:!!L.s;c.fillStyle='#fff';c.font='800 16px "Barlow Condensed",sans-serif';c.fillText(L.miss||(L.v>=.3?'Glanzparade!':'Gehalten!'),X(lf?14:86),Y(12))}}};
 
 // ===== Draft: wie beim bekannten Draft-Modus aus fünf Karten eine nehmen =====
