@@ -6,12 +6,16 @@ const KIND={chip:'Lupfer',rd:'Torwart umspielt',tap:'Querpass',reb:'Abstauber',h
 // Glück beim Ziehen: fünf Zielwerte ohne Muster. Mal sind alle stark, mal alle schwach, mal ragen ein, zwei Karten heraus, mal keine.
 // Hängt von nichts ab: nicht vom wievielten Zug, nicht von der Position, nicht davon, was vorher kam.
 const gau=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
-function glueck(){const w=Math.random(),top=()=>87+Math.abs(gau())*3.6;let l;
+// Wie weit das EA-FC-Jahr ist: 0 beim Erscheinen Ende September, 1 ab Mitte Dezember. Am Anfang kommen im Draft noch
+// Silberkarten, später nicht mehr, und die schwachen Auswahlen werden etwas besser. Bronze kommt nie
+var fcZeit=(d=new Date())=>{let y=d.getFullYear();if(d<new Date(y,8,20))y--;return clamp((d-new Date(y,8,20))/(85*864e5),0,1)};
+const kMin=(t=fcZeit())=>Math.random()<.5*(1-t)**1.4?65:75;
+function glueck(){const t=fcZeit(),w=Math.random(),top=()=>87+Math.abs(gau())*3.6;let l;
  if(w<.1)l=range(5).map(top);                                          // alles stark
- else if(w<.24)l=range(5).map(()=>71+gau()*3.2);                       // alles schwach
+ else if(w<.24)l=range(5).map(()=>71+5.5*t+gau()*3.2);                       // alles schwach
  else{const m=79.5+gau()*3.6,s=.8+Math.random()*4.2;l=range(5).map(()=>m+gau()*s);
   if(Math.random()<.42){const n=[1,1,1,2,2,3][rnd(6)];for(let i=0;i<n;i++)l[i]=top()}}
- return shuffle(l.map(x=>clamp(Math.round(x),60,98)))}
+ return shuffle(l.map(x=>clamp(Math.round(x),t<1?66:75,98)))}
 // Aus den passenden Spielern die, die dem Zielwert am nächsten liegen
 const nahe=(l,z)=>{for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w);if(c.length>2||c.length&&w>3)return c}return l};
 const Live={key:'',n:[],
@@ -93,7 +97,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  tot:g=>g.n+BANK[g.n][0]+BANK[g.n][1],
  start(g,o){g.v=5;g.hv=1;g.n=o.n;g.fs=forms5(o.n);g.bud=1000;g.z=o.z*1000;const e=v=>PT().map(()=>v);g.m=e(0);g.fo=e(0);g.sq=PT().map(()=>Array(this.tot(g)).fill(null));g.us=[];g.jo=e(1);g.op=e(null);g.rdy=e(0);g.cap=e(-1);g.ph='build';g.tu=0;g.c=LOCAL?null:mk(g.z)},
  deal5(g,i,k){const F=this.fr(g,i).f,o=[];
-  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],c=nahe(PLAYERS.filter(p=>!p.x&&!g.us.includes(p.id)&&!o.includes(p.id)&&kann(p,pos)),z);
+  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=nahe(PLAYERS.filter(p=>!p.x&&p.r>=mi&&!g.us.includes(p.id)&&!o.includes(p.id)&&kann(p,pos)),z);
    if(c.length){const l=draw('au',aktiv(c,.35).map(p=>p.id),5),id=l[rnd(l.length)];o.push(id);g.us.push(id)}}
   o.forEach(id=>markSeen('au',id));return shuffle(o)},
  cnt:(g,i)=>g.sq[i].filter(Boolean).length,

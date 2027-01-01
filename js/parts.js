@@ -68,6 +68,7 @@ const NCOL={de:'#e9e6df',br:'#e8c531',ar:'#86bfe8',fr:'#2b3f8f',es:'#b3202c',it:
 // x = Name oder Karte. Heißt jemand nur so wie ein bekannter Spieler, gibt es dessen Foto nicht
 function face(x,cls=''){const o=typeof x==='object'&&x,name=o?o.n:x,ph=o&&o.fr?'':photo(name),p=o||byName[name];
   if(ph)return `<span class="face ${cls}"><img src="${ph}" alt=""></span>`;
+  if(p?.nat)return `<span class="face ${cls} nf">${figur(p,'go')}${flag(p.nat)}</span>`;
   return `<span class="face ${cls} nf">${p?flag(p.nat):''}${jersey(NCOL[p?.nat]||'#8a7440',({ABW:'AB',MIT:'MF',FL:'FL'})[p?.pos?.[0]]||p?.pos?.[0]||'','0')}</span>`}
 function pic(x,name){if(x==='p')return face(name,'sm');if(x==='n'&&natKey[name])return `<span class="face sm fl">${flag(natKey[name])}</span>`;if(x==='c')return `<span class="face sm cr">${crest(name)}</span>`;return ''}
 

@@ -151,6 +151,9 @@ const BAL={11:{'4-3-3':0,'4-2-3-1':-0.37,'4-4-2':-0.43,'4-1-2-1-2':-0.25,'3-5-2'
  5:{'1-1-2':-1.34,'2-1-1':-0.57,'1-2-1':-1.06,'1-0-3':1.91,'2-2':-2.32,'3-0-1':1.31,'1-1-1-1':0.96,'0-3-1':1.74,'2-1-1 Falsche Neun':0.39,'1-2-1 Breit':-1.24,'2-0-1-1':1.74,'1-1-2 Spitzen':-1.49}};
 for(const n in TACX)for(const k in TACX[n]){const [v,nm,d,o]=TACX[n][k];TAC[n][k]={...TAC[n][v],n:nm,d,...o}}
 for(const n in TAC)for(const k in TAC[n]){FORM[n][k].tac=TAC[n][k];if(BAL[n][k]!=null)TAC[n][k].b=BAL[n][k]}
+// Spielt heute keiner mehr: taucht nirgends zur Auswahl auf. Nur schon laufende Spiele kennen sie noch
+const FALT={'4-6-0':'4-3-3 Falsche Neun','3-4-3 Raute':'3-4-3','3-3-4':'3-4-3','3-6-1':'3-4-2-1','3-3-3-1':'3-4-2-1','3-3-1-3':'3-4-3','3-2-2-3':'3-4-3','2-3-5':'3-4-3','6-3-1':'5-4-1'};
+for(const k in FALT)Object.defineProperty(FORM[11],k,{enumerable:false});
 // Fünf zufällige Formationen zur Auswahl. Ganz ohne Gedächtnis, auch dieselbe kann mehrmals hintereinander kommen
 const forms5=n=>shuffle(Object.keys(FORM[n])).slice(0,5);
 

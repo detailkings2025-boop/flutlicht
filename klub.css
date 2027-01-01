@@ -134,3 +134,15 @@
 .glo{position:absolute;left:50%;top:44%;width:150vmin;height:170vmin;margin:-85vmin 0 0 -75vmin;background:radial-gradient(closest-side,var(--gl,#ffe9a8),#0000);opacity:0;z-index:1;pointer-events:none;animation:glo .9s .25s ease-out forwards}.s4 .glo{width:190vmin;height:210vmin;margin:-105vmin 0 0 -95vmin}@keyframes glo{to{opacity:.4}}
 /* Team bearbeiten: Leiste unten am Daumen */
 .tbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:12px 14px max(14px,env(safe-area-inset-bottom));background:#111b33;border-top:2px solid var(--g1);border-radius:20px 20px 0 0;box-shadow:0 -12px 30px #000a}.tbar>b{flex:1;min-width:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tbar svg{width:22px;height:22px;flex:none}.btn.rot{background:#d92f45;color:#fff;border:0;display:flex;align-items:center;gap:7px}.tbar.bin{justify-content:center;min-height:84px;border-top:2px dashed #ff6b7d;color:#ffb3bc;background:#3a0f1a}.tbar.bin>b{flex:none}.tbar.bin.hv{background:#d92f45;color:#fff}.twr{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin:8px 0 12px}.twr .btn{min-height:52px;margin:0;width:100%;justify-content:center;font-size:19px}.twr svg{width:22px;height:22px;flex:none}
+/* ===== Alle Events aus EA FC 27 ===== */
+.d-ruhm{--gl:#f0cb62;--eb:#f0cb62;--ec:#04301f;--form:polygon(0 6%,14% 6%,22% 2%,36% 2%,43% 0,57% 0,64% 2%,78% 2%,86% 6%,100% 6%,100% 80%,92% 90%,76% 95%,50% 100%,24% 95%,8% 90%,0 80%)}
+.d-otw{--gl:#ff8a1c;--eb:#ff8a1c;--ec:#1a0a00;--form:polygon(12% 0,88% 0,100% 9%,100% 40%,97% 44%,97% 58%,100% 62%,100% 91%,88% 100%,12% 100%,0 91%,0 62%,3% 58%,3% 44%,0 40%,0 9%)}
+.d-zuk{--gl:#5fe9ff;--eb:#5fe9ff;--ec:#3a0650;--form:polygon(0 10%,30% 5%,50% 0,70% 5%,100% 10%,94% 34%,100% 58%,100% 84%,72% 92%,50% 100%,28% 92%,0 84%,0 58%,6% 34%)}
+.d-grusel{--gl:#a6ff3a;--eb:#a6ff3a;--ec:#12061f;--form:polygon(0 0,10% 7%,22% 4%,34% 8%,50% 3%,66% 8%,78% 4%,90% 7%,100% 0,100% 88%,91% 92%,84% 100%,74% 93%,62% 97%,50% 92%,38% 97%,26% 93%,16% 100%,9% 92%,0 88%)}
+.d-ko{--gl:#7f9bff;--eb:#fff;--ec:#0a1f9a;--form:polygon(0 8%,50% 0,100% 8%,100% 90%,50% 100%,0 90%)}
+.d-hof{--gl:#ffc2a0;--eb:#ffc2a0;--ec:#4a0a1a;--form:polygon(0 11%,50% 0,100% 11%,100% 17%,96% 17%,96% 88%,100% 90%,100% 97%,0 97%,0 90%,4% 88%,4% 17%,0 17%)}
+.d-pro{--gl:#35e6ff;--eb:#35e6ff;--ec:#04161c;--form:polygon(0 0,38% 0,43% 3%,57% 3%,62% 0,100% 0,100% 88%,86% 98%,14% 98%,0 88%)}
+.d-pl{--gl:#3dffa0;--eb:#3dffa0;--ec:#38003c;--form:polygon(0 8%,20% 8%,28% 1%,42% 5%,58% 5%,72% 1%,80% 8%,100% 8%,97% 30%,100% 50%,100% 84%,84% 93%,50% 100%,16% 93%,0 84%,0 50%,3% 30%)}
+.d-fest{--gl:#ff8a94;--eb:#fff;--ec:#b3101f;--form:polygon(0 9%,12% 9%,12% 5%,26% 5%,26% 2%,40% 2%,50% 0,60% 2%,74% 2%,74% 5%,88% 5%,88% 9%,100% 9%,100% 88%,86% 88%,86% 93%,68% 93%,68% 97%,50% 100%,32% 97%,32% 93%,14% 93%,14% 88%,0 88%)}
+.d-rk .kev,.d-ko .kev{font-size:8.400cqw}
+.ka[class*="d-"]:not(.d-go):not(.d-si):not(.d-br):not(.d-ik) .kre{text-shadow:0 0 3cqw #000b,0 .6cqw 1cqw #0009}

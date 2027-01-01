@@ -20,9 +20,9 @@ let ALB=null;
 function album(){if(ALB)return ALB;const L={};for(const p of KSO()){if(p.ik||p.he||p.ev)continue;const k=pliga(p),v=p.cl.at(-1);if(k&&v)((L[k]??={})[v]??=[]).push(p)}
  const vor=['de','en','es','it','fr'],ks=[...vor,...FC_LIGA.map(x=>x[0]).filter(k=>!vor.includes(k))].filter(k=>L[k]);
  const ev={};for(const p of KSO())if(p.ev&&!p.ik&&!p.he){const v=p.cl.at(-1);(ev[pliga(p)+v]??=[]).push(p)}
- return ALB={L,ks,ev,nat:Object.fromEntries(FC_LIGA.map(x=>[x[0],x[2]])),x:{ik:KSO().filter(p=>p.ik&&!p.ev),he:KSO().filter(p=>p.he&&!p.ev),...Object.fromEntries(EVENTS.map(e=>[e.id,KSO().filter(p=>p.ev===e.id)]))}}}
+ return ALB={L,ks,ev,nat:Object.fromEntries(FC_LIGA.map(x=>[x[0],x[2]])),x:{ik:KSO().filter(p=>p.ik&&!p.ev),he:KSO().filter(p=>p.he&&!p.ev),...Object.fromEntries(EVENTS.map(e=>[e.d==='tw'?'tw':e.id,KSO().filter(p=>p.ev===e.id||e.d==='tw'&&/^t\d/.test(p.ev))]))}}}
 const hatZ=l=>l.reduce((a,p)=>a+(K.c[p.key]?1:0),0);
-const albK=()=>{const A=album();return[...A.ks,'goat','ik','he',...EVENTS.filter(e=>!e.im).map(e=>e.id)]},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
+const albK=()=>{const A=album();return[...A.ks,'goat','ik','he',...[...EVENTS].filter(e=>!e.im&&e.d!=='tw').sort((a,b)=>a.von<b.von?1:-1).map(e=>e.id),'tw']},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':k==='tw'?'Team der Woche':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
 const vereine=k=>Object.keys(album().L[k]||{}).sort((a,b)=>CLUB[a].localeCompare(CLUB[b],'de'));
 const fort2=(h,n)=>`<span class="afo"><i style="width:${h?Math.max(3,h/n*100):0}%"></i></span>`;
 const ALOHN=3000;

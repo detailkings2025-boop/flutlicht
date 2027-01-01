@@ -2,6 +2,7 @@
 // Alles liegt nur auf diesem Gerät im Browser-Speicher (fl_klub). Karten stehen dort mit ihrem festen Schlüssel.
 NAT['gb-nir']='Nordirland';
 const K=Object.assign({v:1,c:{},p:[],t:range(5).map(i=>({n:'Team '+(i+1),f:'4-3-3',q:Array(18).fill(null)})),li:null,dr:[],s:{d:0,w:0,k:0,b:0,l:0,t:0},lv:0,nu:{},on:[]},store.get('klub',null)||{p:['start','gold','gold','spez']});
+for(const t of K.t)if(FALT[t.f])t.f=FALT[t.f];
 const saveK=()=>store.set('klub',K);
 const meine=()=>Object.keys(K.c).map(k=>PLAYERS[KKEY[k]]).filter(Boolean);
 const teamVoll=t=>t.q.slice(0,11).every(x=>x&&KKEY[x]&&K.c[x]);
@@ -19,8 +20,8 @@ const PKS={
  legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]}};
 const zieh=(l,w)=>{const s=l.map(w),t=s.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<l.length;i++)if((x-=s[i])<=0)return l[i];return l.at(-1)};
 function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),std=p=>p.lg&&!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
- const sel=(a,b)=>{const l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=a&&p.r<=b);return l.length?zieh(l,p=>Math.exp(-(p.r-a)/2.6)):null},
-  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p)&&(a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p));return zieh(l,p=>Math.exp(-(p.r-86)/2.4)*(now.includes(p.ev)?3:1))},
+ const sel=(a,b)=>{const l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=a&&p.r<=b);return l.length?zieh(l,p=>Math.exp(-(p.r-a)/(a>=80?3.1:2.6))):null},
+  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p)&&(a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-84)/2.9)*(p.r<80?.04:p.r<84?.3:1)*(now.includes(p.ev)?4:1))},
   le=()=>zieh(KARTE.filter(p=>!p.ev&&(p.ik||p.he)&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
  if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=72&&p.r<=83);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-78)/3)))}return o}
  for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='le')nimm(le());else for(let i=0;i<n;i++)nimm(Math.random()<(P.b||0)/n?(Math.random()<.5?sp(1):le()):sel(a,b))}
@@ -31,7 +32,7 @@ const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.spl
 const gibPack=l=>{K.p.push(...l);saveK()};
 // Doppelte: fünf normale Doppelte gegen ein Premium-Pack
 const doppelt=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1&&!p.ev?Array(n-1).fill(p):[]}).sort((a,b)=>a.r-b.r);
-function draftLohn(g){const w=g.wn,l=[['silber','gold','gold'],['gold','gold','gold'],['gold','gold','premium'],['premium','premium','spez'],['premium','spez','event','legende']][w].concat(g.st>=3?['premium']:g.st===2?['gold']:[]);
+function draftLohn(g){const w=g.wn,l=[['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium'],['premium','spez','event']][w].concat(g.st>=3?['premium']:g.st===2?['gold']:[]);
  const a=G.cup.str(g,0);K.s.d++;K.s.w+=w;if(w===4)K.s.k++;K.s.b=Math.max(K.s.b,a.all);K.dr.unshift({d:Date.now(),w,st:g.st,f:g.fo[0],avg:a.avg,ch:a.ch,q:g.sq[0].map(x=>x&&PLAYERS[x[0]]?.key||null)});K.dr=K.dr.slice(0,15);gibPack(l);return l}
 // --- Liga ---
 const LIGEN=['FCB','BVB','BAR','RMA','MCI','LIV','ARS','PSG','RBL','ACM','CHE','JUV'],LHC=[-9,-5,-1,2];
@@ -43,13 +44,15 @@ function elfVon(key){if(EV[key])return EV[key];const A=KARTE.filter(p=>!p.ev&&!p
   if(!best||s>best.s)best={s,f,q,us}}
  const bk=A.filter(p=>!best.us.has(p.n)),tw=bk.find(p=>p.pos[0]==='TW')||KARTE.find(p=>p.n!==PLAYERS[best.q[0]].n&&p.pos[0]==='TW'&&p.r<=80&&!p.ev),r=bk.filter(p=>p!==tw&&p.pos[0]!=='TW').slice(0,6);
  return EV[key]={f:best.f,q:[...best.q,tw.id,...r.map(p=>p.id)],s:best.s/11}}
+// Alle Vereine mit vollem Kader und ihrer ungefähren Stärke
+let KLR=null;const klubs=()=>KLR||=Object.keys(CLUB).map(k=>{const l=KARTE.filter(p=>!p.ev&&!p.ik&&!p.he&&!p.w&&p.lg&&p.cl.at(-1)===k).sort((a,b)=>b.r-a.r);return [k,l.length>17&&l.some(p=>p.pos[0]==='TW')?l.slice(0,14).reduce((a,p)=>a+p.r,0)/14:0]}).filter(x=>x[1]);
 function ligaNeu(lv){K.li={lv,d:0,c:shuffle(LIGEN).slice(0,7),tb:range(8).map(()=>[0,0,0,0]),r:[]};saveK()}
 // Spielplan: jeder gegen jeden, Platz 0 bin ich
 const plan=d=>{const r=range(7).map(i=>(i+d)%7+1),o=[[0,r[0]]];for(let i=1;i<4;i++)o.push([r[i],r[7-i]]);return o};
 const pois=m=>{let L=Math.exp(-m),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return Math.min(6,k-1)};
 function ligaSpiel(er){const L=K.li;if(!L||L.d>6)return;const ta=(i,a,b)=>{const t=L.tb[i];t[1]++;t[2]+=a;t[3]+=b;t[0]+=a>b?3:a===b?1:0},e=[];
  plan(L.d).forEach(([a,b])=>{let x,y;if(!a){[x,y]=er}else{const d=(elfVon(L.c[a-1]).s-elfVon(L.c[b-1]).s)*.09;x=pois(1.5*Math.exp(d));y=pois(1.4*Math.exp(-d))}ta(a,x,y);ta(b,y,x);e.push([a,b,x,y])});L.r=e;L.d++;
- if(L.d===7){const pl=ligaTab().findIndex(x=>!x);const l=[['legende','event','premium'],['spez','premium'],['premium','premium'],['gold','gold','gold'],['gold','gold','gold'],['silber','gold'],['silber','gold'],['silber','gold']][pl].concat(L.lv>1&&pl<3?[L.lv===3?'legende':'spez']:[]);L.lo=l;L.pl=pl+1;K.s.l++;if(!pl)K.s.t++;gibPack(l)}saveK()}
+ if(L.d===7){const pl=ligaTab().findIndex(x=>!x);const l=[['spez','premium'],['premium','gold'],['premium'],['gold','gold'],['gold','gold'],['gold'],['silber'],['silber']][pl].concat(L.lv>1&&pl<3?[L.lv===3?'legende':'spez']:[]);L.lo=l;L.pl=pl+1;K.s.l++;if(!pl)K.s.t++;gibPack(l)}saveK()}
 // ===== Statistik: nur für Spiele mit dem eigenen Team =====
 // Je Karte: Spiele, Tore, Vorlagen, angekommene Pässe, Pässe, Summe der Noten, Summe der Quadrate (für die Konstanz)
 K.t.forEach(t=>t.st||={});if(K.li)K.li.st||={};K.sd||=rnd(1e9);K.stk||=[];

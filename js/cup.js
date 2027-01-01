@@ -15,20 +15,24 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   if(o.m==='l'){g.li=o.li;g.ti=o.ti;this.club(g,o.li.c);g.ph='tree'}},
  may(g,p){return p===0&&!g.rdy[0]&&(g.ph==='build'||g.ph==='edit'||g.ph==='brk')},
  deal5(g,i,k){const F=this.fr(g,i).f,o=[],nm=new Set([...g.sq[i].filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),now=new Set(evNow().map(e=>e.id)),fr=K.fr!==0;let wd=0; // höchstens eine Spielerin je Auswahl, sonst bestehen hohe Ratings fast nur aus ihnen
-  for(const z of glueck()){const so=Math.random()<.4,pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],c=nahe(kpos(pos).filter(p=>!nm.has(p.n)&&(so||!p.ev&&!p.ik&&!p.he)&&(!p.w||fr&&!wd)&&(!p.ev||Math.random()<(now.has(p.ev)?.8:.2))),z);
+  for(const z of glueck()){const so=Math.random()<.4,mi=kMin(),pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],c=nahe(kpos(pos).filter(p=>p.r>=mi&&!nm.has(p.n)&&(so||!p.ev&&!p.ik&&!p.he)&&(!p.w||fr&&!wd)&&(!p.ev||Math.random()<(now.has(p.ev)?.8:.2))),z);
    if(c.length){const l=draw('ka',aktiv(c,.35).map(p=>p.id),8),id=l[rnd(l.length)];o.push(id);nm.add(PLAYERS[id].n);wd|=PLAYERS[id].w?1:0}}
   if(goatJa('draft')){const p=goatP();if(!nm.has(p.n)||!g.sq[i].some(x=>x&&PLAYERS[x[0]]?.n===p.n)){const d=o.findIndex(x=>PLAYERS[x].n===p.n);if(d>=0||k>=g.n||kann(p,F[k]))o[d<0?0:d]=p.id}}
   o.forEach(id=>markSeen('ka',id));return shuffle(o)},
- // Bot-Mannschaft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie
- bot(g,d){const me=this.str(g,0).f,T=clamp(me+d,72,97),K=Object.keys(FORM[11]);let best=null;
-  for(let v=0;v<14;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%5)-3.5;
-   for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=(w>20?KARTE:kpos(pos)).filter(p=>!p.w&&p.ev!=='goat'&&!nm.has(p.n)&&(isMain(p,pos)||w>8&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-(T+sh))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
-   g.fo[1]=f;g.sq[1]=q;const x=Math.abs(this.str(g,1).f-T);if(!best||x<best.x)best={x,f,q}}
-  g.fo[1]=best.f;g.sq[1]=best.q},
- opp(g){const u=S.pl.map(p=>p.n).concat(g.bn||[]),n=shuffle(BOTN.filter(x=>!u.includes(x)))[0];(g.bn||=[]).push(n);this.foe(n);this.bot(g,STUFE[g.st][g.rd+1])},
+ // Gegner im Draft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie. Erfundene Mannschaften bestehen nur aus Icons,
+ // Heroes und Vereinslosen, damit keiner gleichzeitig bei Real und beim FC Nordkurve spielt. Gibt es davon in der
+ // gesuchten Stärke zu wenige, kommt ein echter Verein mit seinen echten Spielern
+ frei:null,
+ opp(g){const T=clamp(this.str(g,0).f+STUFE[g.st][g.rd+1],66,97),K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),bn=g.bn||=[];let best=null;
+  const gut=(f,q,c)=>{g.fo[1]=f;g.sq[1]=q;const x=Math.abs(this.str(g,1).f-T);if(!best||x<best.x)best={x,f,q,c}};
+  for(let v=0;v<16;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%6)-3.5;
+   for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=A.filter(p=>!nm.has(p.n)&&(isMain(p,pos)||w>5&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-(T+sh))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
+   gut(f,q)}
+  if(best.x>1.2){const s=klubs().filter(x=>!bn.includes(x[0])).map(([k,r])=>[k,Math.abs(r-T)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1]).slice(0,10);for(const [k] of s){const t=elfVon(k);gut(t.f,t.q.map(x=>[x,0]),k);if(best.c&&best.x<.6)break}}
+  if(best.c){bn.push(best.c);this.club(g,best.c)}else{const u=S.pl.map(p=>p.n).concat(bn),n=shuffle(BOTN.filter(x=>!u.includes(x)))[0];bn.push(n);this.foe(n);g.fo[1]=best.f;g.sq[1]=best.q}},
  foe(n){const c=range(COL.length).filter(x=>x!==S.pl[0].c);S.pl[1]={id:'bot',n,num:10,pat:rnd(5),c:c[rnd(c.length)],on:1}},
  // Liga: echte Vereine mit ihren aktuellen Spielern
- club(g,key){this.foe(CLUB[key]);S.pl[1].pat=kitFuer(key,S.pl[0]);const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
+ club(g,key){this.foe(CLUB[key]);const b=S.pl[1];b.pat=kitFuer(key,S.pl[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==S.pl[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)-d(y))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
  act(g,p,t,v){
   if(p)return false;const q=g.sq[0];
   if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);return}
@@ -67,7 +71,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
    return `<div class="bdt"><b>${this.cnt(g,0)} / 23</b><p>${f?'Startelf steht. Gute Leute auf die Bank, das hebt dein Rating.':'Tippe auf einen freien Platz.'}</p></div>${this.board(g,0)}${btn(f?'Draft starten':'Erst die Startelf füllen','done',null,'gold wide',0).replace('<button',f?'<button':'<button disabled')}${this.offer5(g,0)}`}
   if(g.ph==='edit')return this.edit(g);
   if(g.ph==='brk'){const h=g.bk==='h',M=g.mt?.[0];return `${h?`<div class="hts"><b style="color:${pc(0)}">${pn(0)}</b><strong>${M[2].filter(e=>!e[1]).length}:${M[2].filter(e=>e[1]).length}</strong><b style="color:${pc(1)}">${pn(1)}</b></div>`:''}<div class="bdt"><b>${h?`Wechsel ${this.subs(g,0)} / ${SUBS}`:'Aufstellung'}</b><p>${h?'Wer von der Bank kommt, ist um 2 stärker.':'Ziehen oder antippen zum Tauschen.'}</p></div>${this.board(g,0)}${btn(h?'Zweite Halbzeit':'Fertig','done',null,'gold wide',0)}`}
-  if(g.ph==='tree'){const [a,b]=s(),top=i=>this.ids(g,i).map(x=>PLAYERS[x]).filter(Boolean).sort((a,b)=>b.r-a.r).slice(0,3),t=(x,i)=>`<div class="par">${g.m==='l'&&i?`<span class="crg">${crest(pnr(i))}</span>`:jersey(pc(i),PT()[i].num,PT()[i].pat)}<b>${pn(i)}</b><strong>${x.avg}</strong><small>Chemie ${x.ch}</small><small>${g.fo[i]}, ${this.fr(g,i).tac.n}</small><div class="sta">${top(i).map(p=>karte(p,'m')).join('')}</div></div>`;
+  if(g.ph==='tree'){const [a,b]=s(),top=i=>this.ids(g,i).map(x=>PLAYERS[x]).filter(Boolean).sort((a,b)=>b.r-a.r).slice(0,3),t=(x,i)=>`<div class="par">${i&&(g.m==='l'||clubKey[pnr(i)])?`<span class="crg">${crest(pnr(i))}</span>`:jersey(pc(i),PT()[i].num,PT()[i].pat)}<b>${pn(i)}</b><strong>${x.avg}</strong><small>Chemie ${x.ch}</small><small>${g.fo[i]}, ${this.fr(g,i).tac.n}</small><div class="sta">${top(i).map(p=>karte(p,'m')).join('')}</div></div>`;
    return `${g.m==='d'?this.wp(g):''}<div class="geg" data-k="vs${g.rd}"><div class="rei">${t(a,0)}<i>:</i>${t(b,1)}</div>${g.li&&g.li.hc?`<p class="hint">${pn(1)} spielt ${Math.abs(g.li.hc)} ${Math.abs(g.li.hc)>1?'Punkte':'Punkt'} ${g.li.hc<0?'schwächer':'stärker'} als auf der Karte.</p>`:''}${btn('Anstoß','los',null,'gold wide')}${btn('Aufstellung ändern','auf',null,'line wide')}</div>`}
   if(g.ph==='erg'){const [a,b]=g.er2,p=g.pn;return `<div class="ergb cut ${g.win?'sieg':a===b&&!p?'':'aus'}"><small>${g.win?'Sieg':a===b&&!p?'Unentschieden':'Niederlage'}</small><h2>${pn(0)} <strong>${a}:${b}</strong> ${pn(1)}</h2>${p?`<div class="pens"><h3>Elfmeterschießen</h3>${p.map((l,i)=>`<p><b>${pn(i)}</b><span>${l.map(x=>`<i class="${x?'ok':'no'}">${x?'●':'×'}</i>`).join('')}</span><strong>${l.reduce((x,y)=>x+y,0)}</strong></p>`).join('')}</div>`:''}${g.mz?`<p class="mzl">${muz(g.mz,'pl')}</p>`:''}${btn('Weiter','weiter',null,'gold wide')}</div>${vNoten(g)}`}
   if(g.ph==='ende'){const a=this.str(g,0);return `<div class="ergb cut ${g.wn===4?'sieg':''}"><small>${g.wn===4?'Komplettsieg':`Aus im ${RUNDE[g.wn]}`}</small><h2>${g.wn===4?'Vier Siege, der Draft gehört dir':`${g.wn} ${g.wn===1?'Sieg':'Siege'}`}</h2>${this.wp(g)}<h3>Deine Belohnung</h3><div class="pks">${g.pk2.map(x=>vPack(x)).join('')}</div><button class="btn gold wide" data-u="kzu" data-v="packs">Packs öffnen</button><button class="btn line wide" data-u="kneu">Neuer Draft</button></div>${vBeste(g.st,'Die Besten in diesem Draft')}${mini({f:g.fo[0],q:g.sq[0].map(x=>x&&PLAYERS[x[0]]?.key)})}<p class="hint">Rating ${a.avg}, Chemie ${a.ch}. Das Team findest du unter Draft, Deine letzten Drafts.</p>`}
