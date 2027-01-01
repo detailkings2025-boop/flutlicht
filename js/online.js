@@ -95,3 +95,37 @@ function vZufEnd(){const b=K.zb,o=odK(),ich=Math.max(0,ME),a=S.zr?.[ich]??0,c=S.
  <button class="btn gold wide" data-u="znext">Nächsten Gegner suchen</button><button class="btn dark wide" data-u="zraus">Zum Klub</button></section>`}
 Object.assign(KU,{zuf(v){if(ZM[v]&&Net.mode==='relay')zufSuch(v)},zstop(){Suche.stop()},zzur(){UI.home='klub';UI.kt='online';scrollTo(0,0)},zlad(){location.replace(location.pathname+'?n='+Date.now()+'#neu')},
  znext(){const m=S?.zuf;leave();zufSuch(m||'t')},zraus(){leave()}});
+
+// --- Klub auf ein anderes Gerät holen: Das alte Gerät zeigt einen Code, das neue gibt ihn ein. Der Stand geht verschlüsselt über die
+// Vermittler, der Schlüssel ist der Code. Es ist eine Kopie, danach spielen beide Geräte getrennt weiter
+const UMZ={an:null,A:'ABCDEFGHJKMNPQRSTUVWXYZ23456789'};
+const UMK=['klub','krun','me','dk','go'];
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const strom=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
+async function umLeitung(c,hoer,auf){const e=new TextEncoder(),raw=await crypto.subtle.importKey('raw',e.encode('umzug:'+c),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('flutlicht-umzug-1'),iterations:200000},raw,384)),key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),t='flt/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const l=(window.RELAYS||RELAYS).map(u=>mqtt(u,t,()=>auf?.(),async d=>{let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))))}catch{return}hoer(m)}));
+ return{l,async raus(m){const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,e.encode(JSON.stringify(m)))),o=new Uint8Array(12+x.length);o.set(iv);o.set(x,12);for(const q of l)q.pub(o)},zu(){for(const q of l)q.end()}}}
+function umStop(){const u=UMZ.an;UMZ.an=null;if(u){clearInterval(u.iv);clearTimeout(u.to);u.L?.zu()}}
+async function umGeben(){umStop();const c=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>UMZ.A[b%31]).join(''),u=UMZ.an={c,g:1,st:0};render();
+ saveK();const d={};for(const k of UMK)d[k]=store.get(k,null);d.muc=store.get('muc',[]);
+ let r=new TextEncoder().encode(JSON.stringify(d)),z=0;if(window.CompressionStream)try{r=await strom(r,CompressionStream);z=1}catch{}
+ const s=b64(r),G=24000,n=Math.ceil(s.length/G);let lz=0;
+ const L=await umLeitung(c,async m=>{if(UMZ.an!==u)return;if(m.ok){u.st=2;umEnde(u);return render()}if(!Array.isArray(m.q)||Date.now()-lz<900)return;lz=Date.now();u.st=1;render();const w=m.q.length?m.q:range(n);for(const i of w.slice(0,40))if(i>=0&&i<n)await L.raus({i,n,z,s:s.slice(i*G,i*G+G)})},render);
+ if(UMZ.an!==u)return L.zu();u.L=L;u.to=setTimeout(()=>{if(UMZ.an===u){umStop();render()}},6e5)}
+const umEnde=u=>{clearTimeout(u.to);clearInterval(u.iv);setTimeout(()=>u.L?.zu(),1500)};
+async function umHolen(c){c=c.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8||[...c].some(x=>!UMZ.A.includes(x))){UMZ.an={h:1,fe:'Der Code hat acht Zeichen. Schau noch einmal nach.'};return render()}
+ umStop();const u=UMZ.an={h:1,c,st:1,T:[],t0:Date.now()};render();let fertig=0;
+ const fr=()=>L?.raus({q:u.n?range(u.n).filter(i=>u.T[i]==null):[]});
+ const L=await umLeitung(c,async m=>{if(UMZ.an!==u||fertig||!Number.isInteger(m.i)||!(m.n>0&&m.n<400)||typeof m.s!=='string')return;u.n=m.n;u.T[m.i]=m.s;render();if(range(u.n).some(i=>u.T[i]==null))return;fertig=1;
+   let d;try{let r=un64(u.T.join(''));if(m.z)r=await strom(r,DecompressionStream);d=JSON.parse(new TextDecoder().decode(r));if(!d.klub?.c||!Array.isArray(d.klub.t))throw 0}catch(e){console.warn(e);u.st=0;u.fe='Das hat nicht geklappt. Hol dir auf dem anderen Gerät einen neuen Code.';umEnde(u);return render()}
+   await L.raus({ok:1});u.d=d;u.st=3;umEnde(u);render()},()=>L&&fr());
+ if(UMZ.an!==u)return L.zu();u.L=L;fr();u.iv=setInterval(()=>{if(fertig)return;if(Date.now()-u.t0>45000&&!u.n){umStop();UMZ.an={h:1,fe:'Kein Gerät mit diesem Code gefunden. Lass die Seite mit dem Code auf dem anderen Gerät offen.'};return render()}fr()},1500)}
+function umNehmen(){const d=UMZ.an?.d;if(!d)return;const m=[...new Set([...(store.get('muc',[])||[]),...(d.muc||[])])];for(const k of UMK)if(d[k]!=null)store.set(k,d[k]);else if(k==='krun')store.set(k,null);store.set('muc',m);store.set('kli',null);umStop();location.reload()}
+function vUmzug(){const u=UMZ.an;if(!u)return '';const zahl=k=>k?Object.keys(k.c||{}).length:0;
+ const in_=u.g?u.st===2?`<h2>Übertragen</h2><p>Dein Klub ist jetzt auch auf dem anderen Gerät. Ab hier spielen beide getrennt weiter.</p><button class="btn gold wide" data-u="umx">Fertig</button>`
+   :`<h2>Auf anderes Gerät</h2><p>Öffne Flutlicht am anderen Gerät, dann Menü und „Klub holen“. Gib dort diesen Code ein:</p><strong class="umc">${u.c.slice(0,4)} ${u.c.slice(4)}</strong><p class="hint">${u.st?'Wird übertragen …':'Lass diese Seite offen, bis es fertig ist. Gib den Code nur ein, wo dein Klub hin soll.'}</p><button class="btn dark wide" data-u="umx">Abbrechen</button>`
+  :u.st===3?`<h2>Klub gefunden</h2><p><b>${esc(u.d.klub.vn||'Dein Klub')}</b> mit ${zahl(u.d.klub)} verschiedenen Karten und ${zt(u.d.klub.mu||0)} Münzen.</p><p>Der Klub auf diesem Gerät (${zahl(K)} verschiedene Karten, ${zt(K.mu||0)} Münzen) wird dadurch ersetzt.</p><button class="btn gold wide" data-u="umok">Übernehmen</button><button class="btn dark wide" data-u="umx">Abbrechen</button>`
+  :u.st===1?`<h2>Klub holen</h2><p>${u.n?`Lade ${u.T.filter(x=>x!=null).length} von ${u.n} …`:'Suche das andere Gerät …'}</p><button class="btn dark wide" data-u="umx">Abbrechen</button>`
+  :`<h2>Klub holen</h2><p>Am alten Gerät: Menü, dann „Auf anderes Gerät“. Den Code von dort hier eingeben.</p>${u.fe?`<p class="err">${u.fe}</p>`:''}<form data-f="umz" class="jn"><input id="umi" maxlength="10" placeholder="Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn gold">Holen</button></form><button class="btn dark wide" data-u="umx">Abbrechen</button>`;
+ return `<div class="ov"><div class="panel umz">${in_}</div></div>`}
+Object.assign(KU,{umg(){UI.menu=false;umGeben()},umh(){UI.menu=false;UMZ.an={h:1}},umx(){umStop()},umok(){umNehmen()}});

@@ -41,3 +41,7 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 ## Online gegen Zufallsgegner (js/online.js)
 - Läuft ohne eigenen Server über die öffentlichen Vermittler. Grenzen: Schummeln lässt sich nicht verhindern (der Spielstand liegt auf den Handys), eine Weltrangliste geht so nicht.
 - Mit Konten und Datenbank später: Ergebnisse prüfen, Rangliste, Spieler melden und sperren.
+
+## Anmelden mit Google
+- Übergang seit Januar 2027: „Auf anderes Gerät“ und „Klub holen“ im Menü kopieren den Klub per Code (js/online.js). Danach laufen beide Geräte getrennt.
+- Richtig: Firebase (kostenloser Tarif), Google-Anmeldung und Firestore. Der Besitzer legt das Projekt an und gibt die Web-Konfiguration weiter. Vorher Datenschutzhinweis und Konto-Löschen einbauen.
