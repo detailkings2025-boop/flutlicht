@@ -79,7 +79,7 @@ const NEAR={TW:{},LV:{LAV:2,LM:7,ZIV:6,RV:6,RAV:7,LF:10},RV:{RAV:2,RM:7,ZIV:6,LV
 // Zwei gleichwertige Hauptpositionen
 const MAIN2={'Joshua Kimmich':'ZDM','Pavel Nedvěd':'LM','Ryan Giggs':'LM','David Beckham':'RM','Luís Figo':'RM','Jakub Błaszczykowski':'RM','Jeremie Frimpong':'RAV','Alejandro Grimaldo':'LAV','Federico Dimarco':'LAV','Achraf Hakimi':'RAV','Roberto Firmino':'MS','Ansgar Knauff':'RM'},isMain=(p,pos)=>p.pos[0]===pos||MAIN2[p.n]===pos;
 // Stärke eines Spielers auf einer Position
-function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
+function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.key?p.r:p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
 // Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
 const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
 // Karten nach Position, einmal sortiert
@@ -170,9 +170,11 @@ const KP={s:.024,g:.016,a:.03,t:.012,u:.006};
 const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.62,b11:.45};
 // Abseits: wie oft einer zu früh startet und wie gern er dann angespielt wird
 const ABS={w:.2,w5:.1,pass:.3};
-const Sim={N:900,MAX:170,
+// Ein Spiel besteht aus Abschnitten zu je 45 Einheiten: erste, zweite Halbzeit und im Draft bei Gleichstand die Verlängerung (30 Minuten am Stück)
+const hz=(m,n)=>m>=90&&n>2?2:m>=45&&n>1?1:0;
+const Sim={N:900,NV:600,MAX:170,
  half(A,B,seed,t0,kick,rec){
-  const r=seeded(seed),N=this.N,NX=N+this.MAX,T=[A,B],n=A.f.length,M=2*n,ev=[],W=65,C=32.5,five=n<8;
+  const r=seeded(seed),N=t0>=90?this.NV:this.N,NX=N+this.MAX,T=[A,B],n=A.f.length,M=2*n,ev=[],W=65,C=32.5,five=n<8;
   const sd=j=>j<n?0:1,ix=j=>j<n?j:j-n,GK=j=>j===0||j===n,all=[...A.e,...B.e],mean=all.reduce((a,b)=>a+b,0)/M,tm=T.map(L=>L.e.reduce((a,b)=>a+b,0)/n);
   const Z=[0,0,0,0,0,0],at=[],pos=[],q=[],ro=[],hx=[],px=[],py=[],vx=[],vy=[],st=[],ox=[],oy=[];
   for(let j=0;j<M;j++){const L=T[sd(j)],[a,b]=L.xy[ix(j)];pos[j]=ROLE[L.f[ix(j)]]||L.f[ix(j)];at[j]=L.a?.[ix(j)]||Z;q[j]=clamp((L.e[ix(j)]*.5+tm[sd(j)]*.5+L.tac.b-mean)*2.6,-55,28);ro[j]=clamp((75-b)/63,0,1);hx[j]=(sd(j)?100-a:a)*W/100;vx[j]=vy[j]=st[j]=ox[j]=oy[j]=0}
@@ -362,4 +364,4 @@ const Sim={N:900,MAX:170,
   if(rec){ev.fr=fr;ev.cu=cu.subarray(0,len);ev.M=M}
   return ev},
  // Spielminute für die Anzeige: [Minute, Nachspielzeit oder 0, Sekunden]
- mins(m,X){const h=m>=45&&X.length>1?1:0,z=(X[h]||this.N)/this.N,t=clamp((m-h*45)*z,0,45*z-.01),a=Math.floor(t);return[h*45+Math.min(a,45),t>=45?a-44:0,Math.floor(t%1*60)]}};
+ mins(m,X){const h=hz(m,X.length);if(h>1){const z=(X[2]||this.NV)/this.NV,t=clamp((m-90)*z,0,45*z-.01)/1.5,a=Math.floor(t);return[90+Math.min(a,30),t>=30?a-29:0,Math.floor(t%1*60)]}const z=(X[h]||this.N)/this.N,t=clamp((m-h*45)*z,0,45*z-.01),a=Math.floor(t);return[h*45+Math.min(a,45),t>=45?a-44:0,Math.floor(t%1*60)]}};

@@ -135,7 +135,7 @@ function render(){if(!S)UI.vor=false;else if(UI.vor){const z=S.ph+(S.g?.k||'');i
   document.body.className=(R?S.ph:'start')+(R&&S.g?' k-'+S.g.k:'');
   morph($('#app'),`<header class="top ${S&&!LOCAL?'ch':''}" data-k="top"><div class="l">${R?`<button class="mbtn hmb" data-u="main" aria-label="Startseite">${HOME}</button>`:LOGO}<b>${t}</b></div><div class="r">${r?`<span class="inf">${r}</span>`:''}${S&&!LOCAL&&S.ph!=='game'?`<button class="mbtn shb" data-u="inv" aria-label="Freunde einladen">${SHARE}</button>`:''}${S&&!LOCAL?`<button class="mbtn chb" data-u="chat" aria-label="Chat${CH.un?`, ${CH.un} neu`:''}">${CHI}${CH.un?`<em>${CH.un>9?'9+':CH.un}</em>`:''}</button>`:''}<button class="mbtn" data-u="menu" aria-label="Menü"><i></i><i></i><i></i></button></div></header>
    ${S&&!HOST&&(UI.lost||ME<0)?`<p class="warn" data-k="warn">${UI.lost?'Verbindung unterbrochen. Gleich geht es weiter …':'Du schaust zu. Mitspielen geht ab der nächsten freien Runde.'}</p>`:''}
-   <main data-k="m${R?S.ph+(S.g?.k||''):UI.home+(UI.home==='klub'?UI.kt||'':'')}">${h}</main><div data-k="ov">${vInvite()||vGames()||vMenu()||vPage()}</div><div data-k="cho">${vChat()}</div>`);
+   <main data-k="m${R?S.ph+(S.g?.k||''):UI.home+(UI.home==='klub'?UI.kt||'':'')}">${h}</main><div data-k="kgo">${vKGross()}</div><div data-k="ov">${vInvite()||vGames()||vMenu()||vPage()}</div><div data-k="cho">${vChat()}</div>`);
   if(UI.chat){if(UI.cl!==ml){UI.cl=ml;const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}return}UI.cl=null;
   const a=$('.auto');if(a&&UI.foc!==a.id){UI.foc=a.id;a.value='';a.focus({preventScroll:innerWidth>700})}else if(!a)UI.foc=null;
 }
@@ -218,7 +218,10 @@ const U={
 // Eigene Spiele aus dem Klub brauchen das Gerät für sich: aus einer laufenden Runde erst nach Rückfrage
 for(const k of ['kneu','kweiter','tedit','lsp']){const f=KU[k];KU[k]=v=>{if(S&&!S.solo){UI.ask='raus';UI.dann=[k,v]}else f(v)}}
 Object.assign(U,KU);
-document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;const b=e.target.closest('button,[data-u]');if(!b||b.disabled)return;if(b.classList.contains('ov')&&e.target!==b)return;
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;const b=e.target.closest('button,[data-u]'),kc=(!b||b.classList.contains('ov')&&e.target.closest('[data-stop]'))&&e.target.closest('.ka[data-c]');
+ // Jede Karte, die nicht selbst ein Knopf ist, zeigt beim Antippen ihre Werte
+ if(kc&&!kc.closest('.kgo')){UI.kg=+kc.dataset.c;UI.kk=null;return render()}
+ if(!b||b.disabled)return;if(b.classList.contains('ov')&&e.target!==b)return;
   if(b.dataset.u){U[b.dataset.u](b.dataset.v!=null?tryJ(b.dataset.v):null,b);return render()}
   if(b.dataset.a){const p=b.dataset.p!=null?+b.dataset.p:undefined,a=b.dataset.a;if(a==='buzz')return buzz(p);if(a==='put')UI.sel=null;if(a==='pick')UI.want='';send(a,tryJ(b.dataset.v),p)}});
 const tryJ=v=>{try{return JSON.parse(v)}catch{return v}};

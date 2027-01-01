@@ -72,24 +72,30 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  er:(g,id,pos)=>effR(PLAYERS[id],pos),
  // Chemie nach den Regeln von EA FC 27: je Spieler 0 bis 3 Punkte, aber nur auf einer Position, die auf seiner Karte steht.
  // Verein ab 2, 4, 7 Leuten, Land ab 2, 5, 8, Liga ab 3, 5, 8. Im 5 gegen 5 sind die Grenzen kleiner.
- // Icons und Heroes haben dort immer 3. Ein Icon zählt einmal fürs Land und einmal für jede Liga, ein Hero einmal fürs Land und einmal für seine Liga.
- // Ligen bleiben getrennt, aber Frauen und Männer desselben Vereins zählen zusammen (vkey).
+ // Icons, Heroes und Hall of FUT haben dort immer 3. Ein Icon zählt einmal fürs Land und einmal für jede Liga, die anderen beiden einmal
+ // fürs Land und einmal für ihre Liga. Ligen bleiben getrennt, aber Frauen und Männer desselben Vereins zählen zusammen (vkey).
+ // Trainer: ein Punkt mehr für jeden mit gleichem Land oder gleicher Liga.
+ // Ab dem Anpfiff steht die Chemie fest: Wer eingewechselt wird, hat keine.
  chemT:g=>g.n===5?[[2,3,4],[2,3,5],[3,4,5]]:[[2,4,7],[2,5,8],[3,5,8]],
  chemZ(g,ids,F){const C={},N={},L={},ad=(o,k)=>{if(k)o[k]=(o[k]||0)+1};let ic=0;const s=ids.map((x,k)=>{const p=PLAYERS[x];return p&&kann(p,F[k])?p:null});
-  for(const p of s)if(p){ad(N,p.nat);if(p.ik)ic++;else{ad(L,p.he?hliga(p):pliga(p));if(!p.he)ad(C,vkey(p))}}if(ic)for(const k in L)L[k]+=ic;return{s,C,N,L}},
- chemP(g,ids,F){const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;
-  return s.map(p=>!p?0:p.ik||p.he?3:Math.min(3,z(C[vkey(p)],T[0])+z(N[p.nat],T[1])+z(L[pliga(p)],T[2])))},
+  for(const p of s)if(p){ad(N,p.nat);if(p.ik)ic++;else{ad(L,p.he?hliga(p):pliga(p));if(!p.he&&p.ev!=='hf')ad(C,vkey(p))}}if(ic)for(const k in L)L[k]+=ic;return{s,C,N,L}},
+ trP:(t,p)=>t&&(p.nat===t.nat||(p.he?hliga(p):pliga(p))===t.lg)?1:0,
+ chemR(g,ids,F,i,tr=TRAIN[g.tr?.[i]]){const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;
+  return s.map(p=>!p?0:p.ik||p.he||p.ev==='hf'?3:Math.min(3,z(C[vkey(p)],T[0])+z(N[p.nat],T[1])+z(L[pliga(p)],T[2])+this.trP(tr,p)))},
+ // Chemie der Anfangself einer laufenden Partie, nach Spielern
+ chemA(g,s,ids){const M=g.mt[g.mi],l=M[4][0],r=this.chemR(g,l.i[s],this.fr(g,0,l.f[s]||'-').f,M[s]);return ids.map(x=>{const k=x>=0?l.i[s].indexOf(x):-1;return k<0?0:r[k]})},
+ chemP(g,ids,F,i){const M=g.mt?.[g.mi];if(i!=null&&M?.[4]?.[0]&&(g.ph==='sim'||g.ph==='brk'&&g.bk==='h')){const s=M[0]===i?0:M[1]===i?1:-1;if(s>=0)return this.chemA(g,s,ids)}return this.chemR(g,ids,F,i)},
  // Was im Team verbunden ist, mit Stand und nächster Grenze, wie in der Chemie-Ansicht von EA FC
  chemV(g,ids,F){const{C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),r=(o,t,i)=>Object.entries(o).filter(x=>x[1]>1).map(([k,v])=>({k,v,z:t.filter(x=>v>=x).length,nx:t.find(x=>v<x)||t[2],i})),l=[...r(C,T[0],0),...r(L,T[2],2),...r(N,T[1],1)].sort((a,b)=>b.z-a.z||b.v/b.nx-a.v/a.nx).slice(0,8);
   return l.length?`<div class="chv">${l.map(x=>`<span class="${x.z?'an':''}">${x.i===0?crest(CLUB[x.k]):x.i===1?flag(x.k):`<b>${LIGN[x.k]||x.k}</b>`}<em>${x.v}/${x.nx}</em><i>${'◆'.repeat(x.z)}${'◇'.repeat(3-x.z)}</i></span>`).join('')}</div>`:''},
- chem(g,ids,F){return this.chemP(g,ids,F).reduce((a,b)=>a+b,0)},
+ chem(g,ids,F,i){return this.chemP(g,ids,F,i).reduce((a,b)=>a+b,0)},
  // Rating wie bei FIFA: Durchschnitt aus Startelf und Bank, wer darüber liegt, zieht es zusätzlich hoch. Die Reserve zählt nicht
  rating(g,i){const l=g.sq[i].slice(0,g.n+(g.hv?BANK[g.n][0]:0)).map(x=>x?PLAYERS[x[0]]?.r??55:0),s=l.reduce((a,b)=>a+b,0),m=s/l.length;return Math.floor((s+l.reduce((a,r)=>a+Math.max(0,r-m),0))/l.length+1e-6)},
  ids:(g,i)=>range(g.n).map(k=>g.sq[i][k]?.[0]??-1),
  // avg = Rating, ch = Chemie, all = beides zusammen, f = Stärke der Elf auf dem Platz
- str(g,i){const F=this.fr(g,i).f,ids=this.ids(g,i),avg=this.rating(g,i),ch=this.chem(g,ids,F);return{avg,ch,all:avg+ch,f:(ids.reduce((a,x,k)=>a+this.er(g,x,F[k]),0)+ch)/g.n}},
- // Mannschaft für die Berechnung: Stärke auf der Position + eigene Chemiepunkte, frisch Eingewechselte +2
- line(g,l,s){const o=this.fr(g,0,l.f[s]||'-'),ch=this.chemP(g,l.i[s],o.f);return{...o,a:l.i[s].map(x=>traits(PLAYERS[x])),e:l.i[s].map((x,k)=>Math.max(45,this.er(g,x,o.f[k])+ch[k]+(l.fr[s].includes(k)?2:0)+(l.af?.[s]?.[k]||0)))}},
+ str(g,i){const F=this.fr(g,i).f,ids=this.ids(g,i),avg=this.rating(g,i),ch=this.chem(g,ids,F,i);return{avg,ch,all:avg+ch,f:(ids.reduce((a,x,k)=>a+this.er(g,x,F[k]),0)+ch)/g.n}},
+ // Mannschaft für die Berechnung: Stärke auf der Position + eigene Chemiepunkte, frisch Eingewechselte +FRISCH
+ line(g,l,s){const o=this.fr(g,0,l.f[s]||'-'),ch=this.chemA(g,s,l.i[s]);return{...o,a:l.i[s].map(x=>kraft(PLAYERS[x])),e:l.i[s].map((x,k)=>Math.max(45,this.er(g,x,o.f[k])+ch[k]+(l.fr[s].includes(k)?FRISCH:0)+(l.af?.[s]?.[k]||0)))}},
  half(g,h){const M=g.mt[g.mi],t=[M[0],M[1]],i=t.map(x=>this.ids(g,x)),o=M[4][0];const l=M[4][h]={x:0,i,af:this.af?.(g,i),f:t.map(x=>g.fo?.[x]||0),fr:h&&g.hv?i.map((a,s)=>range(g.n).filter(k=>a[k]>=0&&!o.i[s].includes(a[k]))):[[],[]]};
   const A=this.line(g,l,0),B=this.line(g,l,1),av=L=>L.e.reduce((a,b)=>a+b,0)/g.n,df=av(A)-av(B),weak=df>0?1:0,ev0=M[2];
   // Der klar Schwächere holt keinen Zwei-Tore-Rückstand mehr auf

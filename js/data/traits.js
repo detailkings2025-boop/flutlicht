@@ -111,6 +111,13 @@ const TKEY='TAPDVK',TR={};for(const [t,o] of [[TRAITS,'f'],[TRAITS_TW,'g']])for(
 const NOTR=[0,0,0,0,0,0],traits=p=>!p?NOTR:!p.fr&&TR[p.n]||(p.st?p.tr??=fcProfil(p):NOTR);
 // Kurze Merkmale für die Karten: höchstens zwei Stärken und eine Schwäche
 const TNAME={g:['','Starke Reflexe','Spielt mit','','Steht richtig','Stark in der Luft'],b:['','Schwach am Ball','Fuß schwach','','','Schwach in der Luft']};
-function tags(p){const a=traits(p),w=p.pos[0]==='TW',at=/ST|LA|RA|OM/.test(p.pos[0]),up=w?TNAME.g:['Pfeilschnell',at?'Eiskalt':'Torgefährlich','Passmaschine','Dribbler','Balljäger','Bulle'],dn=w?TNAME.b:['Langsam',at?'Vergibt viel':'','Ungenaue Pässe','Technik wackelt',/V|ZDM|ZM/.test(p.pos[0])?'Hinten offen':'','Leicht wegzudrücken'];
- const o=[0,1,2,3,4,5],hi=o.filter(k=>a[k]>=(w?3:k?4:5)&&up[k]).sort((x,y)=>a[y]-a[x]).slice(0,2),lo=o.filter(k=>a[k]<=-4&&dn[k]).sort((x,y)=>a[x]-a[y]).slice(0,1);
- return hi.map(k=>`<s class="p">${up[k]}</s>`).concat(lo.map(k=>`<s class="m">${dn[k]}</s>`)).join('')}
+function tags(p){const S=stile(p),d=mako(p);if(S.length)return S.map(([t,pl])=>`<s class="p ${pl?'pl':''}">${t[0]}${pl?'+':''}</s>`).join('')+d;const h=stark(p);return h.map(k=>`<s class="p">${k[1]}</s>`).join('')+d}
+// Stärken aus dem Profil, für alle ohne echte Spielstile
+const stark=p=>{const a=traits(p),w=p.pos[0]==='TW',at=/ST|LA|RA|OM|LF|RF|MS/.test(p.pos[0]),up=w?TNAME.g:['Pfeilschnell',at?'Eiskalt':'Torgefährlich','Passmaschine','Dribbler','Balljäger','Bulle'];return [0,1,2,3,4,5].filter(k=>a[k]>=(w?3:k?4:5)&&up[k]).sort((x,y)=>a[y]-a[x]).slice(0,2).map(k=>[k,up[k]])};
+const mako=p=>{const a=traits(p),w=p.pos[0]==='TW',at=/ST|LA|RA|OM|LF|RF|MS/.test(p.pos[0]),dn=w?TNAME.b:['Langsam',at?'Vergibt viel':'','Ungenaue Pässe','Technik wackelt',/V|ZDM|ZM/.test(p.pos[0])?'Hinten offen':'','Leicht wegzudrücken'];return [0,1,2,3,4,5].filter(k=>a[k]<=-4&&dn[k]).sort((x,y)=>a[x]-a[y]).slice(0,1).map(k=>`<s class="m">${dn[k]}</s>`).join('')};
+// Echte Spielstile einer Karte: [[Stil, plus], ...], die starken zuerst. Minispiel-Spieler nehmen die ihrer Karte
+const stile=p=>{if(p.sl)return p.sl;let s=p.sy;if(s==null&&!p.key&&!p.fr&&typeof KKEY!=='undefined')s=PLAYERS[KKEY[p.n]]?.sy;return p.sl=(s||'').match(/.\+?/g)?.filter(x=>STIL[x[0]]).map(x=>[STIL[x[0]],x.length>1]).sort((a,b)=>b[1]-a[1])||[]};
+const topStil=p=>{const s=stile(p)[0];return s?s[0][0]+(s[1]?'+':''):stark(p)[0]?.[1]||''};
+// Profil für die Simulation: Extras zählen auf ihre Gruppe drauf, ein Plus doppelt so viel. Ohne echte Stile zählen die Stärken aus dem Profil
+const KRAFT=[2,4.500],kraft=p=>{if(!p)return NOTR;if(p.kr)return p.kr;const a=[...traits(p)],S=stile(p);if(S.length)for(const [t,pl] of S)a[t[1]]+=KRAFT[pl?1:0];else for(const [k] of stark(p))a[k]+=KRAFT[0];return p.kr=a.map(x=>clamp(x,-8,14))};
+const FRISCH=3;
