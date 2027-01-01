@@ -189,7 +189,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
 const clk=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 // ===== Spieler ziehen und ablegen =====
 // Maus: sofort ziehen. Finger: kurz halten, damit normales Wischen weiter scrollt.
-{let d=null,drop=0;const HOLD=130;
+{let d=null,drop=-1e4;const HOLD=130;
  const slotAt=(x,y)=>{const hit=document.elementFromPoint(x,y)?.closest?.('.sl');if(hit)return hit;let b=null,bd=34;document.querySelectorAll('.sl').forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(r.x+r.width/2-x,r.y+r.height/2-y);if(q<bd){bd=q;b=e}});return b};
  const live=()=>d&&S?.g&&S.g.sq?.[d.i]?.[d.k]?.[0]===d.id&&G.draft.may(S.g,d.i)&&!S.g.op[d.i];
  const aim=()=>{const e=slotAt(d.x,d.y),k=e&&+e.dataset.n===d.i&&!e.disabled?+e.dataset.v:-1;document.querySelectorAll('.sl.hv').forEach(x=>x!==e&&x.classList.remove('hv'));d.to=k>=0&&k!==d.k?k:-1;if(d.to>=0)e.classList.add('hv');
@@ -205,7 +205,7 @@ const clk=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%6
   const tap=d.on&&Math.hypot(d.x-d.x0,d.y-d.y0)<8,q=d;end(!tap);if(tap){UI.ds=q.k;render()}});
  document.addEventListener('pointercancel',e=>{if(d&&e.pointerId===d.pid)end(0)});
  document.addEventListener('touchmove',e=>{if(d?.on&&e.cancelable)e.preventDefault()},{passive:false});
- document.addEventListener('click',e=>{if(performance.now()-drop<350){drop=0;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('click',e=>{if(performance.now()-drop<350){drop=-1e4;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.sl'))e.preventDefault()});
  document.addEventListener('dragstart',e=>{if(e.target.closest?.('.sl'))e.preventDefault()});
  addEventListener('blur',()=>end(0))}
