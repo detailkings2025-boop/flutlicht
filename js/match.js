@@ -48,13 +48,13 @@ const TAC={11:{
  '4-2-3-1':{n:'Ballbesitz',d:'Ruhig aufbauen, der Zehner sucht die Lücke',line:2,ph:60,p2:0,w:1,dir:.35,cnt:.3,ov:7,comp:1,safe:.8,b:0.45},
  '4-4-2':{n:'Flügelspiel',d:'Zwei kompakte Reihen, Flanken auf zwei Stürmer',line:0,ph:55,p2:0,w:1.12,dir:.65,cnt:.5,ov:5,comp:.9,safe:.5,b:0},
  '4-1-2-1-2':{n:'Kurzpass',d:'Eng durchs Zentrum, außen offen',line:2,ph:62,p2:0,w:.8,dir:.45,cnt:.3,ov:12,comp:.92,safe:.7,b:0.1},
- '3-5-2':{n:'Überzahl',d:'Fünf Mann im Mittelfeld, Platz hinter den Außen',line:1,ph:62,p2:0,w:1.1,dir:.5,cnt:.4,ov:16,comp:.95,safe:.6,b:0.3},
+ '3-5-2':{n:'Überzahl',d:'Fünf Mann im Mittelfeld, Platz hinter den Außen',line:1,ph:62,p2:0,w:1.1,dir:.5,cnt:.4,ov:16,comp:.95,safe:.6,b:0.31},
  '3-4-3':{n:'Volle Offensive',d:'Viele Leute vorn, hinten anfällig für Konter',line:6,ph:72,p2:1,w:1.1,dir:.65,cnt:.3,ov:15,comp:1.05,safe:.4,b:0.6},
- '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.15},
- '4-1-4-1':{n:'Kontrolle',d:'Ein Abräumer, davor vier Mann im Mittelfeld',line:1,ph:58,p2:0,w:1.05,dir:0.4,cnt:0.35,ov:6,comp:0.95,safe:0.7,b:-0.1},
+ '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.08},
+ '4-1-4-1':{n:'Kontrolle',d:'Ein Abräumer, davor vier Mann im Mittelfeld',line:1,ph:58,p2:0,w:1.05,dir:0.4,cnt:0.35,ov:6,comp:0.95,safe:0.7,b:-0.22},
  '4-4-1-1':{n:'Absichern',d:'Zwei dichte Reihen, der Zehner hängt hinter der Spitze',line:-1,ph:54,p2:0,w:1.05,dir:0.55,cnt:0.6,ov:5,comp:0.9,safe:0.6,b:0},
  '4-3-2-1':{n:'Tannenbaum',d:'Zwei Zehner spielen eng hinter dem Stürmer',line:1,ph:58,p2:0,w:0.85,dir:0.45,cnt:0.4,ov:11,comp:0.92,safe:0.65,b:-0.06},
- '4-2-4':{n:'Brechstange',d:'Vier Angreifer, das Mittelfeld ist dünn besetzt',line:4,ph:68,p2:1,w:1.1,dir:0.75,cnt:0.4,ov:7,comp:1.05,safe:0.35,b:0.2},
+ '4-2-4':{n:'Brechstange',d:'Vier Angreifer, das Mittelfeld ist dünn besetzt',line:4,ph:68,p2:1,w:1.1,dir:0.75,cnt:0.4,ov:7,comp:1.05,safe:0.35,b:.12},
  '4-2-2-2':{n:'Umschalten',d:'Zwei Sechser sichern, vorne wird gewirbelt',line:3,ph:68,p2:1,w:0.95,dir:0.65,cnt:0.6,ov:9,comp:1,safe:0.5,b:0},
  '3-4-1-2':{n:'Spielmacher',d:'Alles läuft über den Zehner, zwei Spitzen warten',line:2,ph:62,p2:0,w:1.05,dir:0.55,cnt:0.4,ov:14,comp:0.95,safe:0.55,b:0},
  '3-4-2-1':{n:'Dominanz',d:'Viel Ballbesitz und zwei Freigeister zwischen den Reihen',line:4,ph:66,p2:1,w:1.08,dir:0.45,cnt:0.3,ov:14,comp:1,safe:0.7,b:0},
@@ -75,9 +75,10 @@ for(const n in TAC)for(const k in TAC[n])FORM[n][k].tac=TAC[n][k];
 // abgefangen wird nur, wer wirklich in der Nähe steht, und ein Schuss ist so gut wie Entfernung, Winkel, Gegner und Torwart es hergeben.
 // Gleicher Startwert = gleiches Spiel auf jedem Gerät, deshalb nur Grundrechenarten und Wurzel.
 // Mannschaft L = {f:Positionen, xy:Plätze, e:Stärken, a:Merkmale (Tempo, Abschluss, Pass, Technik, Abwehr, Körper), tac:Taktik}. Partei 0 greift Richtung y=0 an.
-const Sim={N:900,
+// Nach N Schritten (45 Minuten) läuft der letzte Angriff zu Ende: Abpfiff erst bei Ball im Aus, Ballverlust, nach dem Tor oder wenn der Ball ungefährlich hinten ist. MAX begrenzt die Nachspielzeit.
+const Sim={N:900,MAX:170,
  half(A,B,seed,t0,kick,rec){
-  const r=seeded(seed),N=this.N,T=[A,B],n=A.f.length,M=2*n,ev=[],W=65,C=32.5,five=n<8;
+  const r=seeded(seed),N=this.N,NX=N+this.MAX,T=[A,B],n=A.f.length,M=2*n,ev=[],W=65,C=32.5,five=n<8;
   const sd=j=>j<n?0:1,ix=j=>j<n?j:j-n,GK=j=>j===0||j===n,all=[...A.e,...B.e],mean=all.reduce((a,b)=>a+b,0)/M,tm=T.map(L=>L.e.reduce((a,b)=>a+b,0)/n);
   const Z=[0,0,0,0,0,0],at=[],pos=[],q=[],ro=[],hx=[],px=[],py=[],vx=[],vy=[],st=[],ox=[],oy=[];
   for(let j=0;j<M;j++){const L=T[sd(j)],[a,b]=L.xy[ix(j)];pos[j]=L.f[ix(j)];at[j]=L.a?.[ix(j)]||Z;q[j]=clamp((L.e[ix(j)]*.5+tm[sd(j)]*.5+L.tac.b-mean)*2.6,-55,28);ro[j]=clamp((75-b)/63,0,1);hx[j]=(sd(j)?100-a:a)*W/100;vx[j]=vy[j]=st[j]=ox[j]=oy[j]=0}
@@ -92,11 +93,11 @@ const Sim={N:900,
   for(let j=0;j<M;j++)[px[j],py[j]]=kickx(j);
   const setKick=(s,w)=>{dead={t:w,k:'kick',s};own=-1;mode='dead';poss=s;run=0};
   setKick(kick,8);px[front(kick)]=C;py[front(kick)]=50;
-  const fr=rec?new Float32Array(N*(M*2+3)):null,cu=rec?new Int8Array(N):null;
-  const E=(k,o)=>ev.push({m:t0+(k+1)*45/N,...o});
+  const fr=rec?new Float32Array(NX*(M*2+3)):null,cu=rec?new Int8Array(NX):null;let att=-1,len=NX;
+  const E=(k,o)=>ev.push({m:k,...o});
   const near=(x,y,s,skip)=>{let b=-1,d=1e9;for(let j=s*n;j<s*n+n;j++){if(j===skip||GK(j))continue;const e=D(px[j],py[j],x,y);if(e<d){d=e;b=j}}return[b,d]};
   // Torchance von einem Punkt aus: Entfernung, Winkel, Gegner im Weg, Gegner am Mann, Schütze gegen Torwart
-  const xg=(j,x,y,free)=>{const s=sd(j),gy=s?100:0,o=1-s,d=D(x,y,C,gy),a=Math.abs(x-C)/Math.max(d,1);if(d>27)return 0;let v=.87/(1+(d/11)*(d/11))*(1-.75*a*a),bl=0,nd=99;
+  const xg=(j,x,y,free)=>{const s=sd(j),gy=s?100:0,o=1-s,d=D(x,y,C,gy),a=Math.abs(x-C)/Math.max(d,1);if(d>27)return 0;let v=.815/(1+(d/11)*(d/11))*(1-.75*a*a),bl=0,nd=99;
    for(let i=o*n+1;i<o*n+n;i++){const e=D(px[i],py[i],x,y);if(e<nd)nd=e;const t=((px[i]-x)*(C-x)+(py[i]-y)*(gy-y))/(d*d);if(t>.05&&t<.95){const z=D(px[i],py[i],x+(C-x)*t,y+(gy-y)*t);if(z<1.5+t*1.2)bl++}}
    if(!free){v*=bl?bl>1?.42:.62:1.3;v*=nd<1.6?.62+at[j][5]*.012:nd<3?.85:1.12}
    const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;
@@ -125,9 +126,9 @@ const Sim={N:900,
   const corner=(k,s,x)=>{const c=x<C?.8:W-.8;let b=-1,d=1e9;for(let j=s*n+1;j<s*n+n;j++){if(pos[j]==='ST'||pos[j]==='IV')continue;const e=D(px[j],py[j],c,s?99:1);if(e<d){d=e;b=j}}if(b<0)b=s*n+n-1;dead={t:46,k:'corner',s,j:b,x:c,y:s?99.2:.8};mode='dead';own=-1;poss=s;run=0;assist=-1;cnt=0;E(k,{t:'corner',s,q:ix(b)})};
   // Ist der Ballführende durch? Kein Feldspieler kann den Weg zum Tor noch rechtzeitig zustellen
   const clear=j=>{const s=sd(j),o=1-s,gy=s?100:0,u=U(s,by),d=D(bx,by,C,gy);if(GK(j)||u<50)return 0;for(let i=o*n+1;i<o*n+n;i++){if(U(s,py[i])<u+.5)continue;const t=clamp(((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(d*d+.01),0,1);if(D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<t*d*.75+1.5)return 0}return d};
-  const decide=k=>{const j=own,s=sd(j),o=1-s,t=T[s].tac,u=U(s,by),gy=s?100:0,[pn1,pd]=near(bx,by,o),v=k<N-14?xg(j,bx,by):0,u2=[];
+  const decide=k=>{const j=own,s=sd(j),o=1-s,t=T[s].tac,u=U(s,by),gy=s?100:0,[pn1,pd]=near(bx,by,o),v=xg(j,bx,by),u2=[];
    // Durchgebrochen: bis vor den Torwart ziehen, früher schießt nur, wer eingeholt wird
-   const th=clear(j);if(th&&k<N-22){if(go1!==j)lim=8+r()*8;
+   const th=clear(j);if(th){if(go1!==j)lim=8+r()*8;
     // Querpass, wenn ein Mitspieler auf gleicher Höhe klar besser steht
     if(th<21&&th>5){let b=-1,bv=v*1.12+.03;for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>24||ui>u+.3||ui<74)continue;const w=xg(i,px[i],py[i]),[p]=lane(bx,by,px[i]+vx[i]*6,py[i]+vy[i]*6,s,0,1.95);if(p>.6&&w*p>bv){bv=w*p;b=i}}
      if(b>=0&&r()<.3+at[j][2]*.03){pass(k,j,b,clamp(px[b]+vx[b]*6,3,W-3),clamp(py[b]+vy[b]*6,3,97),0);fl.sq=1;ev[ev.length-1].sq=1;return}}
@@ -157,7 +158,12 @@ const Sim={N:900,
    // Ball halten und vom Gegner wegdrehen
    const e=Math.max(pd,.5);drib=[clamp(bx+(bx-px[pn1])/e*4,2,W-2),clamp(by+(by-py[pn1])/e*3,4,96)];hd=4};
   let last2=-1;const cel=[];
-  for(let k=0;k<N;k++){
+  for(let k=0;k<NX;k++){
+   if(k>=N){
+    // Abpfiff möglich? Elfmeter, Schuss und Torjubel werden immer noch zu Ende gespielt
+    const free=mode==='dead'?dead.k==='goal'?dead.t<=40:dead.k!=='pen':k>=NX-60&&fl?.k!=='shot';
+    if(free||(att>=0&&poss!==att&&mode==='own')||(mode==='own'&&!rd&&U(poss,by)<(att<0?cnt?30:48:40))){len=k;break}
+    if(att<0){att=poss;cnt=Math.max(cnt,40);E(k,{t:'last',s:poss,q:-1})}}
    let off_=0;since++;if(cnt>0)cnt--;const o=1-poss,ub=U(poss,by),ta=T[poss].tac,td=T[o].tac;
    // ---- Laufwege ----
    let o1=0,o2=0;for(let i=o*n;i<o*n+n;i++){const e=U(poss,py[i]);if(e>o1){o2=o1;o1=e}else if(e>o2)o2=e}const osl=Math.max(o2,ub,50)-.3;
@@ -224,8 +230,8 @@ const Sim={N:900,
       if(fl.head&&land&&r()<.06+at[op*n][5]*.025)give(k,op*n,{win:1,t:'fang'});
       else if((e<1.7&&(!fl.lob&&f>.3))||(land&&e<3)){
        if(fl.lob){const [a,d]=near(bx,by,op);if(d<2.7&&r()<clamp((fl.head?.44:.46)+(q[a]-q[to])*.02+(at[a][5]-at[to][5])*.025,.12,.85)){const s2=sd(a);if(fl.head){E(k,{s:s2,q:ix(a),win:1,t:'air'});poss=s2;run=0;cnt=0;assist=-1;const dir=s2?1:-1;fl=null;bx=px[a];by=py[a];own=-1;last=a;fl={k:'clr',x0:bx,y0:by,tx:clamp(bx+(r()-.5)*36,4,61),ty:clamp(by+dir*(20+r()*16),4,96),n:20,i:0,lob:1};mode='fly'}else give(k,a,{win:1,from:ix(fl.j),t:'air'});}
-        else{const hdr=fl.head,j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(hdr&&k<N-14&&D(bx,by,C,s?100:0)<17)shoot(k,to,{f:.62+at[to][5]*.03,ty:'head'})}}
-       else{const j0=fl.j,sq=fl.sq;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(sq&&k<N-14&&D(bx,by,C,s?100:0)<22)shoot(k,to,{f:clear(to)?BASE*1.3:1.1,ty:'tap'})}}
+        else{const hdr=fl.head,j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(hdr&&D(bx,by,C,s?100:0)<17)shoot(k,to,{f:.62+at[to][5]*.03,ty:'head'})}}
+       else{const j0=fl.j,sq=fl.sq;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(sq&&D(bx,by,C,s?100:0)<22)shoot(k,to,{f:clear(to)?BASE*1.3:1.1,ty:'tap'})}}
       else if(land)loose()}}
     else if(fl.k==='clr'){if(fl.i>=fl.n)loose()}
     else if(fl.i>=fl.n){const s=sd(fl.j),g=fl.g,F=fl,gy=s?100:0,dir=s?-1:1;fl=null;own=-1;
@@ -235,5 +241,9 @@ const Sim={N:900,
      else if(F.res==='block'){E(k,{s:1-s,q:ix(F.blk),win:1,t:'blk'});if(r()<.25)corner(k,s,bx);else if(r()<.55){poss=s;give(k,F.blk)}else loose()}
      else{E(k,{s,q:-1,miss:'Vorbei!',v:F.v,by:ix(F.j)});dead={t:24,k:'gk',j:g};mode='dead';poss=1-s}}}
    if(rec){const z=k*(M*2+3);for(let j=0;j<M;j++){fr[z+j*2]=px[j]/W*100;fr[z+j*2+1]=py[j]}fr[z+M*2]=bx/W*100;fr[z+M*2+1]=by;fr[z+M*2+2]=bh;cu[k]=own>=0?own:fl?.k==='pass'?fl.j:fl?.k==='shot'?fl.j:-1}}
-  if(rec){ev.fr=fr;ev.cu=cu;ev.M=M}
-  return ev}};
+  // Die ganze Halbzeit samt Nachspielzeit liegt gleichmäßig auf 45 Einheiten, mins() macht daraus die Spielminute
+  for(const e of ev)e.m=t0+(e.m+.5)*45/len;ev.n=len;
+  if(rec){ev.fr=fr;ev.cu=cu.subarray(0,len);ev.M=M}
+  return ev},
+ // Spielminute für die Anzeige: [Minute, Nachspielzeit oder 0, Sekunden]
+ mins(m,X){const h=m>=45&&X.length>1?1:0,z=(X[h]||this.N)/this.N,t=clamp((m-h*45)*z,0,45*z-.01),a=Math.floor(t);return[h*45+Math.min(a,45),t>=45?a-44:0,Math.floor(t%1*60)]}};
