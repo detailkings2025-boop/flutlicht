@@ -59,7 +59,7 @@ let sq={},outQ=[],outN=Date.now();
 function send(type,val,p){
   if(HOST)return act(LOCAL?(p??ME):0,type,val);
   // schnelle Trikot- und Namensänderungen zu einer zusammenfassen, sonst verdrängen sie andere aus der Schlange
-  const l=outQ.at(-1);if(type==='look'&&l?.[1]==='look'){val=range(4).map(i=>val[i]??l[2][i]??null);outQ=outQ.slice(0,-1)}
+  const l=outQ.at(-1);if(type==='look'&&l?.[1]==='look'){val=range(5).map(i=>val[i]??l[2][i]??null);outQ=outQ.slice(0,-1)}
   outN=Math.max(outN+1,Date.now());outQ=[...outQ,[outN,type,val]].slice(-6);Net.set({a:outQ});
 }
 function act(p,type,val){
@@ -68,7 +68,7 @@ function act(p,type,val){
   const host=p===0||LOCAL;
   if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0){S.pl.splice(val,1);S.tot.splice(val,1);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
-  if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
+  if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(+val[1]===DK&&dkOk(val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===DK))q.pat=DK;if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
     S.un?.forEach(u=>{const k=S.pl[u.m[0]];u.n='Team '+COLN[k.c];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
   if(host&&type==='room'&&!LOCAL){S.ph='lobby';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
   if(host&&type==='md'){S.md=val==='wheel'?'wheel':'free';return commit()}
@@ -162,8 +162,8 @@ function onPeers(peers){
       let i=S.pl.findIndex(x=>x.id===d.id);
       const n=String(d.n||'Gast').slice(0,14);
       if(i<0){const off=S.pl.findIndex((x,j)=>j&&!x.on&&x.n===n);
-        if(off>0){S.pl[off].id=d.id;i=off;ch=true}
-        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);ch=true;snd.pop()}
+        if(off>0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat===DK&&!dkOk(d.dk))S.pl[i].pat=0;ch=true}
+        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat===DK?dkOk(d.dk)&&!S.pl.some(x=>x.pat===DK)?DK:0:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);ch=true;snd.pop()}
         else continue}
       const pl=S.pl[i];if(!pl.on){pl.on=1;ch=true}
       if(S.ph==='lobby'){const nn=clamp(+d.num||10,1,99);if(pl.n!==n||pl.num!==nn){pl.n=n;pl.num=nn;ch=true}}

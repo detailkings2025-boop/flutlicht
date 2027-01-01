@@ -15,7 +15,22 @@ function crest(name,cls=''){const k=clubKey[name],c=CC[k]||['#3a342e','#e9d9a8']
 // Trikot als Avatar
 const PATS=['Einfarbig','Längsstreifen','Querstreifen','Schärpe','Halbiert'];
 let jid=0;
-function jersey(c,n,pat=0,cls='',col2='#14110d'){const id='j'+(++jid%4000);
+// Persönliches Trikot: gibt es nur mit dem geheimen Code. Hier liegt nur ein Prüfwert, daraus lässt sich der Code nicht zurückrechnen.
+const DK=13,DKH='f4843727038b55e46ca6ae8dfdb8938b8c607ecdbb393b8d6648bcf7ca59ff6a';
+function sha(s){const r=(x,n)=>x>>>n|x<<32-n,K=[],H=[];for(let n=2;K.length<64;n++){let p=1;for(let i=2;i*i<=n;i++)if(n%i===0){p=0;break}if(p){const f=x=>(x-Math.floor(x))*4294967296|0;if(H.length<8)H.push(f(Math.sqrt(n)));K.push(f(Math.cbrt(n)))}}
+  const b=[...new TextEncoder().encode(s)],l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);b.push(0,0,0,0,l>>>24,l>>>16&255,l>>>8&255,l&255);
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<64;i++){if(i<16)w[i]=b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3];else{const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^x>>>3)+w[i-7]+(r(y,17)^r(y,19)^y>>>10)|0}}
+    let [A,B,C,D,E,F,G,I]=H;for(let i=0;i<64;i++){const t=I+(r(E,6)^r(E,11)^r(E,25))+(E&F^~E&G)+K[i]+w[i]|0,u=(r(A,2)^r(A,13)^r(A,22))+(A&B^A&C^B&C)|0;I=G;G=F;F=E;E=D+t|0;D=C;C=B;B=A;A=t+u|0}
+    [A,B,C,D,E,F,G,I].forEach((v,i)=>H[i]=H[i]+v|0)}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const dkOk=p=>typeof p==='string'&&p.length===64&&sha(p)===DKH;
+const dkMine=()=>{const p=store.get('dk');return dkOk(p)?p:null};
+function dkCode(c){const p=sha('flutlicht-trikot:'+String(c).toUpperCase().replace(/[^A-Z0-9]/g,''));if(!dkOk(p))return false;store.set('dk',p);return true}
+function jerseyDK(cls){const i='k'+(++jid%4000),g=`url(#${i}g)`;
+  return `<svg class="jersey dk ${cls}" viewBox="0 0 112 104" aria-hidden="true"><defs><clipPath id="${i}"><path d="M38 6c4 9 32 9 36 0l22 9 13 25-17 9-6-9v57H26V40l-6 9-17-9 13-25z"/></clipPath><linearGradient id="${i}g" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fbeeb8"/><stop offset=".45" stop-color="#d9b23c"/><stop offset="1" stop-color="#9a741d"/></linearGradient></defs>
+  <g clip-path="url(#${i})"><path d="M0 0h112v104H0z" fill="#0d0b09"/><g fill="${g}">${[8,18,29,38.2,47.4,56.600,65.800,75,84,93,102].map(x=>`<path d="M${x-1.3} 0h2.600v104h-2.600z"/>`).join('')}</g><path d="M26 92h60v5H26z" fill="${g}"/><path d="M3 40l17 9 2-3.500L5 36.500zM109 40 92 49l-2-3.500 17-9z" fill="${g}"/><path d="M86 0h26v104H86z" fill="#000" opacity=".16"/></g>
+  <path d="M38 6c4 9 32 9 36 0" fill="none" stroke="${g}" stroke-width="4"/><g fill="${g}" text-anchor="middle" font-weight="900" stroke="#0d0b09" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke"><text x="56" y="42" font-size="12.500" textLength="50" lengthAdjust="spacingAndGlyphs">DETAIL</text><text x="56" y="53.500" font-size="12.500" textLength="50" lengthAdjust="spacingAndGlyphs">KINGS</text><text x="56" y="89" font-size="42">13</text></g></svg>`}
+function jersey(c,n,pat=0,cls='',col2='#14110d'){if(+pat===DK)return jerseyDK(cls);const id='j'+(++jid%4000);
   const p={1:'<path d="M34 10h9v82h-9zM52 10h9v82h-9zM70 10h9v82h-9z"/>',2:'<path d="M20 34h72v11H20zM20 58h72v11H20zM20 82h72v11H20z"/>',3:'<path d="M26 12 40 6l52 78v16H84z"/>',4:'<path d="M56 0h50v100H56z"/>'}[pat]||'';
   return `<svg class="jersey ${cls}" viewBox="0 0 112 104" aria-hidden="true"><defs><clipPath id="${id}"><path d="M38 6c4 9 32 9 36 0l22 9 13 25-17 9-6-9v57H26V40l-6 9-17-9 13-25z"/></clipPath></defs><g clip-path="url(#${id})"><path d="M0 0h112v104H0z" fill="${c}"/><g fill="${col2}" opacity=".55">${p}</g><path d="M72 0h40v104H78z" fill="#000" opacity=".17"/><path d="M0 0h32l-6 104H0z" fill="#fff" opacity=".09"/></g><path d="M38 6c4 9 32 9 36 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4"/><text x="56" y="72" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#000" stroke-opacity=".35" stroke-width="5" paint-order="stroke">${esc(n)}</text></svg>`}
 // Spielerbild: Foto, sonst Trikot in Landesfarbe

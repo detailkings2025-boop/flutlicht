@@ -20,7 +20,10 @@ function vHome(){
 
 // Trikotfarbe und Muster
 const vKit=(c,pat,used)=>`<div class="cols">${COL.map((x,i)=>`<button data-u="col" data-v="${i}" style="--c:${x}" class="${c===i?'on':''}" ${used.includes(i)?'disabled':''} aria-label="Farbe ${COLN[i]}"></button>`).join('')}</div>
-   <div class="pats">${PATS.map((p,i)=>`<button data-u="pat" data-v="${i}" class="${pat===i?'on':''}" aria-label="${p}">${jersey(COL[c],'',i)}</button>`).join('')}</div>`;
+   <div class="pats">${PATS.map((p,i)=>`<button data-u="pat" data-v="${i}" class="${pat===i?'on':''}" aria-label="${p}">${jersey(COL[c],'',i)}</button>`).join('')}${dkMine()?`<button data-u="pat" data-v="${DK}" class="${pat===DK?'on':''}" aria-label="Detail Kings">${jersey('','',DK)}</button>`:''}</div>${S||dkMine()?'':UI.cd?`<form data-f="code" class="jn cdf"><input id="kc" maxlength="24" placeholder="Trikot-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn line">Einlösen</button></form>${UI.cde?'<p class="err">Dieser Code passt nicht.</p>':''}`:'<button class="link" data-u="cd">Trikot-Code einlösen</button>'}`;
+// Großes Bild nach dem Freischalten
+const vDK=()=>UI.kit13?`<div class="ov" data-u="dkx"><div class="panel dkp" data-stop>${jersey('','',DK)}<h2>Detail Kings 13</h2><p>Dein eigenes Trikot ist freigeschaltet.</p><button class="btn gold wide" data-u="dkx">Anziehen</button></div></div>`:'';
+function unlock(c){if(!dkCode(c))return false;UI.cd=false;UI.cde=false;UI.kit13=true;store_me.pat=DK;saveMe();return true}
 // Glücksrad oder selbst aussuchen
 const vMode=()=>{const m=S?S.md||'free':UI.md,a=S?'data-a':'data-u';return `<div class="mode">${[['free','Selbst aussuchen','Stöbert durch alle Spiele'],['wheel','Glücksrad','Das Rad entscheidet']].map(([v,t,d])=>`<button ${a}="md" data-v="${S?j(v).replace(/"/g,'&quot;'):v}" class="${m===v?'on':''}" ${!S||HOST?'':'disabled'} aria-pressed="${m===v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`};
 // Jeder für sich oder Teams. Der Gastgeber tippt einen Namen an, um ihn ins nächste Team zu schieben.
@@ -108,7 +111,7 @@ function vChat(){if(!UI.chat||!S||LOCAL)return '';return `<div class="chat" data
   ${ME<0?'<p class="hint">Zuschauer können nur mitlesen.</p>':`<div class="emos">${EMO.map(e=>`<button data-u="emo" data-v="${e}" aria-label="${e} senden">${e}</button>`).join('')}</div>
   <form data-f="chat" data-p="0"><input id="chi" maxlength="140" placeholder="Nachricht schreiben" autocomplete="off" enterkeyhint="send"><button class="btn gold">Senden</button></form>`}</div>`}
 if(window.visualViewport){const f=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+'px');visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
-function vMenu(){if(UI.ask){const t={stop:['Spiel beenden?','Der aktuelle Stand zählt dann für die Gesamtwertung.'],hub:['Spiel abbrechen?','Dieses Spiel zählt dann nicht.'],lobby:['Neuen Abend starten?','Die Gesamtwertung wird gelöscht.'],leave:['Wirklich raus?',HOST?'Als Gastgeber beendest du die Runde für alle.':'Du kannst mit dem Code wieder rein.']}[UI.ask];
+function vMenu(){if(UI.kit13)return vDK();if(UI.ask){const t={stop:['Spiel beenden?','Der aktuelle Stand zählt dann für die Gesamtwertung.'],hub:['Spiel abbrechen?','Dieses Spiel zählt dann nicht.'],lobby:['Neuen Abend starten?','Die Gesamtwertung wird gelöscht.'],leave:['Wirklich raus?',HOST?'Als Gastgeber beendest du die Runde für alle.':'Du kannst mit dem Code wieder rein.']}[UI.ask];
    return `<div class="ov"><div class="panel"><h2>${t[0]}</h2><p>${t[1]}</p><div class="two"><button class="btn gold" data-u="yes">Ja</button><button class="btn dark" data-u="no">Nein</button></div></div></div>`}
   if(!UI.menu)return '';const g=S?.g&&G[S.g.k];
   return `<div class="ov" data-u="close"><div class="panel" data-stop>${S&&!LOCAL?`<p class="hint">Raumcode <b class="cd">${esc(S.code)}</b></p>${vNet()}<button class="btn line wide" data-u="inv">Freunde einladen</button>`:''}${S&&HOST?'<button class="btn gold wide" data-u="gm">Spiel auswählen</button>':''}<button class="btn dark wide" data-u="snd">Ton: ${snd.on?'an':'aus'}</button>${g?`<details><summary>Regeln: ${g.name}</summary><ol>${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol></details>`:''}
@@ -158,6 +161,7 @@ addEventListener('hashchange',()=>{const c=hashCode();if(c&&!S&&UI.net==='ok'&&U
 setInterval(()=>{const h=store.get('here');if(S&&h&&h.id===MYID)store.set('here',{...h,t:Date.now()})},20000);
 
 // ---- Eingaben ----
+if(store_me.pat===DK&&!dkMine())store_me.pat=0;
 const saveMe=()=>store.set('me',store_me);
 function begin(code){HOST=true;S=newState(code);S.md=UI.md;S.ts=UI.ts;S.tm=UI.tm;sq={};UI.err=''}
 async function openRoom(){if(UI.busy)return;if(!store_me.n.trim()){UI.err='Gib zuerst deinen Namen ein.';return render()}
@@ -167,7 +171,7 @@ async function openRoom(){if(UI.busy)return;if(!store_me.n.trim()){UI.err='Gib z
 let jt;async function joinRoom(c){c=String(c).toUpperCase().trim();if(!store_me.n.trim()){UI.err='Gib zuerst deinen Namen ein.';return render()}if(!/^[A-Z]{4}$/.test(c)){UI.err='Der Code hat vier Buchstaben.';return render()}
   UI.busy=true;UI.err='';UI.code=c;UI.home='wait';render();HOST=LOCAL=false;S=null;
   clearTimeout(jt);jt=setTimeout(()=>{if(!S){UI.err='Noch kein Gastgeber im Raum. Ich suche weiter, du kommst automatisch rein. Der Gastgeber muss das Spiel offen auf dem Bildschirm haben. Stimmt der Code?';render()}},9000);
-  try{await Net.join(c,false,{id:MYID,n:store_me.n.trim(),num:store_me.num,pat:store_me.pat,c:store_me.c||0},onPeers);here('G',c);UI.pre=''}catch(e){console.warn(e);UI.home='start';UI.err='Keine Verbindung zum Server. Prüf dein Internet und versuch es noch einmal.'}
+  try{await Net.join(c,false,{id:MYID,n:store_me.n.trim(),num:store_me.num,pat:store_me.pat,dk:dkp(),c:store_me.c||0},onPeers);here('G',c);UI.pre=''}catch(e){console.warn(e);UI.home='start';UI.err='Keine Verbindung zum Server. Prüf dein Internet und versuch es noch einmal.'}
   UI.busy=false;render()}
 function leave(){clearTimeout(jt);if(HOST)store.set('host',null);Net.leave();S=null;HOST=LOCAL=false;ME=-1;UI.home='start';UI.err='';UI.old=null;UI.pre='';UI.inv=false;here('');render()}
 async function resume(){const o=UI.old;UI.old=null;if(!o)return;HOST=true;LOCAL=o.LOCAL;S=o.S;sq=o.sq||{};ME=0;secret.h={};secret.w={};if(S.g?.in)S.g.in={};HT=Date.now();UI.home='start';
@@ -175,9 +179,11 @@ async function resume(){const o=UI.old;UI.old=null;if(!o)return;HOST=true;LOCAL=
 
 // Trikot, Name, Nummer ändern: vor dem Raum nur hier, danach für alle
 function look(x,i=S&&LOCAL&&UI.pg==='kit'?clamp(UI.ki||0,0,PL()-1):ME){
-  if(!S||!LOCAL){Object.assign(store_me,x);saveMe()}if(!S)return;send('look',[x.c??null,x.pat??null,x.num??null,x.n??null],i);
-  if(LOCAL){UI.loc=S.pl.map(q=>({n:q.n,num:q.num,pat:q.pat,c:q.c}));store.set('loc',UI.loc)}else if(!HOST)Net.set({n:store_me.n,num:store_me.num,pat:store_me.pat,c:store_me.c||0})}
+  if(!S||!LOCAL){Object.assign(store_me,x);saveMe()}if(!S)return;send('look',[x.c??null,x.pat??null,x.num??null,x.n??null,x.pat===DK?dkMine():null],i);
+  if(LOCAL){UI.loc=S.pl.map(q=>({n:q.n,num:q.num,pat:q.pat,c:q.c}));store.set('loc',UI.loc)}else if(!HOST)Net.set({n:store_me.n,num:store_me.num,pat:store_me.pat,dk:dkp(),c:store_me.c||0})}
+const dkp=()=>store_me.pat===DK?dkMine():undefined;
 const U={
+  cd(){UI.cd=true;setTimeout(()=>$('#kc')?.focus(),60)},dkx(){UI.kit13=false},
   solve(){if(LOCAL){const k=solveKey(S.g);if(UI.sv!==k){UI.sv=k;return}UI.sv=null}send('solve',null)},
   // Draft: freien Platz öffnen, Spieler auswählen oder zwei tauschen
   ds(k,b){const g=S.g,i=+b.dataset.n,p=LOCAL?i:undefined,d=UI.ds;if(d===k){UI.ds=null;return}if(d!=null&&g.sq[i][d]){UI.ds=null;send('sw',[d,k],p);return}if(!g.sq[i][k]){UI.ds=null;send('open',k,p);return}UI.ds=k;snd.pop();
@@ -203,7 +209,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;cons
 const tryJ=v=>{try{return JSON.parse(v)}catch{return v}};
 function buzz(p){const g=S?.g;if(!g?.b?.o||g.b.w>=0)return;const b=$('.buzz');b?.classList.add('hit');setTimeout(()=>b?.classList.remove('hit'),300);navigator.vibrate?.(30);send('buzz',Math.round(el(g.t)),p)}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=i.value.trim();if(!v)return i.focus();
-  if(f.dataset.f==='join')return joinRoom(v);const p=+f.dataset.p,t=f.dataset.f;i.value='';send(t,t==='try'?[UI.sel,v]:v,p)});
+  if(f.dataset.f==='join')return joinRoom(v);if(f.dataset.f==='code'){if(!unlock(v))UI.cde=true;return render()}const p=+f.dataset.p,t=f.dataset.f;i.value='';send(t,t==='try'?[UI.sel,v]:v,p)});
 document.addEventListener('input',e=>{const i=e.target,k=i.dataset.i;if(!k)return;if(k==='kn'||k==='kz'){const v=i.value.trim();if(v)look(k==='kn'?{n:v}:{num:clamp(parseInt(v)||1,1,99)},+i.dataset.n);return}if(k==='loc'){UI.loc[+i.dataset.n].n=i.value;return}if(k==='num')store_me.num=clamp(parseInt(i.value)||1,1,99);else store_me.n=i.value;UI.err='';saveMe();render()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON/.test(document.activeElement?.tagName)&&!LOCAL&&S?.g?.b?.o){e.preventDefault();buzz()}if(e.key==='Escape'){UI.pg='';UI.chat=false;UI.gm=false;UI.inv=false;UI.menu=false;UI.ask=null;render()}});
 
@@ -218,6 +224,7 @@ function loop(){requestAnimationFrame(loop);
 }
 window.netFail=c=>{console.warn('Raum',c);UI.lost=true;render()};
 (async()=>{
+  {const t=/^#trikot-([a-z0-9-]+)$/i.exec(location.hash);if(t){unlock(t[1]);history.replaceState(null,'',location.pathname+'#start')}}
   const o=store.get('host'),hc=hashCode();if(o&&Date.now()-o.t<6*36e5&&o.S?.pl?.length){if(['kader','draft'].includes(o.S.g?.k)&&o.S.ph==='game'&&o.S.g.v!==4)Object.assign(o.S,{ph:'hub',g:null,un:null});UI.old=o}
   // Wo war dieses Gerät zuletzt? Tab-Speicher zuerst, sonst der Browser-Speicher
   let was=store.sget('here'),h=store.get('here');
