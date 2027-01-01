@@ -45,3 +45,7 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 ## Anmelden mit Google
 - Übergang seit Januar 2027: „Auf anderes Gerät“ und „Klub holen“ im Menü kopieren den Klub per Code (js/online.js). Danach laufen beide Geräte getrennt.
 - Richtig: Firebase (kostenloser Tarif), Google-Anmeldung und Firestore. Der Besitzer legt das Projekt an und gibt die Web-Konfiguration weiter. Vorher Datenschutzhinweis und Konto-Löschen einbauen.
+
+## SBCs
+- Sechs wechselnde je Tag (`SBT` in js/modi.js), dazu feste tägliche und wöchentliche. Neue einfach in die Liste eintragen, ihre Länge muss ungerade bleiben.
+- Gemessen: Über 14 Tage gehen mehr Karten raus als rein, die beste Elf wird dadurch kaum stärker.

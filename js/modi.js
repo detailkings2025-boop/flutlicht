@@ -93,19 +93,64 @@ function vKBoss(){const B=bossK(),E=bossElf(),s=bossSt(),t=K.t[K.at||0],ok=teamV
  ${ok?l>0||B.s?`<button class="btn gold wide" data-u="bos">${B.s?'Nochmal spielen':`Angreifen (heute noch ${l})`}</button>`:'<p class="hint">Für heute sind alle drei Angriffe weg. Morgen darfst du wieder ran.</p>':'<button class="btn gold wide" data-u="kt" data-v="team">Team aufstellen</button>'}${mini({f:E.f,q:E.q.map(x=>PLAYERS[x].key)})}
  <p class="bwt"><span>Boss<b>${s.avg}</b>Chemie ${s.ch}</span><span>${ok?esc(t.n):'Dein Team'}<b>${ok?w.avg:'–'}</b>${ok?`Chemie ${w.ch}`:'nicht komplett'}</span></p><div class="bol"><span class="pks">${BL.map(x=>vPack(x)).join('')}</span><p>${B.s?'Diese Woche schon geholt':'Wenn er bei 0 % ist'}</p></div>${B.s?'':`<div class="bol"><span class="pks">${vPack('spez')}</span><p>${B.lp>50?'Schon bei 50 % Leben':'Für die Hälfte schon geholt'}</p></div>`}</div>`}
 // ===== SBCs: Karten abgeben, Packs bekommen =====
-// n = Anzahl, f = gilt für jede Karte, sch = Schnitt mindestens, min = [wie viele, Bedingung, Text], lae = aus so vielen Ländern
+// k = Anzahl, f = gilt für jede Karte, sch = Schnitt mindestens, q = [[wie viele, Bedingung, Text], …], lae = aus so vielen Ländern
 // z = wie oft je Tag (t) oder Woche (w). Liga, Land und die Spieler-Karte wechseln jeden Montag
 const SLIG=[['de','Bundesliga'],['en','Premier League'],['es','La Liga'],['it','Serie A'],['fr','Ligue 1']],SLAND=['de','es','fr','gb-eng','it','br','nl','pt','ar'];
-function sbcs(){const w=wocheN(),L=SLIG[w%5],N=SLAND[w%9],sp=p=>!norm0(p);return [
+const ABWP=new Set(['LV','RV','ZIV','LAV','RAV']),MITP=new Set(['ZM','ZDM','ZOM','LM','RM']),STP=new Set(['ST','MS','LF','RF']),AUSP=new Set(['LF','RF','LM','RM','LV','RV','LAV','RAV']);
+const NORD=new Set(['dk','se','no','fi','is']),ALPEN=new Set(['de','at','ch']),OSTEN=new Set(['hr','rs','si','ba','me','mk','pl','cz','sk','ua','hu','ro','bg','al','xk','ge','gr','tr']),ASIEN=new Set(['jp','kr','cn','au','ir','sa','uz','iq','qa','ae','us','ca','mx']);
+const SBBU='MSBCADGKLR',sbName=p=>platt(p.n.split(' ').at(-1))[0]?.toUpperCase(),wert=(p,i)=>werte(p)[i],besT='Event-Karte, Icon oder Hero',besM='Event-Karten, Icons oder Heroes';
+// Die wechselnden Aufgaben des Tages: je zwei leichte, mittlere und schwere, für alle dieselben. Jeden Tag rückt die Liste um zwei weiter,
+// die Längen sind ungerade, deshalb kommt nichts an zwei Tagen hintereinander. d = Tag, wählt Liga, Land und Buchstabe
+const SBT=[d=>{const B=SBBU[d%10];return [
+ {id:'abw',n:'Abwehrkette',k:7,f:[[p=>ABWP.has(p.pos[0]),'Nur Verteidiger']],sch:74},
+ {id:'bu',n:`Alles mit ${B}`,k:6,f:[[p=>sbName(p)===B,`Nachname beginnt mit ${B}`]]},
+ {id:'sued',n:'Südamerika',k:7,f:[[p=>SUEDA.has(p.nat),'Nur Südamerikaner']]},
+ {id:'halb',n:'Halb und halb',k:8,f:[],q:[[4,p=>p.r<75&&norm0(p),'Silber-Karten'],[4,p=>p.r>74,'Gold-Karten oder besser']]},
+ {id:'mit',n:'Mittelfeldmotor',k:7,f:[[p=>MITP.has(p.pos[0]),'Nur Mittelfeldspieler']],sch:75},
+ {id:'afr',n:'Afrika',k:6,f:[[p=>AFRI.has(p.nat),'Nur Afrikaner']]},
+ {id:'tw',n:'Handschuhe voll',k:4,f:[[p=>p.pos[0]==='TW','Nur Torhüter']]},
+ {id:'temp',n:'Vollgas',k:7,f:[[p=>p.pos[0]!=='TW'&&wert(p,0)>83,'Tempo mindestens 84']]},
+ {id:'ost',n:'Ab in den Osten',k:6,f:[[p=>OSTEN.has(p.nat),'Nur aus Osteuropa, Türkei und Griechenland']]},
+ {id:'aus',n:'Außenbahn',k:8,f:[[p=>AUSP.has(p.pos[0]),'Nur Außenspieler']],sch:74},
+ {id:'asi',n:'Jetlag',k:5,f:[[p=>ASIEN.has(p.nat),'Nur aus Asien, Nordamerika oder Australien']]}].map(x=>({...x,l:['gold']}))},
+d=>{const A=SLIG[d%5],B=SLIG[(d+1+d%4)%5],M=SLAND[d%9],N=SLAND[(d+1+d%8)%9];return [
+ {id:'duell',n:'Liga-Duell',k:10,f:[],q:[[5,p=>p.lg===A[0],`aus: ${A[1]}`],[5,p=>p.lg===B[0],`aus: ${B[1]}`]],sch:77},
+ {id:'pas',n:'Passmaschinen',k:8,f:[[p=>p.pos[0]!=='TW'&&wert(p,2)>79,'Passen mindestens 80']]},
+ {id:'elf11',n:'Eine ganze Elf',k:11,f:[],q:[[1,p=>p.pos[0]==='TW','Torhüter'],[4,p=>ABWP.has(p.pos[0]),'Verteidiger'],[3,p=>MITP.has(p.pos[0]),'Mittelfeldspieler'],[3,p=>STP.has(p.pos[0]),'Angreifer']],sch:77},
+ {id:'laender',n:'Länderspiel',k:8,f:[],q:[[4,p=>p.nat===M,`aus: ${NAT[M]}`],[4,p=>p.nat===N,`aus: ${NAT[N]}`]],sch:77},
+ {id:'kra',n:'Kraftpakete',k:8,f:[[p=>p.pos[0]!=='TW'&&wert(p,5)>81,'Physis mindestens 82']]},
+ {id:'fuenf',n:'Fünf Topligen',k:10,f:[],q:SLIG.map(x=>[2,p=>p.lg===x[0],`aus: ${x[1]}`]),sch:77},
+ {id:'nord',n:'Nordlichter',k:7,f:[[p=>NORD.has(p.nat),'Nur Skandinavier, Finnen und Isländer']],sch:76},
+ {id:'abwv',n:'Betonmauer',k:8,f:[[p=>p.pos[0]!=='TW'&&wert(p,4)>79,'Verteidigung mindestens 80']]},
+ {id:'acht',n:'Zehn Länder',k:10,f:[],lae:10,sch:78},
+ {id:'dri',n:'Straßenfußballer',k:8,f:[[p=>p.pos[0]!=='TW'&&wert(p,3)>81,'Dribbling mindestens 82']]},
+ {id:'alp',n:'Alpengipfel',k:9,f:[[p=>ALPEN.has(p.nat),'Nur Deutsche, Österreicher und Schweizer']],sch:76}].map(x=>({...x,l:['premium']}))},
+d=>{const A=SLIG[(d+2)%5],B=SLIG[(d+3+d%3)%5],L=[0,2,5].map(i=>SLAND[(d+i)%9]),sp=p=>!norm0(p);return [
+ {id:'g1',n:'Goldene Elf',k:11,f:[],sch:82,l:['premium','premium']},
+ {id:'sp1',n:'Einer sticht raus',k:9,f:[],sch:82,q:[[1,sp,besT]],l:['spez']},
+ {id:'welt11',n:'Weltauswahl',k:11,f:[],sch:81,lae:11,l:['premium','premium']},
+ {id:'drei86',n:'Zwei Stars',k:8,f:[],sch:83,q:[[2,p=>p.r>84,'Karten ab 85']],l:['spez','premium']},
+ {id:'derby',n:'Topspiel',k:10,f:[],sch:81,q:[[5,p=>p.lg===A[0],`aus: ${A[1]}`],[5,p=>p.lg===B[0],`aus: ${B[1]}`]],l:['premium','premium']},
+ {id:'leg2',n:'Legendentausch',k:8,f:[],sch:83,q:[[1,p=>p.ik||p.he,'Icon oder Hero']],l:['legende']},
+ {id:'dreil',n:'Dreiländereck',k:9,f:[],sch:81,q:L.map(x=>[3,p=>p.nat===x,`aus: ${NAT[x]}`]),l:['premium','premium']},
+ {id:'tore',n:'Torjäger',k:10,f:[[p=>p.pos[0]!=='TW'&&wert(p,1)>81,'Schießen mindestens 82']],sch:82,l:['premium','premium']},
+ {id:'hint',n:'Hinten dicht',k:10,f:[],sch:82,q:[[2,p=>p.pos[0]==='TW','Torhüter'],[6,p=>ABWP.has(p.pos[0]),'Verteidiger']],l:['premium','premium']}]}];
+const sbTag=(d=tagN())=>SBT.flatMap((F,i)=>{const l=F(d),n=l.length;return [l[2*d%n],l[(2*d+1)%n]].map(s=>({...s,id:'t_'+s.id,z:['t',1],tg:i+1}))});
+const sbTagDa=()=>sbTag().filter(s=>sbN(s)).length;
+const neuIn=()=>{const d=new Date(),m=1440-d.getHours()*60-d.getMinutes();return m>90?`${Math.round(m/60)} Stunden`:m===1?'einer Minute':`${m} Minuten`};
+function sbcs(){const w=wocheN(),L=SLIG[w%5],N=SLAND[w%9],sp=p=>!norm0(p);return [...sbTag(),
  {id:'silb',n:'Silber zu Gold',z:['t',3],k:5,f:[[p=>p.r>64&&p.r<75&&norm0(p),'Nur Silber-Karten']],l:['gold']},
  {id:'gold',n:'Gold aufwerten',z:['t',2],k:6,f:[[p=>p.r>74&&norm0(p),'Nur Gold-Karten']],l:['premium']},
  {id:'liga'+L[0],n:L[1],z:['w',2],k:7,f:[[p=>p.lg===L[0],`Alle aus: ${L[1]}`]],sch:78,l:['premium','gold']},
  {id:'land'+N,n:NAT[N],z:['w',2],k:6,f:[[p=>p.nat===N,`Alle aus: ${NAT[N]}`]],sch:78,l:['premium','gold']},
  {id:'welt',n:'Weltreise',z:['w',1],k:8,f:[],sch:79,lae:8,l:['premium','premium']},
  {id:'top',n:'Starke Truppe',z:['w',1],k:8,f:[],sch:82,l:['event']},
- {id:'spez',n:'Sonderkarten tauschen',z:['w',1],k:7,f:[[p=>p.r>77,'Jede Karte ab 78']],min:[2,sp,'Event-Karten, Icons oder Heroes'],l:['spez','premium']},
- {id:'elf',n:'Weltklasse-Elf',z:['w',1],k:11,f:[],sch:84,min:[1,sp,'Event-Karte, Icon oder Hero'],l:['legende','premium']},
- ...(s=>s?[{id:'sp'+s.id,n:short(s.n),z:['w',1],k:9,f:[],sch:83,min:[1,sp,'Event-Karte, Icon oder Hero'],l:[],p:s}]:[])(spielerW(w))]}
+ {id:'spez',n:'Sonderkarten tauschen',z:['w',1],k:7,f:[[p=>p.r>77,'Jede Karte ab 78']],q:[[2,sp,besM]],l:['spez','premium']},
+ {id:'elf',n:'Weltklasse-Elf',z:['w',1],k:11,f:[],sch:84,q:[[1,sp,besT]],l:['legende','premium']},
+ ...(s=>s?[{id:'sp'+s.id,n:short(s.n),z:['w',1],k:9,f:[],sch:83,q:[[1,sp,besT]],l:[],p:s}]:[])(spielerW(w)),
+ ...(s=>s?[{id:'ik'+s.id,n:short(s.n),z:['w',1],k:11,f:[],sch:85,q:[[3,sp,besM]],l:[],p:s}]:[])(legendeW(w))]}
+// Legende der Woche: ein Icon oder Hero von 87 bis 89, für alle dieselbe Karte
+const legendeW=w=>{const l=KARTE.filter(p=>(p.ik||p.he)&&!p.ev&&!p.w&&p.r>86&&p.r<90);return l[hashS('le'+w)%l.length]};
 // Spieler der Woche: eine Event-Karte von 86 bis 89, für alle dieselbe
 function spielerW(w){const t=evNow().filter(e=>e.id!=='goat').flatMap(e=>e.ids).map(i=>PLAYERS[i]).filter(p=>p&&!p.w&&p.r>85&&p.r<90);const a=K.sw2?.w===w&&PLAYERS[KKEY[K.sw2.k]];if(a)return a;if(!t.length)return null;const p=t[hashS('sp'+w)%t.length];K.sw2={w,k:p.key};return p}
 const sbKey=s=>s.z[0]==='t'?tagK():'w'+wocheN(),sbN=s=>{const x=K.sb?.[s.id];return x&&x[0]===sbKey(s)?x[1]:0};
@@ -115,16 +160,24 @@ const sbMit=s=>x=>s.f.every(([f])=>f(x.p));
 function sbPruef(s,l){const P=l.map(k=>PLAYERS[KKEY[k]]),m=P.length?P.reduce((a,p)=>a+p.r,0)/P.length:0,o=[[P.length===s.k,`${P.length} von ${s.k} Karten`]];
  for(const [f,t] of s.f)o.push([P.length>0&&P.every(f),t]);
  if(s.sch)o.push([m>=s.sch,`Schnitt mindestens ${s.sch}${P.length?`, jetzt ${komma(Math.floor(m*10+1e-6)/10)}`:''}`]);
- if(s.min){const n=P.filter(s.min[1]).length;o.push([n>=s.min[0],`Mindestens ${s.min[0]} ${s.min[2]}${s.min[0]>1?`, jetzt ${n}`:''}`])}
+ for(const [a,f,t] of s.q||[]){const n=P.filter(f).length;o.push([n>=a,`Mindestens ${a} ${t}${a>1?`, jetzt ${n}`:''}`])}
  if(s.lae){const n=new Set(P.map(p=>p.nat)).size;o.push([n>=s.lae,`${s.lae} verschiedene Länder, jetzt ${n}`])}return o}
 // So günstig wie möglich füllen: Doppelte zuerst, dann die schwächsten, die den Schnitt noch schaffen
 function sbAuto(s,l=[]){const A=sbFrei().filter(sbMit(s)),o=[],nm=new Set(),la=new Set(),preis=x=>x.p.r-(x.c>1?1.6:0)+(norm0(x.p)?0:6),nimm=x=>{o.push(x.k);nm.add(x.p.n);la.add(x.p.nat)},frei=x=>!nm.has(x.p.n)&&(!s.lae||!la.has(x.p.nat));
- if(s.min)for(const x of A.filter(x=>s.min[1](x.p)).sort((a,b)=>preis(a)-preis(b)))if(o.length<s.min[0]&&frei(x))nimm(x);
+ for(const [n,f] of s.q||[]){const hab=()=>o.filter(k=>f(PLAYERS[KKEY[k]])).length;const pq=x=>preis(x)+(s.sch?Math.max(0,s.sch-2-x.p.r)*2.5:0);for(const x of A.filter(x=>f(x.p)).sort((a,b)=>pq(a)-pq(b))){if(hab()>=n||o.length>=s.k)break;if(frei(x))nimm(x)}}
  while(o.length<s.k){const sum=o.reduce((a,k)=>a+PLAYERS[KKEY[k]].r,0),z=s.sch?(s.sch*s.k-sum)/(s.k-o.length):0,c=A.filter(frei);if(!c.length)break;const g=c.filter(x=>x.p.r>=z-.001).sort((a,b)=>preis(a)-preis(b))[0];nimm(g||c.sort((a,b)=>b.p.r-a.p.r)[0])}
+ // Schnitt noch zu niedrig: einzelne Karten gegen stärkere tauschen, die denselben Zweck erfüllen
+ const P=k=>PLAYERS[KKEY[k]],sig=p=>(s.q||[]).map(q=>q[1](p)?1:0).join(''),hoch=[...A].sort((a,b)=>a.p.r-b.p.r);
+ for(let n=0;s.sch&&o.length===s.k&&n<60;n++){const fehlt=s.sch*s.k-o.reduce((a,k)=>a+P(k).r,0);if(fehlt<=0)break;let best=null;
+  o.forEach((k,i)=>{const p=P(k),g=sig(p),x=hoch.filter(x=>x.p.r>p.r&&!o.some((y,j)=>j!==i&&(P(y).n===x.p.n||s.lae&&P(y).nat===x.p.nat))&&sig(x.p)===g),y=x.find(x=>x.p.r-p.r>=fehlt)||x.at(-1);if(y){const d=Math.min(fehlt,y.p.r-p.r)-(norm0(y.p)||!norm0(p)?0:5);if(!best||d>best.d)best={i,k:y.k,d}}});
+  if(!best)break;o[best.i]=best.k}
  return o}
-function vKSbc(){const S0=sbcs(),s=S0.find(x=>x.id===UI.sb);if(s)return vSbc(s);const A=sbFrei();
- return `<div class="sbh"><h1>Karten abgeben, Packs holen</h1><p>Was du abgibst, ist weg. Karten aus deinen Teams sind geschützt.</p></div><div class="sbl">${S0.map(s=>{const n=sbN(s),zu=n>=s.z[1],da=Math.min(s.k,new Set(A.filter(sbMit(s)).map(x=>x.p.n)).size);return `<button data-u="sb" data-v="${s.id}" class="${zu?'zu':''}"><span class="sbp">${s.p?karte(s.p,'s'):s.l.map(t=>vPack(t)).join('')}</span><span><b>${esc(s.n)}</b><small>${zu?s.z[0]==='t'?'Morgen wieder':'Montag wieder':sbKurz(s)}</small></span><em>${zu?'✓':`${s.z[1]-n}×`}</em></button>`}).join('')}</div>`}
-const sbKurz=s=>[`${s.k} Karten`,s.sch?`Schnitt ${s.sch}`:s.f[0]?.[1].replace(/^(Nur|Jede)/,x=>x.toLowerCase()),s.min?`${s.min[0]} Sonderkarte${s.min[0]>1?'n':''}`:'',s.lae?`${s.lae} Länder`:''].filter(Boolean).join(', ');
+function vKSbc(){const S0=sbcs(),s=S0.find(x=>x.id===UI.sb);if(s)return vSbc(s);
+ const zeile=s=>{const n=sbN(s),zu=n>=s.z[1];return `<button data-u="sb" data-v="${s.id}" class="${zu?'zu':''}"><span class="sbp">${s.p?karte(s.p,'s'):s.l.map(t=>vPack(t)).join('')}</span><span><b>${esc(s.n)}</b><small>${zu?s.tg?'Erledigt':s.z[0]==='t'?'Morgen wieder':'Montag wieder':sbKurz(s)}</small></span><em>${zu?'✓':`${s.z[1]-n}×`}</em></button>`},da=sbTagDa();
+ return `<div class="sbh"><h1>Karten abgeben, Packs holen</h1><p>Was du abgibst, ist weg. Karten aus deinen Teams sind geschützt.</p></div>
+ <div class="sbt"><div><h2>Nur heute</h2><p>Sechs neue in ${neuIn()}</p></div><span>${vPack('premium')}</span><div class="sbf">${range(6).map(i=>`<i class="${i<da?'v':''}"></i>`).join('')}</div><p>${da<6?`Alle sechs geschafft: ein ${PKS.premium.n} extra. Du hast ${da}.`:'Alle sechs geschafft, das Extra-Pack liegt in deinem Klub.'}</p></div>
+ <div class="sbl">${S0.filter(s=>s.tg).map(zeile).join('')}</div><h2 class="sbz">Jeden Tag</h2><div class="sbl">${S0.filter(s=>!s.tg&&s.z[0]==='t').map(zeile).join('')}</div><h2 class="sbz">Diese Woche</h2><div class="sbl">${S0.filter(s=>s.z[0]==='w').map(zeile).join('')}</div>`}
+const sbKurz=s=>[`${s.k} Karten`,s.sch&&`Schnitt ${s.sch}`,(s.tg||!s.sch)&&s.f[0]?.[1].replace(/^(Nur|Jede)/,x=>x.toLowerCase()),...(s.q||[]).map(q=>q[2].startsWith('Event')?`${q[0]} Sonderkarte${q[0]>1?'n':''}`:`${q[0]} ${q[2].replace('aus: ','')}`),s.lae?`${s.lae} Länder`:''].filter(Boolean).join(', ');
 function vSbc(s){const l=UI.sl||=[],o=sbPruef(s,l),ok=o.every(x=>x[0])&&sbN(s)<s.z[1];let w='';
  if(UI.sp1!=null){const nm=new Set(l.filter((_,i)=>i!==UI.sp1).map(k=>PLAYERS[KKEY[k]].n)),A=sbFrei().filter(x=>sbMit(s)(x)&&!nm.has(x.p.n)).sort((a,b)=>{const w=x=>s.sch?Math.abs(x.p.r-s.sch-.4):x.p.r;return (b.c>1)-(a.c>1)||w(a)-w(b)});
   w=`<div class="ov ofr"><div class="panel"><div class="ofh"><div><small>${esc(s.n)}</small><h2>Karte wählen</h2></div><button class="btn dark" data-u="sbz">Zu</button></div><div class="kgr">${l[UI.sp1]?`<button data-u="sbw" data-v="" class="sbx"><span class="pl">×</span><span>Platz leeren</span></button>`:''}${A.length?A.slice(0,UI.km||60).map(x=>`<button data-u="sbw" data-v="${esc(x.k)}" data-k="sw${x.p.id}">${vKarte(x.p)}<span class="${x.c>1?'g':''}">${x.c>1?`${x.c}× da`:'Einzige'}</span></button>`).join(''):'<p class="hint">Dafür hast du keine passende Karte. Öffne Packs oder spiel einen Draft.</p>'}</div>${A.length>(UI.km||60)?'<button class="btn line wide" data-u="kmehr">Mehr zeigen</button>':''}</div></div>`}
@@ -146,4 +199,5 @@ Object.assign(KU,{
   for(const k of l){if(--K.c[k]<1){delete K.c[k];delete K.nu[k]}}(K.sb||={})[s.id]=[sbKey(s),sbN(s)+1];UI.sl=[];
   if(s.p){const neu=!K.c[s.p.key];K.c[s.p.key]=(K.c[s.p.key]||0)+1;if(neu)K.nu[s.p.key]=1;saveK();UI.sb=null;UI.po={t:'event',c:[{id:s.p.id,neu}],s:0,ein:1}}
   else{gibPack(s.l);melde('Geschafft',`${s.l.length===1?PKS[s.l[0]].n+' liegt':s.l.length+' Packs liegen'} für dich bereit`,1);if(sbN(s)>=s.z[1])UI.sb=null}
+  if(s.tg&&sbTagDa()===6&&K.sbt!==tagK()){K.sbt=tagK();gibPack(['premium']);melde('Alle sechs geschafft',`Ein ${PKS.premium.n} extra`,1)}
   zaehl('sbc');albPruef();scrollTo(0,0)}});
