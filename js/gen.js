@@ -23,6 +23,11 @@ const LEUT={de:'Deutsche',fr:'Franzosen',es:'Spanier',br:'Brasilianer',nl:'Niede
 const bis=s=>s.now?'heute':s.b,YR=2027;
 
 // Alle Fragen: {k Schlüssel, f Frage, a Antworten, s Schwierigkeit 0–1, t Art, c Vereine, n Land, p Positionsgruppe, y Jahr, v Spieler}
+// Drei Zahlen zur Auswahl. Die richtige ist gleich oft die kleinste, mittlere und größte und steht an jeder Stelle gleich oft.
+// Aus der Nummer des Spielers berechnet, damit alle Geräte dieselbe Frage zeigen
+function dreiZ(z,id){const r=seeded(id*7919+z);for(let i=0;i<5;i++)r();const o=z>150?1+Math.floor(r()*2):Math.floor(r()*3),f=()=>z>150?.1+r()*.05:.2+r()*.1,l=[z];let u=z,h=z;
+  for(let i=0;i<o;i++)l.push(u=Math.round(u*(1-f())));for(let i=o;i<2;i++)l.push(h=Math.round(h*(1+f())));
+  for(let i=2;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 let AQ=null,QK={};
 function allQ(){if(AQ)return AQ;const Q=[],has1=(v,l)=>l.every(c=>v.st.some(s=>s.c===c)||v.p.cl.includes(c));
   const add=(v,t,i,f,a,b,o={})=>{const q={k:`${t}${v.p.id}${i===''?'':'.'+i}`,f,a:[...new Set(a)],s:clamp(v.fr*.62+b*.38,0,1),t,v:v.p.id,n:v.p.nat,p:v.p.pos[0]==='TW'?0:/V$|ABW/.test(v.p.pos[0])?1:/M$|MIT/.test(v.p.pos[0])?2:3,c:o.c||[],y:o.y||0};Q.push(q);QK[q.k]=q};
@@ -43,7 +48,7 @@ function allQ(){if(AQ)return AQ;const Q=[],has1=(v,l)=>l.every(c=>v.st.some(s=>s
     if(v.by&&v.fr<.5)add(v,'jahr','',`In welchem Jahr wurde ${n} geboren?`,[String(v.by)],.85,{});
     const J=v.ju.filter(c=>CLUB[c]);if(J.length){add(v,'jug','',`Bei welchem Profiklub spielte ${n} in der Jugend?`,v.ju.flatMap(ca).sort((a,b)=>(b===cn(J.at(-1)))-(a===cn(J.at(-1)))),.6,{c:J})}
     const T=v.tr.filter(c=>CLUB[c]);if(T.length)add(v,'trn','',`Welchen großen Klub trainierte ${n} nach seiner Zeit als Spieler?`,[...new Set([...T,...v.tr,...(v.p.tr||[])])].flatMap(ca),.42,{c:T});
-    if(v.cap>=50)add(v,'cap','',`Wie viele Länderspiele machte ${n}: eher ${v.cap}, ${Math.round(v.cap*.6)} oder ${Math.round(v.cap*1.5)}?`,[String(v.cap)],.3,{});
+    if(v.cap>=50)add(v,'cap','',`Wie viele Länderspiele machte ${n}: eher ${(([a,b,c])=>`${a}, ${b} oder ${c}`)(dreiZ(v.cap,v.p.id))}?`,[String(v.cap)],.3,{});
     if(v.go>=15)add(v,'lt','',`Wer schoss ${v.go} Tore in ${v.cap} Länderspielen für ${NAT[v.p.nat]}?`,VI.filter(z=>z.p.nat===v.p.nat&&z.go===v.go&&z.cap===v.cap).sort((a,b)=>(b===v)-(a===v)).flatMap(z=>z.p.al),.5-Math.min(.25,v.go/250),{})}
   // Vergleiche: immer zwei etwa gleich Bekannte
   const r=seeded(4711);VI.forEach((v,i)=>{for(const t of ['alt','gr']){const w=VI[i+1+Math.floor(r()*40)];if(!w)continue;const d=t==='alt'?w.by-v.by:v.h-w.h;if(!v.by||!w.by||!v.h||!w.h||Math.abs(d)<(t==='alt'?2:6)||Math.abs(d)>(t==='alt'?9:40))continue;const a=d>0?v:w,o=r()<.5?[v,w]:[w,v];add(v,t,'',`Wer ist ${t==='alt'?'älter':'größer'}: ${o[0].n} oder ${o[1].n}?`,a.p.al,t==='alt'?.16:.1,{})}});
