@@ -74,6 +74,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  // Verein ab 2, 4, 7 Leuten, Land ab 2, 5, 8, Liga ab 3, 5, 8. Im 5 gegen 5 sind die Grenzen kleiner.
  // Icons, Heroes und Hall of FUT haben dort immer 3. Ein Icon zählt einmal fürs Land und einmal für jede Liga, die anderen beiden einmal
  // fürs Land und einmal für ihre Liga. Ligen bleiben getrennt, aber Frauen und Männer desselben Vereins zählen zusammen (vkey).
+ // The GOATs haben auch immer 3, geben aber nur ganz normal etwas weiter: einmal Verein, Land und Liga wie jeder andere.
  // Trainer: ein Punkt mehr für jeden mit gleichem Land oder gleicher Liga.
  // Ab dem Anpfiff steht die Chemie der Startelf fest, Wechsel ändern daran nichts.
  chemT:g=>g.n===5?[[2,3,4],[2,3,5],[3,4,5]]:[[2,4,7],[2,5,8],[3,5,8]],
@@ -81,7 +82,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
   for(const p of s)if(p){ad(N,p.nat);if(p.ik)ic++;else{ad(L,p.he?hliga(p):pliga(p));if(!p.he&&p.ev!=='hf')ad(C,vkey(p))}}if(ic)for(const k in L)L[k]+=ic;return{s,C,N,L}},
  trP:(t,p)=>t&&(p.nat===t.nat||(p.he?hliga(p):pliga(p))===t.lg)?1:0,
  chemR(g,ids,F,i,tr=TRAIN[g.tr?.[i]]){if(stammelf(ids))return ids.map(()=>3);const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;
-  return s.map(p=>!p?0:p.ik||p.he||p.ev==='hf'?3:Math.min(3,z(C[vkey(p)],T[0])+z(N[p.nat],T[1])+z(L[pliga(p)],T[2])+this.trP(tr,p)))},
+  return s.map(p=>!p?0:p.ik||p.he||p.ev==='hf'||p.ev==='goat'?3:Math.min(3,z(C[vkey(p)],T[0])+z(N[p.nat],T[1])+z(L[pliga(p)],T[2])+this.trP(tr,p)))},
  // Chemie der Anfangself einer laufenden Partie, nach Spielern
  chemA(g,s,ids){const M=g.mt[g.mi],l=M[4][0],r=this.chemR(g,l.i[s],this.fr(g,0,l.f[s]||'-').f,M[s]);return ids.map(x=>{const k=x>=0?l.i[s].indexOf(x):-1;return k<0?0:r[k]})},
  chemP(g,ids,F,i){const M=g.mt?.[g.mi];if(i!=null&&M?.[4]?.[0]&&(g.ph==='sim'||g.ph==='brk'&&g.bk==='h')){const s=M[0]===i?0:M[1]===i?1:-1;if(s>=0)return this.chemA(g,s,ids)}return this.chemR(g,ids,F,i)},
