@@ -1,0 +1,59 @@
+// ===== Münzen, Pack-Laden und Album nach Liga und Verein =====
+// Münzen gibt es nur im Spiel, man kann sie nicht mit echtem Geld kaufen.
+if(K.mu==null){K.mu=1500;saveK()}
+K.alb||={};
+PKS.bronze={n:'Bronze-Pack',s:'6 Karten von 50 bis 69',d:'br',z:[[50,64,4],[65,69,2]]};
+const PREIS={bronze:150,silber:350,gold:900,premium:2500,spez:6000,event:7500,legende:12000};
+const MUE='<svg class="mue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b27a12"/><circle cx="12" cy="11.300" r="10.300" fill="#f7cf55"/><circle cx="12" cy="11.300" r="7.600" fill="none" stroke="#b27a12" stroke-width="1.300"/><path d="M8.300 6.500h7.400l.8 4.300H7.500z M10.800 11.500h2.400l.7 5.300h-3.800z" fill="#94630c"/></svg>';
+const zt=n=>Math.round(n).toLocaleString('de-DE'),muz=(n,c='')=>`<span class="muz ${c}">${MUE}<b>${zt(n)}</b></span>`;
+// Kaufpreis und Verkaufswert einer Karte
+const STU=[[65,60],[75,150],[80,400],[83,900],[85,1800],[87,3500],[89,7000],[91,14000],[99,25000]];
+const kPreis=p=>{const v=STU.find(s=>p.r<s[0])?.[1]||25000;return Math.round(v*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10},kWert=p=>Math.max(10,Math.round(kPreis(p)/6.5/5)*5);
+const kaufbar=p=>!p.ev||evNow().some(e=>e.id===p.ev);
+const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
+const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
+// Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen
+function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?K.li?.lv??0:g.st??0,w=(100+(g.win?250:a===b?100:0)+Math.min(a,8)*25+(b?0:50))*(1+st*.3);return Math.round(w/10)*10}
+// --- Album ---
+// Verzeichnis einmal anlegen: Liga → Verein → Karten, nach Stärke
+let ALB=null;
+function album(){if(ALB)return ALB;const L={};for(const p of KSO()){if(p.ik||p.he||p.ev)continue;const k=pliga(p),v=p.cl.at(-1);if(k&&v)((L[k]??={})[v]??=[]).push(p)}
+ const vor=['de','en','es','it','fr'],ks=[...vor,...FC_LIGA.map(x=>x[0]).filter(k=>!vor.includes(k))].filter(k=>L[k]);
+ const ev={};for(const p of KSO())if(p.ev&&!p.ik&&!p.he){const v=p.cl.at(-1);(ev[pliga(p)+v]??=[]).push(p)}
+ return ALB={L,ks,ev,nat:Object.fromEntries(FC_LIGA.map(x=>[x[0],x[2]])),x:{ik:KSO().filter(p=>p.ik&&!p.ev),he:KSO().filter(p=>p.he&&!p.ev),...Object.fromEntries(EVENTS.map(e=>[e.id,KSO().filter(p=>p.ev===e.id)]))}}}
+const hatZ=l=>l.reduce((a,p)=>a+(K.c[p.key]?1:0),0);
+const albK=()=>{const A=album();return[...A.ks,'ik','he',...EVENTS.map(e=>e.id)]},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
+const vereine=k=>Object.keys(album().L[k]||{}).sort((a,b)=>CLUB[a].localeCompare(CLUB[b],'de'));
+const fort2=(h,n)=>`<span class="afo"><i style="width:${h?Math.max(3,h/n*100):0}%"></i></span>`;
+const ALOHN=3000;
+// Verein komplett? Dann einmalig Münzen und ein Pack
+function albPruef(){const A=album();for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(!K.alb[k+v]&&l.length>10&&hatZ(l)===l.length){K.alb[k+v]=1;K.p.push('legende');plusMu(ALOHN);melde(`${CLUB[v]} komplett!`,`${zt(ALOHN)} Münzen und ein Legenden-Pack`,1)}}}
+const akart=(l,n)=>`<div class="kgr alk">${l.slice(0,n).map(p=>{const c=K.c[p.key]||0;return `<button data-u="kg" data-v="${p.id}" data-k="a${p.id}">${vKarte(p,c>1?c+'×':'',c?'':'feh')}</button>`}).join('')}</div>`;
+function vAlbum(){const A=album(),k=UI.al&&(A.L[UI.al]||A.x[UI.al])?UI.al:'de',v=UI.av&&A.L[k]?.[UI.av]?UI.av:null;
+ const strip=`<div class="alg" data-keep2>${albK().map(x=>`<button data-u="al" data-v="${x}" id="al-${x}" class="${x===k?'on':''}">${A.nat[x]&&!A.x[x]?flag(A.nat[x]):''}${albN(x)}</button>`).join('')}</div>`;
+ if(A.x[k]){const l=A.x[k],h=hatZ(l),n=UI.km||60;return `${strip}<div class="akf"><div><h2>${albN(k)}</h2><p>${h} von ${l.length}</p></div>${fort2(h,l.length)}</div>${akart([...l].sort((a,b)=>!!K.c[b.key]-!!K.c[a.key]),n)}${l.length>n?'<button class="btn line wide" data-u="kmehr">Mehr zeigen</button>':''}`}
+ if(v){const l=A.L[k][v],h=hatZ(l),s=A.ev[k+v]||[],vs=vereine(k),i=vs.indexOf(v),nb=(d,t)=>`<button class="rk" data-u="av" data-v="${vs[(i+d+vs.length)%vs.length]}" aria-label="${t}" style="${d>0?'scale:-1 1':''}">${svg('back')}</button>`;
+  return `<button class="link zl" data-u="avx">${albN(k)}, alle Vereine</button><div class="akf v">${nb(-1,'Voriger Verein')}${crest(CLUB[v])}<div><h2>${CLUB[v]}</h2><p>${h} von ${l.length}${K.alb[k+v]?', komplett':''}</p></div>${nb(1,'Nächster Verein')}${fort2(h,l.length)}</div>${K.alb[k+v]||l.length<11?'':`<p class="hint">Alle Karten zusammen: ${zt(ALOHN)} Münzen und ein Legenden-Pack</p>`}${s.length?`<h3 class="zw">Sonderkarten</h3>${akart(s,99)}<h3 class="zw">Kader</h3>`:''}${akart(l,99)}`}
+ const vs=vereine(k),al=vs.flatMap(x=>A.L[k][x]),h=hatZ(al);
+ return `${strip}<div class="akf"><div><h2>${albN(k)}</h2><p>${zt(h)} von ${zt(al.length)} Karten</p></div>${fort2(h,al.length)}</div><div class="avl">${vs.map(x=>{const l=A.L[k][x],n=hatZ(l),t=l.filter(p=>K.c[p.key]).slice(0,3);return `<button data-u="av" data-v="${x}" class="${n===l.length?'voll':n?'':'nix'}" data-k="v${x}">${crest(CLUB[x])}<span><b>${CLUB[x]}</b><small>${n} von ${l.length}</small></span><span class="amk">${t.map(p=>face(p,'sm')).join('')}</span>${fort2(n,l.length)}</button>`}).join('')}</div>`}
+// Sammlung: Meine Karten und Album als zwei Seiten, per Wischen oder oben umschalten
+const vSammlung=()=>`<div class="seg sas"><button data-u="sas" data-v="0" class="${UI.sa?'':'on'}">Alle Karten</button><button data-u="sas" data-v="1" class="${UI.sa?'on':''}">Album</button></div><div class="sai ${UI.sr||''}" data-k="sa${UI.sa?'a'+(UI.al||'')+(UI.av||''):'m'}">${UI.sa?vAlbum():vKSamm()}</div>`;
+const albHin=(r)=>{UI.sr=r>0?'vr':'vl';UI.km=0;setTimeout(()=>{const e=$('.alg .on');e?.scrollIntoView({inline:'center',block:'nearest'})},30)};
+function wisch(d){if(!UI.sa){if(d>0){UI.sa=1;albHin(1)}return}
+ if(UI.av){const vs=vereine(UI.al||'de'),i=vs.indexOf(UI.av);UI.av=vs[(i+d+vs.length)%vs.length];albHin(d);scrollTo(0,0);return}
+ const l=albK(),i=Math.max(0,l.indexOf(UI.al||'de'))+d;if(i<0){UI.sa=0;UI.sr='vl';UI.km=0;return}if(i<l.length){UI.al=l[i];albHin(d);scrollTo(0,0)}}
+let wi=null;addEventListener('touchstart',e=>{const t=e.touches[0];wi=UI.home==='klub'&&UI.kt==='samm'&&UI.kg==null&&!UI.po&&!UI.menu&&e.touches.length===1&&!e.target.closest('.alg,.fml,input,select,.ov')&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
+addEventListener('touchend',e=>{if(!wi)return;const t=e.changedTouches[0],dx=t.clientX-wi[0],dy=t.clientY-wi[1];if(Math.abs(dx)>60&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-wi[2]<700){wisch(dx<0?1:-1);snd.tick();render()}wi=null},{passive:true});
+// --- Laden ---
+function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
+ return `<div class="lad"><div class="ldk"><h2>Pack-Laden</h2>${muz(K.mu)}</div><div class="ldg">${Object.keys(PREIS).map(t=>{const zu=K.mu<PREIS[t],ev=t==='event'&&!evNow().length;return ev?'':`<button data-u="lkauf" data-v="${t}" class="${zu?'zu':''}" data-k="l${t}">${vPack(t)}<span class="s">${PKS[t].s}</span>${muz(PREIS[t])}</button>`}).join('')}</div>
+ <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div></div>`}
+// Kaufen und verkaufen auf der großen Karte
+function kHandel(p){const c=K.c[p.key]||0;if(c>1)return `<button class="btn line wide" data-u="kverk" data-v="${p.id}">Doppelte verkaufen ${muz(kWert(p),'pl')}</button>`;if(c)return '';
+ if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
+Object.assign(KU,{sas(v){UI.sa=v;albHin(v?1:-1)},al(v){const l=albK();albHin(l.indexOf(v)-l.indexOf(UI.al||'de'));UI.al=v;UI.av=null},av(v){const vs=vereine(UI.al||'de');albHin(UI.av?(vs.indexOf(v)-vs.indexOf(UI.av)):1);UI.av=v;scrollTo(0,0)},avx(){UI.av=null;albHin(-1);scrollTo(0,0)},
+ lkauf(t){if(!PREIS[t])return;if(K.mu<PREIS[t]){toastK(`Dir fehlen ${zt(PREIS[t]-K.mu)} Münzen`);return}K.mu-=PREIS[t];K.p.unshift(t);saveK();snd.muenz?.();KU.kauf(0)},
+ dverk(){const w=mfWert();if(!w)return;for(const [p] of mehrfach())K.c[p.key]=1;plusMu(w);snd.muenz?.();toastK(`+${zt(w)} Münzen`)},
+ kverk(id){const p=PLAYERS[id];if(!(K.c[p.key]>1))return;K.c[p.key]--;plusMu(kWert(p));snd.muenz?.()},
+ kkauf(id){const p=PLAYERS[id],q=kPreis(p);if(K.c[p.key]||K.mu<q||!kaufbar(p))return;if(UI.kk!==id){UI.kk=id;return}UI.kk=null;K.mu-=q;K.c[p.key]=1;K.nu[p.key]=1;saveK();snd.muenz?.();UI.kg=null;UI.po={t:'gold',c:[{id,neu:1}],s:1,ein:1};Walk.an(p);albPruef()}});
+function toastK(t){const e=document.createElement('div');e.className='mld kl';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>`;document.body.append(e);setTimeout(()=>e.remove(),2600)}

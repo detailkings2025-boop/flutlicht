@@ -7,15 +7,15 @@ function tag(){const h=heute();if(K.tg?.d!==h){const l=shuffle(ZIELE.map((z,i)=>
 const xpZiel=l=>Math.min(400,100+25*l),lvLohn=l=>l%10===0?'legende':l%5===0?'event':l%3===0?'premium':'gold';
 function plusXp(n){K.xp=(K.xp||0)+n;K.lvl||=1;while(K.xp>=xpZiel(K.lvl)){K.xp-=xpZiel(K.lvl);K.lvl++;const p=lvLohn(K.lvl);K.p.push(p);melde(`Level ${K.lvl}`,`${PKS[p].n} für dich`,1)}}
 const XP={spiel:25,sieg:40,tor:8,pack:5,runde:60,halb:30,zu:15,liga:10,dreier:20,chemie:10};
-function zaehl(e,n=1){if(!n)return;const t=tag();for(const z of t.z){const Z=ZIELE[z[0]];if(Z[0]!==e||z[1]>=Z[1])continue;z[1]=Math.min(Z[1],z[1]+n);if(z[1]>=Z[1]){K.p.push(Z[3]);melde('Tagesziel geschafft',`${PKS[Z[3]].n} für dich`)}}
- if(!t.a&&t.z.every(z=>z[1]>=ZIELE[z[0]][1])){t.a=1;K.p.push('premium');melde('Alle drei Ziele',`${PKS.premium.n} obendrauf`,1)}plusXp((XP[e]||0)*n);saveK()}
+function zaehl(e,n=1){if(!n)return;const t=tag();for(const z of t.z){const Z=ZIELE[z[0]];if(Z[0]!==e||z[1]>=Z[1])continue;z[1]=Math.min(Z[1],z[1]+n);if(z[1]>=Z[1]){K.p.push(Z[3]);K.mu+=150;melde('Tagesziel geschafft',`${PKS[Z[3]].n} und 150 Münzen`)}}
+ if(!t.a&&t.z.every(z=>z[1]>=ZIELE[z[0]][1])){t.a=1;K.p.push('premium');K.mu+=500;melde('Alle drei Ziele',`${PKS.premium.n} und 500 Münzen`,1)}plusXp((XP[e]||0)*n);saveK()}
 // Nach einem eigenen Spiel
-function zaehlSpiel(g){const [a,b]=g.er2;zaehl('spiel');zaehl('tor',a);if(a>=3)zaehl('dreier');if(!b)zaehl('zu');if(g.win){zaehl('sieg');if(G.cup.str(g,0).ch>=20)zaehl('chemie')}if(g.m==='l')zaehl('liga');else if(g.win&&g.rd===1)zaehl('halb')}
+function zaehlSpiel(g){g.mz=spielMu(g);plusMu(g.mz);const [a,b]=g.er2;zaehl('spiel');zaehl('tor',a);if(a>=3)zaehl('dreier');if(!b)zaehl('zu');if(g.win){zaehl('sieg');if(G.cup.str(g,0).ch>=20)zaehl('chemie')}if(g.m==='l')zaehl('liga');else if(g.win&&g.rd===1)zaehl('halb')}
 // Minispiel in der Runde beendet, jedes nur einmal
-let rundeZ='';function zaehlRunde(){if(!S||S.solo||S.ph!=='end'||!LOCAL&&ME<0)return;const id=[S.code||'L',S.hist.length,S.res?.k].join('.');if(rundeZ===id||K.rz===id)return;rundeZ=K.rz=id;zaehl('runde')}
+let rundeZ='';function zaehlRunde(){if(!S||S.solo||S.ph!=='end'||!LOCAL&&ME<0)return;const id=[S.code||'L',S.hist.length,S.res?.k].join('.');if(rundeZ===id||K.rz===id)return;rundeZ=K.rz=id;plusMu(300);zaehl('runde')}
 // Kurze Meldung oben, mehrere nacheinander
 const ML=[];let mlT=0;function melde(a,b,gross){ML.push([a,b,gross]);if(!mlT)naechste()}
-function naechste(){const x=ML.shift();if(!x){mlT=0;return}const e=document.createElement('div');e.className='mld'+(x[2]?' gr':'');e.setAttribute('role','status');e.innerHTML=`<b>${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.append(e);x[2]?snd.goal():snd.ok();mlT=setTimeout(()=>{e.remove();naechste()},2600)}
+function naechste(){const x=ML.shift();if(!x){mlT=0;return}const e=document.createElement('div');e.className='mld'+(x[2]?' gr':'');e.setAttribute('role','status');e.innerHTML=`<b>${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.append(e);x[2]?snd.pack(1):snd.ok();mlT=setTimeout(()=>{e.remove();naechste()},2600)}
 function vHeute(){const t=tag(),n=(K.gr||0)%7,l=K.lvl||1,x=K.xp||0;
  return `<div class="heu"><button class="grp ${t.p?'weg':''}" data-u="gratis" ${t.p?'disabled':''}><span class="grv">${vPack(GRATIS[t.p?(n+6)%7:n])}</span><span><b>${t.p?'Morgen wieder':'Gratis-Pack'}</b><span class="wo7">${GRATIS.map((g,i)=>`<i class="${i<(t.p?(n||7):n)?'v':''} ${g==='legende'?'l':''}"></i>`).join('')}</span></span></button>
  <div class="zle">${t.z.map(([i,v])=>{const Z=ZIELE[i],f=v>=Z[1];return `<div class="${f?'f':''}"><i style="--p:${v/Z[1]*100}%">${f?'✓':`${v}/${Z[1]}`}</i><span>${Z[2]}</span><em>${f?'':PKS[Z[3]].n.replace('-Pack','')}</em></div>`}).join('')}</div></div>`}

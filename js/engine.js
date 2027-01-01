@@ -232,7 +232,7 @@ function onPeers(peers){setTimeout(frisch,400,peers);
   render();
 }
 // Töne auf den Geräten der Mitspieler aus dem Zustandswechsel ableiten
-function sounds(a,b){if(!a||a.ph!==b.ph){if(b.ph==='end')snd.whistle();return}
+function sounds(a,b){if(!a||a.ph!==b.ph){if(b.ph==='end')snd.ok();return}
   const x=a.g,y=b.g;if(!x||!y)return;
   if(y.b&&x.b&&x.b.w<0&&y.b.w>=0)snd.buzz();
   if(y.att&&x.att&&y.att.length>x.att.length)y.att.at(-1)[2]?snd.ok():snd.no();
