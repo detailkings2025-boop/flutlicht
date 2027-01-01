@@ -1249,5 +1249,5 @@ const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
 const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>!e.im&&e.von<=t&&t<=e.bis)};
 
 // The GOATs: Chance je Pack und je Auswahl im Draft, 1 zu n
-const GOATC={bronze:20000,silber:12000,gold:5000,premium:2000,spez:700,event:700,legende:250,walk:250,start:20000,draft:4000};
+const GOATC={bronze:20000,silber:12000,gold:5000,premium:2000,spez:700,event:700,legende:250,walk:250,start:20000,boss:4000};
 const goatJa=(w,x=Math.random())=>x<1/(GOATC[w]||1e9),goatP=()=>{const l=EVENTS.find(e=>e.id==='goat').ids;return PLAYERS[l[Math.floor(Math.random()*l.length)]]};

@@ -103,6 +103,8 @@ const Live={key:'',n:[],
 // ===== Draft: wie beim bekannten Draft-Modus aus fünf Karten eine nehmen =====
 ICON.draft='<path d="M4 8l10-3 5 19-10 3z"/><path class="s" d="M17 5h10v19h-6"/><path class="f" d="M9 12l4-1 1 4-4 1z"/>';
 const BANK={11:[7,5],5:[3,2]},SUBS=5;
+// The GOATs zum Ausprobieren: So oft steckt in einer Auswahl einer von ihnen, wenn er auf den Platz passt. In Packs bleiben sie selten (GOATC)
+const GOATD=1/16,goatFit=(g,F,k,f)=>{const da=new Set([...g.sq.flat().filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),l=EVENTS.find(e=>e.id==='goat').ids.map(i=>PLAYERS[i]).filter(p=>!da.has(p.n)&&(!f||f(p))&&(k<g.n?kann(p,F[k]):(p.pos[0]==='TW')===(k===g.n)));return l[rnd(l.length)]};
 G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst bauen',max:4,
  rules:['Aus über 40 Formationen werden jedes Mal fünf ausgelost. Such dir eine aus. Jede hat ihre eigene Taktik, zum Beispiel Pressing oder Konter. Tippe dann auf den Platz, den du besetzen willst. Es kommen fünf Karten, eine nimmst du. Was kommt, ist reines Glück: mal fünf Stars, mal keiner. Halte eine Karte gedrückt, dann siehst du dein Team und deine Bank.','Ihr baut alle gleichzeitig Startelf, Bank und Reserve, bis die Zeit um ist. Plätze, die leer bleiben, füllt deine Bank oder ein schwacher Jugendspieler.','Tippe zwei Spieler an, um sie zu tauschen. Auf der Hauptposition ist jeder am stärksten, auf Nebenpositionen etwas schwächer, woanders deutlich.','Chemie wie in EA FC 27: Jeder in der Startelf bekommt 0 bis 3 Punkte, aber nur auf einer Position, die er wirklich kann. Gleicher Verein zählt ab 2, 4 und 7 Spielern, gleiches Land ab 2, 5 und 8, gleiche Liga ab 3, 5 und 8. Icons und Heroes haben dort immer volle Chemie. Ein Icon zählt zusätzlich für jede Liga mit, ein Hero für seine. Jeder Punkt macht den Spieler um 1 stärker. Das Rating ist der Durchschnitt aus Startelf und Bank. Die Reserve zählt nicht, gute Leute gehören also auf die Bank. In der Halbzeit darfst du bis zu fünfmal wechseln, aber nur von der Bank. Die Reserve kannst du beim Aufstellen hochziehen. Frische Spieler sind um 1 stärker, und die Chemie deiner Startelf bleibt das ganze Spiel. Ein Trainer aus fünf bringt jedem mit gleicher Liga oder gleichem Land einen Punkt dazu. Ab dem Anpfiff steht die Chemie fest.'],
  opts:[['n','Team',[[5,'5 Spieler'],[11,'11 Spieler']],1],['z','Zeit',[[120,'2 Minuten'],[180,'3 Minuten'],[300,'5 Minuten']],1]],
@@ -111,6 +113,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  deal5(g,i,k){const F=this.fr(g,i).f,o=[];
   for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=nahe(PLAYERS.filter(p=>!p.x&&p.r>=mi&&!g.us.includes(p.id)&&!o.includes(p.id)&&kann(p,pos)),z);
    if(c.length){const l=draw('au',aktiv(c,.35).map(p=>p.id),5),id=l[rnd(l.length)];o.push(id);g.us.push(id)}}
+  if(Math.random()<GOATD){const p=goatFit(g,F,k);if(p){const d=o.findIndex(x=>PLAYERS[x].n===p.n);o[d<0?0:d]=p.id;g.us.push(p.id)}}
   o.forEach(id=>markSeen('au',id));return shuffle(o)},
  cnt:(g,i)=>g.sq[i].filter(Boolean).length,
  full(g,i){return !this.need(g,i)},

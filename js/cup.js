@@ -20,7 +20,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  deal5(g,i,k){const F=this.fr(g,i).f,o=[],nm=new Set([...g.sq[i].filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),now=new Set(evNow().map(e=>e.id)),R=g.mo==='regel'?REGELN[g.re]:g.mo==='klau'?{f:p=>p.r<85}:g.bossk?{f:p=>p.r>=BKMIN}:{},fr=R.w||K.fr!==0;let wd=0; // höchstens eine Spielerin je Auswahl, sonst bestehen hohe Ratings fast nur aus ihnen
   for(const z of glueck().slice(0,R.k||5)){const so=R.sp||Math.random()<.4,mi=R.f&&g.mo==='regel'?68:kMin(),pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],wahl=(m,f)=>kpos(pos).filter(p=>p.r>=m&&!nm.has(p.n)&&(!f||f(p))&&(so||!p.ev&&!p.ik&&!p.he)&&(!p.w||fr&&(!wd||R.w))&&(!p.ev||R.sp||Math.random()<(now.has(p.ev)?.8:.2))),l0=wahl(mi,R.f),l1=l0.length?l0:wahl(0,R.f),c=nahe(l1.length||o.length?l1:wahl(mi,0),z);
    if(c.length){const l=draw('ka',aktiv(c,.35).map(p=>p.id),8),id=l[rnd(l.length)];o.push(id);nm.add(PLAYERS[id].n);wd|=PLAYERS[id].w?1:0}}
-  if(goatJa('draft')){const p=goatP();if((!R.f||R.f(p))&&(!nm.has(p.n)||!g.sq[i].some(x=>x&&PLAYERS[x[0]]?.n===p.n))){const d=o.findIndex(x=>PLAYERS[x].n===p.n);if(d>=0||k>=g.n||kann(p,F[k]))o[d<0?0:d]=p.id}}
+  if(g.bossk?goatJa('boss'):Math.random()<GOATD){const p=goatFit(g,F,k,R.f);if(p){const d=o.findIndex(x=>PLAYERS[x].n===p.n);o[d<0?0:d]=p.id}}
   o.forEach(id=>markSeen('ka',id));return shuffle(o)},
  // Gegner im Draft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie. Erfundene Mannschaften bestehen nur aus Icons,
  // Heroes und Vereinslosen, damit keiner gleichzeitig bei Real und in der Legenden-Elf spielt. Gibt es davon in der
