@@ -19,14 +19,16 @@ const PKS={
  premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.08},
  spez:{n:'Spezial-Pack',s:'4 Karten, eine Event-Karte sicher',d:'blitz',z:[[80,88,3],['sp']]},
  event:{n:'Event-Pack',s:'3 Karten, eine aus einem laufenden Event',d:'riot',z:[[82,89,2],['ev']]},
- legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]}};
+ legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]},
+ // Gibt es nur als Geschenk zum größten Münz-Paket
+ walk:{n:'Walkout-Legenden-Pack',s:'3 Karten, ein Icon oder Hero ab 86 sicher',d:'ik',z:[[82,89,2],['le',86]]}};
 const zieh=(l,w)=>{const s=l.map(w),t=s.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<l.length;i++)if((x-=s[i])<=0)return l[i];return l.at(-1)};
 function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),std=p=>p.lg&&!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
  const sel=(a,b)=>{const l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=a&&p.r<=b);return l.length?zieh(l,p=>Math.exp(-(p.r-a)/(a>=80?3.1:2.6))):null},
   sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p)&&(a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-84)/2.9)*(p.r<80?.04:p.r<84?.3:1)*(now.includes(p.ev)?4:1))},
-  le=()=>zieh(KARTE.filter(p=>!p.ev&&(p.ik||p.he)&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
+  le=(m=0)=>zieh(KARTE.filter(p=>!p.ev&&(p.ik||p.he)&&p.r>=m&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
  if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=72&&p.r<=83);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-78)/3)))}return o}
- for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='le')nimm(le());else for(let i=0;i<n;i++)nimm(Math.random()<(P.b||0)/n?(Math.random()<.5?sp(1):le()):sel(a,b))}
+ for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='le')nimm(le(b));else for(let i=0;i<n;i++)nimm(Math.random()<(P.b||0)/n?(Math.random()<.5?sp(1):le()):sel(a,b))}
  if(goatJa(t)){const p=goatP();o.splice(Math.max(0,o.findIndex(x=>x.n===p.n)),1,p)}
  return o}
 const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.splice(i,1);const neu=c.map(p=>{const x=!K.c[p.key];K.c[p.key]=(K.c[p.key]||0)+1;if(x)K.nu[p.key]=1;return x});saveK();
@@ -132,7 +134,7 @@ function onlineLohn(){if(!S||LOCAL||S.ph!=='end'||ME<0||S.to||!['draft','traum',
  return `<div class="onl">${vPack(x[1])}<p>Ein ${PKS[x[1]].n} liegt in deinem Klub bereit.</p></div>`}
 
 // ===== Anzeige =====
-const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],premium:['Premium','Zwei ab 83'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
+const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik',walk:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],walk:['Legenden','86 oder besser'],premium:['Premium','Zwei ab 83'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
 // Event-Pack: trägt Farben und Zeichen des Events, das gerade am längsten läuft
 const pkD=t=>t==='event'?evNow().filter(e=>e.d!=='tw').sort((a,b)=>b.bis<a.bis?-1:1)[0]?.d||'riot':PKS[t].d,pkArt=t=>['bronze','silber','gold'].includes(t)?1:t==='premium'||t==='start'?2:3;
 const vPack=(t,n)=>{const d=pkD(t),D=DES[d],hell=['go','si','ik','br'].includes(d),e=t==='event'&&evNow().find(e=>e.d===d),A=pkArt(t);return `<span class="pw a${A}" style="--pg:${D.f[2]}"><span class="pk p-${d}" style="--pm:var(--m-${d});--b:${D.f[2]};--b2:${D.f[1]};--pt:${hell?D.t:'#fff'};--ps:${hell?'0 1px 0 #fff8':'0 2px 6px #000'}"><span class="pfo"></span><span class="pme">${A>2?'<span class="pst"></span>':''}${zei(d)}</span><b>${e?EVK[e.id]||e.n:PKN[t][0]}</b>${PKN[t][1]?`<em>${PKN[t][1]}</em>`:''}<span class="psh"></span></span>${n>1?`<i>${n}</i>`:''}</span>`};

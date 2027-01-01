@@ -45,13 +45,14 @@ function wisch(d){if(!UI.sa){if(d>0){UI.sa=1;albHin(1)}return}
 let wi=null;addEventListener('touchstart',e=>{const t=e.touches[0];wi=UI.home==='klub'&&UI.kt==='samm'&&UI.kg==null&&!UI.po&&!UI.menu&&e.touches.length===1&&!e.target.closest('.alg,.fml,input,select,.ov')&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
 addEventListener('touchend',e=>{if(!wi)return;const t=e.changedTouches[0],dx=t.clientX-wi[0],dy=t.clientY-wi[1];if(Math.abs(dx)>60&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-wi[2]<700){wisch(dx<0?1:-1);snd.tick();render()}wi=null},{passive:true});
 // --- Münzen für echtes Geld ---
-// Vorbereitet für die App. Je größer das Paket, desto mehr Münzen pro Euro.
-// Bezahlen kann nur der App-Store: Die App stellt window.FlutlichtKasse bereit. kauf(id) meldet erst nach geprüfter Zahlung true.
+// Vorbereitet für die App: Nummer, Münzen, Münzen obendrauf, Packs obendrauf, Preis. Bei jedem Paket gibt es etwas extra.
+// Bezahlen muss außerhalb dieser Datei passieren: Die App stellt window.FlutlichtKasse bereit. kauf(id) meldet erst nach geprüfter Zahlung true.
 // Ohne diese Kasse, also auf der Webseite, wird weder Geld genommen noch gibt es Münzen.
-const MPAK=[['m1',3000,'0,99'],['m2',6500,'1,99'],['m3',10500,'2,99'],['m4',15000,'3,99'],['m5',24000,'5,99']];
+const MPAK=[['m1',4500,0,['gold'],'0,99'],['m2',12000,3000,[],'2,49'],['m3',19000,0,['spez'],'3,99'],['m4',24000,0,['walk'],'5,99']];
 const Kasse={offen:()=>typeof window.FlutlichtKasse?.kauf==='function',l:0,async kauf(id){const m=MPAK.find(x=>x[0]===id);if(!m||this.l)return;if(!this.offen()){toastK('Münzen kaufen geht erst in der App');return}
-  this.l=1;try{if(await window.FlutlichtKasse.kauf(id)===true){plusMu(m[1]);snd.muenz?.();toastK(`${zt(m[1])} Münzen sind da`)}else toastK('Nicht gekauft, es wurde nichts abgebucht')}catch{toastK('Das hat nicht geklappt')}this.l=0;render()}};
-const vMuenz=()=>`<div class="mpk"><div class="ldk"><h2>Münzen holen</h2>${Kasse.offen()?'':'<small>Kommt mit der App</small>'}</div><div class="mpg ${Kasse.offen()?'':'zu'}">${MPAK.map(([id,n,e],i)=>`<button data-u="mkauf" data-v="${id}" data-k="${id}"><span class="mst" style="--n:${i+1}">${MUE.repeat(i+1)}</span><b>${zt(n)}</b>${i===4?'<small>2 Legenden-Packs</small>':'<small>Münzen</small>'}<em>${e} €</em></button>`).join('')}</div></div>`;
+  this.l=1;try{if(await window.FlutlichtKasse.kauf(id)===true){plusMu(m[1]+m[2]);gibPack(m[3]);snd.muenz?.();toastK(`${zt(m[1]+m[2])} Münzen${m[3].length?` und ein ${PKS[m[3][0]].n}`:''} für dich`)}else toastK('Nicht gekauft, es wurde nichts abgebucht')}catch{toastK('Das hat nicht geklappt')}this.l=0;render()}};
+const MTXT={m1:'Gold-Pack geschenkt',m2:'Ein Legenden-Pack, und es bleibt was übrig',m3:'Spezial-Pack geschenkt',m4:'Zwei Legenden-Packs kaufen, das dritte geschenkt: Icon oder Hero ab 86 sicher'};
+const vMuenz=()=>`<div class="mpk"><div class="ldk"><h2>Münzen holen</h2>${Kasse.offen()?'':'<small>Kommt mit der App</small>'}</div><div class="mpg ${Kasse.offen()?'':'zu'}">${MPAK.map(([id,n,x,p,e],i)=>`<button data-u="mkauf" data-v="${id}" data-k="${id}" class="${i===3?'mgr':''}">${i===3?'<q>Bestes Angebot</q>':''}<span class="mst">${p.length?vPack(p[0]):MUE.repeat(3)}</span><span class="mtx"><b>${zt(n+x)}${x?`<s>${zt(n)}</s>`:''}</b><small>${MTXT[id]}</small></span><em>${e} €</em></button>`).join('')}</div></div>`;
 // --- Laden ---
 function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
  return `<div class="lad"><div class="ldk"><h2>Pack-Laden</h2>${muz(K.mu)}</div><div class="ldg">${Object.keys(PREIS).map(t=>{const zu=K.mu<PREIS[t],ev=t==='event'&&!evNow().length;return ev?'':`<button data-u="lkauf" data-v="${t}" class="${zu?'zu':''}" data-k="l${t}">${vPack(t)}<span class="s">${PKS[t].s}</span>${muz(PREIS[t])}</button>`}).join('')}</div>

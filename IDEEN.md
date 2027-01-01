@@ -18,6 +18,6 @@ Offen: Konten und gemeinsame Bestenliste brauchen eine Datenbank, GitHub Pages s
 - Jede Saison ein Ziel vom Vorstand, dazu Pokal und Rivalen. Der Stand bleibt immer erhalten.
 
 ## Münzen kaufen (vorbereitet, in js/album.js unter „Kasse“)
-- Pakete: 3.000 für 0,99 €, 6.500 für 1,99 €, 10.500 für 2,99 €, 15.000 für 3,99 €, 24.000 für 5,99 €.
+- Pakete: 0,99 € = 4.500 + Gold-Pack; 2,49 € = 12.000 + 3.000 extra; 3,99 € = 19.000 + Spezial-Pack; 5,99 € = 24.000 + Walkout-Legenden-Pack (Icon oder Hero ab 86 sicher).
 - Fehlt noch für die App: Anbindung an den Kauf im App Store und bei Google Play, Kaufprüfung und Münzstand auf einem Server, Konten.
 - Packs gegen gekaufte Münzen: Apple verlangt, dass die Chancen vor dem Kauf angezeigt werden.
