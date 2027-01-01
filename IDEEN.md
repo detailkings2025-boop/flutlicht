@@ -49,3 +49,6 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 ## SBCs
 - Sechs wechselnde je Tag (`SBT` in js/modi.js), dazu feste tägliche und wöchentliche. Neue einfach in die Liste eintragen, ihre Länge muss ungerade bleiben.
 - Gemessen: Über 14 Tage gehen mehr Karten raus als rein, die beste Elf wird dadurch kaum stärker.
+
+## Google-Anmeldung (gebaut, wartet auf die Firebase-Konfiguration)
+- js/konto.js: `FBK` mit dem firebaseConfig-Block füllen, dann erscheint der Knopf im Menü. firebase/firestore.rules in der Firebase-Konsole unter Firestore, Regeln einfügen.
