@@ -18,6 +18,8 @@ setInterval(uhrMerk,1000);addEventListener('pagehide',uhrMerk);
 // s = Abgleich: Kommt jemand aus einer anderen App zurück, bekommen alle die Uhr noch einmal mit dem echten Stand
 const tk=c=>c.s||c.i,el=c=>{if(!c)return 0;if(!c.r)return c.a;const k=tk(c);T0[k]??=performance.now()-uhrAlt(k);return c.a+performance.now()-T0[k]};
 const sync=()=>{const g=S?.g;if(g)for(const c of [g.c,g.t,g.r,g.b?.c])if(c?.r&&c.d){c.a=Math.round(el(c));c.s=S.cid=(S.cid||0)+1}};
+// Spiel verlassen: Stand der Uhren festhalten, sonst laufen sie im Hintergrund weiter und die Partie ist beim Zurückkommen vorbei
+const uhrHalt=()=>{sync();for(const k in T0)delete T0[k]};
 const left=c=>c?Math.max(0,c.d-el(c)):0;
 // Frist wirklich vorbei? Übers Netz etwas Nachlauf, damit Klicks der anderen nicht zu spät ankommen.
 const due=c=>!c||el(c)>=c.d+(LOCAL?0:700);

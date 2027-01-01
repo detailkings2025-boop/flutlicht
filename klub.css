@@ -77,7 +77,7 @@
 .wh{z-index:5;display:grid;justify-items:center;gap:10px;align-self:center;margin-bottom:24vh;opacity:0;animation:whi var(--d) var(--w) both;color:#fff}.wh .flag{width:min(46vw,210px);height:auto;border-radius:8px}.wh strong{font-size:min(38vw,170px);line-height:.85;font-weight:900}.wh .crest,.wh svg{width:min(38vw,165px);height:min(42vw,185px)}.wh b{font-size:27px;font-weight:800;text-shadow:0 2px 8px #000}@keyframes whi{0%{opacity:0;transform:scale(2.2)}20%{opacity:1;transform:scale(1)}84%{opacity:1;transform:scale(1.07)}to{opacity:0;transform:scale(.7)}}
 /* Aufdecken */
 .wbl{position:absolute;inset:0;background:#fff;z-index:7;pointer-events:none;animation:wbl .7s ease-out forwards}@keyframes wbl{from{opacity:.92}to{opacity:0}}
-.wka{position:relative;width:min(70vw,290px);z-index:5;animation:wka .95s cubic-bezier(.15,1.1,.35,1) both;margin-bottom:9vh}.wka .ka.k-g{width:100%}@keyframes wka{from{opacity:0;transform:translateY(12vh) scale(.3) rotateY(540deg)}}.d-eis{--gl:#6fe8d4}.d-riot{--gl:#ff5a36}.d-blitz{--gl:#ffc63f}.d-he{--gl:#25f2e4}
+.wka{position:relative;width:min(70vw,290px);z-index:5;animation:wka .95s cubic-bezier(.15,1.1,.35,1) both;margin-bottom:9vh}.wka .ka.k-g{width:100%}@keyframes wka{from{opacity:0;transform:translateY(12vh) scale(.3) rotateY(540deg)}}.d-eis{--gl:#6fe8d4}.d-riot{--gl:#ff5a36}.d-blitz{--gl:#ffc63f}.d-he{--gl:#ffb02e}
 .wgl{position:absolute;inset:0;clip-path:polygon(0 9%,33% 4.4%,50% 0,67% 4.4%,100% 9%,100% 84%,90% 92%,50% 100%,10% 92%,0 84%);overflow:hidden;pointer-events:none}.wgl:after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 42%,#ffffffb8 50%,#fff0 58%);transform:translateX(-70%);animation:wgl 2.8s 1s ease-in-out infinite}@keyframes wgl{45%,to{transform:translateX(70%)}}
 .wna{align-self:end;margin-bottom:max(7vh,40px);z-index:5;display:grid;text-align:center;animation:fin .5s .55s backwards}.wna b{font-size:31px;font-weight:900;color:#fff;line-height:1.05;text-shadow:0 2px 8px #0008}.wna small{font-size:19px;color:#ffffffd0;font-weight:700}.s3.fer .wka{animation-duration:1.25s}
 /* Spezialkarten schimmern auch in der Auswahl */
@@ -109,7 +109,7 @@
 .d-blitz{--eb:#ffe01f;--ec:#2b0a70;--form:polygon(0 4%,62% 4%,70% 0,100% 0,100% 30%,97% 34%,100% 38%,100% 90%,66% 96%,58% 100%,34% 96%,0 96%,0 66%,3% 62%,0 58%)}
 .d-riot{--eb:#ff7a1f;--ec:#2c0503;--form:polygon(0 12%,6% 8%,12% 9%,18% 4%,25% 6%,32% 1%,39% 5%,46% 3%,54% 0,60% 5%,68% 2%,75% 7%,83% 3%,90% 9%,95% 7%,100% 12%,100% 84%,96% 90%,86% 93%,72% 95%,60% 98%,50% 100%,40% 98%,28% 95%,14% 93%,4% 90%,0 84%)}
 .d-tw{--eb:#e9c65a;--ec:#171003;--form:polygon(8% 0,92% 0,100% 6%,100% 90%,92% 96%,58% 96%,50% 100%,42% 96%,8% 96%,0 90%,0 6%)}
-.d-ik{--eb:#b9923c;--ec:#fffaf0}.d-he{--eb:#2cf0e3;--ec:#032023;--form:polygon(0 10%,24% 3%,50% 0,76% 3%,100% 10%,96% 50%,100% 82%,74% 93%,50% 100%,26% 93%,0 82%,4% 50%)}
+.d-ik{--eb:#b9923c;--ec:#fffaf0}.d-he{--eb:#ffc94a;--ec:#03202e;--form:polygon(0 0,13% 7%,30% 4%,42% 6%,50% 0,58% 6%,70% 4%,87% 7%,100% 0,97% 22%,100% 40%,97% 62%,100% 80%,84% 90%,68% 93%,50% 100%,32% 93%,16% 90%,0 80%,3% 62%,0 40%,3% 22%)}
 .eik{--f1:#fff;--f2:#c49a3c;--f3:#fff3cf}.eik .kre:before{content:"ICON";position:absolute;top:-8cqw;font-size:8.500cqw;font-weight:900;letter-spacing:.06em;line-height:1}.k-m.eik .kre:before,.k-x.eik .kre:before{display:none}
 /* Packs: glatte Folie mit großem Zeichen */
 .pk .pfo{position:absolute;inset:0;background:linear-gradient(#0000 82%,#0009),repeating-linear-gradient(90deg,#fff3 0 1px,#0000 1px 5cqw) top/100% 9% no-repeat,repeating-linear-gradient(90deg,#fff3 0 1px,#0000 1px 5cqw) bottom/100% 9% no-repeat}
@@ -146,3 +146,4 @@
 .d-fest{--gl:#ff8a94;--eb:#fff;--ec:#b3101f;--form:polygon(0 9%,12% 9%,12% 5%,26% 5%,26% 2%,40% 2%,50% 0,60% 2%,74% 2%,74% 5%,88% 5%,88% 9%,100% 9%,100% 88%,86% 88%,86% 93%,68% 93%,68% 97%,50% 100%,32% 97%,32% 93%,14% 93%,14% 88%,0 88%)}
 .d-rk .kev,.d-ko .kev{font-size:8.400cqw}
 .ka[class*="d-"]:not(.d-go):not(.d-si):not(.d-br):not(.d-ik) .kre{text-shadow:0 0 3cqw #000b,0 .6cqw 1cqw #0009}
+.dst{display:flex;gap:8px;align-items:baseline;margin:0;font-size:17px}.dst span{margin-left:auto;opacity:.75}
