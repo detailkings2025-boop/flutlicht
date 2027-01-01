@@ -133,7 +133,7 @@ const FAK={cap:{f:n=>`Wie viele Länderspiele hat ${n}?`,w:'Länderspiele',d:'me
  sp:{f:n=>`Wie viele Ligaspiele hat ${n} in der Karriere?`,w:'Ligaspiele',d:'mehr Ligaspiele in der Karriere',v:v=>{const t=ligaSu(v,'sp');return t>49?t:null},s:.25},
  gr:{f:n=>`Wie groß ist ${n} in Zentimetern?`,w:'cm',d:'größer',v:v=>v.h>150?v.h:null,s:0},
  ja:{f:n=>`In welchem Jahr wurde ${n} geboren?`,w:'',d:'älter',v:v=>v.by>1920?v.by:null,s:0}};
-const fakV=q=>FAK[q[0]].v(VBY[q[1]]),fakW=(k,x)=>k==='ja'?''+x:x.toLocaleString('de-DE')+(FAK[k].w?' '+FAK[k].w:''),fakPool=d=>VI.filter(v=>v.fr<[.06,.14,.28,.5][d-1]&&!v.p.l2);
+const fakV=q=>FAK[q[0]].v(VBY[q[1]]),fakW=(k,x)=>k==='ja'?''+x:x.toLocaleString('de-DE')+(FAK[k].w?' '+FAK[k].w:''),fakPool=d=>VI.filter(v=>jung(v,d)&&v.fr<[.06,.14,.28,.5][d-1]&&!v.p.l2);
 function fakSet(n,d,ks){const o=[],z=new Set();for(const id of draw('fa',fakPool(d).map(v=>v.p.id),n*6)){const l=shuffle(ks).filter(k=>FAK[k].v(VBY[id])!=null).sort((a,b)=>o.filter(x=>x[0]===a).length-o.filter(x=>x[0]===b).length);if(!l.length||z.has(id))continue;z.add(id);o.push([l[0],id]);if(o.length>=n)break}return o}
 const fakKarte=(q,t='')=>{const p=PLAYERS[q[1]];return `<div class="fka">${face(p)}<div>${t}<h2>${esc(FAK[q[0]].f(p.n))}</h2></div></div>`};
 const zahlForm=(g,p,ph,f='ans')=>`<form class="big zf" data-f="${f}" data-p="${p}" data-k="z${g.i}.${p}"><input id="z${g.i}-${p}" class="auto" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="${ph}" autocomplete="off" enterkeyhint="send"><button class="btn gold">${f==='luege'?'So sagen':'Abgeben'}</button></form>`;
