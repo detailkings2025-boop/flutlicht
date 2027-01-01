@@ -47,7 +47,7 @@ addEventListener('touchend',e=>{if(!wi)return;const t=e.changedTouches[0],dx=t.c
 // --- Münzen für echtes Geld ---
 // Vorbereitet für die App: Nummer, Münzen, Münzen obendrauf, Packs obendrauf, Preis. Bei jedem Paket gibt es etwas extra.
 // Bezahlen muss außerhalb dieser Datei passieren: Die App stellt window.FlutlichtKasse bereit. kauf(id) meldet erst nach geprüfter Zahlung true.
-// Ohne diese Kasse, also auf der Webseite, wird weder Geld genommen noch gibt es Münzen.
+// Ohne diese Kasse, also auf der Webseite, ist der Münz-Shop ausgeblendet (siehe IDEEN.md).
 const MPAK=[['m1',4500,0,['gold'],'0,99'],['m2',12000,3000,[],'2,49'],['m3',19000,0,['spez'],'3,99'],['m4',24000,0,['walk'],'5,99']];
 const Kasse={offen:()=>typeof window.FlutlichtKasse?.kauf==='function',l:0,async kauf(id){const m=MPAK.find(x=>x[0]===id);if(!m||this.l)return;if(!this.offen()){toastK('Münzen kaufen geht erst in der App');return}
   this.l=1;try{if(await window.FlutlichtKasse.kauf(id)===true){plusMu(m[1]+m[2]);gibPack(m[3]);snd.muenz?.();toastK(`${zt(m[1]+m[2])} Münzen${m[3].length?` und ein ${PKS[m[3][0]].n}`:''} für dich`)}else toastK('Nicht gekauft, es wurde nichts abgebucht')}catch{toastK('Das hat nicht geklappt')}this.l=0;render()}};
@@ -56,7 +56,7 @@ const vMuenz=()=>`<div class="mpk"><div class="ldk"><h2>Münzen holen</h2>${Kass
 // --- Laden ---
 function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
  return `<div class="lad"><div class="ldk"><h2>Pack-Laden</h2>${muz(K.mu)}</div><div class="ldg">${Object.keys(PREIS).map(t=>{const zu=K.mu<PREIS[t],ev=t==='event'&&!evNow().length;return ev?'':`<button data-u="lkauf" data-v="${t}" class="${zu?'zu':''}" data-k="l${t}">${vPack(t)}<span class="s">${PKS[t].s}</span>${muz(PREIS[t])}</button>`}).join('')}</div>
- <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div>${vMuenz()}</div>`}
+ <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div>${Kasse.offen()?vMuenz():''}</div>`}
 // Kaufen und verkaufen auf der großen Karte
 function kHandel(p){const c=K.c[p.key]||0;if(c>1)return `<button class="btn line wide" data-u="kverk" data-v="${p.id}">Doppelte verkaufen ${muz(kWert(p),'pl')}</button>`;if(c)return '';
  if(p.ev==='goat')return `<p class="hint">Nicht zu kaufen. Chance im Legenden-Pack 1 zu ${GOATC.legende}, im Spezial-Pack 1 zu ${GOATC.spez}, im Gold-Pack 1 zu ${zt(GOATC.gold)}.</p>`;if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
