@@ -38,3 +38,8 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 - Liegt der Wert nach 100 Packs um einen Punkt oder mehr darüber, die oberen Divisionen in `DIVT` (js/klub.js) um denselben Abstand anheben. Division 10 bis 8 bleiben für neue Spieler leicht.
 - Drei Punkte Vorsprung sind rund 68 % Siege, drei Punkte Rückstand 14 %.
 - Den Boss gleich mit prüfen. Er besteht aus den besten Sonderkarten und wächst von selbst mit.
+- Nach jeder Änderung an `DIVT` oder an vielen Karten: `node werkzeug/liga.js` laufen lassen und `WELTV` in js/klub.js um 1 erhöhen. Jeden echten Verein und jede All-Stars-Elf gibt es nur einmal.
+- Hin- und Rückspiele gibt es ab Division 3 (`nSp` in js/klub.js). Kann auf Wunsch verschoben werden.
+
+## Neymar
+- Spielt noch, bleibt vorerst ohne Icon. Bekommt er kein echtes Event, eine eigene Sonderkarte erfinden.

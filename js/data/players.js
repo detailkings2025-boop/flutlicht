@@ -1271,7 +1271,60 @@ Ali Karimi|ir|ZM|70|0|FCB,S04||X
 Sardar Azmoun|ir|ZM|70|0|LEV,ROM||X
 Mehdi Taremi|ir|ZM|70|0|INT||X
 Mathys Tel|fr|LA/ST|80|30|FCB,TOT|Tel|
-Danilo Pereira|pt|ZDM/IV|79|3|PSG||`.trim();
+Danilo Pereira|pt|ZDM/IV|79|3|PSG||
+Neven Subotić|rs|IV|70|0|M05,FCU,KOE,BVB||X
+Jens Jeremies|de|ZDM|70|0|M60,FCB||X
+Arne Friedrich|de|IV|70|0|DSC,WOB,BSC||X
+David Odonkor|de|RM|70|0|BVB||X
+Simon Terodde|de|ST|70|0|KOE,FCU,BOC,VFB,HSV,S04||X
+Darijo Srna|hr|RV|70|0|||X
+Vedran Ćorluka|hr|IV|70|0|MCI,LEV,TOT||X
+Niko Kranjčar|hr|OM|70|0|TOT||X
+Danijel Subašić|hr|TW|70|0|ASM||X
+Luís Fabiano|br|ST|70|0|SEV|Fabiano|X
+Felipe Melo|br|ZDM|70|0|FIO,INT,JUV|Melo|X
+Cláudio Taffarel|br|TW|70|0|||X
+Roque Júnior|br|IV|70|0|ACM,LEV|Roque Junior|X
+John Heitinga|nl|IV|70|0|ATM,EVE||X
+Maarten Stekelenburg|nl|TW|70|0|ROM,EVE||X
+Ron Vlaar|nl|IV|70|0|AVL||X
+Danny Blind|nl|IV|70|0||Blind|X
+Michael Reiziger|nl|RV|70|0|ACM,BAR||X
+Laurent Koscielny|fr|IV|70|0|ARS||X
+Mathieu Valbuena|fr|OM|70|0|OM,OL||X
+Steve Mandanda|fr|TW|70|0|OM||X
+Bacary Sagna|fr|RV|70|0|MCI,ARS||X
+Sidney Govou|fr|RA|70|0|OL||X
+Fabien Barthez|fr|TW|70|0|ASM,MUN,OM||X
+Grégory Coupet|fr|TW|70|0|ATM,PSG,OL|Gregory Coupet|X
+Ludovic Giuly|fr|RA|70|0|OL,ASM,ROM,PSG,BAR||X
+Sylvain Wiltord|fr|RA|70|0|OL,ARS||X
+Phil Jagielka|gb-eng|IV|70|0|EVE||X
+Shaun Wright-Phillips|gb-eng|RM|70|0|MCI,CHE|Wright-Phillips|X
+David Seaman|gb-eng|TW|70|0|MCI,ARS||X
+Gary Neville|gb-eng|RV|70|0|MUN|Neville|X
+Raul Meireles|pt|ZM|70|0|LIV,CHE|Meireles|X
+Tiago Mendes|pt|ZM|70|0|CHE,OL,JUV,ATM|Tiago|X
+Diego Lugano|uy|IV|70|0|||X
+Sebastián Abreu|uy|ST|70|0|RSO|Abreu|X
+Kim Källström|se|ZM|70|0|ARS,OL|Kallstrom|X
+Olof Mellberg|se|IV|70|0|JUV,AVL||X
+Martin Škrtel|sk|IV|70|0|LIV||X
+Georgios Samaras|gr|ST|70|0|MCI||X
+Simone Perrotta|it|ZM|70|0|ROM||X
+Riccardo Montolivo|it|ZM|70|0|ATA,FIO,ACM||X
+Selçuk İnan|tr|ZM|70|0||Selcuk Inan|X
+Marcos Senna|es|ZDM|70|0|||X
+Joan Capdevila|es|LV|70|0|ATM,ESP||X
+Carlos Marchena|es|IV|70|0|SEV,VAL||X
+Aritz Aduriz|es|ST|70|0|ATH,VAL||X
+Lucas Biglia|ar|ZDM|70|0|LAZ,ACM||X
+Roberto Abbondanzieri|ar|TW|70|0|||X
+Roberto Ayala|ar|IV|70|0|NAP,ACM,VAL||X
+Juan Pablo Sorín|ar|LV|70|0|JUV,LAZ,BAR,PSG,HSV|Sorin|X
+Michel Preud'homme|be|TW|70|0||Preudhomme|X
+Jean-Marie Pfaff|be|TW|70|0|FCB||X
+Bryan Ruiz|cr|OM|70|0|||X`.trim();
 // Liga je Verein, für die Chemie
 const LIGA={};for(const [l,c] of [['de','FCB,BVB,LEV,RBL,SGE,S04,BMG,SVW,HSV,VFB,WOB,TSG,SCF,KOE,BSC,M05,FCA,FCU,BOC,STP'],['es','RMA,BAR,ATM,SEV,VAL,RSO,ATH,ESP'],['en','MCI,MUN,LIV,CHE,ARS,TOT,NEW,AVL,EVE,LEI,WHU,BRE,SUN'],['it','JUV,INT,ACM,NAP,ROM,LAZ,FIO,ATA'],['fr','PSG,OM,OL,ASM,LIL']])for(const x of c.split(','))LIGA[x]=l;
 const CLUB={FCB:'FC Bayern',BVB:'Dortmund',LEV:'Leverkusen',RBL:'RB Leipzig',SGE:'Frankfurt',S04:'Schalke',BMG:"M'gladbach",SVW:'Werder Bremen',HSV:'HSV',VFB:'Stuttgart',WOB:'Wolfsburg',TSG:'Hoffenheim',SCF:'Freiburg',KOE:'1. FC Köln',BSC:'Hertha BSC',M05:'Mainz 05',FCA:'Augsburg',FCU:'Union Berlin',RMA:'Real Madrid',BAR:'FC Barcelona',ATM:'Atlético Madrid',SEV:'FC Sevilla',VAL:'FC Valencia',RSO:'Real Sociedad',ATH:'Athletic Bilbao',ESP:'Espanyol',MCI:'Manchester City',MUN:'Manchester United',LIV:'FC Liverpool',CHE:'FC Chelsea',ARS:'FC Arsenal',TOT:'Tottenham',NEW:'Newcastle',AVL:'Aston Villa',EVE:'FC Everton',LEI:'Leicester',WHU:'West Ham',BRE:'Brentford',SUN:'Sunderland',JUV:'Juventus',INT:'Inter Mailand',ACM:'AC Mailand',NAP:'SSC Neapel',ROM:'AS Rom',LAZ:'Lazio Rom',FIO:'Florenz',ATA:'Atalanta',PSG:'Paris SG',OM:'Marseille',OL:'Lyon',ASM:'Monaco',LIL:'Lille',BOC:'Bochum',STP:'St. Pauli',KSV:'Holstein Kiel',DSC:'Bielefeld',FCH:'Heidenheim',KSC:'Karlsruhe',FCK:'Kaiserslautern',DRE:'Dresden',GRF:'Fürth',DAR:'Darmstadt',H96:'Hannover 96',FCN:'Nürnberg',M60:'1860 München',SCP:'Paderborn'};

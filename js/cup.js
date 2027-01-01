@@ -1,7 +1,7 @@
 // ===== Draft-Bereich: Spiele =====
 // Baut auf dem Draft-Modus auf (Aufstellung, Chemie, Halbzeit, Simulation), nur mit Sammelkarten.
 // S.solo = ein Spieler gegen Bots. PT()[1] ist der jeweilige Gegner.
-const BOTN=['FC Nordkurve','Ascheplatz United','SV Flankengott','Real Bolzplatz','Dynamo Kreisliga','Atlético Abseits','Eintracht Eckfahne','Inter Grätsche','Sporting Hackentrick','Borussia Latte','Lok Langholz','Juventus Jogabonito','Olympique Ohnepass','AC Außenrist','Racing Rückpass','FC Tunnelblick'];
+const BOTN=['Legenden-Elf','Legenden-Elf 2','Legenden-Elf 3','Legenden-Elf 4','Legenden-Elf 5'];
 const RUNDE=['Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 // Wie stark sind die Gegner je Runde, im Vergleich zum eigenen Team
 const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-2.4,-1.3,-.2,.9],['Schwer',-.5,.4,1.2,2.1],['Profi',.3,1.3,2.3,3.2]];
@@ -23,13 +23,19 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   if(goatJa('draft')){const p=goatP();if((!R.f||R.f(p))&&(!nm.has(p.n)||!g.sq[i].some(x=>x&&PLAYERS[x[0]]?.n===p.n))){const d=o.findIndex(x=>PLAYERS[x].n===p.n);if(d>=0||k>=g.n||kann(p,F[k]))o[d<0?0:d]=p.id}}
   o.forEach(id=>markSeen('ka',id));return shuffle(o)},
  // Gegner im Draft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie. Erfundene Mannschaften bestehen nur aus Icons,
- // Heroes und Vereinslosen, damit keiner gleichzeitig bei Real und beim FC Nordkurve spielt. Gibt es davon in der
+ // Heroes und Vereinslosen, damit keiner gleichzeitig bei Real und in der Legenden-Elf spielt. Gibt es davon in der
  // gesuchten Stärke zu wenige, kommt ein echter Verein mit seinen echten Spielern
  // Maßstab ist dein Team mit 28 Chemie: Wer mehr Chemie baut, hat es leichter, wer sie liegen lässt, schwerer
  frei:null,
  opp(g){if(g.mo)return modiOpp(g);const me=this.str(g,0);this.setz(g,this.bau(clamp(me.f+(28-me.ch)/11+STUFE[g.st][g.rd+1],66,97.5),g.bn||=[]))},
  // Mannschaft mit der Stärke T bauen. bn = Namen und Vereine, die schon dran waren
- bau(T,bn){const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
+ bau(T,bn,nurFrei){
+  // Zuerst die All-Stars aus der Liga, dann erst eine zusammengewürfelte Legenden-Elf. Für die Auswahl zählt auch, wer schon dran war
+  if(!nurFrei&&typeof LW0!=='undefined'){const l=LW0.e.map((e,i)=>[e,teamS('#'+i)]).filter(([e,s])=>Math.abs(s-T)<.9&&!bn.includes(e[0])&&e[2].every(k=>KKEY[k]!=null));
+   const v=klubF().filter(x=>Math.abs(x[1]-T)<.9&&!bn.includes(x[0])),n=l.length+v.length,r=n?rnd(n):0;
+   if(r<l.length){const [e,s]=l[r],q=e[2].map(k=>[KKEY[k],0]),m=this.str({n:11,hv:1,fo:[e[1]],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:e[1],q,n:e[0],avg:m.avg,ch:m.ch}}
+   if(n){const [k,s]=v[r-l.length],t=elfVon(k),q=t.q.map(x=>[x,0]),m=this.str({n:11,hv:1,fo:[t.f],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:t.f,q,c:k,avg:m.avg,ch:m.ch}}}
+  const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
   const gut=(f,q,c)=>{z.fo[1]=f;z.sq[1]=q;const s=this.str(z,1),x=Math.abs(s.f-T);if(!best||x<best.x)best={x,f,q,c,avg:s.avg,ch:s.ch}};
   for(let v=0;v<16;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%6)-3.5;
    for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=A.filter(p=>!nm.has(p.n)&&(isMain(p,pos)||w>5&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-Math.min(95,T+sh+(k>10?5:0)))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
