@@ -22,7 +22,7 @@ const Ton={c:null,mus:store.get('mus',true),
  // Rauschen: von Filterfrequenz a nach b
  n(a,b,w=0,d=.2,v=.1,o={}){const c=this.c,s=(o.ab??c.currentTime)+w,x=c.createBufferSource(),g=c.createGain(),l=c.createBiquadFilter();x.buffer=this.nz;x.loop=true;l.type=o.ty||'bandpass';l.Q.value=o.q??.9;l.frequency.setValueAtTime(a,s);l.frequency.exponentialRampToValueAtTime(b,s+d);g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+(o.an||.006));g.gain.exponentialRampToValueAtTime(.0001,s+d);x.connect(l).connect(g).connect(o.in||this.fx);x.start(s,(s*7.3)%1.5);x.stop(s+d+.05)},
  // Stadionrauschen läuft nur, solange auf dem Platz gespielt wird. Die Musik macht musik.js
- lauf(){const c=this.c;if(!c||c.state!=='running')return;this.st.gain.setTargetAtTime(S?.g?.ph==='sim'&&S.ph==='game'&&snd.on?.4:0,c.currentTime,.7)},
+ lauf(){const c=this.c;if(!c||c.state!=='running')return;this.st.gain.setTargetAtTime(snd.on&&(S?.g?.ph==='sim'&&S.ph==='game'||Walk.st)?.4:0,c.currentTime,.7)},
  // --- Effekte ---
  jubel(v=1){const n=this.c.currentTime;this.st.gain.setTargetAtTime(.6,n,.1);if(!this.spiel('tor',.95*v)){this.n(500,1150,0,3.2,.3*v,{an:.25,q:.5});this.n(900,1500,.1,2.4,.16*v,{an:.4,q:.7})}}};
 const fxs=f=>function(...a){if(!snd.on||!Ton.auf())return;try{f.apply(Ton,a)}catch{}};
@@ -59,6 +59,11 @@ Object.assign(snd,{
  tunnel:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(160,520,.3,d+.4,.34,{an:d*.8,q:.5,in:g});this.n(700,5200,d-.8,1.2,.12,{an:1,q:1.2,in:g});for(let w=.5;w<d;w+=.72){this.t(62,w,.16,'sine',.3,{zu:40,in:g});this.t(58,w+.17,.16,'sine',.2,{zu:38,in:g})}for(const f of [110,164.8])this.t(f,.4,d+.3,'sawtooth',.03,{an:d*.9,lp:600,in:g})}),
  // Die verdeckte Karte lädt sich auf: Rauschen und Ton steigen, das Herz schlägt immer schneller
  ladung:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(180,6500,0,d+.25,.3,{an:d*.95,q:.8,in:g});for(const [f,v] of [[55,.16],[82.4,.07],[110,.05]])this.t(f,0,d+.3,'sawtooth',v*.6,{an:d*.95,lp:900,zu:f*2,in:g});for(let w=.05,s=.56;w<d;w+=s,s=Math.max(.13,s*.8))this.t(66,w,.15,'sine',.42,{zu:38,in:g});for(let i=0;i<14;i++)this.t(740*2**([0,2,4,7,9,12,14][i%7]/12),d*(.3+.7*Math.sqrt(i/14)),.2,'sine',.018+i*.0022,{ech:.5,in:g})}),
+ // Walkout: Lampen im Tunnel, Jubel beim Rauslaufen, Flammen, Trommeln der Kurve
+ lampe:fxs(function(i){this.n(2400,900,0,.07,.42,{q:1.2});this.t(95+i*6,0,.16,'sine',.36,{zu:48});this.t(1760,.01,.35,'sine',.012,{ech:.5})}),
+ raus:fxs(function(){this.n(400,5200,0,.5,.18,{an:.06,q:.5});if(!this.spiel('tor',.7))this.jubel(.7)}),
+ flamme:fxs(function(){this.n(240,1500,0,.75,.62,{an:.07,q:.4});this.n(90,60,0,.6,.6,{an:.03,q:.5})}),
+ trommel:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);for(let b=0;b*.44<d;b++){const w=b*.44,k=b%4;if(k<2||k===2&&b%8>3){this.t(98,w,.3,'sine',.4,{zu:44,in:g});this.n(300,90,w,.12,.14,{in:g})}if(k===3)for(const e of [0,.012,.026])this.n(1500,2600,w+e,.09,.14,{q:.8,in:g})}for(const [i,f] of [98,98,116.5,130.8].entries())for(const m of [1,1.5,2])this.t(f*m,i*d/4,d/4+.1,'sawtooth',.016+i*.004,{an:.1,lp:700+i*350,in:g})}),
  riss2:fxs(function(i){this.n(5200,1500,0,.16,.26+.06*i,{q:.6});for(let k=0;k<5;k++)this.n(3000+k*900,6500,k*.022,.03,.16);this.t(150-i*18,0,.35,'sine',.3+.06*i,{zu:42});this.t([523,659,880][i],.02,.9,'triangle',.06,{ech:.6})}),
  stille:fxs(function(){this.tu?.gain.setTargetAtTime(0,this.c.currentTime,.04);this.tu=null}),
  schlag:fxs(function(i){this.t(85,0,.55,'sine',.36,{zu:36});this.n(900,300,0,.22,.14);this.t([220,261.6,329.6][i],0,.9,'triangle',.07,{ech:.5})}),
