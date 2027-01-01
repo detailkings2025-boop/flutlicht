@@ -52,3 +52,4 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 
 ## Google-Anmeldung (an)
 - js/konto.js, Firebase-Projekt flutlicht-7cecd. Regeln: firebase/firestore.rules, in der Konsole unter Firestore, Regeln.
+- Geschenk-Codes: GSC und gsEin in js/konto.js, 50.000 Münzen, jeder insgesamt einmal (codes/ in Firestore). Neue Codes: zufällig erzeugen, nur den SHA-256 von 'flutlicht-geschenk:'+Code ohne Striche eintragen, Codes nie ins Repo.
