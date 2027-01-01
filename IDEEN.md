@@ -37,3 +37,7 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 
 ## Neymar
 - Spielt noch, bleibt vorerst ohne Icon. Bekommt er kein echtes Event, eine eigene Sonderkarte erfinden.
+
+## Online gegen Zufallsgegner (js/online.js)
+- Läuft ohne eigenen Server über die öffentlichen Vermittler. Grenzen: Schummeln lässt sich nicht verhindern (der Spielstand liegt auf den Handys), eine Weltrangliste geht so nicht.
+- Mit Konten und Datenbank später: Ergebnisse prüfen, Rangliste, Spieler melden und sperren.

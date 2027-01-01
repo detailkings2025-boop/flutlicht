@@ -110,6 +110,7 @@ function send(type,val,p){
 function act(p,type,val){
   if(!S||p<0||p>=Math.max(1,PL()))return;
   if(type==='chat')return LOCAL?undefined:say(p,val);
+  if(S.zuf&&['kick','room','md','ts','tm','mix','team','opt','hub','lobby','wheel','turn','pick','begin','stop','again','skip','solve'].includes(type))return;
   const host=p===0||LOCAL||(HOST&&p===ME);
   if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0&&val!==ME){S.pl.splice(val,1);S.tot.splice(val,1);ME=LOCAL?ME:S.pl.findIndex(x=>x.id===MYID);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
@@ -142,11 +143,11 @@ function act(p,type,val){
 }
 // Chat: im Spielstand stehen nur die letzten Nachrichten, jedes Gerät sammelt selbst weiter
 const chT={};
-function say(p,v){const t=String(v??'').replace(/\s+/g,' ').trim().slice(0,140),now=Date.now();if(!t||now-(chT[p]||0)<400)return;chT[p]=now;
+function say(p,v){const t=String(v??'').replace(/\s+/g,' ').trim().slice(0,140),now=Date.now();if(!t||now-(chT[p]||0)<400||S.zuf&&!onlyEmo(t))return;chT[p]=now;
   S.chn=(S.chn||0)+1;S.chat=[...(S.chat||[]),[S.chn,p,S.pl[p].n,ci(S.pl[p]),t]].slice(-8);commit()}
 function defaults(k){const o={};for(const [id,,vals,d] of G[k].opts||[])o[id]=vals[d][0];return o}
 
-function finish(g){S.tw=null;
+function finish(g){S.tw=null;zufErg(g);
   // Zusammen gespielt: alle bekommen dieselben Punkte
   if(G[g.k].koop){const r=G[g.k].erg(g);S.tot=S.tot.map(x=>x+r.w);if(S.tn&&S.tt)S.tt=S.tt.map(x=>x+r.w);S.hist.push(g.k);S.un=null;S.res={k:g.k,koop:1,...r};S.ph='end';S.g=null;r.z?snd.ok():snd.pop();return commit()}
   const sc=G[g.k].final?G[g.k].final(g):g.sc;
@@ -205,8 +206,9 @@ setInterval(()=>{
   watch();
   if(!HOST||!S){frz=0;return}if(hold>now)return;if(hq.length){const w=hq;hq=[];for(const x of w)send(...x)}if(frz){for(const k in T0)T0[k]+=now-frz;frz=0;sync();return commit()}
   if(S.wh&&!left(S.wh.c)){const k=S.wh.k;S.wh=null;if(!LOCAL&&DA()>=(G[k].min||2))raeum(i=>!da(i));if(LOCAL||DA()>=(G[k].min||2)){S.ph='intro';S.g={k}}return commit()}
+  if(zufTick())return;if(!S)return;
   // Im Warteraum und im Hauptmenü: wer länger weg ist, macht seinen Platz frei
-  if(!LOCAL&&(S.ph==='lobby'||S.ph==='hub')&&!S.wh){for(const x of S.pl)if(x.on)delete offT[x.id];if(raeum(i=>!S.pl[i].on&&now-(offT[S.pl[i].id]||=now)>15000))return commit()}
+  if(!LOCAL&&!S.zuf&&(S.ph==='lobby'||S.ph==='hub')&&!S.wh){for(const x of S.pl)if(x.on)delete offT[x.id];if(raeum(i=>!S.pl[i].on&&now-(offT[S.pl[i].id]||=now)>15000))return commit()}
   if(S.ph!=='game'||!S.g)return;const g=S.g;
   if(!LOCAL&&solveChk(g))return commit();
   if(g.b&&g.b.w>=0){if(g.b.c&&due(g.b.c)&&!candT)answer(g,false,'keine Antwort');return}
@@ -230,7 +232,7 @@ function onPeers(peers){setTimeout(frisch,400,peers);
       const n=String(d.n||'Gast').slice(0,14);
       if(i<0){const off=S.pl.findIndex((x,j)=>j!==ME&&!x.on&&x.n===n);
         if(off>=0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat>=DK&&!spOk(S.pl[i].pat,d.dk))S.pl[i].pat=0;ch=true}
-        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:ekOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
+        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<(S.zuf?2:MAXP)){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:ekOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
         else continue}
       const pl=S.pl[i];if(!pl.on&&!d.aw){pl.on=1;ch=true;sync()}
       if(!!pl.kl!==!!d.kl){pl.kl=d.kl?1:0;ch=true}

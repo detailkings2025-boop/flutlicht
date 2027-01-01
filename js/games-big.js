@@ -109,7 +109,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
   const okay=ev=>{let x=0,low=0;for(const e of ev){x+=e[1]===weak?1:-1;low=Math.min(low,x)}return ev.length<10&&(Math.abs(df)<.5||!(low<=-2&&x>=0))};
   let z=0,sd,ev;do{sd=rnd(1e9);const H=Sim.half(A,B,sd,h*45,(g.mi+h)%2);l.x=H.n;ev=ev0.concat(H.filter(x=>x.goal!=null).map(x=>[+x.m.toFixed(2),x.s,x.goal,i[x.s][x.goal],x.as>=0?i[x.s][x.as]:-2,x.p,x.kind||'']))}while(!okay(ev)&&++z<12);
   M[3][h]=sd;M[2]=ev},
- sim(g){g.fl=N()===2?[[0,1],[1,0]]:N()===3?[[0,1],[1,2],[2,0]]:[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+ sim(g){g.fl=S.zuf?[[0,1]]:N()===2?[[0,1],[1,0]]:N()===3?[[0,1],[1,2],[2,0]]:[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
   g.mt=g.fl.map(f=>[...f,[],[],[]]);g.tb||=PT().map(()=>[0,0,0]);g.old||=[];g.mi=0;this.kick(g)},
  book(g){const [a,b,e]=g.mt[g.mi],x=e.filter(v=>!v[1]).length,y=e.length-x,t=g.tb;g.old.push([a,b,x,y]);t[a][1]+=x-y;t[b][1]+=y-x;t[a][2]+=x;t[b][2]+=y;if(x>y)t[a][0]+=3;else if(y>x)t[b][0]+=3;else{t[a][0]++;t[b][0]++}},
  next(g){if(g.ph==='show')return this.sim(g);finish(g)},

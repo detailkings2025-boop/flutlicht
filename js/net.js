@@ -29,7 +29,7 @@ const Net={woke:0,age(id){const o=this.others[id];return o&&this.mode==='relay'?
     this.room=null;this.peers=[];this.mine={}},
   // --- Vermittler: jeder schickt seinen Zustand an alle, doppelte und alte Nachrichten fallen weg ---
   links:null,others:{},
-  async rjoin(code,host){
+  async rjoin(code,host){this.fremd=code.length>4;this.tsch=null;
     const enc=new TextEncoder(),raw=await crypto.subtle.importKey('raw',enc.encode('flutlicht:'+code),'PBKDF2',false,['deriveBits']);
     const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('flutlicht-abend-2'),iterations:60000},raw,384));
     this.key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
@@ -37,7 +37,7 @@ const Net={woke:0,age(id){const o=this.others[id];return o&&this.mode==='relay'?
     this.cid=Math.random().toString(36).slice(2,12);this.n=0;this.others={};this.last=Date.now();
     await new Promise((ok,no)=>{const w=setTimeout(()=>{for(const l of this.links||[])l.end();this.links=null;no({code:'timeout'})},15000);
       const up=()=>{clearTimeout(w);ok();this.push();window.render?.()},got=b=>this.recv(b);
-      this.links=[...(window.RELAYS||RELAYS).map(u=>mqtt(u,this.topic,up,got)),direct(this.topic.slice(4),host,up,got)]});
+      this.links=[...(window.RELAYS||RELAYS).map(u=>mqtt(u,this.topic,up,got)),...(this.fremd?[]:[direct(this.topic.slice(4),host,up,got)])]});
     clearInterval(this.beat);this.beat=setInterval(()=>this.pulse(),1500);this.show()},
   stat(){const L=this.links||[];return{s:L.filter(l=>!l.direct&&l.up).length,of:L.filter(l=>!l.direct).length,d:L.some(l=>l.direct&&l.up)}},
   show(){this.peers=[{id:this.cid,self:true,d:this.mine},...Object.entries(this.others).map(([id,o])=>({id,self:false,d:o.d}))];this.cb(this.peers)},
@@ -46,8 +46,8 @@ const Net={woke:0,age(id){const o=this.others[id];return o&&this.mode==='relay'?
     const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.key,new TextEncoder().encode(m))),o=new Uint8Array(12+c.length);
     o.set(iv);o.set(c,12);for(const l of L)l.pub(o)},
   async recv(b){let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},this.key,b.slice(12))))}catch{return}
-    if(!this.links||!m?.i||m.i===this.cid)return;const o=this.others[m.i];if(o&&m.n<=o.n)return;
-    if(!m.d){if(o){if(!o.d)return;delete this.others[m.i];this.show()}return}
+    if(!this.links||!m?.i||m.i===this.cid)return;if(this.fremd)m.d=sauber(m.d);const o=this.others[m.i];if(o&&m.n<=o.n)return;
+    if(!m.d){if(o){if(!o.d)return;this.tsch=o.d.id;delete this.others[m.i];this.show()}return}
     const same=o&&JSON.stringify(o.d)===JSON.stringify(m.d);this.others[m.i]={n:m.n,d:m.d,t:Date.now()};
     if(!o)this.push();                       // Neuling sofort begrüßen
     if(!same)this.show()},
