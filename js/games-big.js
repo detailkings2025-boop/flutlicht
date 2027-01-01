@@ -70,14 +70,14 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  // --- Auswertung ---
  fr:(g,i,f)=>FORM[g.n][f??g.fo?.[i]]||FORM[g.n][g.n===5?'1-1-2':'4-2-3-1'],
  er:(g,id,pos)=>effR(PLAYERS[id],pos),
- // Chemie nach den Regeln von EA FC 27: je Spieler 0 bis 3 Punkte, aber nur auf einer Position, die auf seiner Karte steht.
+ // Chemie nach den Regeln von EA FC 27: je Spieler 0 bis 3 Punkte, auf jeder Position, die er spielen kann (höchstens 8 schwächer).
  // Verein ab 2, 4, 7 Leuten, Land ab 2, 5, 8, Liga ab 3, 5, 8. Im 5 gegen 5 sind die Grenzen kleiner.
  // Icons, Heroes und Hall of FUT haben dort immer 3. Ein Icon zählt einmal fürs Land und einmal für jede Liga, die anderen beiden einmal
  // fürs Land und einmal für ihre Liga. Ligen bleiben getrennt, aber Frauen und Männer desselben Vereins zählen zusammen (vkey).
  // Trainer: ein Punkt mehr für jeden mit gleichem Land oder gleicher Liga.
  // Ab dem Anpfiff steht die Chemie der Startelf fest, Wechsel ändern daran nichts.
  chemT:g=>g.n===5?[[2,3,4],[2,3,5],[3,4,5]]:[[2,4,7],[2,5,8],[3,5,8]],
- chemZ(g,ids,F){const C={},N={},L={},ad=(o,k)=>{if(k)o[k]=(o[k]||0)+1};let ic=0;const s=ids.map((x,k)=>{const p=PLAYERS[x];return p&&kann(p,F[k])?p:null});
+ chemZ(g,ids,F){const C={},N={},L={},ad=(o,k)=>{if(k)o[k]=(o[k]||0)+1};let ic=0;const s=ids.map((x,k)=>{const p=PLAYERS[x];return p&&spielbar(p,F[k])?p:null});
   for(const p of s)if(p){ad(N,p.nat);if(p.ik)ic++;else{ad(L,p.he?hliga(p):pliga(p));if(!p.he&&p.ev!=='hf')ad(C,vkey(p))}}if(ic)for(const k in L)L[k]+=ic;return{s,C,N,L}},
  trP:(t,p)=>t&&(p.nat===t.nat||(p.he?hliga(p):pliga(p))===t.lg)?1:0,
  chemR(g,ids,F,i,tr=TRAIN[g.tr?.[i]]){if(stammelf(ids))return ids.map(()=>3);const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;

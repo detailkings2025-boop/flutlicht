@@ -81,6 +81,8 @@ const MAIN2={'Joshua Kimmich':'ZDM','Pavel Nedvěd':'LM','Ryan Giggs':'LM','Davi
 // Stärke eines Spielers auf einer Position
 function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.key?p.r:p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
 // Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
+// Kann er dort spielen (grün oder gelb)? Dann zählt er voll für die Chemie, nur sein Rating sinkt
+const spielbar=(p,pos)=>kann(p,pos)||pos!=='TW'&&p.pos[0]!=='TW'&&effR(p,pos)>=p.r-8;
 const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
 // Karten nach Position, einmal sortiert
 const kpos=pos=>KPOS[pos]??=KARTE.filter(p=>p.ev!=='goat'&&kann(p,pos));
