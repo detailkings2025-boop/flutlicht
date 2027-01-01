@@ -223,10 +223,12 @@ const U={
 // Eigene Spiele aus dem Klub brauchen das Gerät für sich: aus einer laufenden Runde erst nach Rückfrage
 for(const k of ['kneu','kweiter','tedit','lsp','zuf']){const f=KU[k];KU[k]=v=>{if(S&&!S.solo){UI.ask='raus';UI.dann=[k,v]}else f(v)}}
 Object.assign(U,KU);
+// Ein Fenster schließt nur, wenn der Klick auch daneben angefangen hat, nicht beim Ziehen der Bildlaufleiste
+let ab=null;document.addEventListener('pointerdown',e=>{const q=e.target;ab=q.classList?.contains('ov')&&e.clientX>q.clientWidth&&q.scrollHeight>q.clientHeight?null:q},true);
 document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;const b=e.target.closest('button,[data-u]'),kc=(!b||b.classList.contains('ov')&&e.target.closest('[data-stop]'))&&e.target.closest('.ka[data-c]');
  // Jede Karte, die nicht selbst ein Knopf ist, zeigt beim Antippen ihre Werte
  if(kc&&!kc.closest('.kgo')){UI.kg=+kc.dataset.c;UI.kk=null;return render()}
- if(!b||b.disabled)return;if(b.classList.contains('ov')&&e.target!==b)return;
+ if(!b||b.disabled)return;if(b.classList.contains('ov')&&(e.target!==b||ab!==b))return;
   if(b.dataset.u){U[b.dataset.u](b.dataset.v!=null?tryJ(b.dataset.v):null,b);return render()}
   if(b.dataset.a){const p=b.dataset.p!=null?+b.dataset.p:undefined,a=b.dataset.a;if(a==='buzz')return buzz(p);if(a==='put')UI.sel=null;if(a==='pick')UI.want='';send(a,tryJ(b.dataset.v),p)}});
 const tryJ=v=>{try{return JSON.parse(v)}catch{return v}};

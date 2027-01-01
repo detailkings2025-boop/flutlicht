@@ -267,10 +267,12 @@ const clk=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%6
  addEventListener('blur',()=>end(0))}
 // ===== Karte gedrückt halten: Die Auswahl verschwindet, darunter sieht man Team und Bank. Loslassen holt sie zurück =====
 {let t=0,on=0,x=0,y=0,sy=0,bis=-1e4;const H=document.documentElement;
+ // Am PC: Wer die Bildlaufleiste zieht, hält keine Karte
+ const leiste=e=>{const q=e.target,r=q.getBoundingClientRect();return q.matches('.kgr')||e.clientX>r.left+q.clientLeft+q.clientWidth&&q.scrollHeight>q.clientHeight};
  const zeig=()=>{const b=$('.bd');if(!b||!$('.ofr'))return;on=1;sy=scrollY;H.classList.add('peek');const r=b.getBoundingClientRect(),z=Math.min(1,(innerHeight-16)/r.height);
   b.style.transformOrigin='50% 0';b.style.transform=`translateY(${8-r.top}px) scale(${z})`;navigator.vibrate?.(12)};
  const weg=()=>{clearTimeout(t);t=0;if(!on)return;on=0;bis=performance.now();H.classList.remove('peek');const b=$('.bd');if(b){b.style.transform='';b.style.transformOrigin=''}scrollTo(0,sy)};
- document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||!e.target.closest('.ofr')||e.target.closest('[data-a="joker"],[data-a="px"]'))return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(zeig,230)});
+ document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||!e.target.closest('.ofr')||e.target.closest('[data-a="joker"],[data-a="px"]')||leiste(e))return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(zeig,230)});
  document.addEventListener('pointermove',e=>{if(t&&!on&&Math.hypot(e.clientX-x,e.clientY-y)>9){clearTimeout(t);t=0}});
  for(const n of ['pointerup','pointercancel','blur'])(n==='blur'?window:document).addEventListener(n,weg);
  // Nach dem Halten zählt das Loslassen nicht als Tippen, und die Seite scrollt währenddessen nicht weg
