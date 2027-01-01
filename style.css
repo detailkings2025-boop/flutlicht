@@ -348,3 +348,6 @@ main{overflow-x:clip}
 .zb{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.zb h3{margin:0 0 5px;font-size:16px;text-align:left}.zb section>div{display:grid;grid-template-columns:30px repeat(var(--n),minmax(0,1fr));gap:4px}.zb em{display:grid;place-items:center;height:28px;font-style:normal}.zb em svg,.zb em img{width:auto;height:24px;max-width:28px}.zb i{display:grid;place-items:center;height:30px;padding:0 4px;border-radius:7px;background:#ffffff12;color:#ffffff70;font-style:normal;font-size:14px;font-weight:700;overflow:hidden;white-space:nowrap}.zb i.an{background:var(--c);color:#14110c;animation:zan .32s}.zb i.le{opacity:.35}@keyframes zan{0%{transform:scale(.7)}55%{transform:scale(1.16)}100%{transform:none}}
 .zn{display:grid;justify-items:center;gap:12px;opacity:0;visibility:hidden}.zn>*{width:100%}.fe .zn{opacity:1;visibility:visible;transition:opacity .4s}
 @media(prefers-reduced-motion:reduce){.zb i.an,.fe .zhr .w{animation:none}}
+
+/* Beim Ziehen: unten Platz, damit auch die letzte Reihe über den Papierkorb kommt */
+.drg #app{padding-bottom:170px}
