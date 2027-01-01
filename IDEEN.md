@@ -3,6 +3,7 @@
 ## Profile, Trophäen, Bestenliste
 - Jeder kann sich ein eigenes Profil bzw. Konto anlegen.
 - Freischaltbare Sachen, zum Beispiel Trikots, die man dann bei der Farbauswahl benutzen kann.
+- Trikots ausrüsten statt nur Farben wählen: eigene Muster (Streifen, Hälften, Schärpe, Karo), angelehnt an bekannte Farbkombinationen, ohne Wappen, Vereinsnamen, Sponsoren und Herstellerzeichen.
 - Trophäen für Erfolge, zum Beispiel drei Runden TicTacToe zu dritt gewonnen.
 - Highscores werden gespeichert, mit einer Liste, wer in welchem Spiel den Rekord hält.
 - Ziel: ein Anreiz, etwas zu erreichen. Man soll dafür etwas tun müssen.
