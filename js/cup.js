@@ -69,7 +69,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  // Liga: Die Vereine spielen nach Stufe stärker oder schwächer, und jeder deiner Spieler liegt deinem Team mehr oder weniger (formVon)
  af:(g,i)=>g.li?[i[0].map(x=>formVon(x,g.mt[g.mi][3][0]??g.li.d)),i[1].map(()=>g.li.hc||0)]:g.hc?[i[0].map(()=>0),i[1].map(()=>g.hc)]:undefined,
  gleich:g=>(g.m!=='l'||g.li.rel)&&g.mt[0][2].filter(x=>!x[1]).length*2===g.mt[0][2].length,
- adv(g){if(!g.hf){g.bk='h';g.who=[0];g.rdy=[0,0];g.ph='brk';g.c=null;UI.ds=null;fx(g,'halb');return}
+ adv(g){if(!g.hf){this.elfMerk(g,[0]);g.bk='h';g.who=[0];g.rdy=[0,0];g.ph='brk';g.c=null;UI.ds=null;fx(g,'halb');return}
   const e=g.mt[0][2],a=e.filter(x=>!x[1]).length,b=e.length-a;g.er2=[a,b];g.pn=null;
   // Unentschieden gibt es im Draft nicht: erst Verlängerung, dann Elfmeterschießen
   if(this.gleich(g)&&g.hf===1){g.er2=null;g.hf=2;this.half(g,2);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle');return}
@@ -77,7 +77,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   // Elfmeterschießen: fünf Schützen, danach einer gegen einen. Gute Schützen und Torhüter sind etwas besser
   if(a===b&&(g.m!=='l'||g.li.rel)){const d=(this.str(g,0).f-this.str(g,1).f)*.008,s=[[],[]];let i=0,w=-1;while(w<0){for(const k of [0,1]){s[k].push(Math.random()<.76+(k?-d:d)?1:0);const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0)),r0=Math.max(0,5-s[0].length),r1=Math.max(0,5-s[1].length);if(i<5?(x>y+r1||y>x+r0):k&&x!==y){w=x>y?0:1;break}}i++;if(i===5&&w<0){const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0));if(x!==y)w=x>y?0:1}}g.pn=s;g.win=w===0}
   else g.win=a>b;statPlus(g,0,0,g.m==='l'?[K.t[g.ti]?.st,K.li.st]:g.m==='b'?[K.t[g.ti]?.st]:[g.sta??={}],1);if(!S.un)zaehlSpiel(g);if(g.m==='b')bossHau(g);g.ph='erg';g.c=null;fx(g,'schluss')},
- on(g){if(g.m==='l'){g.li.rel?ligaRel(g.win):ligaSpiel(g.er2);setTimeout(()=>{zumKlub('liga');render()});return}
+ on(g){this.elfZur(g);if(g.m==='l'){g.li.rel?ligaRel(g.win):ligaSpiel(g.er2);setTimeout(()=>{zumKlub('liga');render()});return}
   if(g.m==='b'){setTimeout(()=>{zumKlub('boss');render()});return}
   g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);
   if(g.win){g.wn++;g.rd++}

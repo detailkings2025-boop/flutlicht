@@ -58,7 +58,7 @@ G.bossk={...G.duo,name:'Boss zusammen',tag:'Ein Spiel, volle Kraft, keine Hilfe'
  start(g){this.anf(g,2);g.bossk=1;g.hc=BHC},
  opp(g){const B=bossElf();this.foe('Der Boss');PT()[1].pat=1;g.fo[1]=B.f;g.sq[1]=B.q.map(x=>[x,0])},
  wp:()=>'',
- on(g){g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);g.wn=g.win?1:0;finish(g)},
+ on(g){this.elfZur(g);g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);g.wn=g.win?1:0;finish(g)},
  erg(g){const e=G.duo.erg.call(this,g);return{...e,w:g.wn?4:g.old?.length?1:0,z:!!g.wn,boss:1,l:g.old?.length?g.wn?BKL:['gold']:[]}},
  right:()=>'Boss'};
 
@@ -73,11 +73,11 @@ G.raub={...G.draft,name:'Klau-Draft',tag:'Jeder gegen eigene Gegner. Wer am höc
  li(g,i){return LOCAL||!(i>=0)||!g.mt?g:new Proxy(g,{get:(o,k)=>k==='mi'?i%N():o[k]})},
  ich(g){return LOCAL?g:this.li(g,Math.max(0,MU()))},
  start(g,o){G.draft.start.call(this,g,{n:11,z:o.z});Object.assign(g,{st:o.st,rd:0,kl:[],vs:[],bn:[],bt:[]})},
- next(g){if(g.ph==='show'){g.ba=range(N()).reduce((a,i)=>{const s=this.str(g,i);return a+s.f+(28-s.ch)/11},0)/N();g.tb=range(2*N()).map(()=>[0,0,0]);return this.vor(g)}
-  if(g.ph==='erg'){if(g.rd>=RRU-1)return finish(g);if(g.kw>=0){g.ph='klau';g.r=null;g.c=mk(LOCAL?120000:45000);fx(g,'titel2');return}g.rd++;return this.vor(g)}
-  if(g.ph==='zz'){g.rd++;return this.vor(g)}finish(g)},
+ next(g){if(g.ph==='show'){g.ba=range(N()).reduce((a,i)=>{const s=this.str(g,i);return a+s.f+(28-s.ch)/11},0)/N();g.tb=range(2*N()).map(()=>[0,0,0]);return this.naechst(g)}
+  if(g.ph==='erg'){if(g.rd>=RRU-1)return finish(g);if(g.kw>=0){g.ph='klau';g.r=null;g.c=mk(LOCAL?120000:45000);fx(g,'titel2');return}g.rd++;return this.naechst(g)}
+  if(g.ph==='zz'){g.rd++;return this.naechst(g)}finish(g)},
  // Gegner dieser Runde: gleiche Stärke für alle, gemessen am Schnitt eurer Teams zu Beginn. Wer klaut, hat es also wirklich leichter
- vor(g){const n=N(),T=clamp(g.ba+STUFE[g.st][g.rd+1],66,96.5);g.fo.length=g.sq.length=n;g.bt=[];
+ naechst(g){const n=N(),T=clamp(g.ba+STUFE[g.st][g.rd+1],66,96.5);g.fo.length=g.sq.length=n;g.bt=[];
   for(let i=0;i<n;i++){const u=S.un,z={fo:[],sq:[],bn:g.bn};S.un=[PT()[i],{}];try{G.duo.setz.call(G.duo,z,G.cup.bau(T,g.bn));g.bt.push({...S.un[1],m:undefined})}finally{S.un=u}g.fo.push(z.fo[1]);g.sq.push(z.sq[1])}
   g.mi=0;g.fl=[0];g.mt=range(n).map(i=>[i,n+i,[],[],[]]);g.r=null;this.brk(g,'m',range(n))},
  go(g){if(g.bk==='m'){g.mi=0;return this.kick(g)}g.hf=1;this.hz2(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle')},
@@ -86,7 +86,7 @@ G.raub={...G.draft,name:'Klau-Draft',tag:'Jeder gegen eigene Gegner. Wer am höc
  // Gemeinsame Uhr: Das Spiel mit der längsten Nachspielzeit gibt den Takt vor
  dur(g){return LOCAL?G.kader.dur.call(this,g):Math.max(...range(N()).map(i=>G.kader.dur.call(this,this.li(g,i))))},
  tore:M=>{const x=M[2].filter(e=>!e[1]).length;return[x,M[2].length-x]},
- adv(g){if(!g.hf)return this.brk(g,'h',LOCAL?[g.mi]:range(N()));if(LOCAL&&g.mi<N()-1){g.mi++;return this.kick(g)}
+ adv(g){if(!g.hf)return this.brk(g,'h',LOCAL?[g.mi]:range(N()));if(LOCAL&&g.mi<N()-1){g.mi++;return this.kick(g)}this.elfZur(g);
   const w=g.rd===RRU-1?2:1;g.vs.push(g.mt.map((M,i)=>{const [x,y]=this.tore(M),t=g.tb[i];t[0]+=(x>y?3:x===y?1:0)*w;t[1]+=x-y;t[2]+=x;return[g.bt[i].n,x,y]}));
   const l=g.vs.at(-1).map((v,i)=>[v[1]-v[2],v[1],i]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
   g.kw=w>1||l[0][0]<1?-1:l[1]&&l[1][0]===l[0][0]&&l[1][1]===l[0][1]?-2:l[0][2];g.ph='erg';g.c=null;g.r=mk(18000);fx(g,'schluss')},
