@@ -12,3 +12,7 @@ Offen: Konten und gemeinsame Bestenliste brauchen eine Datenbank, GitHub Pages s
 
 ## Veröffentlichung
 - Version mit gezeichneten, neutralen Spielern statt echter Fotos.
+
+## Karriere-Modus (später)
+- Start in der Kreisliga mit einer Silber-Elf, Aufstieg Liga für Liga bis zur Champions League, auch Abstieg möglich.
+- Jede Saison ein Ziel vom Vorstand, dazu Pokal und Rivalen. Der Stand bleibt immer erhalten.

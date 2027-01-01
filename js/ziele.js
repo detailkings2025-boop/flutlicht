@@ -6,7 +6,7 @@ function tag(){const h=heute();if(K.tg?.d!==h){const l=shuffle(ZIELE.map((z,i)=>
 // Erfahrung: Level n braucht 100 + 25 je Level, höchstens 400
 const xpZiel=l=>Math.min(900,120+45*l),lvLohn=l=>l%10===0?'legende':l%5===0?'event':l%3===0?'premium':'gold';
 function plusXp(n){K.xp=(K.xp||0)+n;K.lvl||=1;while(K.xp>=xpZiel(K.lvl)){K.xp-=xpZiel(K.lvl);K.lvl++;const p=lvLohn(K.lvl);K.p.push(p);melde(`Level ${K.lvl}`,`${PKS[p].n} für dich`,1)}}
-const XP={spiel:25,sieg:40,tor:8,pack:5,runde:60,halb:30,zu:15,liga:10,dreier:20,chemie:10};
+const XP={sbc:35,spiel:25,sieg:40,tor:8,pack:5,runde:60,halb:30,zu:15,liga:10,dreier:20,chemie:10};
 function zaehl(e,n=1){if(!n)return;const t=tag();for(const z of t.z){const Z=ZIELE[z[0]];if(Z[0]!==e||z[1]>=Z[1])continue;z[1]=Math.min(Z[1],z[1]+n);if(z[1]>=Z[1]){K.p.push(Z[3]);K.mu+=150;melde('Tagesziel geschafft',`${PKS[Z[3]].n} und 150 Münzen`)}}
  if(!t.a&&t.z.every(z=>z[1]>=ZIELE[z[0]][1])){t.a=1;K.p.push('premium');K.mu+=500;melde('Alle drei Ziele',`${PKS.premium.n} und 500 Münzen`,1)}plusXp((XP[e]||0)*n);saveK()}
 // Nach einem eigenen Spiel
