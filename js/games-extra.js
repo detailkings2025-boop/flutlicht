@@ -24,12 +24,12 @@ G.wer={name:'Wer bin ich?',tag:'Fünf Hinweise, ein Fußballer',
 // ===== Elfmeterschießen =====
 const ZN=['oben links','oben Mitte','oben rechts','unten links','unten Mitte','unten rechts'];
 G.elfer={rot:g=>g.i>>1,name:'Elfmeterschießen',tag:'Schütze gegen Torwart',
- rules:['Der Schütze wählt geheim eine von sechs Ecken, der Torwart gleichzeitig seine Sprungrichtung.','Oben und in den Ecken hält der Torwart nur, wenn er genau richtig springt. Unten in der Mitte hält er jeden Schuss, sobald er unten bleibt.','Kein Schuss geht daneben: Entweder Tor oder gehalten.','Jedes Tor zählt 1 Punkt für den Schützen, jede Parade 1 Punkt für den Torwart.'],
+ rules:['Der Schütze wählt geheim eine von sechs Ecken, der Torwart gleichzeitig seine Sprungrichtung.','Der Torwart hält nur, wenn er genau das richtige Feld wählt. Unten in der Mitte hält er also nur, wenn er stehen bleibt.','Kein Schuss geht daneben: Entweder Tor oder gehalten.','Jedes Tor zählt 1 Punkt für den Schützen, jede Parade 1 Punkt für den Torwart.'],
  opts:[['n','Schüsse',[[3,'3 je Spieler'],[5,'5'],[8,'8']],1]],
  start(g,o){const n=N(),f=firstP('elfer');g.or=[];for(let r=0;r<o.n;r++)for(let i=0;i<n;i++)g.or.push([(i+f)%n,(i+f+1+r%(n-1))%n]);g.i=0;this.go(g)},
  go(g){g.in={};g.ph='q';secret.e={};g.t=mk(LOCAL?90000:20000)},
  act(g,p,t,v){const [s,k]=g.or[g.i];if(t!=='zone'||g.ph!=='q'||g.in[p]||(p!==s&&p!==k)||!(v>=0&&v<6))return false;secret.e[p]=+v;g.in[p]=1;fx(g,'pop');if(g.in[s]&&g.in[k])this.shoot(g)},
- shoot(g){const [s,k]=g.or[g.i],a=secret.e[s]??rnd(6),b=secret.e[k]??rnd(6);const hit=a===b||(a===4&&b>2);
+ shoot(g){const [s,k]=g.or[g.i],a=secret.e[s]??rnd(6),b=secret.e[k]??rnd(6);const hit=a===b;
   g.o=[a,b,hit?'h':'t'];g.sc[hit?k:s]++;g.ph='rev';g.r=mk(4500);fx(g,g.o[2]==='t'?'goal':'no')},
  next(g){g.i++;if(g.i>=g.or.length)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.t)){this.shoot(g);return true}},
@@ -38,7 +38,7 @@ G.elfer={rot:g=>g.i>>1,name:'Elfmeterschießen',tag:'Schütze gegen Torwart',
   const goal=p=>`<div class="goal" data-k="goal">${range(6).map(z=>`<button data-a="zone" data-v="${z}" data-p="${p}" ${p<0||rev||g.in[p]?'disabled':''} aria-label="${ZN[z]}"></button>`).join('')}${rev?`<span class="gk z${g.o[1]}">${jersey(pc(k),PT()[k].num,PT()[k].pat)}</span><span class="ball b${g.o[0]} ${g.o[2]}"></span>`:`<span class="gk z4 idle">${jersey(pc(k),PT()[k].num,PT()[k].pat)}</span><span class="ball spot"></span>`}</div>`;
   const row=tiles(i=>({score:g.sc[i],hl:i===s||i===k,tag:i===s?'Schütze':i===k?'Torwart':''}));
   if(rev)return `<h2 class="ct ${g.o[2]==='t'?'ok':'no'}">${{t:`Tor für ${pn(s)}!`,h:`${pn(k)} hält!`}[g.o[2]]}</h2>${goal(-1)}${waitRev(g)}${row}`;
-  const v=i=>{const a=i===s||i===k;return `<h2 class="ct">${a?g.in[i]?'Bereit. Warte auf den anderen':i===s?'Du schießt: Wähle eine Ecke':'Du hältst: Wohin springst du?':`${pn(s)} schießt, ${pn(k)} hält`} ${secs(g.t)}</h2>${goal(a?i:-1)}`};
+  const v=i=>{const a=i===s||i===k;return `<h2 class="ct">${a?g.in[i]?'Bereit. Warte auf den anderen':i===s?'Du schießt: Wähle eine Ecke':'Du hältst: Springen oder stehen bleiben?':`${pn(s)} schießt, ${pn(k)} hält`} ${secs(g.t)}</h2>${goal(a?i:-1)}${i===k&&!g.in[i]?'<p class="hint">Unten in der Mitte heißt stehen bleiben.</p>':''}`};
   if(!LOCAL)return v(who)+row;const key='e'+g.i+'.'+who;
   return (UI.ready!==key?`<div class="cover" style="--c:${pc(who)}">${jersey(pc(who),PT()[who].num,PT()[who].pat)}<h2>${pn(who)} ${who===s?'schießt':'hält'}</h2><p>Gebt das Gerät weiter. Die anderen gucken weg.</p><button class="btn gold" data-u="ready" data-v="${j(key)}">Ich bin bereit</button></div>`:v(who))+row}};
 

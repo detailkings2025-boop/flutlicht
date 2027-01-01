@@ -158,7 +158,7 @@ function finish(g){S.tw=null;
 
 // ---- Auflösen: Alle im Raum müssen zustimmen, an einem Gerät genügt eine Bestätigung ----
 const SOLVE=['ttt','liste','hl','quiz','blick','karussell','wer','flaggen'];
-const canSolve=g=>SOLVE.includes(g.k)&&g.ph==='q',solveKey=g=>[g.k,g.ri,g.li,g.i,g.cur].join('.');
+const canSolve=g=>SOLVE.includes(g.k)&&(g.ph==='q'||g.k==='ttt'&&g.ph==='rev'&&g.wt===-3),solveKey=g=>[g.k,g.ri,g.li,g.i,g.cur,g.bo||0].join('.');
 const voters=()=>range(S.pl.length).filter(i=>S.pl[i].on);
 function solveIt(g){g.so=null;g.c=null;g.b=null;G[g.k].solve?G[g.k].solve(g):G[g.k].reveal(g)}
 function solveChk(g){if(!g.so||candT||!canSolve(g)||g.so.k!==solveKey(g))return false;const on=voters();if(!on.length||!on.every(i=>g.so.v.includes(i)))return false;solveIt(g);return true}

@@ -92,10 +92,10 @@ function vEnd(){if(S.res.koop)return vKoopEnd();if(turnEnd())return `<section cl
 
 function vGame(){const g=S.g,rot=S.un&&G[g.k].rot&&g.ph!=='rev';const sp=rot?(g.turn!=null?[g.turn]:g.or?g.or[g.i]:range(N())).map(u=>[u,speaker(u)]):[];
   return `<section class="game g-${g.k}${g.k==='cup'||KMS.includes(g.k)?' g-draft':''}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
-function vSolve(g){if(!canSolve(g)||(!LOCAL&&ME<0))return '';const k=solveKey(g);
-  if(LOCAL)return `<div class="slv"><button class="btn line ${UI.sv===k?'on':''}" data-u="solve" data-v="null">${UI.sv===k?'Wirklich auflösen? Nochmal tippen':'Auflösen'}</button></div>`;
+function vSolve(g){if(!canSolve(g)||(!LOCAL&&ME<0))return '';const k=solveKey(g),t=g.k==='ttt';
+  if(LOCAL)return `<div class="slv"><button class="btn line ${UI.sv===k?'on':''}" data-u="solve" data-v="null">${UI.sv===k?(t?'Wirklich werten? Nochmal tippen':'Wirklich auflösen? Nochmal tippen'):t?'Jetzt werten':'Auflösen'}</button></div>`;
   const v=g.so?.k===k?g.so.v.filter(i=>S.pl[i]?.on):[],me=v.includes(ME),n=voters().length,o=v.filter(i=>i!==ME);
-  return `<div class="slv">${o.length&&!me?`<p><b>${o.map(hn).join(', ')}</b> ${o.length>1?'wollen':'will'} auflösen. Du auch?</p>`:me?`<p>Warte auf ${range(S.pl.length).filter(i=>S.pl[i].on&&!v.includes(i)).map(hn).join(', ')} …</p>`:''}<button class="btn line ${o.length&&!me?'on':''}" data-u="solve" data-v="null">${me?'Doch weiterspielen':'Auflösen'}${v.length?` (${v.length} / ${n})`:''}</button></div>`}
+  return `<div class="slv">${o.length&&!me?`<p><b>${o.map(hn).join(', ')}</b> ${o.length>1?'wollen':'will'} ${t?'werten':'auflösen'}. Du auch?</p>`:me?`<p>Warte auf ${range(S.pl.length).filter(i=>S.pl[i].on&&!v.includes(i)).map(hn).join(', ')} …</p>`:''}<button class="btn line ${o.length&&!me?'on':''}" data-u="solve" data-v="null">${me?'Doch weiterspielen':t?'Jetzt werten':'Auflösen'}${v.length?` (${v.length} / ${n})`:''}</button></div>`}
 
 // Spielemenü: der Gastgeber kann jederzeit direkt in ein anderes Spiel
 function vGames(){if(!UI.gm||!S||!BOSS())return '';
