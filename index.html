@@ -14,45 +14,55 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Flutlicht">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="klub.css">
+<link rel="stylesheet" href="style.css?v=0b702737">
+<link rel="stylesheet" href="klub.css?v=54ad6b19">
 </head>
 <body>
 <div id="app"></div>
-<script src="js/vendor/topojson-client.min.js"></script>
-<script src="js/util.js"></script>
-<script src="js/data/pos.js"></script>
-<script src="js/data/players.js"></script>
-<script src="js/data/icons.js"></script>
-<script src="js/data/fc.js"></script>
-<script src="js/data/karten.js"></script>
-<script src="js/data/traits.js"></script>
-<script src="js/data/more.js"></script>
-<script src="js/data/titel.js"></script>
-<script src="js/data/vita.js"></script>
-<script src="js/data/geo.js"></script>
-<script src="js/data/quiz.js"></script>
-<script src="js/data/hagel.js"></script>
-<script src="js/data/lists.js"></script>
-<script src="js/data/photos.js"></script>
-<script src="js/data/pics.js"></script>
-<script src="js/net.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/map.js"></script>
-<script src="js/parts.js"></script>
-<script src="js/games-buzz.js"></script>
-<script src="js/games-turn.js"></script>
-<script src="js/match.js"></script>
-<script src="js/games-big.js"></script>
-<script src="js/games-extra.js"></script>
-<script src="js/gen.js"></script>
-<script src="js/draft.js"></script>
-<script src="js/ton.js"></script>
-<script src="js/karte.js"></script>
-<script src="js/cup.js"></script>
-<script src="js/walkout.js"></script>
-<script src="js/klub.js"></script>
-<script src="js/ziele.js"></script>
-<script src="js/ui.js"></script>
+<script>
+// Sicherheitsnetz: Bleibt die Seite nach dem Laden leer, alles frisch holen und einmal neu starten
+addEventListener('load',function(){setTimeout(function(){
+  if(document.getElementById('app').children.length){try{sessionStorage.removeItem('fl_neu')}catch(e){}return}
+  var n=0;try{n=+sessionStorage.getItem('fl_neu')||0;sessionStorage.setItem('fl_neu',n+1)}catch(e){n=9}
+  var l=['./'].concat([].map.call(document.querySelectorAll('script[src],link[rel=stylesheet]'),function(e){return e.src||e.href}));
+  if(n<2)Promise.all(l.map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})})).then(function(){location.replace(location.pathname+'?n='+Date.now()+location.hash)});
+  else document.getElementById('app').innerHTML='<p style="padding:30vh 24px 0;text-align:center;font:600 20px sans-serif;color:#efe4c8">Das Update ist noch nicht ganz da.<br><br><a style="color:#f3df9a" href="'+location.pathname+'?n='+Date.now()+'">Neu laden</a></p>';
+},300)});
+</script>
+<script src="js/vendor/topojson-client.min.js?v=bc057598"></script>
+<script src="js/util.js?v=ca37b28e"></script>
+<script src="js/data/pos.js?v=0917b8b7"></script>
+<script src="js/data/players.js?v=26da3db0"></script>
+<script src="js/data/icons.js?v=02f32bbf"></script>
+<script src="js/data/fc.js?v=7cbec999"></script>
+<script src="js/data/karten.js?v=68c1ceff"></script>
+<script src="js/data/traits.js?v=b980d0b5"></script>
+<script src="js/data/more.js?v=5d148048"></script>
+<script src="js/data/titel.js?v=a54f0bd8"></script>
+<script src="js/data/vita.js?v=910aecad"></script>
+<script src="js/data/geo.js?v=f16c65bb"></script>
+<script src="js/data/quiz.js?v=571a992c"></script>
+<script src="js/data/hagel.js?v=d426c654"></script>
+<script src="js/data/lists.js?v=25a0f17e"></script>
+<script src="js/data/photos.js?v=71464126"></script>
+<script src="js/data/pics.js?v=4f2b967f"></script>
+<script src="js/net.js?v=6883dad3"></script>
+<script src="js/engine.js?v=d0e953b2"></script>
+<script src="js/map.js?v=b3718e18"></script>
+<script src="js/parts.js?v=be4f829a"></script>
+<script src="js/games-buzz.js?v=0c29e95e"></script>
+<script src="js/games-turn.js?v=7d7beb18"></script>
+<script src="js/match.js?v=1d5e185e"></script>
+<script src="js/games-big.js?v=c29d5afd"></script>
+<script src="js/games-extra.js?v=bc39cb22"></script>
+<script src="js/gen.js?v=6725e9ac"></script>
+<script src="js/draft.js?v=b31ca342"></script>
+<script src="js/ton.js?v=3ac9b4ae"></script>
+<script src="js/karte.js?v=1b9efbd8"></script>
+<script src="js/cup.js?v=abc34e83"></script>
+<script src="js/walkout.js?v=b402e878"></script>
+<script src="js/klub.js?v=04856fab"></script>
+<script src="js/ziele.js?v=f1273375"></script>
+<script src="js/ui.js?v=2583af3e"></script>
 </body>
 </html>

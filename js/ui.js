@@ -243,6 +243,8 @@ window.netFail=c=>{console.warn('Raum',c);UI.lost=true;render()};
   const o=store.get('host'),hc=hashCode();if(o&&Date.now()-o.t<6*36e5&&o.S?.pl?.length){if(['kader','draft'].includes(o.S.g?.k)&&o.S.ph==='game'&&o.S.g.v!==5)Object.assign(o.S,{ph:'hub',g:null,un:null});UI.old=o}
   // Wo war dieses Gerät zuletzt? Tab-Speicher zuerst, sonst der Browser-Speicher
   let was=store.sget('here'),h=store.get('here');
+  // Mit #neu am Ende des Links geht es immer zur Startseite, nie zurück in einen Raum
+  if(location.hash==='#neu'){was='';h=null;store.sset('here','');store.set('here',null);history.replaceState(null,'',location.pathname)}
   if(!was&&h&&(hc===h.c&&hc||Date.now()-h.t<15*6e4)){was=h.r+h.c;if(await claim(h.id)){MYID=h.id;store.sset('id',MYID)}else{was='';claim(MYID)}}
   else if(!await claim(MYID)){was='';UI.old=null;MYID=Math.random().toString(36).slice(2,10);store.sset('id',MYID);store.sset('here','');claim(MYID)}
   let role=(was||'')[0],code=(was||'').slice(1);
