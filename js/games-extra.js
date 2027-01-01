@@ -3,7 +3,7 @@ Object.assign(ICON,{
  elfer:'<path class="s" d="M4 26V6h24v20M4 12h24M4 18h24M10 6v14M16 6v14M22 6v14"/><circle cx="16" cy="26" r="4"/>',
  imp:'<path d="M3 11c5-3 8-1 13 1 5-2 8-4 13-1 0 8-3 13-8 13-2 0-4-2-5-4-1 2-3 4-5 4-5 0-8-5-8-13z"/><path class="f" d="M7 14l6 2-3 3zM25 14l-6 2 3 3z"/>'});
 // ===== Wer bin ich? =====
-const POSL={TW:'Torwart',LV:'Linksverteidiger',IV:'Innenverteidiger',RV:'Rechtsverteidiger',ZDM:'defensiver Mittelfeldspieler',ZM:'zentraler Mittelfeldspieler',OM:'offensiver Mittelfeldspieler',LA:'Linksaußen',RA:'Rechtsaußen',ST:'Stürmer'};
+const POSL={TW:'Torwart',LV:'Linksverteidiger',ZIV:'Innenverteidiger',RV:'Rechtsverteidiger',ZDM:'defensiver Mittelfeldspieler',ZM:'zentraler Mittelfeldspieler',ZOM:'offensiver Mittelfeldspieler',LF:'linker Flügelstürmer',RF:'rechter Flügelstürmer',FL:'Flügelspieler',LM:'Mittelfeldspieler auf links',RM:'Mittelfeldspieler auf rechts',LAV:'linker Außenverteidiger',RAV:'rechter Außenverteidiger',AV:'Außenverteidiger',MS:'Stürmer',ABW:'Abwehrspieler',MIT:'Mittelfeldspieler',ST:'Stürmer'};
 G.wer={name:'Wer bin ich?',tag:'Fünf Hinweise, ein Fußballer',
  rules:['Nach und nach erscheinen fünf Hinweise zu einem Fußballer.','Wer früh buzzert, holt bis zu 5 Punkte. Nach dem letzten Hinweis gibt es noch 1.','Falsch kostet 1 Punkt, und du bist für diesen Spieler raus.'],
  opts:[['n','Spieler',[[6,'6 kurz'],[10,'10'],[16,'16 lang']],1]],

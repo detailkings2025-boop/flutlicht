@@ -226,7 +226,7 @@ function loop(){requestAnimationFrame(loop);
 window.netFail=c=>{console.warn('Raum',c);UI.lost=true;render()};
 (async()=>{
   {const t=/^#trikot-([a-z0-9-]+)$/i.exec(location.hash);if(t){unlock(t[1]);history.replaceState(null,'',location.pathname+'#start')}}
-  const o=store.get('host'),hc=hashCode();if(o&&Date.now()-o.t<6*36e5&&o.S?.pl?.length){if(['kader','draft'].includes(o.S.g?.k)&&o.S.ph==='game'&&o.S.g.v!==4)Object.assign(o.S,{ph:'hub',g:null,un:null});UI.old=o}
+  const o=store.get('host'),hc=hashCode();if(o&&Date.now()-o.t<6*36e5&&o.S?.pl?.length){if(['kader','draft'].includes(o.S.g?.k)&&o.S.ph==='game'&&o.S.g.v!==5)Object.assign(o.S,{ph:'hub',g:null,un:null});UI.old=o}
   // Wo war dieses Gerät zuletzt? Tab-Speicher zuerst, sonst der Browser-Speicher
   let was=store.sget('here'),h=store.get('here');
   if(!was&&h&&(hc===h.c&&hc||Date.now()-h.t<15*6e4)){was=h.r+h.c;if(await claim(h.id)){MYID=h.id;store.sset('id',MYID)}else{was='';claim(MYID)}}

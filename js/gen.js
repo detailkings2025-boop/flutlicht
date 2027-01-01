@@ -25,7 +25,7 @@ const bis=s=>s.now?'heute':s.b,YR=2027;
 // Alle Fragen: {k Schlüssel, f Frage, a Antworten, s Schwierigkeit 0–1, t Art, c Vereine, n Land, p Positionsgruppe, y Jahr, v Spieler}
 let AQ=null,QK={};
 function allQ(){if(AQ)return AQ;const Q=[],has1=(v,l)=>l.every(c=>v.st.some(s=>s.c===c)||v.p.cl.includes(c));
-  const add=(v,t,i,f,a,b,o={})=>{const q={k:`${t}${v.p.id}${i===''?'':'.'+i}`,f,a:[...new Set(a)],s:clamp(v.fr*.62+b*.38,0,1),t,v:v.p.id,n:v.p.nat,p:v.p.pos[0]==='TW'?0:/V$/.test(v.p.pos[0])?1:/M$/.test(v.p.pos[0])?2:3,c:o.c||[],y:o.y||0};Q.push(q);QK[q.k]=q};
+  const add=(v,t,i,f,a,b,o={})=>{const q={k:`${t}${v.p.id}${i===''?'':'.'+i}`,f,a:[...new Set(a)],s:clamp(v.fr*.62+b*.38,0,1),t,v:v.p.id,n:v.p.nat,p:v.p.pos[0]==='TW'?0:/V$|ABW/.test(v.p.pos[0])?1:/M$|MIT/.test(v.p.pos[0])?2:3,c:o.c||[],y:o.y||0};Q.push(q);QK[q.k]=q};
   const hard=c=>CLUB[c]?0:.3;
   for(const v of VI){const n=v.n,S=v.st,own=S.filter(s=>!s.L);
     for(let i=1;i<own.length;i++){const x=own[i-1],y=own[i];if(y.a<1985||x.c===y.c||Math.abs(y.a-x.b)>1||!(CLUB[x.c]||CLUB[y.c]))continue;

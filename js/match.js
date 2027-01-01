@@ -1,44 +1,88 @@
 // ===== Formationen, Nebenpositionen und Spielberechnung =====
 // Jede Formation: Position und Platz auf dem Feld in Prozent (oben = Angriff)
 const FORM={11:{
- '4-3-3':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,56 ZM26,49 ZM74,49 LA16,22 RA84,22 ST50,12',
- '4-2-3-1':'TW50,90 LV14,70 IV37,75 IV63,75 RV86,70 ZDM32,55 ZM68,52 OM50,36 LA15,26 RA85,26 ST50,12',
- '4-4-2':'TW50,90 LV13,70 IV37,75 IV63,75 RV87,70 LA13,42 ZM38,50 ZM62,50 RA87,42 ST35,14 ST65,14',
- '4-1-2-1-2':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,57 ZM24,46 ZM76,46 OM50,34 ST33,13 ST67,13',
- '3-5-2':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZDM36,56 ZM64,53 RV89,49 OM50,35 ST33,13 ST67,13',
- '3-4-3':'TW50,90 IV24,74 IV50,71 IV76,74 LV12,51 ZM37,52 ZM63,52 RV88,51 LA17,23 RA83,23 ST50,12',
- '5-3-2':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 ZDM50,51 ZM25,46 ZM75,46 ST34,14 ST66,14',
- '4-1-4-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,58 LA13,37 ZM37,43 ZM63,43 RA87,37 ST50,13',
- '4-4-1-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 LA13,44 ZM38,52 ZM62,52 RA87,44 OM50,31 ST50,12',
- '4-3-2-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,57 ZM25,50 ZM75,50 OM32,29 OM68,29 ST50,11',
- '4-2-4':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZM36,50 ZM64,50 LA13,25 RA87,25 ST36,13 ST64,13',
- '4-2-2-2':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM35,56 ZDM65,56 OM22,34 OM78,34 ST36,13 ST64,13',
- '3-4-1-2':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZM37,54 ZM63,54 RV89,49 OM50,34 ST33,13 ST67,13',
- '3-4-2-1':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZM37,53 ZM63,53 RV89,49 OM29,28 OM71,28 ST50,11',
- '5-4-1':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 LA14,40 ZM38,49 ZM62,49 RA86,40 ST50,13',
- '5-2-3':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 ZM36,48 ZM64,48 LA17,24 RA83,24 ST50,12'},
- 5:{'1-1-2':'TW50,89 IV37,69 ZM62,46 LA20,26 ST56,14','2-1-1':'TW50,89 IV28,68 IV72,68 ZM50,42 ST50,14','1-2-1':'TW50,89 IV50,69 ZM26,44 ZM74,44 ST50,14','1-0-3':'TW50,89 IV50,66 LA18,30 RA82,30 ST50,14',
- '2-0-2':'TW50,89 IV28,66 IV72,66 ST32,18 ST68,18',
- '3-0-1':'TW50,89 LV18,62 IV50,70 RV82,62 ST50,16',
- '1-1-1-1':'TW50,89 IV50,71 ZDM50,53 OM50,34 ST50,14',
- '0-3-1':'TW50,89 ZDM50,62 LA19,38 RA81,38 ST50,14'}};
-for(const n in FORM)for(const k in FORM[n]){const a=FORM[n][k].split(' ').map(s=>[s.match(/^[A-Z]+/)[0],s.replace(/^[A-Z]+/,'').split(',').map(Number)]);const no={TW:[1],RV:[2],LV:[3],IV:[4,5,15],ZDM:[6,16],ZM:a.some(x=>x[0]==='ZDM')?[8,14]:[6,8,14],OM:[10,20],LA:[11],RA:[7],ST:[9,19]};FORM[n][k]={f:a.map(x=>x[0]),xy:a.map(x=>x[1]),no:a.map(x=>no[x[0]].shift())}}
+ '4-3-3':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,56 ZM26,49 ZM74,49 LF16,22 RF84,22 ST50,12',
+ '4-2-3-1':'TW50,90 LV14,70 ZIV37,75 ZIV63,75 RV86,70 ZDM32,55 ZM68,52 ZOM50,36 LF15,26 RF85,26 ST50,12',
+ '4-4-2':'TW50,90 LV13,70 ZIV37,75 ZIV63,75 RV87,70 LM13,42 ZM38,50 ZM62,50 RM87,42 ST35,14 ST65,14',
+ '4-1-2-1-2':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,57 ZM24,46 ZM76,46 ZOM50,34 ST33,13 ST67,13',
+ '3-5-2':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM11,49 ZDM36,56 ZM64,53 RM89,49 ZOM50,35 ST33,13 ST67,13',
+ '3-4-3':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM12,51 ZM37,52 ZM63,52 RM88,51 LF17,23 RF83,23 ST50,12',
+ '5-3-2':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZDM50,51 ZM25,46 ZM75,46 ST34,14 ST66,14',
+ '4-1-4-1':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,58 LM13,37 ZM37,43 ZM63,43 RM87,37 ST50,13',
+ '4-4-1-1':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 LM13,44 ZM38,52 ZM62,52 RM87,44 ZOM50,31 ST50,12',
+ '4-3-2-1':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,57 ZM25,50 ZM75,50 ZOM32,29 ZOM68,29 ST50,11',
+ '4-2-4':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZM36,50 ZM64,50 LF13,25 RF87,25 ST36,13 ST64,13',
+ '4-2-2-2':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM35,56 ZDM65,56 ZOM22,34 ZOM78,34 ST36,13 ST64,13',
+ '3-4-1-2':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM11,49 ZM37,54 ZM63,54 RM89,49 ZOM50,34 ST33,13 ST67,13',
+ '3-4-2-1':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM11,49 ZM37,53 ZM63,53 RM89,49 ZOM29,28 ZOM71,28 ST50,11',
+ '5-4-1':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 LM14,40 ZM38,49 ZM62,49 RM86,40 ST50,13',
+ '5-2-3':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZM36,48 ZM64,48 LF17,24 RF83,24 ST50,12',
+ '4-3-3 Flach':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZM24,49 ZM50,54 ZM76,49 LF16,22 RF84,22 ST50,12',
+ '4-3-3 Defensiv':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM35,57 ZDM65,57 ZM50,46 LF16,22 RF84,22 ST50,12',
+ '4-3-3 Offensiv':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZM33,53 ZM67,53 ZOM50,37 LF16,22 RF84,22 ST50,12',
+ '4-3-3 Falsche Neun':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,57 ZM26,49 ZM74,49 LF16,20 RF84,20 MS50,21',
+ '4-2-1-3':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM35,57 ZDM65,57 ZOM50,38 LF16,22 RF84,22 ST50,12',
+ '4-2-3-1 Eng':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM35,57 ZDM65,57 ZOM24,36 ZOM50,33 ZOM76,36 ST50,12',
+ '4-2-3-1 Breit':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM35,57 ZDM65,57 LM13,37 ZOM50,34 RM87,37 ST50,12',
+ '4-1-2-1-2 Breit':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,57 LM14,45 RM86,45 ZOM50,34 ST34,13 ST66,13',
+ '4-1-3-2':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM50,58 LM13,42 ZM50,45 RM87,42 ST34,13 ST66,13',
+ '4-3-1-2':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZM24,50 ZM50,54 ZM76,50 ZOM50,34 ST34,13 ST66,13',
+ '4-4-2 Halten':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 LM13,43 ZDM37,55 ZDM63,55 RM87,43 ST34,13 ST66,13',
+ '4-5-1':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 LM12,42 ZOM33,36 ZM50,52 ZOM67,36 RM88,42 ST50,13',
+ '4-5-1 Flach':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 LM12,43 ZM30,49 ZM50,54 ZM70,49 RM88,43 ST50,13',
+ '4-6-0':'TW50,90 LV13,69 ZIV37,75 ZIV63,75 RV87,69 ZDM36,57 ZDM64,57 LM13,39 ZOM50,37 RM87,39 MS50,21',
+ '3-1-4-2':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 ZDM50,58 LM11,46 ZM36,47 ZM64,47 RM89,46 ST34,13 ST66,13',
+ '3-5-1-1':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM11,47 ZDM50,57 ZM30,50 ZM70,50 RM89,47 ZOM50,31 ST50,12',
+ '3-4-3 Raute':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 ZDM50,58 LM12,46 RM88,46 ZOM50,37 LF16,22 RF84,22 ST50,12',
+ '3-3-4':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 ZDM50,57 ZM25,51 ZM75,51 LF13,24 RF87,24 ST36,13 ST64,13',
+ '3-6-1':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LM11,45 ZDM36,57 ZDM64,57 RM89,45 ZOM31,34 ZOM69,34 ST50,12',
+ '3-3-3-1':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LAV12,56 ZDM50,57 RAV88,56 LF15,30 ZOM50,34 RF85,30 ST50,12',
+ '3-3-1-3':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 LAV12,55 ZDM50,57 RAV88,55 ZOM50,37 LF16,22 RF84,22 ST50,12',
+ '3-2-4-1':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 ZDM36,58 ZDM64,58 LM11,38 ZOM34,35 ZOM66,35 RM89,38 ST50,12',
+ '3-2-2-3':'TW50,90 ZIV24,74 ZIV50,71 ZIV76,74 ZDM35,58 ZDM65,58 ZOM33,36 ZOM67,36 LF16,22 RF84,22 ST50,12',
+ '2-3-5':'TW50,90 ZIV36,75 ZIV64,75 LAV13,57 ZDM50,58 RAV87,57 LF13,23 ZOM32,30 ZOM68,30 RF87,23 ST50,12',
+ '5-2-1-2':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZM36,50 ZM64,50 ZOM50,35 ST34,13 ST66,13',
+ '5-2-2-1':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZDM36,52 ZDM64,52 ZOM29,31 ZOM71,31 ST50,12',
+ '5-3-1-1':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZDM50,53 ZM25,47 ZM75,47 ZOM50,31 ST50,13',
+ '5-4-1 Raute':'TW50,90 LAV11,63 ZIV30,75 ZIV50,70 ZIV70,75 RAV89,63 ZDM50,54 ZM25,45 ZM75,45 ZOM50,34 ST50,13',
+ '6-3-1':'TW50,90 LAV9,62 ZIV25,74 ZIV42,71 ZIV58,71 ZIV75,74 RAV91,62 ZDM50,51 ZM27,46 ZM73,46 ST50,13'},
+ 5:{'1-1-2':'TW50,89 ZIV37,69 ZM62,46 LF20,26 ST56,14','2-1-1':'TW50,89 ZIV28,68 ZIV72,68 ZM50,42 ST50,14','1-2-1':'TW50,89 ZIV50,69 ZM26,44 ZM74,44 ST50,14','1-0-3':'TW50,89 ZIV50,66 LF18,30 RF82,30 ST50,14',
+ '2-2':'TW50,89 ZIV28,66 ZIV72,66 ST32,18 ST68,18',
+ '3-0-1':'TW50,89 LM18,62 ZIV50,70 RM82,62 ST50,16',
+ '1-1-1-1':'TW50,89 ZIV50,71 ZDM50,53 ZOM50,34 ST50,14',
+ '0-3-1':'TW50,89 ZDM50,62 LM19,38 RM81,38 ST50,14',
+ '2-1-1 Falsche Neun':'TW50,89 ZIV28,68 ZIV72,68 ZM50,44 MS50,20',
+ '1-2-1 Breit':'TW50,89 ZIV50,69 LM18,42 RM82,42 ST50,14',
+ '2-0-1-1':'TW50,89 ZIV28,67 ZIV72,67 ZOM50,34 ST50,14',
+ '1-1-2 Spitzen':'TW50,89 ZIV50,70 ZDM50,52 ST33,17 ST67,17'}};
+for(const n in FORM)for(const k in FORM[n]){const a=FORM[n][k].split(' ').map(s=>[s.match(/^[A-Z]+/)[0],s.replace(/^[A-Z]+/,'').split(',').map(Number)]);const us=new Set(),no={TW:[1],RV:[2],RAV:[2],LV:[3],LAV:[3],ZIV:[4,5,15,12],ZDM:[6,16],ZM:a.some(x=>x[0]==='ZDM')?[8,14]:[6,8,14],ZOM:[10,20,18],LF:[11],LM:[11,17],RF:[7],RM:[7,21],MS:[9],ST:[9,19]},nr=p=>{const z=[...no[p],...Array(23).keys()].find(v=>v&&!us.has(v));us.add(z);return z};FORM[n][k]={f:a.map(x=>x[0]),xy:a.map(x=>x[1]),no:a.map(x=>nr(x[0]))}}
 // Echte Nebenpositionen bekannter Spieler. Alle anderen bekommen die üblichen Nachbarpositionen.
 const SIDE={LV:'Alessandro Bastoni,David Alaba,Javier Zanetti,João Cancelo,Konrad Laimer,Thomas Vermaelen',RV:'Federico Valverde,Éder Militão,Carles Puyol,Sergio Ramos,Jérôme Boateng,Javier Zanetti,Benedikt Höwedes,Emre Can,Ibrahima Konaté,Ronald Araújo',
- IV:'Riccardo Calafiori,Jules Koundé,Jurriën Timber,Franz Beckenbauer,Aurélien Tchouaméni,Emre Can,Frank Rijkaard,Casemiro,Lothar Matthäus,Javi Martínez,Benjamin Pavard',
+ ZIV:'Riccardo Calafiori,Jules Koundé,Jurriën Timber,Franz Beckenbauer,Aurélien Tchouaméni,Emre Can,Frank Rijkaard,Casemiro,Lothar Matthäus,Javi Martínez,Benjamin Pavard',
  ZDM:'Philipp Lahm,Javier Mascherano,Konrad Laimer,Franz Beckenbauer,Federico Valverde,Marcel Sabitzer,Michael Ballack,David Alaba',
  ZM:'David Alaba,Reece James,Javier Zanetti,Philipp Lahm,Trent Alexander-Arnold,Javier Mascherano,Konrad Laimer,Kevin De Bruyne,Bruno Fernandes,Martin Ødegaard,Arda Güler,Ruud Gullit,Can Uzun,Morgan Rogers,Zinédine Zidane',
- OM:'Pedri,Jude Bellingham,Kai Havertz,Thomas Müller,Lionel Messi,Francesco Totti,Paulo Dybala,Frank Lampard,Andrés Iniesta,Michael Ballack,Désiré Doué,Christopher Nkunku,Wayne Rooney,Julián Álvarez,Michael Olise,Mario Götze',
- LA:'Kylian Mbappé,Neymar,Thierry Henry,Marcus Thuram,Alphonso Davies,Rodrygo,Florian Wirtz,Jamal Musiala,Andrés Iniesta,Phil Foden,Cristiano Ronaldo,Eberechi Eze,Serge Gnabry,Leroy Sané,David Villa,Ferran Torres,Noni Madueke',
- RA:'Raphinha,Phil Foden,Bernardo Silva,Achraf Hakimi,Jeremie Frimpong,Thomas Müller,Bradley Barcola,Antoine Griezmann,Dani Alves,Dani Olmo,Arda Güler,Federico Valverde,Cole Palmer',
- ST:'Raphinha,Marcus Rashford,Lionel Messi,Heung-min Son,Mohamed Salah,Ousmane Dembélé,Sadio Mané,Kai Havertz,Lukas Podolski,Francesco Totti,Alessandro Del Piero,Johan Cruyff,Bryan Mbeumo,Diego Maradona,André Schürrle,Karim Adeyemi,Omar Marmoush'};
-const SIDEOF={};for(const p in SIDE)for(const n of SIDE[p].split(','))(SIDEOF[n]??=[]).push(p);
-const NEAR={TW:{},LV:{LA:5,IV:6,RV:6},RV:{RA:5,IV:6,LV:6},IV:{RV:7,LV:7,ZDM:7,ZM:9},ZDM:{ZM:4,IV:6},ZM:{ZDM:4,OM:4,IV:10},OM:{ZM:4,LA:5,RA:5,ST:6},LA:{RA:4,OM:5,ST:5},RA:{LA:4,OM:5,ST:5},ST:{LA:6,RA:6,OM:6}};
+ ZOM:'Pedri,Jude Bellingham,Kai Havertz,Thomas Müller,Lionel Messi,Francesco Totti,Paulo Dybala,Frank Lampard,Andrés Iniesta,Michael Ballack,Désiré Doué,Christopher Nkunku,Wayne Rooney,Julián Álvarez,Michael Olise,Mario Götze',
+ LF:'Kylian Mbappé,Neymar,Thierry Henry,Marcus Thuram,Alphonso Davies,Rodrygo,Florian Wirtz,Jamal Musiala,Andrés Iniesta,Phil Foden,Cristiano Ronaldo,Eberechi Eze,Serge Gnabry,Leroy Sané,David Villa,Ferran Torres,Noni Madueke',
+ RF:'Raphinha,Phil Foden,Bernardo Silva,Achraf Hakimi,Jeremie Frimpong,Thomas Müller,Bradley Barcola,Antoine Griezmann,Dani Alves,Dani Olmo,Arda Güler,Federico Valverde,Cole Palmer',
+ ST:'Raphinha,Marcus Rashford,Lionel Messi,Heung-min Son,Mohamed Salah,Ousmane Dembélé,Sadio Mané,Kai Havertz,Lukas Podolski,Francesco Totti,Alessandro Del Piero,Johan Cruyff,Bryan Mbeumo,Diego Maradona,André Schürrle,Karim Adeyemi,Omar Marmoush',
+ // Außen im Mittelfeld: nur wer das im Profifußball wirklich gespielt hat
+ LM:'Franck Ribéry,Gareth Bale,Heung-min Son,Sadio Mané,Ivan Perišić,Ángel Di María,Kingsley Coman,Alphonso Davies,Florian Wirtz,Jamal Musiala,Andrés Iniesta,Marcel Sabitzer,Javier Zanetti,David Alaba,Nuno Mendes,Theo Hernández,Federico Dimarco,Alejandro Grimaldo,Jordi Alba,Marcelo,Paulo Sousa,Zinédine Zidane,Deco,Bernardo Silva,Fabian Reese,Luis Díaz,Nico Williams,Maximilian Mittelstädt,Roberto Carlos,Gianluca Zambrotta,Christian Ziege,Filip Kostić,Rafael Guerreiro,Raphaël Guerreiro,Kai Havertz,Alex Baena,Tim Borowski,Zé Roberto,Michael Ballack,Saúl Ñíguez,Joe Cole,Andreas Brehme,Mehmet Scholl,Said El Mala',
+ RM:'Federico Valverde,Bernardo Silva,Thomas Müller,Bukayo Saka,Ángel Di María,Ritsu Doan,Serge Gnabry,Konrad Laimer,Joshua Kimmich,Dani Alves,Achraf Hakimi,Jeremie Frimpong,Philipp Lahm,Kevin De Bruyne,Cafu,Javier Zanetti,Trent Alexander-Arnold,Phil Foden,Cole Palmer,James Rodríguez,Leroy Sané,Gareth Bale,Bastian Schweinsteiger,Arjen Robben,Denzel Dumfries,Jesús Navas,Luis Enrique,Marcos Llorente,Jadon Sancho,Dominik Szoboszlai,Ruud Gullit,Steven Gerrard,Juan Cuadrado,Emil Forsberg,Ridle Baku,Kevin Kampl,Michael Ballack,Jonas Hofmann',
+ LAV:'Alphonso Davies,Federico Dimarco,Alejandro Grimaldo,Nuno Mendes,Theo Hernández,Jordi Alba,Marcelo,Roberto Carlos,Ivan Perišić,Filip Kostić,David Raum,Robin Gosens,Andreas Brehme,Christian Ziege,Ashley Cole,David Alaba,Raphaël Guerreiro,Maximilian Mittelstädt,Destiny Udogie,Marc Cucurella,Gianluca Zambrotta,Milos Kerkez,Andrew Robertson,Kingsley Coman',
+ RAV:'Achraf Hakimi,Jeremie Frimpong,Denzel Dumfries,Dani Alves,Cafu,Trent Alexander-Arnold,Reece James,Joshua Kimmich,Philipp Lahm,Konrad Laimer,Javier Zanetti,Jules Koundé,João Cancelo,Ridle Baku,Federico Valverde,Dani Carvajal,Pedro Porro,Kyle Walker,Josip Stanišić,Gianluca Zambrotta,Ansgar Knauff,Ritsu Doan',
+ // Falsche Neun: lässt sich fallen und spielt mit
+ MS:'Lionel Messi,Francesco Totti,Roberto Firmino,Karim Benzema,Harry Kane,Johan Cruyff,Cesc Fàbregas,Mario Götze,Thomas Müller,Kai Havertz,Antoine Griezmann,Paulo Dybala,Alessandro Del Piero,Ousmane Dembélé,Cole Palmer,Florian Wirtz,Jamal Musiala,Phil Foden,Dennis Bergkamp,Ronaldinho,Roberto Baggio,Zlatan Ibrahimović,Wayne Rooney,Dani Olmo,Christopher Nkunku,Michael Laudrup,Diego Maradona,Pelé,Julián Álvarez,Kenan Yıldız,Lars Stindl,Gonçalo Ramos,Nick Woltemade,Mikel Oyarzabal,Alfredo Di Stéfano'};
+const SIDEOF={};for(const p in SIDE)for(const n of SIDE[p].split(','))(SIDEOF[n]??=[]).push(p);for(const n in WIDE)for(const p of WIDE[n])(SIDEOF[n]??=[]).includes(p)||SIDEOF[n].push(p);
+// Abzug, wenn jemand auf einer fremden Position spielt. Flügelstürmer verlieren auf der Außenbahn im Mittelfeld deutlich
+const NEAR={TW:{},LV:{LAV:2,LM:7,ZIV:6,RV:6,RAV:7,LF:10},RV:{RAV:2,RM:7,ZIV:6,LV:6,LAV:7,RF:10},ZIV:{RV:7,LV:7,ZDM:7,ZM:10,LAV:10,RAV:10},LAV:{LV:2,LM:3,LF:7,RAV:6},RAV:{RV:2,RM:3,RF:7,LAV:6},ZDM:{ZM:4,ZIV:6},ZM:{ZDM:4,ZOM:4,ZIV:10,LM:7,RM:7},
+ ZOM:{ZM:4,MS:4,LF:6,RF:6,LM:7,RM:7,ST:7},LM:{LF:3,LAV:5,RM:4,ZM:6,ZOM:5,LV:9,RF:6},RM:{RF:3,RAV:5,LM:4,ZM:6,ZOM:5,RV:9,LF:6},LF:{RF:4,LM:7,ZOM:6,ST:5,MS:6,RM:9,LAV:11},RF:{LF:4,RM:7,ZOM:6,ST:5,MS:6,LM:9,RAV:11},MS:{ST:3,ZOM:3,LF:5,RF:5},ST:{MS:4,LF:7,RF:7,ZOM:8}};
 // Zwei gleichwertige Hauptpositionen
-const MAIN2={'Joshua Kimmich':'ZDM'},isMain=(p,pos)=>p.pos[0]===pos||MAIN2[p.n]===pos;
+const MAIN2={'Joshua Kimmich':'ZDM','Pavel Nedvěd':'LM','Ryan Giggs':'LM','David Beckham':'RM','Luís Figo':'RM','Jakub Błaszczykowski':'RM','Jeremie Frimpong':'RAV','Alejandro Grimaldo':'LAV','Federico Dimarco':'LAV','Achraf Hakimi':'RAV','Roberto Firmino':'MS','Ansgar Knauff':'RM'},isMain=(p,pos)=>p.pos[0]===pos||MAIN2[p.n]===pos;
 // Stärke eines Spielers auf einer Position
 function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
-const sideList=p=>[p.pos[0],...['LV','IV','RV','ZDM','ZM','OM','LA','RA','ST'].filter(x=>x!==p.pos[0]&&effR(p,x)>p.r-9).sort((a,b)=>effR(p,b)-effR(p,a)).slice(0,3)].map(x=>[x,effR(p,x)]);
+// Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
+const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
+const sideList=p=>[p.pos[0],...['LV','LAV','ZIV','RAV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','MS','ST'].filter(x=>x!==p.pos[0]&&effR(p,x)>p.r-7).sort((a,b)=>effR(p,b)-effR(p,a)).slice(0,4)].map(x=>[x,effR(p,x)]);
 
 // ===== Taktik je Formation =====
 // n Name, d Beschreibung. Werte steuern nur das Verhalten auf dem Feld:
@@ -65,23 +109,64 @@ const TAC={11:{
  '2-1-1':{n:'Konter',d:'Hinten sicher stehen, dann schnell umschalten',line:-4,ph:45,p2:0,w:1,dir:.7,cnt:1,ov:8,comp:.9,safe:.5,b:0.6},
  '1-2-1':{n:'Kurzpass',d:'Raute mit vielen Anspielstationen',line:1,ph:60,p2:0,w:1,dir:.4,cnt:.4,ov:4,comp:.95,safe:.75,b:-0.6},
  '1-0-3':{n:'Alles nach vorn',d:'Drei Stürmer, hinten fast offen',line:6,ph:85,p2:1,w:1.1,dir:.7,cnt:.3,ov:4,comp:1.05,safe:.35,b:0},
- '2-0-2':{n:'Lange Bälle',d:'Hinten zwei, vorne zwei, das Mittelfeld wird überspielt',line:0,ph:60,p2:0,w:1,dir:0.75,cnt:0.6,ov:4,comp:1,safe:0.45,b:0.3},
+ '2-2':{n:'Lange Bälle',d:'Hinten zwei, vorne zwei, das Mittelfeld wird überspielt',line:0,ph:60,p2:0,w:1,dir:0.75,cnt:0.6,ov:4,comp:1,safe:0.45,b:0.3},
  '3-0-1':{n:'Bollwerk',d:'Drei Verteidiger und einer, der vorne lauert',line:-5,ph:42,p2:0,w:1,dir:0.75,cnt:1,ov:12,comp:0.88,safe:0.5,b:-0.35},
  '1-1-1-1':{n:'Achse',d:'Alle durch die Mitte, kurze Wege',line:1,ph:62,p2:0,w:0.9,dir:0.5,cnt:0.4,ov:4,comp:0.95,safe:0.65,b:0},
  '0-3-1':{n:'Alles oder nichts',d:'Ohne Verteidiger, dafür immer Druck',line:5,ph:80,p2:1,w:1.1,dir:0.65,cnt:0.4,ov:4,comp:1.02,safe:0.45,b:0}}};
-for(const n in TAC)for(const k in TAC[n])FORM[n][k].tac=TAC[n][k];
+// Weitere Formationen: übernehmen das Verhalten einer verwandten und ändern nur, was sie ausmacht
+const TACX={11:{'4-3-3 Flach':['4-3-3','Gleichgewicht','Drei Achter teilen sich die Arbeit',{}],
+ '4-3-3 Defensiv':['4-3-3','Doppelsechs','Zwei Abräumer halten den Flügeln den Rücken frei',{line:1,ph:60,p2:0,cnt:0.5}],
+ '4-3-3 Offensiv':['4-3-3','Sturmlauf','Ein Zehner hinter drei Angreifern',{line:5,dir:0.6}],
+ '4-3-3 Falsche Neun':['4-2-3-1','Falsche Neun','Die Spitze lässt sich fallen, die Flügel stoßen hinein',{line:3,safe:0.8}],
+ '4-2-1-3':['4-2-3-1','Direktspiel','Zwei sichern ab, der Zehner füttert drei Spitzen',{dir:0.6,cnt:0.5}],
+ '4-2-3-1 Eng':['4-2-3-1','Zehnerraum','Drei Spielmacher auf engem Raum',{w:0.85,ov:11}],
+ '4-2-3-1 Breit':['4-2-3-1','Breite','Außen viel Platz, Doppelsechs in der Mitte',{w:1.1,line:1}],
+ '4-1-2-1-2 Breit':['4-1-2-1-2','Breite Raute','Raute mit echten Außenspielern',{w:1.08,ov:6,safe:0.6}],
+ '4-1-3-2':['4-4-2','Sturmduo','Ein Abräumer sichert, fünf greifen an',{line:3,ph:64}],
+ '4-3-1-2':['4-1-2-1-2','Zentrum','Drei Achter und ein Zehner machen die Mitte dicht',{line:1}],
+ '4-4-2 Halten':['4-4-2','Riegel','Doppelsechs vor der Abwehr, vorne zwei Spitzen',{line:-2,ph:50,cnt:0.7}],
+ '4-5-1':['4-1-4-1','Fünferreihe','Viel Betrieb hinter der einzigen Spitze',{safe:0.65}],
+ '4-5-1 Flach':['4-1-4-1','Abwarten','Fünf im Mittelfeld machen die Räume zu',{line:-1,ph:52,cnt:0.6}],
+ '4-6-0':['4-1-4-1','Ohne Stürmer','Ballbesitz pur, jeder kann in die Spitze',{safe:0.85,line:3}],
+ '3-1-4-2':['3-5-2','Anker','Einer sichert, vier kurbeln an',{line:2}],
+ '3-5-1-1':['3-5-2','Mittelfeldmacht','Fünf im Mittelfeld, der Zehner bedient die Spitze',{safe:0.7}],
+ '3-4-3 Raute':['3-4-3','Totaler Fußball','Raute in der Mitte und drei Spitzen',{safe:0.6,line:5}],
+ '3-3-4':['3-4-3','Alles nach vorn','Vier Angreifer, hinten wird gezittert',{dir:0.75}],
+ '3-6-1':['3-4-2-1','Ballkontrolle','Sechs im Mittelfeld lassen den Ball laufen',{safe:0.85,ph:62,p2:0}],
+ '3-3-3-1':['3-4-3','Mannjagd','Hohes Pressing über den ganzen Platz',{line:5,ph:78}],
+ '3-3-1-3':['3-4-3','Dauerdruck','Drei Spitzen und ein Zehner belagern den Strafraum',{line:6,ph:75}],
+ '3-2-4-1':['3-4-2-1','Kastenaufbau','Zwei Sechser, zwei Zehner, außen breit',{safe:0.8}],
+ '3-2-2-3':['3-4-3','WM-System','Der Klassiker: drei hinten, zwei und zwei, drei vorne',{ph:60,p2:0,line:2}],
+ '2-3-5':['3-4-3','Pyramide','Uralt und wild: fünf Angreifer',{ph:66,line:4}],
+ '5-2-1-2':['5-3-2','Gegenstoß','Fünf hinten, der Zehner schickt zwei Spitzen',{}],
+ '5-2-2-1':['5-4-1','Lauern','Zwei Zehner warten auf den Fehler',{line:-3,ph:48}],
+ '5-3-1-1':['5-3-2','Abwehrblock','Acht verteidigen, zwei stechen zu',{line:-4,ph:46}],
+ '5-4-1 Raute':['5-4-1','Dichte Mitte','Raute vor der Fünferkette',{w:0.9}],
+ '6-3-1':['5-4-1','Bus parken','Sechs in der letzten Reihe, vorne hilft nur Glück',{line:-5,ph:40,dir:0.75,cnt:1}]},
+ 5:{'2-1-1 Falsche Neun':['1-1-1-1','Falsche Neun','Zwei sichern, vorne lässt sich einer fallen',{line:-1}],'1-2-1 Breit':['1-2-1','Flügelraute','Zwei über außen, einer vorne',{w:1.1,safe:0.6}],'2-0-1-1':['2-2','Doppelspitze versetzt','Zwei hinten, der Zehner bedient die Spitze',{safe:0.55}],'1-1-2 Spitzen':['1-1-2','Zwei Spitzen','Hintereinander sichern, vorne zu zweit',{line:1,ph:62}]}};
+// Ausgleich je Formation, aus tausenden Testspielen
+const BAL={11:{'4-3-3':0,'4-2-3-1':-0.37,'4-4-2':-0.43,'4-1-2-1-2':-0.25,'3-5-2':-1.27,'3-4-3':0.45,'5-3-2':-0.25,'4-1-4-1':-0.53,'4-4-1-1':-0.37,'4-3-2-1':0.65,'4-2-4':-0.78,'4-2-2-2':0.22,'3-4-1-2':-0.85,'3-4-2-1':0.58,'5-4-1':-0.04,'5-2-3':-0.17,'4-3-3 Flach':-0.5,'4-3-3 Defensiv':-0.31,'4-3-3 Offensiv':-0.18,'4-3-3 Falsche Neun':0.03,'4-2-1-3':0.41,'4-2-3-1 Eng':0.58,'4-2-3-1 Breit':0.39,'4-1-2-1-2 Breit':-0.53,'4-1-3-2':-1.23,'4-3-1-2':-0.16,'4-4-2 Halten':0.18,'4-5-1':-0.83,'4-5-1 Flach':0.55,'4-6-0':-0.08,'3-1-4-2':-0.53,'3-5-1-1':-0.08,'3-4-3 Raute':-0.05,'3-3-4':0.25,'3-6-1':0.09,'3-3-3-1':0.49,'3-3-1-3':0.47,'3-2-4-1':0.17,'3-2-2-3':-0.22,'2-3-5':-0.52,'5-2-1-2':0.24,'5-2-2-1':0.91,'5-3-1-1':1.27,'5-4-1 Raute':1.49,'6-3-1':0.91},
+ 5:{'1-1-2':-1.34,'2-1-1':-0.57,'1-2-1':-1.06,'1-0-3':1.91,'2-2':-2.32,'3-0-1':1.31,'1-1-1-1':0.96,'0-3-1':1.74,'2-1-1 Falsche Neun':0.39,'1-2-1 Breit':-1.24,'2-0-1-1':1.74,'1-1-2 Spitzen':-1.49}};
+for(const n in TACX)for(const k in TACX[n]){const [v,nm,d,o]=TACX[n][k];TAC[n][k]={...TAC[n][v],n:nm,d,...o}}
+for(const n in TAC)for(const k in TAC[n]){FORM[n][k].tac=TAC[n][k];if(BAL[n][k]!=null)TAC[n][k].b=BAL[n][k]}
+// Fünf zufällige Formationen zur Auswahl. Ganz ohne Gedächtnis, auch dieselbe kann mehrmals hintereinander kommen
+const forms5=n=>shuffle(Object.keys(FORM[n])).slice(0,5);
 
 // Alle Spieler und der Ball bewegen sich in kleinen Schritten über das Feld (65 breit, 100 lang). Pässe gehen durch freie Räume,
 // abgefangen wird nur, wer wirklich in der Nähe steht, und ein Schuss ist so gut wie Entfernung, Winkel, Gegner und Torwart es hergeben.
 // Gleicher Startwert = gleiches Spiel auf jedem Gerät, deshalb nur Grundrechenarten und Wurzel.
 // Mannschaft L = {f:Positionen, xy:Plätze, e:Stärken, a:Merkmale (Tempo, Abschluss, Pass, Technik, Abwehr, Körper), tac:Taktik}. Partei 0 greift Richtung y=0 an.
 // Nach N Schritten (45 Minuten) läuft der letzte Angriff zu Ende: Abpfiff erst bei Ball im Aus, Ballverlust, nach dem Tor oder wenn der Ball ungefährlich hinten ist. MAX begrenzt die Nachspielzeit.
+// Rolle auf dem Feld: LM und RM rücken auf wie Flügel, LAV und RAV verteidigen außen
+const ROLE={ZIV:'IV',ZOM:'OM',LF:'LA',RF:'RA',LM:'LA',RM:'RA',LAV:'LV',RAV:'RV',MS:'ST'};
+const F5D={l:.35,o:5,r:.43,st:44,r2:.38,l2:.55,o2:7};
+const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.62,b11:.45};
 const Sim={N:900,MAX:170,
  half(A,B,seed,t0,kick,rec){
   const r=seeded(seed),N=this.N,NX=N+this.MAX,T=[A,B],n=A.f.length,M=2*n,ev=[],W=65,C=32.5,five=n<8;
   const sd=j=>j<n?0:1,ix=j=>j<n?j:j-n,GK=j=>j===0||j===n,all=[...A.e,...B.e],mean=all.reduce((a,b)=>a+b,0)/M,tm=T.map(L=>L.e.reduce((a,b)=>a+b,0)/n);
   const Z=[0,0,0,0,0,0],at=[],pos=[],q=[],ro=[],hx=[],px=[],py=[],vx=[],vy=[],st=[],ox=[],oy=[];
-  for(let j=0;j<M;j++){const L=T[sd(j)],[a,b]=L.xy[ix(j)];pos[j]=L.f[ix(j)];at[j]=L.a?.[ix(j)]||Z;q[j]=clamp((L.e[ix(j)]*.5+tm[sd(j)]*.5+L.tac.b-mean)*2.6,-55,28);ro[j]=clamp((75-b)/63,0,1);hx[j]=(sd(j)?100-a:a)*W/100;vx[j]=vy[j]=st[j]=ox[j]=oy[j]=0}
+  for(let j=0;j<M;j++){const L=T[sd(j)],[a,b]=L.xy[ix(j)];pos[j]=ROLE[L.f[ix(j)]]||L.f[ix(j)];at[j]=L.a?.[ix(j)]||Z;q[j]=clamp((L.e[ix(j)]*.5+tm[sd(j)]*.5+L.tac.b-mean)*2.6,-55,28);ro[j]=clamp((75-b)/63,0,1);hx[j]=(sd(j)?100-a:a)*W/100;vx[j]=vy[j]=st[j]=ox[j]=oy[j]=0}
   // Ein Mittelfeldspieler je Mannschaft geht mit nach vorn, der torgefährlichste
   const b2b=[0,1].map(s=>{let b=-1;for(let j=s*n+1;j<s*n+n;j++)if(pos[j]==='ZM'&&(b<0||at[j][1]>at[b][1]))b=j;return b});
   const U=(s,y)=>s?y:100-y,Y=(s,u)=>s?u:100-u; // Abstand zum eigenen Tor
@@ -89,6 +174,7 @@ const Sim={N:900,MAX:170,
   let bx=C,by=50,bh=0,own=-1,poss=kick,mode='dead',dead=null,fl=null,hd=0,last=-1,since=0,cnt=0,run=0,drib=null,assist=-1,held=0,go1=-1,lim=0,rd=null,sv=[-99,-99];
   const cross=(F,x)=>{const t=clamp((py[F.g]-F.y0)/(F.ty-F.y0||1),0,1),c=F.x0+(F.tx-F.x0)*t;return F.side>0?Math.min(x+.9,c-2.5):Math.max(x-.9,c+2.5)};
   const kickx=j=>{const s=sd(j),u=GK(j)?5:Math.min(48,16+ro[j]*36);return[hx[j],Y(s,u)]};
+  const anker=[0,1].map(s=>{let b=s*n+1;for(let j=s*n+2;j<s*n+n;j++)if(ro[j]<ro[b])b=j;return b});
   const front=s=>{let b=-1;for(let j=s*n+1;j<s*n+n;j++)if(b<0||ro[j]>ro[b]+.01||(Math.abs(ro[j]-ro[b])<.02&&Math.abs(hx[j]-C)<Math.abs(hx[b]-C)))b=j;return b};
   for(let j=0;j<M;j++)[px[j],py[j]]=kickx(j);
   const setKick=(s,w)=>{dead={t:w,k:'kick',s};own=-1;mode='dead';poss=s;run=0};
@@ -100,17 +186,17 @@ const Sim={N:900,MAX:170,
   const xg=(j,x,y,free)=>{const s=sd(j),gy=s?100:0,o=1-s,d=D(x,y,C,gy),a=Math.abs(x-C)/Math.max(d,1);if(d>27)return 0;let v=.815/(1+(d/11)*(d/11))*(1-.75*a*a),bl=0,nd=99;
    for(let i=o*n+1;i<o*n+n;i++){const e=D(px[i],py[i],x,y);if(e<nd)nd=e;const t=((px[i]-x)*(C-x)+(py[i]-y)*(gy-y))/(d*d);if(t>.05&&t<.95){const z=D(px[i],py[i],x+(C-x)*t,y+(gy-y)*t);if(z<1.5+t*1.2)bl++}}
    if(!free){v*=bl?bl>1?.42:.62:1.3;v*=nd<1.6?.62+at[j][5]*.012:nd<3?.85:1.12}
-   const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;
+   const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;if(five&&d>17)v*=SQ.far;
    v*=clamp(1+(q[j]-q[g])*.028,.3,1.6)*(pos[j]==='ST'?1.06:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
   // Abschluss des Schützen gegen Reflexe des Torwarts: gleiche Chance, anderes Ergebnis
-  const sk=(j,g)=>clamp(1+at[j][1]*.045-at[g][1]*.025-at[g][4]*.015,.55,1.5),wing=/LA|RA|OM/,BASE=five?.47:.58;
+  const sk=(j,g)=>clamp(1+at[j][1]*.045-at[g][1]*.025-at[g][4]*.015,.55,1.5),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
   const give=(k,j,o)=>{const s=sd(j);rd=null;if(s!==poss){run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
    own=j;poss=s;mode='own';bh=0;fl=null;held=0;hd=GK(j)?14:cnt||clear(j)?1:2+Math.floor(r()*5);drib=null;last=j;if(o)E(k,{s,q:ix(j),...o})};
   const loose=()=>{rd=null;mode='loose';own=-1;fl=null;bh=0};
   // Erfolgsaussicht eines Passes: Kommt ein Gegner vor dem Ball an die Linie?
   const lane=(x,y,tx,ty,s,lob,bs)=>{const o=1-s,l=D(x,y,tx,ty);let p=1,nd=99;for(let i=o*n;i<o*n+n;i++){const e=D(px[i],py[i],tx,ty);if(e<nd)nd=e;if(lob||l<1)continue;const t=((px[i]-x)*(tx-x)+(py[i]-y)*(ty-y))/(l*l);if(t<.04||t>1.02)continue;const z=D(px[i],py[i],x+(tx-x)*t,y+(ty-y)*t)-1.1-t*l/bs*.2;if(z<0)p*=.22;else if(z<2.2)p*=.62+z*.17}
    const m=nd-(l/bs)*.1;if(lob)p*=clamp(.3+Math.max(0,nd-(l/bs)*.13)*.1,.3,.9);else if(m<3)p*=.62+Math.max(0,m)*.126;return[p,nd]};
-  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1,p=Math.min(v*(o.pen||o.open?1:sk(j,g)),.93),ty0=o.ty||(k-sv[s]<34?'reb':''),thr=!o.pen&&clear(j);rd=null;
+  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1,p=Math.min(v*(o.pen||o.open?1:sk(j,g)),o.ty==='tap'?.96:.93),ty0=o.ty||(k-sv[s]<34?'reb':''),thr=!o.pen&&clear(j);rd=null;
    // Warum ist die Chance so gut oder schlecht? (für die Anzeige)
    const why=o.pen?'pen':o.ty==='rd'?'leer':dst>19?'weit':Math.abs(bx-C)>dst*.72?'eck':thr?'frei':near(bx,by,1-s)[1]<2?'eng':'';let tx,ty=gy+up*1.6,res,sx=0;
    const side=px[g]>C+.4?-1:px[g]<C-.4?1:r()<.5?-1:1;let blk=-1;
@@ -126,12 +212,18 @@ const Sim={N:900,MAX:170,
   const corner=(k,s,x)=>{const c=x<C?.8:W-.8;let b=-1,d=1e9;for(let j=s*n+1;j<s*n+n;j++){if(pos[j]==='ST'||pos[j]==='IV')continue;const e=D(px[j],py[j],c,s?99:1);if(e<d){d=e;b=j}}if(b<0)b=s*n+n-1;dead={t:46,k:'corner',s,j:b,x:c,y:s?99.2:.8};mode='dead';own=-1;poss=s;run=0;assist=-1;cnt=0;E(k,{t:'corner',s,q:ix(b)})};
   // Ist der Ballführende durch? Kein Feldspieler kann den Weg zum Tor noch rechtzeitig zustellen
   const clear=j=>{const s=sd(j),o=1-s,gy=s?100:0,u=U(s,by),d=D(bx,by,C,gy);if(GK(j)||u<50)return 0;for(let i=o*n+1;i<o*n+n;i++){if(U(s,py[i])<u+.5)continue;const t=clamp(((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(d*d+.01),0,1);if(D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<t*d*.75+1.5)return 0}return d};
+  // Querpass vor das Tor: Wer besser steht als der Ballführende und frei anspielbar ist, bekommt den Ball. Kluge Passgeber übersehen selten einen
+  const square=(k,j,v,u)=>{if(sqk===k||r()>SQ.see+at[j][2]*.02)return 0;const s=sd(j),o=(1-s)*n;let b=-1,bv=v*BASE*SQ.need+.05,X=0,Z=0;
+   for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>30||ui>Math.max(u+.3,osl2(s))||ui<72)continue;const ft=l/1.95;let dg=0;const tx=clamp(px[i]+vx[i]*ft,4,W-4),ty=clamp(py[i]+vy[i]*ft,4,96),[p]=lane(bx,by,tx,ty,s,0,1.95);dg=D(tx,ty,C,s?100:0);const fz=near(tx,ty,1-s)[1],w=fz>2.6?SQ.v-.05-Math.max(0,dg-7)*.022:xg(i,tx,ty)*BASE*1.3;if(dg<SQ.tap-1&&p>SQ.p&&w*p>bv){bv=w*p;b=i;X=tx;Z=ty}}
+   if(b<0)return 0;pass(k,j,b,X,Z,0);fl.sq=1;ev[ev.length-1].sq=1;return 1};
+  // Die zwei Nächsten zum Ball laufen mit (1: gegenüber, 2: auf derselben Seite)
+  const mitl=(j,i)=>{const s=sd(j);let b=-1,c=-1,d1=40,d2=40;for(let q0=s*n+1;q0<s*n+n;q0++){if(q0===j||ro[q0]<=.3)continue;const e=D(px[q0],py[q0],bx,by);if(e<d1){d2=d1;c=b;d1=e;b=q0}else if(e<d2){d2=e;c=q0}}return i===b?1:i===c?2:0};
+  const osl2=s=>{let a=0,b=0;for(let i=(1-s)*n;i<(1-s)*n+n;i++){const e=U(s,py[i]);if(e>a){b=a;a=e}else if(e>b)b=e}return b};
   const decide=k=>{const j=own,s=sd(j),o=1-s,t=T[s].tac,u=U(s,by),gy=s?100:0,[pn1,pd]=near(bx,by,o),v=xg(j,bx,by),u2=[];
    // Durchgebrochen: bis vor den Torwart ziehen, früher schießt nur, wer eingeholt wird
    const th=clear(j);if(th){if(go1!==j)lim=8+r()*8;
     // Querpass, wenn ein Mitspieler auf gleicher Höhe klar besser steht
-    if(th<21&&th>5){let b=-1,bv=v*1.12+.03;for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>24||ui>u+.3||ui<74)continue;const w=xg(i,px[i],py[i]),[p]=lane(bx,by,px[i]+vx[i]*6,py[i]+vy[i]*6,s,0,1.95);if(p>.6&&w*p>bv){bv=w*p;b=i}}
-     if(b>=0&&r()<.3+at[j][2]*.03){pass(k,j,b,clamp(px[b]+vx[b]*6,3,W-3),clamp(py[b]+vy[b]*6,3,97),0);fl.sq=1;ev[ev.length-1].sq=1;return}}
+    if(th<SQ.hi&&th>4&&square(k,j,v,u))return;
     if(th>lim&&!(pd<1.9&&th<20)){const z=6/th;drib=[bx+(C+(bx-C)*.25-bx)*z,by+(gy-by)*z];hd=2;go1=j;return}if(v>.2){const g=o*n,off=D(px[g],py[g],C,gy);
      // Vor dem Torwart: umspielen, lupfen oder schießen, je nach Technik und Abschluss
      if(off>2.2&&th>5&&th<13&&Math.abs(bx-C)<11&&pd>2&&r()<.17+at[j][3]*.04){rd={j,g,side:bx>px[g]?1:-1,ok:r()<clamp(.5+at[j][3]*.05+(q[j]-q[g])*.012-at[g][4]*.03,.2,.85),t:0};hd=2;return}
@@ -149,7 +241,7 @@ const Sim={N:900,MAX:170,
       const g=val(tx,ty,i),risk=.16+(u<35?.14:0)+t.safe*.12,x=p*(g+Math.min(nd,9)*.006)-(1-p)*risk+(cnt?(U(s,ty)-u)*.004:(U(s,ty)-u)*.0014*t.dir)-(i===last2?.035:0)+at[i][2]*(u<68?.003:.001)+(/Z/.test(pos[i])?u<62?.018:U(s,ty)>71&&nd>2.5?.1+at[i][1]*.012:0:0)-(l>30?.045*(1.2-t.dir):0)-(lob?.05:0)-(GK(i)?.06:0)+(r()-.5)*clamp(.045-q[j]*.002-at[j][2]*.003,.008,.1);
       bestX=Math.max(bestX,p*xg(i,tx,ty));if(!best||x>best.x)best={x,p,i,tx,ty,lob,m}}}}
    // Schuss: freie Schützen vor dem Tor schießen immer, sonst nur wenn kein Mitspieler klar besser steht
-   const need=cnt||run>2||wing.test(pos[j])?.15:.24;const w8=wing.test(pos[j]);if(v>.42||(v>(w8?.1:need)&&v>bestX*(w8?.55:.92))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
+   const need=cnt||run>2||wing.test(pos[j])?.15:.24;const w8=wing.test(pos[j]);if(u>74&&v>.05&&square(k,j,v*1.1,u))return;if(v>.42||(v>(w8?.1:need)&&v>bestX*(w8?.55:.92))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
    // Dribbling in freien Raum
    const dir=s?1:-1,ax=bx+clamp((u>62?(C-bx)*(wing.test(pos[j])?.6:.35):(hx[j]-bx)*.1),-6,6),ay=clamp(by+dir*7,4,96),[,sp]=near(ax,ay,o);
    const dr=!GK(j)&&sp>4.2&&pd>1.8?here+.02+(at[j][3]+Math.max(at[j][0],0))*.002+Math.min(sp,10)*.004+(cnt?.05:0)+(u>65?.04:0):-1;
@@ -157,7 +249,7 @@ const Sim={N:900,MAX:170,
    if(best&&(best.p>.42||pd<2.6||held>14||GK(j)))return pass(k,j,best.i,best.tx,best.ty,best.lob,best.m);
    // Ball halten und vom Gegner wegdrehen
    const e=Math.max(pd,.5);drib=[clamp(bx+(bx-px[pn1])/e*4,2,W-2),clamp(by+(by-py[pn1])/e*3,4,96)];hd=4};
-  let last2=-1;const cel=[];
+  let last2=-1,sqk=-1;const cel=[];
   for(let k=0;k<NX;k++){
    if(k>=N){
     // Abpfiff möglich? Elfmeter, Schuss und Torjubel werden immer noch zu Ende gespielt
@@ -168,7 +260,7 @@ const Sim={N:900,MAX:170,
    // ---- Laufwege ----
    let o1=0,o2=0;for(let i=o*n;i<o*n+n;i++){const e=U(poss,py[i]);if(e>o1){o2=o1;o1=e}else if(e>o2)o2=e}const osl=Math.max(o2,ub,50)-.3;
    const back=clamp(ub-(five?34:30)+ta.line*.4,20,54),fro=clamp(ub+(cnt?34:27),54,95);
-   const dfb=100-ub,dl=clamp(dfb*.62-7+td.line,6.5,44+td.line),dc=(five?36:31)*td.comp;
+   const dfb=100-ub,dl=five?clamp(dfb*F5D.l-F5D.o+td.line*.7,6,38+td.line):clamp(dfb*F5D.l2-F5D.o2+td.line,6.5,44+td.line),dc=(five?36:31)*td.comp;
    const taken={};let pr1=-1,pr2=-1;
    if(mode!=='dead'){let [a,d]=near(bx,by,o);for(let i=o*n+1;i<o*n+n;i++)if(at[i][4]>2){const e=D(px[i],py[i],bx,by)-at[i][4]*.45;if(e<d){d=e;a=i}}if(dfb<td.ph||d<5)pr1=a;if((td.p2&&dfb<td.ph)||dfb<24)pr2=near(bx,by,o,a)[0]}
    let ch=[-1,-1];if(mode==='loose')ch=[near(bx,by,0)[0]-0,near(bx,by,1)[0]];
@@ -185,12 +277,17 @@ const Sim={N:900,MAX:170,
       // Torwart kommt nur heraus, wenn er allein gegen den Stürmer steht
       else if(s!==poss&&own>=0&&d<22&&d>7){const [,e]=near(bx,by,s);if(e>4){tx=bx+(C-bx)*.45;ty=Y(s,d*.38);sp=.3}}}
     else if(s===poss){const w9=ub>64&&wing.test(pos[j]),m9=ub>26&&j===b2b[s];let u=back+(w9?Math.max(ro[j],.97):m9?Math.max(ro[j],.8+at[j][1]*.012):ro[j])*(fro-back);if(/[LR]V/.test(pos[j]))u+=ta.ov*(ub>45?1:.4);if(k%36===(j*11)%36){oy[j]=(r()-.4)*(ro[j]>.5?13:7);ox[j]=(r()-.5)*11}
-      u+=oy[j];if(cnt&&ro[j]>.35)u=Math.max(u,Math.min(ub+14+ro[j]*22,95));u=Math.min(u,osl,94);const we=ub>66&&ro[j]>.55?(w9?.26:.5):1;tx=C+(hx[j]-C)*ta.w*(Math.abs(hx[j]-C)>18&&(bx-C)*(hx[j]-C)>0?1:we)+(bx-C)*.14+ox[j]*(ub>66?1:.7);ty=Y(s,u);
+      u+=oy[j];if(cnt&&ro[j]>.35)u=Math.max(u,Math.min(ub+14+ro[j]*22,95));if(five&&j===anker[s])u=Math.min(u,F5D.st);u=Math.min(u,osl,94);const we=ub>66&&ro[j]>.55?(w9?.26:.5):1;tx=C+(hx[j]-C)*ta.w*(Math.abs(hx[j]-C)>18&&(bx-C)*(hx[j]-C)>0?1:we)+(bx-C)*.14+ox[j]*(ub>66?1:.7);ty=Y(s,u);
       sp=cnt&&ro[j]>.35?.37:m9?.36:.29;
+      // Mitspieler ist durch: Zwei sprinten mit und bieten sich links und rechts für den Querpass an
+      const mit=go1>=0&&go1===own&&own!==j&&s===sd(own)&&ro[j]>.3&&mitl(own,j);
       if(fl?.k==='pass'&&fl.to===j){tx=fl.tx;ty=fl.ty;sp=.42;go=1}
+      else if(mit){tx=C+(mit>1?-1:1)*(bx<C?1:-1)*SQ.x;ty=Y(s,Math.min(ub-.6,91));sp=.43}
       else if(j!==own){for(let i=s*n+1;i<s*n+n;i++)if(i!==j){const w=i===own?9:6,d=D(tx,ty,px[i],py[i]);if(d<w){const e=Math.max(d,.5),z=(w-d)*.6/e;tx+=(tx-px[i])*z;ty+=(ty-py[i])*z}}ty=Y(s,Math.min(U(s,ty),osl));const [a,d]=near(tx,ty,1-s);if(d<4.5){const e=Math.max(d,.4);tx+=(tx-px[a])/e*3.2;ty+=(ty-py[a])/e*1.6}}
       if(j===own){if(drib){[tx,ty]=drib;sp=go1===j?.33:cnt?.33:.27}else{tx=px[j];ty=py[j]}}}
     else{let u=dl+ro[j]*dc;if(td.cnt>.8&&ro[j]>.9)u=Math.max(u,Math.min(dfb+4,46));tx=C+(hx[j]-C)*.72+(bx-C)*.42;ty=Y(s,u);sp=.285;
+      // Wer hinter dem Ball fehlt, sprintet zurück
+      if(U(s,py[j])>u+4&&ro[j]<(five?.97:.8))sp=five?F5D.r:F5D.r2;
       if(j===pr1||j===pr2){const gy=Y(s,0),d=Math.max(1,D(bx,by,C,gy)),lead=own>=0?1.1:.2;tx=bx+(C-bx)/d*lead;ty=by+(gy-by)/d*lead;sp=j===pr1?.33:.31}
       else if(ro[j]<.75){let a=-1,d=dfb<32?17:11;for(let i=poss*n+1;i<poss*n+n;i++){if(taken[i]||i===own)continue;const e=D(px[i],py[i],tx,ty)-(U(s,py[i])<26?4:0);if(e<d){d=e;a=i}}
        if(a>=0){taken[a]=1;const gy=Y(s,0),e=Math.max(1,D(px[a],py[a],C,gy)),w=dfb<36?.85:.55,gx=px[a]+(C-px[a])/e*1.9+(bx-px[a])*.06,g2=py[a]+(gy-py[a])/e*1.9;tx+=(gx-tx)*w;ty+=(g2-ty)*w;if(dfb<36)sp=.32}}
@@ -231,7 +328,9 @@ const Sim={N:900,MAX:170,
       else if((e<1.7&&(!fl.lob&&f>.3))||(land&&e<3)){
        if(fl.lob){const [a,d]=near(bx,by,op);if(d<2.7&&r()<clamp((fl.head?.44:.46)+(q[a]-q[to])*.02+(at[a][5]-at[to][5])*.025,.12,.85)){const s2=sd(a);if(fl.head){E(k,{s:s2,q:ix(a),win:1,t:'air'});poss=s2;run=0;cnt=0;assist=-1;const dir=s2?1:-1;fl=null;bx=px[a];by=py[a];own=-1;last=a;fl={k:'clr',x0:bx,y0:by,tx:clamp(bx+(r()-.5)*36,4,61),ty:clamp(by+dir*(20+r()*16),4,96),n:20,i:0,lob:1};mode='fly'}else give(k,a,{win:1,from:ix(fl.j),t:'air'});}
         else{const hdr=fl.head,j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(hdr&&D(bx,by,C,s?100:0)<17)shoot(k,to,{f:.62+at[to][5]*.03,ty:'head'})}}
-       else{const j0=fl.j,sq=fl.sq;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(sq&&D(bx,by,C,s?100:0)<22)shoot(k,to,{f:clear(to)?BASE*1.3:1.1,ty:'tap'})}}
+       else{const j0=fl.j,sq=fl.sq;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(sq&&D(bx,by,C,s?100:0)<22){const d=D(bx,by,C,s?100:0),e=near(bx,by,op)[1];
+         // Der Torwart war beim Passgeber: Aus kurzer Entfernung und ungestört ist das Tor so gut wie leer
+         shoot(k,to,d<SQ.tap&&e>SQ.e?{v:clamp(SQ.v-Math.max(0,d-7)*.022+(q[to]-q[op*n])*.006+at[to][1]*.012,.5,.96),open:1,ty:'tap'}:{f:clear(to)?BASE*1.5:1.15,ty:'tap'})}}}
       else if(land)loose()}}
     else if(fl.k==='clr'){if(fl.i>=fl.n)loose()}
     else if(fl.i>=fl.n){const s=sd(fl.j),g=fl.g,F=fl,gy=s?100:0,dir=s?-1:1;fl=null;own=-1;

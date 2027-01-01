@@ -50,7 +50,7 @@ function jersey(c,n,pat=0,cls='',col2='#14110d'){if(+pat===DK)return jerseyDK(cl
 const NCOL={de:'#e9e6df',br:'#e8c531',ar:'#86bfe8',fr:'#2b3f8f',es:'#b3202c',it:'#2666b8','gb-eng':'#e9e6df',nl:'#e8792b',pt:'#a81f2e',be:'#c0242e',hr:'#d43a3a',pl:'#e9e6df',at:'#c8202f',ch:'#d02030',tr:'#c81f2c',us:'#e9e6df',no:'#b82233',dk:'#c0202e',se:'#e8c531',co:'#e8c531',uy:'#6fb0e0',ma:'#a8202c',jp:'#1f3f94',kr:'#c8303a'};
 function face(name,cls=''){const ph=photo(name),p=byName[name];
   if(ph)return `<span class="face ${cls}"><img src="${ph}" alt=""></span>`;
-  return `<span class="face ${cls} nf">${p?flag(p.nat):''}${jersey(NCOL[p?.nat]||'#8a7440',p?.pos?.[0]||'','0')}</span>`}
+  return `<span class="face ${cls} nf">${p?flag(p.nat):''}${jersey(NCOL[p?.nat]||'#8a7440',({ABW:'AB',MIT:'MF',FL:'FL'})[p?.pos?.[0]]||p?.pos?.[0]||'','0')}</span>`}
 function pic(x,name){if(x==='p')return face(name,'sm');if(x==='n'&&natKey[name])return `<span class="face sm fl">${flag(natKey[name])}</span>`;if(x==='c')return `<span class="face sm cr">${crest(name)}</span>`;return ''}
 
 const pn=i=>esc(PT()[i]?.n||'?');
