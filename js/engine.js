@@ -86,6 +86,7 @@ function act(p,type,val){
   if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k]});return commit()}
   if(host&&type==='stop'&&S.ph==='game'){return finish(S.g)}
   if(S.ph==='game'&&S.g){const g=S.g;
+    if(type==='solve'){if(!canSolve(g)||candT)return;if(LOCAL)solveIt(g);else{if(!S.pl[p])return;const k=solveKey(g),v=g.so?.k===k?g.so.v:[];g.so={k,v:v.includes(p)?v.filter(x=>x!==p):[...v,p]};snd.pop();solveChk(g)}return commit()}
     if(type==='again'||type==='skip'){if(!host)return;p=0}
     else if(S.un&&!LOCAL&&type!=='next'){const u=unitOf(p);if(u<0||(G[g.k].rot&&speaker(u)!==p))return;p=u}
     if(type==='next'){if(g.r&&val===g.r.i){g.r=null;G[g.k].next(g);commit()}return}
@@ -107,6 +108,13 @@ function finish(g){
   if(S.tn&&(!S.un||S.un.length===S.tn)){let ta=add;if(!S.un){const av=groups(S.tn).map(m=>m.reduce((a,i)=>a+add[i],0)/m.length);ta=av.map(x=>S.tn-av.filter(y=>y>x+1e-9).length)}S.tt||=Array(S.tn).fill(0);ta.forEach((a,i)=>S.tt[i]+=a)}
   S.hist.push(g.k);S.res={k:g.k,sc,add};S.ph='end';S.g=null;snd.whistle();commit();
 }
+
+// ---- Auflösen: Alle im Raum müssen zustimmen, an einem Gerät genügt eine Bestätigung ----
+const SOLVE=['ttt','liste','hl','quiz','blick','karussell','wer'];
+const canSolve=g=>SOLVE.includes(g.k)&&g.ph==='q',solveKey=g=>[g.k,g.ri,g.li,g.i,g.cur].join('.');
+const voters=()=>range(S.pl.length).filter(i=>S.pl[i].on);
+function solveIt(g){g.so=null;g.c=null;g.b=null;G[g.k].solve?G[g.k].solve(g):G[g.k].reveal(g)}
+function solveChk(g){if(!g.so||candT||!canSolve(g)||g.so.k!==solveKey(g))return false;const on=voters();if(!on.length||!on.every(i=>g.so.v.includes(i)))return false;solveIt(g);return true}
 
 // ---- Buzzern und Antworten (gemeinsam für mehrere Spiele) ----
 // b: o=offen, w=wer antwortet, out=raus, c=Antwortuhr
@@ -139,6 +147,7 @@ setInterval(()=>{
   if(!HOST||!S)return;
   if(S.wh&&!left(S.wh.c)){const k=S.wh.k;S.wh=null;S.ph='intro';S.g={k};return commit()}
   if(S.ph!=='game'||!S.g)return;const g=S.g;
+  if(!LOCAL&&solveChk(g))return commit();
   if(g.b&&g.b.w>=0){if(g.b.c&&due(g.b.c)&&!candT)answer(g,false,'keine Antwort');return}
   if(g.r){if(!left(g.r)){g.r=null;G[g.k].next(g);commit()}return}
   if(G[g.k].tick?.(g))commit();

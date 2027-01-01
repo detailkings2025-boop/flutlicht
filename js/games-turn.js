@@ -33,7 +33,7 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
   this.miss(g,s)},
  miss(g,s){const p=g.turn;g.lv[p]--;g.last=[p,s,0];fx(g,'no');const al=PT().map((_,i)=>i).filter(i=>g.lv[i]>0);if(al.length<=1){if(al.length)g.sc[al[0]]+=3;g.sv=al[0]??-1;return this.end(g)}this.pass(g)},
  pass(g){g.turn=nextP(g.turn,i=>g.lv[i]>0);g.c=mk(30000)},
- end(g){g.ph='rev';g.r=mk(25000)},
+ end(g){g.ph='rev';g.r=mk(25000)},solve(g){g.sv=-1;this.end(g)},
  next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,'Zeit abgelaufen');return true}},
  right:g=>`Liste ${g.li+1} / ${g.L.length}`,
@@ -58,6 +58,7 @@ G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einso
   g.last=[p,id,ok?1:0];if(ok){g.sc[p]++;fx(g,'ok')}else{g.lv[p]--;fx(g,'no')}this.adv(g)},
  adv(g){const al=range(N()).filter(i=>g.lv[i]>0);if(al.length<=1){if(al.length)g.sc[al[0]]+=2;g.sv=al[0]??-1;g.ph='rev';g.r=mk(20000);return}
   if(!g.po.length){g.sv=-1;g.ph='rev';g.r=mk(20000);return}g.turn=nextP(g.turn,i=>g.lv[i]>0);g.c=mk(35000)},
+ solve(g){g.sv=-1;g.last=null;g.ph='rev';g.r=mk(20000)},
  next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){g.lv[g.turn]--;g.last=[g.turn,-1,0];fx(g,'no');this.adv(g);return true}},
  right:g=>`Liste ${g.li+1} / ${g.L.length}`,
@@ -129,15 +130,18 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
  miss(g,k,s){const nm=c=>c[0]==='n'?NAT[c.slice(2)]:CLUB[c.slice(2)];g.last=[g.turn,s,0,k<0?'':nm(g.R[Math.floor(k/g.n)])+' und '+nm(g.C[k%g.n])];fx(g,'no');g.ms++;g.mi[g.turn]++;if(g.ms>=N()*4)return this.full(g);this.adv(g)},
  adv(g){g.turn=(g.turn+1)%N();g.c=mk(this.lv(g).c)},
  full(g){const c=range(this.teams()).map(t=>g.ce.filter(x=>x&&x[0]===t).length),m=Math.max(...c),w=c.filter(x=>x===m).length===1?c.indexOf(m):-1;PT().forEach((_,i)=>g.sc[i]+=w<0?1:this.team(i)===w?2:0);g.win=null;this.end(g,w)},
- end(g,w){g.wt=w;g.ph='rev';g.r=mk(15000)},
+ end(g,w){g.wt=w;g.ph='rev';g.r=mk(g.ce.every(Boolean)?15000:30000)},solve(g){this.full(g)},
+ // Auflösung: für jedes leere Feld der bekannteste Spieler, der noch nicht vorkam
+ sols(g){const u=g.ce.filter(Boolean).map(c=>norm(tp(c[1]).n)),L=range(g.ce.length).filter(k=>!g.ce[k]).map(k=>{const x=g.R[Math.floor(k/g.n)],y=g.C[k%g.n],f=q=>has(q,x)&&has(q,y)&&!u.includes(norm(q.n));return[k,[...PLAYERS.filter(f).sort((a,b)=>b.r-a.r).slice(0,20),...MORE.filter(f).slice(0,9)]]}),o={};
+  for(const [k,l] of L.sort((a,b)=>a[1].length-b[1].length)){const q=l.find(q=>!u.includes(norm(q.n)));if(q){o[k]=q;u.push(norm(q.n))}}return o},
  won(g){const n=g.n,at=(r,c)=>r>=0&&c>=0&&r<n&&c<n?g.ce[r*n+c]:null;for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const [a,b] of [[0,1],[1,0],[1,1],[1,-1]]){const l=[0,1,2].map(i=>[r+a*i,c+b*i]);const v=l.map(q=>at(...q));if(v.every(Boolean)&&v[0][0]===v[1][0]&&v[1][0]===v[2][0])return l.map(([x,y])=>x*n+y)}return null},
  next(g){g.ri++;if(g.ri>=g.rn)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,-1,'Zeit abgelaufen');return true}},
  right:g=>`${['Leicht','Mittel','Schwer'][(g.d||1)-1]} · ${g.ri+1} / ${g.rn}`,
  tipBox(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return `${t?`${t[2]?`<p class="tip"><b>Tipp</b> ${esc(t[2])}</p>`:''}${t[3]?`<div class="t4">${t[3].map(n=>`<button class="btn line" data-a="try" data-v="${j([k,n])}" data-p="${p}">${esc(n)}</button>`).join('')}</div>`:''}`:''}${l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Vier Namen zeigen':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''}`},
  view(g){const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const hd=c=>c[0]==='n'?`${flag(c.slice(2))}<span>${NAT[c.slice(2)]}</span>`:`${crest(CLUB[c.slice(2)])}<span>${CLUB[c.slice(2)]}</span>`;
-  if(UI.sel!=null&&(g.ce[UI.sel]||!my))UI.sel=null;const tc=t=>t===undefined?'':pc(t),tn=pn;const l=g.last;
-  return `<div class="ttt" style="--n:${g.n}"><div class="co">${icon('ttt')}</div>${g.C.map(c=>`<div class="h">${hd(c)}</div>`).join('')}${range(g.n).map(r=>`<div class="h">${hd(g.R[r])}</div>`+range(g.n).map(c=>{const k=r*g.n+c,x=g.ce[k];return x?`<div class="cell on ${g.win?.includes(k)?'w':''}" style="--c:${tc(x[0])}">${face(tp(x[1]).n,'sm')}<b>${esc(tp(x[1]).n)}</b></div>`:`<button class="cell ${UI.sel===k?'sel':''}" data-u="sel" data-v="${k}" ${my?'':'disabled'} aria-label="Feld ${k+1}"></button>`}).join('')).join('')}</div>
-   ${rev?`<p class="say">${g.wt<0?'Unentschieden':`<b>${tn(g.wt)}</b> gewinnt die Runde`}</p>${waitRev(g)}`:`${l?`<p class="say">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} wurde schon genommen. Nochmal!`:l[2]===3?`Kenne ich nicht: ${esc(l[1])}. Nimm einen anderen!`:l[3]?`<b class="no">Passt nicht:</b> ${esc(l[1])} zu ${esc(l[3])}`:`${pn(l[0])}: ${esc(l[1])}`}</p>`:''}
+  const so=rev?this.sols(g):{};if(UI.sel!=null&&(g.ce[UI.sel]||!my))UI.sel=null;const tc=t=>t===undefined?'':pc(t),tn=pn;const l=g.last;
+  return `<div class="ttt" style="--n:${g.n}"><div class="co">${icon('ttt')}</div>${g.C.map(c=>`<div class="h">${hd(c)}</div>`).join('')}${range(g.n).map(r=>`<div class="h">${hd(g.R[r])}</div>`+range(g.n).map(c=>{const k=r*g.n+c,x=g.ce[k];return x?`<div class="cell on ${g.win?.includes(k)?'w':''}" style="--c:${tc(x[0])}">${face(tp(x[1]).n,'sm')}<b>${esc(tp(x[1]).n)}</b></div>`:rev?`<div class="cell so">${so[k]?`${face(so[k].n,'sm')}<b>${esc(so[k].n)}</b>`:''}</div>`:`<button class="cell ${UI.sel===k?'sel':''}" data-u="sel" data-v="${k}" ${my?'':'disabled'} aria-label="Feld ${k+1}"></button>`}).join('')).join('')}</div>
+   ${rev?`<p class="say">${g.wt<0?'Unentschieden':`<b>${tn(g.wt)}</b> gewinnt die Runde`}</p>${g.ce.every(Boolean)?'':'<p class="hint">Blass: Das hätte zum Beispiel gepasst.</p>'}${waitRev(g)}`:`${l?`<p class="say">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} wurde schon genommen. Nochmal!`:l[2]===3?`Kenne ich nicht: ${esc(l[1])}. Nimm einen anderen!`:l[3]?`<b class="no">Passt nicht:</b> ${esc(l[1])} zu ${esc(l[3])}`:`${pn(l[0])}: ${esc(l[1])}`}</p>`:''}
    <div class="answer" style="--c:${pc(g.turn)}"><div class="who"><b>${pn(g.turn)}</b> ist am Zug ${secs(g.c)}</div>${bar(g.c)}${my?UI.sel==null?'<p class="hint">Tippe auf ein freies Feld</p>':`<form data-f="try" data-p="${g.turn}" data-k="x${g.c.i}.${UI.sel}"><input id="x${g.c.i}-${UI.sel}" class="auto" maxlength="40" placeholder="Spieler für dieses Feld" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Setzen</button></form>${this.tipBox(g,g.turn,UI.sel)}`:''}${my?`<button class="link" data-a="pass" data-v="null" data-p="${g.turn}">Passen</button>`:''}</div>`}
    ${tiles(i=>({score:g.sc[i],hl:!rev&&g.turn===i}))}`}};

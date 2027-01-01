@@ -81,7 +81,11 @@ function vEnd(){const r=S.res,g=G[r.k],f=v=>g.fin?g.fin(null,v):v,o=range(N()).s
   <h2>Gesamtwertung</h2>${vStand()}${HOST?(S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide')+btn('Zum Hauptmenü','hub',null,'dark wide'):btn('Zum Hauptmenü','hub',null,'gold wide'))+btn(`${g.name} nochmal`,'pick',r.k,'line wide'):`<p class="say">Gleich geht’s weiter</p>`}</section>`}
 
 function vGame(){const g=S.g,rot=S.un&&G[g.k].rot&&g.ph!=='rev';const sp=rot?(g.turn!=null?[g.turn]:g.or?g.or[g.i]:range(N())).map(u=>[u,speaker(u)]):[];
-  return `<section class="game g-${g.k}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}</section>`}
+  return `<section class="game g-${g.k}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
+function vSolve(g){if(!canSolve(g)||(!LOCAL&&ME<0))return '';const k=solveKey(g);
+  if(LOCAL)return `<div class="slv"><button class="btn line ${UI.sv===k?'on':''}" data-u="solve" data-v="null">${UI.sv===k?'Wirklich auflösen? Nochmal tippen':'Auflösen'}</button></div>`;
+  const v=g.so?.k===k?g.so.v.filter(i=>S.pl[i]?.on):[],me=v.includes(ME),n=voters().length,o=v.filter(i=>i!==ME);
+  return `<div class="slv">${o.length&&!me?`<p><b>${o.map(hn).join(', ')}</b> ${o.length>1?'wollen':'will'} auflösen. Du auch?</p>`:me?`<p>Warte auf ${range(S.pl.length).filter(i=>S.pl[i].on&&!v.includes(i)).map(hn).join(', ')} …</p>`:''}<button class="btn line ${o.length&&!me?'on':''}" data-u="solve" data-v="null">${me?'Doch weiterspielen':'Auflösen'}${v.length?` (${v.length} / ${n})`:''}</button></div>`}
 
 // Spielemenü: der Gastgeber kann jederzeit direkt in ein anderes Spiel
 function vGames(){if(!UI.gm||!S||!HOST)return '';
@@ -174,6 +178,7 @@ function look(x,i=S&&LOCAL&&UI.pg==='kit'?clamp(UI.ki||0,0,PL()-1):ME){
   if(!S||!LOCAL){Object.assign(store_me,x);saveMe()}if(!S)return;send('look',[x.c??null,x.pat??null,x.num??null,x.n??null],i);
   if(LOCAL){UI.loc=S.pl.map(q=>({n:q.n,num:q.num,pat:q.pat,c:q.c}));store.set('loc',UI.loc)}else if(!HOST)Net.set({n:store_me.n,num:store_me.num,pat:store_me.pat,c:store_me.c||0})}
 const U={
+  solve(){if(LOCAL){const k=solveKey(S.g);if(UI.sv!==k){UI.sv=k;return}UI.sv=null}send('solve',null)},
   // Draft: freien Platz öffnen, Spieler auswählen oder zwei tauschen
   ds(k,b){const g=S.g,i=+b.dataset.n,p=LOCAL?i:undefined,d=UI.ds;if(d===k){UI.ds=null;return}if(d!=null&&g.sq[i][d]){UI.ds=null;send('sw',[d,k],p);return}if(!g.sq[i][k]){UI.ds=null;send('open',k,p);return}UI.ds=k;snd.pop()},
   pat(v){look({pat:v})},col(v){look({c:v})},md(v){UI.md=v;store.set('md',v)},ts(v){UI.ts=v;store.set('ts',v)},tm(v){UI.tm=v;store.set('tm',v)},
