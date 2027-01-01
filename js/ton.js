@@ -1,0 +1,61 @@
+// ===== Ton: Musik, Stadion und Effekte =====
+// Alles wird hier im Gerät erzeugt. Es gibt keine Musikdateien, also auch keine fremden Rechte.
+const Ton={c:null,mus:store.get('mus',true),
+ // Auf iPhones darf Ton erst nach dem ersten Antippen starten. "ambient": Telefonat und eigene Musik laufen weiter, die Stummtaste gilt
+ auf(){if(!snd.on&&!this.mus)return null;try{if(!this.c){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}this.bau(new (window.AudioContext||webkitAudioContext)())}if(this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch?.(()=>{})}catch{return null}return this.c},
+ bau(c){this.c=c;const k=this.k=c.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=5;k.connect(c.destination);const G=v=>{const g=c.createGain();g.gain.value=v;g.connect(k);return g};this.fx=G(2.3);this.mu=G(0);this.st=G(0);
+  // Rauschen für Becken, Publikum und Papier, dazu ein kurzer Raumklang
+  const n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0),r=seeded(4);for(let i=0;i<d.length;i++)d[i]=r()*2-1;this.nz=n;
+  const e=c.createDelay(1),f=c.createGain(),l=c.createBiquadFilter();e.delayTime.value=.29;f.gain.value=.34;l.type='lowpass';l.frequency.value=2400;e.connect(l).connect(f).connect(e);l.connect(k);this.ech=e;
+  const s=c.createBufferSource(),b=c.createBiquadFilter(),h=c.createBiquadFilter();s.buffer=n;s.loop=true;b.type='lowpass';b.frequency.value=900;h.type='highpass';h.frequency.value=220;s.connect(b).connect(h).connect(this.st);s.start()},
+ // Ein Ton: Frequenz, Start, Länge, Klangfarbe, Lautstärke. o: an = Anstieg, lp = Filter, zu = Zielfrequenz, ech = Anteil Hall, in = Ziel
+ t(f,w=0,d=.2,ty='sine',v=.1,o={}){const c=this.c,s=(o.ab??c.currentTime)+w,x=c.createOscillator(),g=c.createGain();x.type=ty;x.frequency.setValueAtTime(f,s);if(o.zu)x.frequency.exponentialRampToValueAtTime(o.zu,s+d);if(o.de)x.detune.value=o.de;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+(o.an||.005));g.gain.exponentialRampToValueAtTime(.0001,s+d);let y=x;if(o.lp){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;x.connect(l);y=l}y.connect(g).connect(o.in||this.fx);if(o.ech){const q=c.createGain();q.gain.value=o.ech;g.connect(q).connect(this.ech)}x.start(s);x.stop(s+d+.05)},
+ // Rauschen: von Filterfrequenz a nach b
+ n(a,b,w=0,d=.2,v=.1,o={}){const c=this.c,s=(o.ab??c.currentTime)+w,x=c.createBufferSource(),g=c.createGain(),l=c.createBiquadFilter();x.buffer=this.nz;x.loop=true;l.type=o.ty||'bandpass';l.Q.value=o.q??.9;l.frequency.setValueAtTime(a,s);l.frequency.exponentialRampToValueAtTime(b,s+d);g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+(o.an||.006));g.gain.exponentialRampToValueAtTime(.0001,s+d);x.connect(l).connect(g).connect(o.in||this.fx);x.start(s,(s*7.3)%1.5);x.stop(s+d+.05)},
+ // --- Musik: langsame Akkorde, weicher Bass, leises Schlagzeug und eine Melodie, die sich nie gleich wiederholt ---
+ LI:{menu:{bpm:84,ak:[[57,60,64,67],[53,57,60,64],[48,55,60,64],[55,59,62,69]],le:[69,72,74,76,79,81]},klub:{bpm:98,ak:[[50,57,60,65],[46,53,57,62],[53,57,60,67],[48,55,59,64]],le:[74,77,79,81,84,86]}},
+ hz:m=>440*2**((m-69)/12),
+ takt(L,t,i,R){const q=60/L.bpm,A=L.ak[i%4],o={ab:t,in:this.mu},Z=Math.floor(i/4)%8,voll=Z>1&&Z!==6;
+  for(const [j,m] of A.entries())for(const de of [-7,6])this.t(this.hz(m),j*.03,q*4.3,'triangle',.05,{...o,an:q*.9,lp:750+Z*70,de});
+  for(const b of [0,2.5])this.t(this.hz(A[0]-12),b*q,q*(b?1.2:2.1),'sine',.17,{...o,an:.02});
+  if(voll){for(const b of [0,2]){this.t(110,b*q,.16,'sine',.24,{...o,zu:44})}for(const b of [1,3])this.n(1900,1300,b*q,.13,.045,{...o,q:.6});for(let b=0;b<8;b++)this.n(7800,7200,(b/2+(b%2?.08:0))*q,.045,b%2?.013:.022,{...o,ty:'highpass'})}
+  if(Z>0){let k=Math.floor(R()*L.le.length);for(let b=0;b<8;b++)if(R()<(voll?.36:.24)){k=clamp(k+Math.floor(R()*5)-2,0,L.le.length-1);this.t(this.hz(L.le[k]),b*q/2+(b%2?.08*q:0),.7,'sine',.05,{...o,ech:.5,an:.012})}}},
+ lauf(){const c=this.c;if(!c||c.state!=='running')return;const sim=S?.g?.ph==='sim'&&S.ph==='game',w=sim?'':document.documentElement.classList.contains('km')?'klub':'menu',n=c.currentTime;
+  this.mu.gain.setTargetAtTime(this.mus&&w?.24:0,n,.9);this.st.gain.setTargetAtTime(sim&&snd.on?.06:0,n,.7);
+  if(!this.mus||!w){this.nx=0;return}if(this.w!==w||!this.nx||this.nx<n){this.w=w;this.i=0;this.nx=n+.15;this.R=seeded(rnd(1e9))}
+  while(this.nx<n+1.2){const L=this.LI[w];this.takt(L,this.nx,this.i++,this.R);this.nx+=240/L.bpm}},
+ // --- Effekte ---
+ jubel(v=1){const n=this.c.currentTime;this.n(500,1150,0,3.2,.3*v,{an:.25,q:.5});this.n(900,1500,.1,2.4,.16*v,{an:.4,q:.7});this.st.gain.setTargetAtTime(.12,n,.1)}};
+const fxs=f=>function(...a){if(!snd.on||!Ton.auf())return;try{f.apply(Ton,a)}catch{}};
+Object.assign(snd,{
+ klick:fxs(function(){this.t(1500,0,.03,'sine',.035,{zu:900});this.n(3200,2000,0,.018,.03)}),
+ tick:fxs(function(){this.t(1250,0,.045,'triangle',.05,{zu:950})}),
+ pop:fxs(function(){this.t(420,0,.09,'sine',.1,{zu:760});this.n(2600,1400,0,.03,.03)}),
+ bid:fxs(function(){this.t(190,0,.13,'sine',.26,{zu:80});this.n(1500,500,0,.06,.11);this.t(880,.04,.22,'sine',.045,{ech:.3})}),
+ hammer:fxs(function(){for(const w of [0,.14]){this.t(150,w,.14,'sine',.3,{zu:70});this.n(1400,400,w,.05,.14)}}),
+ ok:fxs(function(){[659,880,1319].forEach((f,i)=>this.t(f,i*.07,.34,'triangle',.085,{ech:.35}))}),
+ no:fxs(function(){this.t(233,0,.2,'triangle',.13,{zu:196,lp:900});this.t(185,.14,.34,'triangle',.13,{zu:147,lp:800})}),
+ buzz:fxs(function(){this.t(523,0,.12,'square',.05,{lp:1600});this.t(784,.09,.25,'square',.05,{lp:2000,ech:.3})}),
+ // Trillerpfeife
+ whistle:fxs(function(){for(const [w,d] of [[0,.13],[.2,.5]])for(let i=0;i<d*32;i++){this.t(i%2?2860:2640,w+i/32,.045,'sine',.06);this.t(i%2?2905:2690,w+i/32,.045,'sine',.035)}this.n(2800,2750,0,.13,.03,{q:5});this.n(2800,2750,.2,.5,.03,{q:5})}),
+ goal:fxs(function(){this.jubel();[392,523,659,784].forEach((f,i)=>this.t(f,i*.09,.8,'triangle',.07,{ech:.4}))}),
+ // Karten werden ausgeteilt
+ karten:fxs(function(){for(let i=0;i<5;i++){this.n(900+i*120,3600,i*.06,.1,.07);this.t(260+i*50,i*.06+.07,.05,'sine',.06,{zu:150})}}),
+ raun:fxs(function(){this.n(420,800,0,1.3,.13,{an:.3,q:.6})}),
+ // Pack: aufreißen, Spannung, im Tunnel Herzschlag und je Hinweis ein Schlag, dann je nach Karte ein kleiner oder großer Moment
+ riss:fxs(function(){for(let i=0;i<8;i++)this.n(1700+i*350,4200+i*320,i*.03,.05,.17);this.t(120,.24,.3,'sine',.22,{zu:45})}),
+ steig:fxs(function(){this.n(300,5200,.05,.8,.09,{an:.7,q:1.4});for(let i=0;i<9;i++)this.t(220*2**(i/7),i*.083,.1,'triangle',.022+i*.005,{ech:.2})}),
+ tunnel:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(160,520,.3,d+.4,.34,{an:d*.8,q:.5,in:g});this.n(700,5200,d-.8,1.2,.12,{an:1,q:1.2,in:g});for(let w=.5;w<d;w+=.72){this.t(62,w,.16,'sine',.3,{zu:40,in:g});this.t(58,w+.17,.16,'sine',.2,{zu:38,in:g})}for(const f of [110,164.8])this.t(f,.4,d+.3,'sawtooth',.03,{an:d*.9,lp:600,in:g})}),
+ stille:fxs(function(){this.tu?.gain.setTargetAtTime(0,this.c.currentTime,.04);this.tu=null}),
+ schlag:fxs(function(i){this.t(85,0,.55,'sine',.36,{zu:36});this.n(900,300,0,.22,.14);this.t([220,261.6,329.6][i],0,.9,'triangle',.07,{ech:.5})}),
+ donner:fxs(function(){this.n(2600,300,0,.16,.08);this.n(240,90,.05,1,.12,{an:.05,q:.5})}),
+ pack:fxs(function(r){const A=r>2?[261.6,329.6,392,523.3,659.3,784]:r>1?[261.6,329.6,392,523.3]:r?[329.6,415.3,493.9]:[329.6,392];this.t(r>1?90:130,0,r>1?.6:.25,'sine',r>1?.34:.2,{zu:42});A.forEach((f,i)=>this.t(f,i*.02,r>1?1.7:.8,'triangle',.07,{ech:.5,an:.02}));
+  if(r)for(let i=0;i<r*5;i++)this.t(1568*2**([0,2,4,7,9,12][i%6]/12),.12+i*.06,.32,'sine',.035,{ech:.6});if(r>1)this.n(6000,9000,0,1.1,.06,{ty:'highpass'});if(r>2)this.jubel(.7)}),
+ // Übersicht: jede neue Karte ein heller Ton
+ reihe:fxs(function(l){l.forEach((neu,i)=>{this.n(1200,3000,i*.07,.06,.04);if(neu)this.t(880*2**([0,2,4,7,9][i%5]/12),i*.07+.03,.25,'sine',.05,{ech:.3})})}),
+ titel:fxs(function(){this.jubel(1);[[0,392],[.16,392],[.32,392],[.48,523],[.8,466],[1.04,523],[1.2,659]].forEach(([w,f])=>{for(const m of [1,1.25])this.t(f*m,w,f===659?1.4:.3,'sawtooth',.035,{lp:1900,ech:.3})})})});
+// Erste Berührung schaltet den Ton frei, jede Schaltfläche klickt leise
+addEventListener('pointerup',()=>{Ton.auf();setTimeout(()=>Ton.lauf(),60)},{capture:true});
+addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled)snd.klick()},{capture:true});
+document.addEventListener('visibilitychange',()=>{const c=Ton.c;if(!c)return;document.hidden?c.suspend?.():Ton.auf()});
+setInterval(()=>{try{Ton.lauf()}catch{}},300);

@@ -82,6 +82,8 @@ const MAIN2={'Joshua Kimmich':'ZDM','Pavel Nedvěd':'LM','Ryan Giggs':'LM','Davi
 function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
 // Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
 const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
+// Karten nach Position, einmal sortiert
+const kpos=pos=>KPOS[pos]??=KARTE.filter(p=>kann(p,pos));
 const sideList=p=>[p.pos[0],...['LV','LAV','ZIV','RAV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','MS','ST'].filter(x=>x!==p.pos[0]&&effR(p,x)>p.r-7).sort((a,b)=>effR(p,b)-effR(p,a)).slice(0,4)].map(x=>[x,effR(p,x)]);
 
 // ===== Taktik je Formation =====
@@ -160,6 +162,8 @@ const forms5=n=>shuffle(Object.keys(FORM[n])).slice(0,5);
 // Rolle auf dem Feld: LM und RM rücken auf wie Flügel, LAV und RAV verteidigen außen
 const ROLE={ZIV:'IV',ZOM:'OM',LF:'LA',RF:'RA',LM:'LA',RM:'RA',LAV:'LV',RAV:'RV',MS:'ST'};
 const F5D={l:.35,o:5,r:.43,st:44,r2:.38,l2:.55,o2:7};
+// Wie viel Schütze (s) und Torwart (g) an der Chance ändern, dazu Abschluss (a), Reflexe (t) und Strafraum (u)
+const KP={s:.024,g:.016,a:.03,t:.012,u:.006};
 const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.62,b11:.45};
 const Sim={N:900,MAX:170,
  half(A,B,seed,t0,kick,rec){
@@ -187,9 +191,9 @@ const Sim={N:900,MAX:170,
    for(let i=o*n+1;i<o*n+n;i++){const e=D(px[i],py[i],x,y);if(e<nd)nd=e;const t=((px[i]-x)*(C-x)+(py[i]-y)*(gy-y))/(d*d);if(t>.05&&t<.95){const z=D(px[i],py[i],x+(C-x)*t,y+(gy-y)*t);if(z<1.5+t*1.2)bl++}}
    if(!free){v*=bl?bl>1?.42:.62:1.3;v*=nd<1.6?.62+at[j][5]*.012:nd<3?.85:1.12}
    const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;if(five&&d>17)v*=SQ.far;
-   v*=clamp(1+(q[j]-q[g])*.028,.3,1.6)*(pos[j]==='ST'?1.06:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
+   v*=clamp(1+q[j]*KP.s-q[g]*KP.g,.3,1.6)*(pos[j]==='ST'?1.06:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
   // Abschluss des Schützen gegen Reflexe des Torwarts: gleiche Chance, anderes Ergebnis
-  const sk=(j,g)=>clamp(1+at[j][1]*.045-at[g][1]*.025-at[g][4]*.015,.55,1.5),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
+  const sk=(j,g)=>clamp(1+at[j][1]*KP.a-at[g][1]*KP.t-at[g][4]*KP.u,.55,1.5),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
   const give=(k,j,o)=>{const s=sd(j);rd=null;if(s!==poss){run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
    own=j;poss=s;mode='own';bh=0;fl=null;held=0;hd=GK(j)?14:cnt||clear(j)?1:2+Math.floor(r()*5);drib=null;last=j;if(o)E(k,{s,q:ix(j),...o})};
   const loose=()=>{rd=null;mode='loose';own=-1;fl=null;bh=0};

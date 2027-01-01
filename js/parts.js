@@ -48,17 +48,20 @@ function jersey(c,n,pat=0,cls='',col2='#14110d'){if(+pat===DK)return jerseyDK(cl
   return `<svg class="jersey ${cls}" viewBox="0 0 112 104" aria-hidden="true"><defs><clipPath id="${id}"><path d="M38 6c4 9 32 9 36 0l22 9 13 25-17 9-6-9v57H26V40l-6 9-17-9 13-25z"/></clipPath></defs><g clip-path="url(#${id})"><path d="M0 0h112v104H0z" fill="${c}"/><g fill="${col2}" opacity=".55">${p}</g><path d="M72 0h40v104H78z" fill="#000" opacity=".17"/><path d="M0 0h32l-6 104H0z" fill="#fff" opacity=".09"/></g><path d="M38 6c4 9 32 9 36 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4"/><text x="56" y="72" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#000" stroke-opacity=".35" stroke-width="5" paint-order="stroke">${esc(n)}</text></svg>`}
 // Spielerbild: Foto, sonst Trikot in Landesfarbe
 const NCOL={de:'#e9e6df',br:'#e8c531',ar:'#86bfe8',fr:'#2b3f8f',es:'#b3202c',it:'#2666b8','gb-eng':'#e9e6df',nl:'#e8792b',pt:'#a81f2e',be:'#c0242e',hr:'#d43a3a',pl:'#e9e6df',at:'#c8202f',ch:'#d02030',tr:'#c81f2c',us:'#e9e6df',no:'#b82233',dk:'#c0202e',se:'#e8c531',co:'#e8c531',uy:'#6fb0e0',ma:'#a8202c',jp:'#1f3f94',kr:'#c8303a'};
-function face(name,cls=''){const ph=photo(name),p=byName[name];
+// x = Name oder Karte. Heißt jemand nur so wie ein bekannter Spieler, gibt es dessen Foto nicht
+function face(x,cls=''){const o=typeof x==='object'&&x,name=o?o.n:x,ph=o&&o.fr?'':photo(name),p=o||byName[name];
   if(ph)return `<span class="face ${cls}"><img src="${ph}" alt=""></span>`;
   return `<span class="face ${cls} nf">${p?flag(p.nat):''}${jersey(NCOL[p?.nat]||'#8a7440',({ABW:'AB',MIT:'MF',FL:'FL'})[p?.pos?.[0]]||p?.pos?.[0]||'','0')}</span>`}
 function pic(x,name){if(x==='p')return face(name,'sm');if(x==='n'&&natKey[name])return `<span class="face sm fl">${flag(natKey[name])}</span>`;if(x==='c')return `<span class="face sm cr">${crest(name)}</span>`;return ''}
 
 const pn=i=>esc(PT()[i]?.n||'?');
-const pc=i=>COL[PT()[i]?.c??0];
+// Mannschaftsfarbe. Wer das Detail-Kings-Trikot trägt, ist schwarz-gold
+const DKC='#e2b94e';COL.dk=DKC;COLN.dk='Schwarz-Gold';const ci=q=>+q?.pat===DK?'dk':q?.c??0,tc=q=>COL[ci(q)];
+const pc=i=>tc(PT()[i]);
 const heart=on=>`<svg class="heart ${on?'on':''}" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 11 2.5C23 11 19 15 12 21z"/></svg>`;
 function tiles(f){return `<div class="tiles n${N()} ${N()>4?'many':''}">${PT().map((p,i)=>{const o=f(i)||{};
-  return `<div class="tile ${o.hl?'hl':''} ${o.out?'out':''} ${o.win?'win':''}" style="--c:${COL[p.c]}" data-k="t${i}">
-   <div class="pic">${jersey(COL[p.c],p.num,p.pat)}${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.card?'<span class="red"></span>':''}${o.lives!=null?`<span class="lives">${range(o.max||2).map(k=>heart(k<o.lives)).join('')}</span>`:''}${!p.on&&i?'<span class="off">offline</span>':''}</div>
+  return `<div class="tile ${o.hl?'hl':''} ${o.out?'out':''} ${o.win?'win':''}" style="--c:${tc(p)}" data-k="t${i}">
+   <div class="pic">${jersey(tc(p),p.num,p.pat)}${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.card?'<span class="red"></span>':''}${o.lives!=null?`<span class="lives">${range(o.max||2).map(k=>heart(k<o.lives)).join('')}</span>`:''}${!p.on&&i?'<span class="off">offline</span>':''}</div>
    <div class="nm"><span>${esc(p.n)}${i===myU()&&!LOCAL?' <small>du</small>':''}</span>${o.score!=null?`<b>${o.score}</b>`:''}</div>${p.m?`<div class="mem">${p.m.map(k=>esc(S.pl[k]?.n||'?')).join(', ')}</div>`:''}${o.sub?`<div class="sub">${o.sub}</div>`:''}</div>`}).join('')}</div>`}
 const waitRev=g=>g.r?`<div class="nextrow">${btn('Weiter','next',g.r.i,'gold')}${bar(g.r)}</div>`:'';
 
@@ -67,7 +70,7 @@ function buzzer(g){const b=g.b;if(!b||g.r)return '';
   if(b.w>=0){const mine=LOCAL||b.w===MU();
     return `<div class="answer" style="--c:${pc(b.w)}"><div class="who"><b>${pn(b.w)}</b> antwortet ${secs(b.c)}</div>${bar(b.c)}${mine?`<form data-f="say" data-p="${b.w}" data-k="f${b.c.i}"><input id="ans${b.c.i}" class="auto" maxlength="60" placeholder="Antwort eintippen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Antworten</button></form><button class="link" data-a="pass" data-v="null" data-p="${b.w}">Passen</button>`:''}</div>`}
   if(!b.o)return '';
-  if(LOCAL)return `<div class="buzzers">${PT().map((p,i)=>`<button class="buzz mini" style="--b:${COL[p.c]}" data-a="buzz" data-p="${i}" ${b.out.includes(i)?'disabled':''}>${esc(p.n)}</button>`).join('')}</div>`;
+  if(LOCAL)return `<div class="buzzers">${PT().map((p,i)=>`<button class="buzz mini" style="--b:${tc(p)}" data-a="buzz" data-p="${i}" ${b.out.includes(i)?'disabled':''}>${esc(p.n)}</button>`).join('')}</div>`;
   const no=MU()<0||b.out.includes(MU());
   return `<div class="buzzers"><button class="buzz" data-a="buzz" ${no?'disabled':''}>${no?'Raus':'Buzz'}</button><span class="hint">${no?'Du bist bei dieser Frage raus':matchMedia('(hover:hover)').matches?'Klicken oder Leertaste':''}</span></div>`}
 const attempts=g=>g.att?.length?`<div class="atts">${g.att.map(a=>`<span class="${a[2]?'ok':'no'}" style="--c:${pc(a[0])}"><b>${pn(a[0])}</b> ${esc(a[1])} <i>${a[2]?'+'+a[3]:a[4]?'−'+a[4]:'0'}</i></span>`).join('')}</div>`:'';

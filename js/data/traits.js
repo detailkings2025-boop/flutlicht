@@ -108,7 +108,7 @@ K:`5:Thibaut Courtois,Peter Schmeichel
 -4:Iker Casillas,Yann Sommer,David de Gea`};
 
 const TKEY='TAPDVK',TR={};for(const [t,o] of [[TRAITS,'f'],[TRAITS_TW,'g']])for(const k in t)for(const l of t[k].split('\n')){const i=l.indexOf(':');for(const n of l.slice(i+1).split(','))(TR[n]??=[0,0,0,0,0,0])[TKEY.indexOf(k)]=+l.slice(0,i)}
-const NOTR=[0,0,0,0,0,0],traits=p=>p&&TR[p.n]||NOTR;
+const NOTR=[0,0,0,0,0,0],traits=p=>!p?NOTR:!p.fr&&TR[p.n]||(p.st?p.tr??=fcProfil(p):NOTR);
 // Kurze Merkmale für die Karten: höchstens zwei Stärken und eine Schwäche
 const TNAME={g:['','Starke Reflexe','Spielt mit','','Steht richtig','Stark in der Luft'],b:['','Schwach am Ball','Fuß schwach','','','Schwach in der Luft']};
 function tags(p){const a=traits(p),w=p.pos[0]==='TW',at=/ST|LA|RA|OM/.test(p.pos[0]),up=w?TNAME.g:['Pfeilschnell',at?'Eiskalt':'Torgefährlich','Passmaschine','Dribbler','Balljäger','Bulle'],dn=w?TNAME.b:['Langsam',at?'Vergibt viel':'','Ungenaue Pässe','Technik wackelt',/V|ZDM|ZM/.test(p.pos[0])?'Hinten offen':'','Leicht wegzudrücken'];

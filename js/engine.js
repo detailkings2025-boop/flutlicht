@@ -10,8 +10,13 @@ let MYID=store.sget('id')||(()=>{const i=Math.random().toString(36).slice(2,10);
 // Uhren: {i:Kennung,a:bereits gelaufen,r:läuft,d:Dauer}. Jedes Gerät misst ab dem Moment, in dem es die Uhr sieht.
 const T0={};
 const mk=(d,a=0)=>({i:S.cid=(S.cid||0)+1,a,r:1,d});
+// Nach dem Neuladen laufen Uhren dort weiter, wo sie standen. Online zählt auch die Zeit dazwischen, sonst war Pause.
+let UHR=store.sget('uhr')||store.get('uhr',null);if(typeof UHR==='string')try{UHR=JSON.parse(UHR)}catch{UHR=null}
+function uhrAlt(k){if(!UHR||!S||UHR.c!==(S.code||'')||UHR.e[k]==null)return 0;const weg=Date.now()-UHR.t;return UHR.e[k]+(LOCAL||HOST&&weg>6e4?0:weg)}
+function uhrMerk(){const g=S?.ph==='game'&&S.g;if(!g)return;const e={};for(const c of [g.c,g.t,g.r,g.b?.c])if(c?.r&&T0[tk(c)]!=null)e[tk(c)]=Math.round(performance.now()-T0[tk(c)]);const o={c:S.code||'',t:Date.now(),e};store.sset('uhr',JSON.stringify(o));store.set('uhr',o)}
+setInterval(uhrMerk,1000);addEventListener('pagehide',uhrMerk);
 // s = Abgleich: Kommt jemand aus einer anderen App zurück, bekommen alle die Uhr noch einmal mit dem echten Stand
-const tk=c=>c.s||c.i,el=c=>{if(!c)return 0;if(!c.r)return c.a;const k=tk(c);T0[k]??=performance.now();return c.a+performance.now()-T0[k]};
+const tk=c=>c.s||c.i,el=c=>{if(!c)return 0;if(!c.r)return c.a;const k=tk(c);T0[k]??=performance.now()-uhrAlt(k);return c.a+performance.now()-T0[k]};
 const sync=()=>{const g=S?.g;if(g)for(const c of [g.c,g.t,g.r,g.b?.c])if(c?.r&&c.d){c.a=Math.round(el(c));c.s=S.cid=(S.cid||0)+1}};
 const left=c=>c?Math.max(0,c.d-el(c)):0;
 // Frist wirklich vorbei? Übers Netz etwas Nachlauf, damit Klicks der anderen nicht zu spät ankommen.
@@ -40,7 +45,7 @@ function leaveTeam(){if(!S.tn||PL()<3||(S.tm!=='self'&&!S.hist.length))return ne
   for(let t=S.tn-1;t>=0;t--)if(!S.pl.some(x=>x.t===t)){S.pl.forEach(x=>{if(x.t>t)x.t--});S.tt?.splice(t,1);S.tn--}if(S.tn<2||S.tn>=PL())newTeams()}
 function groups(n){const l=range(n).map(t=>S.pl.map((p,i)=>i).filter(i=>(S.pl[i].t??i%n)===t));
   if(l.every(x=>x.length))return l;return range(n).map(t=>S.pl.map((_,i)=>i).filter(i=>i%n===t))}
-function units(k){const n=teamsFor(k);return n?groups(n).map(m=>{const c=S.pl[m[0]];return{m,n:'Team '+COLN[c.c],num:c.num,pat:c.pat,c:c.c,on:m.some(i=>S.pl[i].on)?1:0}}):null}
+function units(k){const n=teamsFor(k);return n?groups(n).map(m=>{const c=S.pl[m[0]];return{m,n:'Team '+COLN[ci(c)],num:c.num,pat:c.pat,c:c.c,on:m.some(i=>S.pl[i].on)?1:0}}):null}
 // Wer fängt an? Wer in diesem Spiel am längsten nicht angefangen hat, danach zählt der ganze Abend. Gelost wird nur beim ersten Mal
 const firstP=k=>{const f=store.get('first',{n:0,g:{},a:{}}),key=i=>String(PT()[i].n).toLowerCase(),t=i=>[f.g[k]?.[key(i)]||0,f.a[key(i)]||0],i=shuffle(range(N())).sort((x,y)=>t(x)[0]-t(y)[0]||t(x)[1]-t(y)[1])[0];(f.g[k]??={})[key(i)]=f.a[key(i)]=++f.n;store.set('first',f);return i};
 const nextP=(i,ok=()=>true)=>{for(let k=1;k<=N();k++){const j=(i+k)%N();if(ok(j))return j}return -1};
@@ -61,7 +66,7 @@ function yieldTo(){HOST=false;store.set('host',null);outQ=[];cand=[];clearTimeou
 // Führung übernehmen
 function takeOver(d){HT=Math.max(Date.now(),(d.t||0)+1);sq={...(d.q||{})};for(const k of Object.keys(secret))secret[k]={...(d.x?.[k]||{})};
   const old=d.id,rest=outQ.filter(x=>x[0]>(sq[MYID]||0));outQ=[];HOST=true;hold=0;UI.lost=false;cand=[];
-  const i=S.pl.findIndex(x=>x.id===old);if(i>=0&&i!==ME)S.pl[i].on=0;if(S.pl[ME])S.pl[ME].on=1;
+  const i=S.pl.findIndex(x=>x.id===old);if(i>=0&&i!==ME)S.pl[i].on=0;if(S.pl[ME]){S.pl[ME].on=1;S.pl[ME].kl=0}
   Net.set({a:null,n:null,num:null,pat:null,dk:null,c:null});here('H',S.code);commit();for(const x of rest)act(ME,String(x[1]),x[2])}
 // Wer ist dran? Der Erste in der Reihenfolge, der da ist und die Seite offen hat
 function deputy(){const ok={};for(const p of Net.peers)if(!p.self&&p.d?.id&&!p.d.aw&&!p.d.h&&Net.age(p.id)<5000)ok[p.d.id]=1;return S.pl.findIndex(x=>x.id===MYID||ok[x.id])===ME}
@@ -82,6 +87,15 @@ function commit(){
 }
 
 // ---- Aktionen ----
+// Wer ist wirklich da? Offline oder gerade im Draft zählt nicht, mit denen startet keine Runde.
+const da=i=>LOCAL||!!S.pl[i]?.on&&!S.pl[i].kl,DA=()=>S.pl.filter((_,i)=>da(i)).length,offT={};
+// Plätze räumen. Punkte und Teams bleiben gemerkt, wer zurückkommt, macht damit weiter.
+function raeum(f){let ch=false;for(let i=PL()-1;i>=0;i--){if(i===ME||!f(i))continue;const x=S.pl[i];
+   if(S.tn&&!S.tw)S.tw={tn:S.tn,tt:S.tt?[...S.tt]:null,m:Object.fromEntries(S.pl.map(p=>[p.id,p.t]))};
+   (S.weg??={})[x.id]={tot:S.tot[i],n:x.n};S.pl.splice(i,1);S.tot.splice(i,1);S.chat?.forEach(m=>{m[1]=m[1]===i?-1:m[1]>i?m[1]-1:m[1]});ch=true;if(i<ME)ME--}
+  if(ch){ME=S.pl.findIndex(x=>x.id===MYID);leaveTeam()}return ch}
+function zurueck(i){const x=S.pl[i],w=S.weg?.[x.id];if(w){S.tot[i]=w.tot;delete S.weg[x.id]}const t=S.tw;if(t&&PL()===Object.keys(t.m).length&&S.pl.every(p=>t.m[p.id]!=null)){S.tn=t.tn;S.tt=t.tt;S.pl.forEach(p=>p.t=t.m[p.id]);S.tw=null}}
+const fort=i=>!!S.pl[i].kl||!S.pl[i].on&&Date.now()-(offT[S.pl[i].id]||=Date.now())>4000;
 let sq={},outQ=[],outN=Date.now();
 function send(type,val,p){
   if(HOST)return hold>Date.now()&&!LOCAL?void hq.push([type,val]):act(LOCAL?(p??ME):ME,type,val);
@@ -96,7 +110,7 @@ function act(p,type,val){
   if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0&&val!==ME){S.pl.splice(val,1);S.tot.splice(val,1);ME=LOCAL?ME:S.pl.findIndex(x=>x.id===MYID);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
   if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(+val[1]===DK&&dkOk(val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===DK))q.pat=DK;if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
-    S.un?.forEach(u=>{const k=S.pl[u.m[0]];u.n='Team '+COLN[k.c];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
+    S.un?.forEach(u=>{const k=S.pl[u.m[0]];u.n='Team '+COLN[ci(k)];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
   if(host&&type==='room'&&!LOCAL){S.ph='lobby';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
   if(host&&type==='md'){S.md=val==='wheel'?'wheel':'free';return commit()}
   if(host&&S.ph!=='game'&&S.ph!=='end'){
@@ -107,10 +121,10 @@ function act(p,type,val){
   if(type==='team'&&S.tn&&S.tm==='self'&&S.pl[val]&&(host||val===p)&&S.ph!=='game'&&S.ph!=='end'){const x=S.pl[val];if(S.pl.filter(q=>q.t===x.t).length>1)x.t=(x.t+1)%S.tn;return commit()}
   if(host&&type==='opt'){S.opt[val[0]]={...S.opt[val[0]],[val[1]]:val[2]};return commit()}
   if(host&&type==='hub'){S.ph='hub';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
-  if(host&&type==='lobby'){S.tt=null;S.ph='lobby';S.un=null;S.g=null;S.res=null;S.tot=S.pl.map(()=>0);S.hist=[];return commit()}
-  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.ph='hub';S.un=null;S.g=null;S.res=null;const all=Object.keys(G).filter(k=>PL()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
-  if(host&&type==='pick'&&G[val]&&PL()>=(G[val].min||2)){S.ph='intro';S.un=null;S.g={k:val};S.wh=null;return commit()}
-  if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k]});return commit()}
+  if(host&&type==='lobby'){S.tt=null;S.ph='lobby';S.un=null;S.g=null;S.res=null;S.tot=S.pl.map(()=>0);S.hist=[];S.weg={};S.tw=null;return commit()}
+  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.ph='hub';S.un=null;S.g=null;S.res=null;const all=Object.keys(G).filter(k=>DA()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;if(!po.length)return commit();S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
+  if(host&&type==='pick'&&G[val]&&DA()>=(G[val].min||2)){if(!LOCAL)raeum(i=>!da(i));S.ph='intro';S.un=null;S.g={k:val};S.wh=null;return commit()}
+  if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;if(!LOCAL&&raeum(fort)&&PL()<(G[k].min||2)){S.ph='hub';S.g=null;return commit()}S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k]});return commit()}
   if(host&&type==='stop'&&S.ph==='game'){return finish(S.g)}
   if(S.ph==='game'&&S.g){const g=S.g;
     if(type==='solve'){if(!canSolve(g)||candT)return;if(LOCAL)solveIt(g);else{if(!S.pl[p])return;const k=solveKey(g),v=g.so?.k===k?g.so.v:[];g.so={k,v:v.includes(p)?v.filter(x=>x!==p):[...v,p]};snd.pop();solveChk(g)}return commit()}
@@ -124,10 +138,10 @@ function act(p,type,val){
 // Chat: im Spielstand stehen nur die letzten Nachrichten, jedes Gerät sammelt selbst weiter
 const chT={};
 function say(p,v){const t=String(v??'').replace(/\s+/g,' ').trim().slice(0,140),now=Date.now();if(!t||now-(chT[p]||0)<400)return;chT[p]=now;
-  S.chn=(S.chn||0)+1;S.chat=[...(S.chat||[]),[S.chn,p,S.pl[p].n,S.pl[p].c,t]].slice(-8);commit()}
+  S.chn=(S.chn||0)+1;S.chat=[...(S.chat||[]),[S.chn,p,S.pl[p].n,ci(S.pl[p]),t]].slice(-8);commit()}
 function defaults(k){const o={};for(const [id,,vals,d] of G[k].opts||[])o[id]=vals[d][0];return o}
 
-function finish(g){
+function finish(g){S.tw=null;
   const sc=G[g.k].final?G[g.k].final(g):g.sc;
   const add=sc.map(s=>N()-sc.filter(x=>x>s).length);
   add.forEach((a,i)=>(S.un?S.un[i].m:[i]).forEach(q=>S.tot[q]=(S.tot[q]||0)+a));
@@ -176,7 +190,9 @@ setInterval(()=>{
   if(gap>2500&&S){frz||=now-gap;if(HOST&&!LOCAL&&S.pl.some((x,i)=>i!==ME&&x.on))hold=now+3000;Net.woke=now}
   watch();
   if(!HOST||!S){frz=0;return}if(hold>now)return;if(hq.length){const w=hq;hq=[];for(const x of w)send(...x)}if(frz){for(const k in T0)T0[k]+=now-frz;frz=0;sync();return commit()}
-  if(S.wh&&!left(S.wh.c)){const k=S.wh.k;S.wh=null;S.ph='intro';S.g={k};return commit()}
+  if(S.wh&&!left(S.wh.c)){const k=S.wh.k;S.wh=null;if(!LOCAL&&DA()>=(G[k].min||2))raeum(i=>!da(i));if(LOCAL||DA()>=(G[k].min||2)){S.ph='intro';S.g={k}}return commit()}
+  // Im Warteraum und im Hauptmenü: wer länger weg ist, macht seinen Platz frei
+  if(!LOCAL&&(S.ph==='lobby'||S.ph==='hub')&&!S.wh){for(const x of S.pl)if(x.on)delete offT[x.id];if(raeum(i=>!S.pl[i].on&&now-(offT[S.pl[i].id]||=now)>15000))return commit()}
   if(S.ph!=='game'||!S.g)return;const g=S.g;
   if(!LOCAL&&solveChk(g))return commit();
   if(g.b&&g.b.w>=0){if(g.b.c&&due(g.b.c)&&!candT)answer(g,false,'keine Antwort');return}
@@ -197,9 +213,10 @@ function onPeers(peers){
       const n=String(d.n||'Gast').slice(0,14);
       if(i<0){const off=S.pl.findIndex((x,j)=>j!==ME&&!x.on&&x.n===n);
         if(off>=0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat===DK&&!dkOk(d.dk))S.pl[i].pat=0;ch=true}
-        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat===DK?dkOk(d.dk)&&!S.pl.some(x=>x.pat===DK)?DK:0:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);ch=true;snd.pop()}
+        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat===DK?dkOk(d.dk)&&!S.pl.some(x=>x.pat===DK)?DK:0:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
         else continue}
       const pl=S.pl[i];if(!pl.on&&!d.aw){pl.on=1;ch=true;sync()}
+      if(!!pl.kl!==!!d.kl){pl.kl=d.kl?1:0;ch=true}
       if(S.ph==='lobby'){const nn=clamp(+d.num||10,1,99);if(pl.n!==n||pl.num!==nn){pl.n=n;pl.num=nn;ch=true}}
       if(Array.isArray(d.a))for(const x of d.a)if(Array.isArray(x)&&x[0]>(sq[d.id]||0)){sq[d.id]=x[0];if(ch){commit();ch=false}act(i,String(x[1]),x[2])}
     }

@@ -1,10 +1,10 @@
 // ===== Sammelkarten für den Draft-Bereich =====
 // Jede Karte ist ein eigener Spieler-Eintrag mit eigener Nummer ab 10000. Sie liegen hinter PLAYERS (über den Prototyp),
 // damit Simulation, Aufstellung und Chemie sie wie normale Spieler finden, das Quiz und die Minispiele sie aber nie sehen.
-// Neue Events einfach unten ergänzen: von, bis, Karten als "Name|Wert|Position".
+// Neue Events einfach unten ergänzen: d = Muster (siehe js/karte.js), von, bis, Karten als "Name|Wert|Position".
 const FCW={'Kylian Mbappé':91,'Erling Haaland':91,'Rodri':90,'Ousmane Dembélé':90,'Vitinha':90,'Harry Kane':90,'Michael Olise':90,'Pedri':90,'Lamine Yamal':90,'Thibaut Courtois':90};
 const EVENTS=[
- {id:'th',n:'Thunderstruck',c1:'#3b2b8f',c2:'#8fd0ff',von:'2026-11-20',bis:'2026-12-04',k:`George Best|92|RF
+ {id:'th',d:'blitz',n:'Thunderstruck',c1:'#3b2b8f',c2:'#8fd0ff',von:'2026-11-20',bis:'2026-12-04',k:`George Best|92|RF
 Alessandro Nesta|91
 Sócrates|91|ZOM
 Gabriel Batistuta|90
@@ -17,11 +17,11 @@ Micky van de Ven|87|ZIV
 Christian Pulisic|87
 Manuel Neuer|86
 Kevin Schade|86|LF`},
- {id:'t15',n:'Team der Woche',c1:'#1c1a17',c2:'#f3dc93',von:'2026-12-16',bis:'2027-01-06',k:`Federico Dimarco|87
+ {id:'t15',d:'tw',n:'Team der Woche',c1:'#1c1a17',c2:'#f3dc93',von:'2026-12-16',bis:'2027-01-06',k:`Federico Dimarco|87
 Cody Gakpo|86|LF
 Marcos Llorente|86|RV
 Ben White|86|RV`},
- {id:'ww',n:'Winter Wildcards',c1:'#0f5f6b',c2:'#dffbff',von:'2026-12-18',bis:'2027-01-01',k:`Diego Maradona|96|ZOM
+ {id:'ww',d:'eis',n:'Winter Wildcards',c1:'#0f5f6b',c2:'#dffbff',von:'2026-12-18',bis:'2027-01-01',k:`Diego Maradona|96|ZOM
 Pelé|96|ST
 Paolo Maldini|94|ZIV
 Franz Beckenbauer|94|ZIV
@@ -63,7 +63,7 @@ Victor Osimhen|87|ST
 José María Gutiérrez|87|ZOM
 Kyle Walker|86|RV
 Hakim Ziyech|86|RF`},
- {id:'rr',n:'Running Riot',c1:'#7d1420',c2:'#ffb35c',von:'2027-01-01',bis:'2027-01-08',k:`Raphinha|91
+ {id:'rr',d:'riot',n:'Running Riot',c1:'#7d1420',c2:'#ffb35c',von:'2027-01-01',bis:'2027-01-08',k:`Raphinha|91
 Waldemar Anton|90|ZIV
 Niclas Füllkrug|90|ST
 Pascal Groß|90|ZM
@@ -94,13 +94,27 @@ Nico O'Reilly|gb-eng|LV|80|MCI|
 Dan Burn|gb-eng|ZIV|80|NEW|
 Ezri Konsa|gb-eng|ZIV|83|AVL|`;
 const KARTE=[],KKEY={};   // KARTE = alle Sammelkarten, KKEY = fester Schlüssel -> Nummer (bleibt auch nach Updates gleich)
-{const tab={},add=(id,o)=>{const p={al:[],leg:false,l2:false,x:true,v:0,...o,id};tab[id]={value:p};KARTE.push(p);KKEY[p.key]=id;return p};
- // Werte der Minispiele liegen etwas höher als die Kartenwerte aus EA FC, deshalb umgerechnet. Bekannte Werte stehen in FCW
- const fc=p=>FCW[p.n]??(p.ik?Math.round(85+(p.r-86)*.85):p.r>80?Math.round(80+(p.r-80)*.7):p.r),extra={};
- for(const p of PLAYERS)if(!p.x)add(1e4+p.id,{n:p.n,nat:p.nat,pos:p.pos,cl:p.cl,r:fc(p),ik:p.ik,he:p.he,leg:p.leg,l2:p.l2,key:p.n,t:p.ik?'ik':p.he?'he':fc(p)>=75?'go':fc(p)>=65?'si':'br'});
- KARTEN_NEU.split('\n').forEach((l,i)=>{const [n,nat,pos,r,cl,g]=l.split('|');extra[n]=add(18000+i,{n,nat,pos:[pos],cl:cl?cl.split(','):[],r:+r,ik:g==='i',he:g==='h',leg:!!g,key:n,t:g==='i'?'ik':g==='h'?'he':'go'})});
- EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos]=l.split('|'),b=extra[n]||byName[n];if(!b)return console.warn('Karte fehlt',n);const id=2e4+j*200+i;e.ids.push(id);
-  add(id,{n,nat:b.nat,cl:b.cl,pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev'})})});
+const KPOS={};            // dieselben Karten nach Position sortiert, für schnelles Suchen
+const LIGN={},LLAND={};   // Liga-Kürzel -> Name und Land
+// Nur zum Nachschlagen dazu, nicht zum Aufzählen: So bleiben die Minispiele bei ihren Vereinen und Ländern
+const still=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:false,configurable:true});
+// Profil aus den sechs Werten: wie weit über oder unter dem Üblichen für Position und Stärke
+const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];return clamp(Math.round((p.st[k]-a-b*((p.sr||p.r)-70))/s*2.3),-8,8)};return p.pos[0]==='TW'?[0,z(3),z(2),0,z(5),z(1)]:[0,1,2,3,4,5].map(z)};
+{const tab={},roh={},add=(id,o)=>{const p={al:[],leg:false,l2:false,x:true,v:0,...o,id};tab[id]={value:p};KKEY[p.key]=id;return p},rein=p=>{KARTE.push(p);return p},art=r=>r>=75?'go':r>=65?'si':'br';
+ FC_LIGA.forEach(([k,n,l])=>{LIGN[k]=n;LLAND[k]=l});for(const k in FC_NAT)if(!NAT[k])still(NAT,k,FC_NAT[k]);
+ // Alle Ligen aus EA FC 27. Wer auch in den Minispielen vorkommt, behält Namen und Schlüssel
+ const P2=['TW','ZIV','LV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','ST'],NEUN=new Set(KARTEN_NEU.split('\n').map(l=>l.split('|')[0]));let c='',lg='';
+ for(const z of FC_RAW.split('\n')){const a=z.split('|');if(z[0]==='>'){c=a[0].slice(1);lg=a[2];if(a[1]){still(CLUB,c,a[1]);still(LIGA,c,lg.replace(/^w/,''))}continue}
+  const m=a[1][0]==='*',fr=a[1][0]==='!',n=m||fr?a[1].slice(1):a[1],r=+a[4],q=m&&byName[n],id=q?1e4+q.id:1e6+parseInt(a[0],36);
+  const p=rein(add(id,{n,nat:a[2],pos:[...a[3]].map(x=>P2[x.charCodeAt(0)-65]),cl:[c],r,lg,st:a[5].match(/../g).map(Number),key:m||NEUN.has(n)?n:'f'+a[0],t:art(r),fr,w:lg[0]==='w'}));if(!fr&&!roh[n]&&!p.w)roh[n]=p}
+ // Icons und Heroes. Werte der Minispiele liegen etwas höher als die Kartenwerte, deshalb umgerechnet. Bekannte Werte stehen in FCW
+ const fc=p=>FCW[p.n]??(p.ik?Math.round(85+(p.r-86)*.85):p.r>80?Math.round(80+(p.r-80)*.7):p.r);
+ for(const p of PLAYERS)if(!p.x&&!tab[1e4+p.id]){const k=add(1e4+p.id,{n:p.n,nat:p.nat,pos:p.pos,cl:p.cl,r:fc(p),ik:p.ik,he:p.he,leg:p.leg,l2:p.l2,key:p.n,t:p.ik?'ik':p.he?'he':art(fc(p))});
+  // Wer gerade keinen Verein in EA FC 27 hat, wird nicht mehr gezogen, bleibt aber in der Sammlung
+  if(p.ik||p.he||p.leg&&!roh[p.n])rein(k)}
+ KARTEN_NEU.split('\n').forEach((l,i)=>{const [n,nat,pos,r,cl,g]=l.split('|');if(KKEY[n]==null)rein(add(18000+i,{n,nat,pos:[pos],cl:cl?cl.split(','):[],r:+r,ik:g==='i',he:g==='h',leg:!!g,key:n,t:g==='i'?'ik':g==='h'?'he':'go'}))});
+ EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos]=l.split('|'),b=KKEY[n]!=null?tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n);const id=2e4+j*200+i;e.ids.push(id);
+  rein(add(id,{n,nat:b.nat,cl:b.cl,lg:b.lg,st:b.st,sr:b.r,sp:b.pos[0],pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev'}))})});
  Object.setPrototypeOf(PLAYERS,Object.create(Array.prototype,tab))}
 const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
 const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>e.von<=t&&t<=e.bis)};
