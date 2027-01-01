@@ -1,5 +1,5 @@
 // ===== Ton: Musik, Stadion und Effekte =====
-// Musik und kleine Effekte entstehen hier im Gerät. Pfiffe und Publikum liegen fertig berechnet in toene/ (selbst erzeugt, keine fremden Aufnahmen).
+// Musik und kleine Effekte entstehen hier im Gerät. Publikum, Schuss und Pfosten in toene/ sind echte Aufnahmen mit freier Lizenz (Nachweis im Menü unter Quellen), die Pfiffe sind selbst erzeugt.
 const Ton={c:null,mus:store.get('mus',true),
  // Auf iPhones darf Ton erst nach dem ersten Antippen starten. "ambient": Telefonat und eigene Musik laufen weiter, die Stummtaste gilt
  auf(){if(!snd.on&&!this.mus)return null;try{if(!this.c){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}this.bau(new (window.AudioContext||webkitAudioContext)())}if(this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch?.(()=>{})}catch{return null}return this.c},
@@ -7,9 +7,9 @@ const Ton={c:null,mus:store.get('mus',true),
   // Rauschen für Becken, Publikum und Papier, dazu ein kurzer Raumklang
   const n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0),r=seeded(4);for(let i=0;i<d.length;i++)d[i]=r()*2-1;this.nz=n;
   const e=c.createDelay(1),f=c.createGain(),l=c.createBiquadFilter();e.delayTime.value=.29;f.gain.value=.34;l.type='lowpass';l.frequency.value=2400;e.connect(l).connect(f).connect(e);l.connect(k);this.ech=e;
-  const s=c.createBufferSource(),b=c.createBiquadFilter(),h=c.createBiquadFilter();s.buffer=n;s.loop=true;b.type='lowpass';b.frequency.value=900;h.type='highpass';h.frequency.value=220;s.connect(b).connect(h).connect(this.st);s.start();this.lad()},
+  this.lad()},
  // Fertige Klänge laden
- B:{},lad(){for(const n of ['anpfiff','abpfiff','pfiff','tor','raun'])fetch(`toene/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((j,n)=>this.c.decodeAudioData(b,j,n))).then(b=>{this.B[n]=b}).catch(()=>{})},
+ B:{},lad(){for(const n of ['anpfiff','abpfiff','pfiff','tor','raun1','raun2','raun3','parade','schuss','pfosten','stadion'])fetch(`toene/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((j,n)=>this.c.decodeAudioData(b,j,n))).then(b=>{this.B[n]=b;if(n==='stadion'){const x=this.c.createBufferSource();x.buffer=b;x.loop=true;x.loopStart=.05;x.loopEnd=b.duration-.06;x.connect(this.st);x.start()}}).catch(()=>{})},
  spiel(n,v=1,w=0){const b=this.B[n];if(!b)return false;const c=this.c,x=c.createBufferSource(),g=c.createGain();x.buffer=b;g.gain.value=v;x.connect(g).connect(this.k);x.start(c.currentTime+w);return true},
  // Ein Ton: Frequenz, Start, Länge, Klangfarbe, Lautstärke. o: an = Anstieg, lp = Filter, zu = Zielfrequenz, ech = Anteil Hall, in = Ziel
  t(f,w=0,d=.2,ty='sine',v=.1,o={}){const c=this.c,s=(o.ab??c.currentTime)+w,x=c.createOscillator(),g=c.createGain();x.type=ty;x.frequency.setValueAtTime(f,s);if(o.zu)x.frequency.exponentialRampToValueAtTime(o.zu,s+d);if(o.de)x.detune.value=o.de;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+(o.an||.005));g.gain.exponentialRampToValueAtTime(.0001,s+d);let y=x;if(o.lp){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;x.connect(l);y=l}y.connect(g).connect(o.in||this.fx);if(o.ech){const q=c.createGain();q.gain.value=o.ech;g.connect(q).connect(this.ech)}x.start(s);x.stop(s+d+.05)},
@@ -24,11 +24,11 @@ const Ton={c:null,mus:store.get('mus',true),
   if(voll){for(const b of [0,2]){this.t(110,b*q,.16,'sine',.24,{...o,zu:44})}for(const b of [1,3])this.n(1900,1300,b*q,.13,.045,{...o,q:.6});for(let b=0;b<8;b++)this.n(7800,7200,(b/2+(b%2?.08:0))*q,.045,b%2?.013:.022,{...o,ty:'highpass'})}
   if(Z>0){let k=Math.floor(R()*L.le.length);for(let b=0;b<8;b++)if(R()<(voll?.36:.24)){k=clamp(k+Math.floor(R()*5)-2,0,L.le.length-1);this.t(this.hz(L.le[k]),b*q/2+(b%2?.08*q:0),.7,'sine',.05,{...o,ech:.5,an:.012})}}},
  lauf(){const c=this.c;if(!c||c.state!=='running')return;const sim=S?.g?.ph==='sim'&&S.ph==='game',w=sim?'':document.documentElement.classList.contains('km')?'klub':'menu',n=c.currentTime;
-  this.mu.gain.setTargetAtTime(this.mus&&w?.24:0,n,.9);this.st.gain.setTargetAtTime(sim&&snd.on?.06:0,n,.7);
+  this.mu.gain.setTargetAtTime(this.mus&&w?.24:0,n,.9);this.st.gain.setTargetAtTime(sim&&snd.on?.4:0,n,.7);
   if(!this.mus||!w){this.nx=0;return}if(this.w!==w||!this.nx||this.nx<n){this.w=w;this.i=0;this.nx=n+.15;this.R=seeded(rnd(1e9))}
   while(this.nx<n+1.2){const L=this.LI[w];this.takt(L,this.nx,this.i++,this.R);this.nx+=240/L.bpm}},
  // --- Effekte ---
- jubel(v=1){const n=this.c.currentTime;this.st.gain.setTargetAtTime(.12,n,.1);if(!this.spiel('tor',.95*v)){this.n(500,1150,0,3.2,.3*v,{an:.25,q:.5});this.n(900,1500,.1,2.4,.16*v,{an:.4,q:.7})}}};
+ jubel(v=1){const n=this.c.currentTime;this.st.gain.setTargetAtTime(.6,n,.1);if(!this.spiel('tor',.95*v)){this.n(500,1150,0,3.2,.3*v,{an:.25,q:.5});this.n(900,1500,.1,2.4,.16*v,{an:.4,q:.7})}}};
 const fxs=f=>function(...a){if(!snd.on||!Ton.auf())return;try{f.apply(Ton,a)}catch{}};
 Object.assign(snd,{
  klick:fxs(function(){this.t(1500,0,.03,'sine',.035,{zu:900});this.n(3200,2000,0,.018,.03)}),
@@ -45,7 +45,9 @@ Object.assign(snd,{
  goal:fxs(function(){this.jubel()}),
  // Karten werden ausgeteilt
  karten:fxs(function(){for(let i=0;i<5;i++){this.n(900+i*120,3600,i*.06,.1,.07);this.t(260+i*50,i*.06+.07,.05,'sine',.06,{zu:150})}}),
- raun:fxs(function(){this.spiel('raun',.5)||this.n(420,800,0,1.3,.13,{an:.3,q:.6})}),
+ // Schuss daneben oder gehalten: echtes Raunen, bei Großchancen laut, sonst leise. Nie zweimal dieselbe Aufnahme hintereinander
+ raun:fxs(function(v=.5){this.rn=((this.rn??rnd(3))+1+rnd(2))%3;this.spiel('raun'+(this.rn+1),v)}),
+ parade:fxs(function(v=.6){this.spiel('parade',v)}),schuss:fxs(function(v=.5){this.spiel('schuss',v)}),pfosten:fxs(function(){this.spiel('pfosten',.7)}),
  // Pack: aufreißen, Spannung, im Tunnel Herzschlag und je Hinweis ein Schlag, dann je nach Karte ein kleiner oder großer Moment
  pfiff:fxs(function(){this.spiel('pfiff',.4)}),
  muenz:fxs(function(){for(let i=0;i<4;i++)this.t([1568,2093,2637,3136][i],i*.055,.22,'sine',.05,{ech:.3})}),
