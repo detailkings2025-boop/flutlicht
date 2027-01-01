@@ -80,7 +80,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  chemZ(g,ids,F){const C={},N={},L={},ad=(o,k)=>{if(k)o[k]=(o[k]||0)+1};let ic=0;const s=ids.map((x,k)=>{const p=PLAYERS[x];return p&&kann(p,F[k])?p:null});
   for(const p of s)if(p){ad(N,p.nat);if(p.ik)ic++;else{ad(L,p.he?hliga(p):pliga(p));if(!p.he&&p.ev!=='hf')ad(C,vkey(p))}}if(ic)for(const k in L)L[k]+=ic;return{s,C,N,L}},
  trP:(t,p)=>t&&(p.nat===t.nat||(p.he?hliga(p):pliga(p))===t.lg)?1:0,
- chemR(g,ids,F,i,tr=TRAIN[g.tr?.[i]]){const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;
+ chemR(g,ids,F,i,tr=TRAIN[g.tr?.[i]]){if(stammelf(ids))return ids.map(()=>3);const{s,C,N,L}=this.chemZ(g,ids,F),T=this.chemT(g),z=(v,t)=>t.filter(x=>v>=x).length;
   return s.map(p=>!p?0:p.ik||p.he||p.ev==='hf'?3:Math.min(3,z(C[vkey(p)],T[0])+z(N[p.nat],T[1])+z(L[pliga(p)],T[2])+this.trP(tr,p)))},
  // Chemie der Anfangself einer laufenden Partie, nach Spielern
  chemA(g,s,ids){const M=g.mt[g.mi],l=M[4][0],r=this.chemR(g,l.i[s],this.fr(g,0,l.f[s]||'-').f,M[s]);return ids.map(x=>{const k=x>=0?l.i[s].indexOf(x):-1;return k<0?0:r[k]})},

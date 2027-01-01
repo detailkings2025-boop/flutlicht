@@ -50,7 +50,8 @@ function draftLohn(g){const w=g.wn,l=modiLohn(g);if(g.mo==='ueb')K.s.u=Math.max(
 // --- Liga ---
 // Zehn Divisionen. DIVT = Stärke der Gegner auf dem Platz (samt Chemie), für jeden gleich. Wer hoch will, braucht also ein besseres Team
 // Wie in Deutschland: Platz 1 und 2 steigen direkt auf, Platz 3 spielt Relegation, die letzten beiden steigen ab
-const DIVT=[0,94,92,89.5,87,84.5,82,79.5,77,74.5,72];
+// Ein frisches Team aus den Startpacks hat etwa 81. Drei Punkte Vorsprung sind rund 68 % Siege, drei Punkte Rückstand nur 14 %
+const DIVT=[0,95,93.5,92,90.5,89,87,85,83,80.5,78];
 const DIVL=[0,['legende','legende','spez','spez','premium'],['legende','spez','spez'],['spez','event','premium'],['spez','event'],['spez','premium'],['event','premium'],['premium','premium'],['premium','gold','gold'],['premium','gold'],['premium','gold']];
 const divLohn=(d,pl)=>pl===1?DIVL[d]:pl===2?DIVL[d].slice(0,-1):pl===3?DIVL[d].slice(0,1):pl>6?['silber']:d>7?['silber','silber']:d>4?['gold']:d>1?['gold','gold']:['premium','gold'];
 const divi=()=>K.s.dv||10;
@@ -62,6 +63,8 @@ function elfVon(key){if(EV[key])return EV[key];const A=KARTE.filter(p=>!p.ev&&!p
   if(!best||s>best.s)best={s,f,q,us}}
  const bk=A.filter(p=>!best.us.has(p.n)),tw=bk.find(p=>p.pos[0]==='TW')||KARTE.find(p=>p.n!==PLAYERS[best.q[0]].n&&p.pos[0]==='TW'&&p.r<=80&&!p.ev),r=bk.filter(p=>p!==tw&&p.pos[0]!=='TW').slice(0,6);
  return EV[key]={f:best.f,q:[...best.q,tw.id,...r.map(p=>p.id)],s:best.s/11}}
+// Spielt hier genau die Stammelf eines echten Vereins? Die ist eingespielt und hat immer volle Chemie
+const stammelf=ids=>{const k=PLAYERS[ids[0]]?.cl?.at(-1);return !!k&&ids.length===11&&ids.every(x=>PLAYERS[x]?.cl?.at(-1)===k)&&klubs().some(x=>x[0]===k)&&elfVon(k).q.every((x,i)=>i>10||x===ids[i])};
 // Alle Vereine mit vollem Kader und ihrer ungefähren Stärke
 let KLR=null;const klubs=()=>KLR||=Object.keys(CLUB).map(k=>{const l=KARTE.filter(p=>!p.ev&&!p.ik&&!p.he&&!p.w&&p.lg&&p.cl.at(-1)===k).sort((a,b)=>b.r-a.r);return [k,l.length>17&&l.some(p=>p.pos[0]==='TW')?l.slice(0,14).reduce((a,p)=>a+p.r,0)/14:0]}).filter(x=>x[1]);
 const starkF=(f,q)=>G.cup.str({n:11,hv:1,fo:[f],sq:[q.map(x=>[x,0])],tr:[]},0).f;
@@ -72,9 +75,9 @@ function divGeg(T,bn){const l=klubF().filter(x=>!bn.includes(x[0])),n=l.filter(x
  const b=G.cup.bau(T,bn);bn.push(b.c||b.n);return b.c?{c:b.c,s:+T.toFixed(1)}:{n:b.n,f:b.f,q:b.q.map(x=>PLAYERS[x[0]].key),s:+T.toFixed(1)}}
 // Gegner fürs Spiel aufbereiten. Fehlt nach einem Update eine Karte, kommt eine gleich starke Mannschaft unter demselben Namen
 function gegAuf(x){if(x.c)return{c:x.c};const q=x.q.map(k=>KKEY[k]);if(FORM[11][x.f]&&q.every(i=>i!=null))return{n:x.n,f:x.f,q:q.map(i=>[i,0])};let b;do b=G.cup.bau(x.s,[]);while(b.c);return{...b,n:x.n}}
-function ligaNeu(){const dv=divi(),bn=[];K.li={dv,d:0,g:shuffle([-1.7,-1.1,-.5,0,.5,1.1,1.7]).map(x=>divGeg(DIVT[dv]+x,bn)),tb:range(8).map(()=>[0,0,0,0]),r:[],st:{}};saveK()}
-if(K.li&&!K.li.g)K.li=null;  // Saison aus der Zeit vor den Divisionen
-// Saison abrechnen: w = Divisionen nach oben (1 oder 2), 0 bleibt, -1 Abstieg
+function ligaNeu(){const dv=divi(),bn=[];K.li={dv,v:2,d:0,g:shuffle([-1.7,-1.1,-.5,0,.5,1.1,1.7]).map(x=>divGeg(DIVT[dv]+x,bn)),tb:range(8).map(()=>[0,0,0,0]),r:[],st:{}};saveK()}
+if(K.li&&(!K.li.g||!K.li.d&&K.li.v!==2))K.li=null;  // Saison aus der Zeit vor den Divisionen
+// Saison abrechnen: w = 1 Aufstieg (immer nur eine Division), 0 bleibt, -1 Abstieg
 function ligaAus(w){const L=K.li;L.w=w;L.nd=clamp(L.dv-w,1,10);K.s.dv=L.nd;K.s.db=Math.min(K.s.db||10,L.nd);L.lo=[...divLohn(L.dv,L.pl)];K.s.l++;if(L.pl===1)K.s.t++;gibPack(L.lo);L.rl=0;saveK()}
 function ligaRel(win){const L=K.li;if(!L?.rl)return;L.rw=win?1:0;ligaAus(win?1:0)}
 // Spielplan: jeder gegen jeden, Platz 0 bin ich
@@ -83,8 +86,7 @@ const pois=m=>{let L=Math.exp(-m),k=0,p=1;do{k++;p*=Math.random()}while(p>L);ret
 function ligaSpiel(er){const L=K.li;if(!L||L.d>6)return;const ta=(i,a,b)=>{const t=L.tb[i];t[1]++;t[2]+=a;t[3]+=b;t[0]+=a>b?3:a===b?1:0},e=[];
  plan(L.d).forEach(([a,b])=>{let x,y;if(!a){[x,y]=er}else{const d=(L.g[a-1].s-L.g[b-1].s)*.12;x=pois(1.5*Math.exp(d));y=pois(1.4*Math.exp(-d))}ta(a,x,y);ta(b,y,x);e.push([a,b,x,y])});L.r=e;L.d++;
  if(L.d===7){const pl=L.pl=ligaTab().findIndex(x=>!x)+1,o=L.dv>1;
-  // Durchmarsch: Wer unten fast alles gewinnt, überspringt eine Division
-  if(pl===3&&o){L.rl=1;L.rg=divGeg(DIVT[L.dv-1]-1.2,L.g.map(x=>x.c||x.n))}else ligaAus(pl<3&&o?pl===1&&L.dv>5&&L.tb[0][0]>=19?2:1:pl>6&&L.dv<10?-1:0)}saveK()}
+  if(pl===3&&o){L.rl=1;L.rg=divGeg(DIVT[L.dv-1]-1.2,L.g.map(x=>x.c||x.n))}else ligaAus(pl<3&&o?1:pl>6&&L.dv<10?-1:0)}saveK()}
 // ===== Statistik: nur für Spiele mit dem eigenen Team =====
 // Je Karte: Spiele, Tore, Vorlagen, angekommene Pässe, Pässe, Summe der Noten, Summe der Quadrate (für die Konstanz)
 K.t.forEach(t=>t.st||={});if(K.li)K.li.st||={};K.sd||=rnd(1e9);K.stk||=[];
@@ -191,7 +193,7 @@ function vKLiga(){const L=K.li,t=K.t[K.at||0],ok=teamVoll(t),G7=i=>L.g[i-1],nm=i
  if(!L)return neu;const T=ligaTab(),e=L.d>6,los=(x,n,tx,kn)=>`<div class="lsp">${lg(0)}<b>gegen</b>${x}</div><h2>${n}</h2><p>${ok?`Du spielst mit ${esc(t.n)}, Rating ${teamWert(t).avg}, Chemie ${teamWert(t).ch}.`:'Stell zuerst ein komplettes Team auf.'}</p>${tx}<button class="btn gold wide" data-u="${ok?'lsp':'kt'}" data-v="${ok?0:'team'}">${ok?kn:'Team aufstellen'}</button>`;
  const kopf=!e?`<div class="lgh"><small>Division ${L.dv} · Spieltag ${L.d+1} von 7</small>${los(lg(plan(L.d)[0][1]),esc(nm(plan(L.d)[0][1])),L.d?'':regel,'Zum Spiel')}</div>`
   :L.rl?`<div class="lgh rel"><small>Platz 3 in Division ${L.dv}</small><h1>Relegation</h1>${los(L.rg.c?crest(CLUB[L.rg.c]):jersey(COL[3],10,1),esc(L.rg.c?CLUB[L.rg.c]:L.rg.n),`<p>Ein Spiel um Division ${L.dv-1}. Bei Unentschieden gibt es Verlängerung und Elfmeterschießen.</p>`,'Zur Relegation')}</div>`
-  :`<div class="lgh ende"><small>Division ${L.dv}, Saison beendet</small><h2>${L.pl===1?'Meister!':`Platz ${L.pl}`}</h2><p class="dvt ${L.w>0?'auf':L.w<0?'ab':''}">${L.w>1?`Durchmarsch! Du überspringst eine Division und spielst jetzt in Division ${L.nd}.`:L.w>0?`${L.rw?'Relegation gewonnen. ':''}Aufstieg in Division ${L.nd}!`:L.w<0?`Abstieg in Division ${L.nd}.`:L.rw===0?`Relegation verloren, du bleibst in Division ${L.nd}.`:L.dv===1&&L.pl===1?'Du bist ganz oben. Mehr geht nicht.':`Du bleibst in Division ${L.nd}.`}</p><div class="pks">${L.lo.map(x=>vPack(x)).join('')}</div><button class="btn gold wide" data-u="kt" data-v="packs">Packs öffnen</button></div>${neu}`;
+  :`<div class="lgh ende"><small>Division ${L.dv}, Saison beendet</small><h2>${L.pl===1?'Meister!':`Platz ${L.pl}`}</h2><p class="dvt ${L.w>0?'auf':L.w<0?'ab':''}">${L.w>0?`${L.rw?'Relegation gewonnen. ':''}Aufstieg in Division ${L.nd}!`:L.w<0?`Abstieg in Division ${L.nd}.`:L.rw===0?`Relegation verloren, du bleibst in Division ${L.nd}.`:L.dv===1&&L.pl===1?'Du bist ganz oben. Mehr geht nicht.':`Du bleibst in Division ${L.nd}.`}</p><div class="pks">${L.lo.map(x=>vPack(x)).join('')}</div><button class="btn gold wide" data-u="kt" data-v="packs">Packs öffnen</button></div>${neu}`;
  return `${kopf}<table class="tab dvb"><thead><tr><th></th><th>Team</th><th>Sp.</th><th>Tore</th><th>Punkte</th></tr></thead><tbody>${T.map((i,k)=>`<tr class="${i?'':'me'} ${L.dv>1?k<2?'auf':k===2?'rel':'':''} ${k>5&&L.dv<10?'ab':''}" style="--c:${i?'#4a3f28':tc(store_me)}"><td>${k+1}</td><td><span class="tl">${lg(i)}${esc(nm(i))}</span></td><td>${L.tb[i][1]}</td><td>${L.tb[i][2]}:${L.tb[i][3]}</td><td><b>${L.tb[i][0]}</b></td></tr>`).join('')}</tbody></table>${vBeste(L.st,'Deine Besten der Saison')}${L.r.length?`<div class="res">${L.r.map(([a,b,x,y])=>`<span>${esc(nm(a))} <b>${x}:${y}</b> ${esc(nm(b))}</span>`).join('')}</div>`:''}`}
 const starkF2=t=>G.cup.str(teamG(t),0).f;
 function vKDrafts(){const k=UI.kd??0,d=K.dr[k];if(!d)return '';return `<div class="fml">${K.dr.map((x,i)=>`<button data-u="kdr" data-v="${i}" class="${i===k?'on':''}">${new Date(x.d).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})} · ${x.w} ${x.w===1?'Sieg':'Siege'}</button>`).join('')}</div><div class="tkf"><b style="flex:1;font-size:24px">${d.w===4&&d.mo!=='ueb'?'Komplettsieg':`${d.w} ${d.w===1?'Sieg':'Siege'}`}<br><small style="color:var(--mu);font-size:16px">${d.mo?MODI[d.mo].n:STUFE[d.st][0]}, ${d.f}</small></b><span class="wsh"><b>${d.avg}</b><span>Rating</span></span><span class="wsh"><b>${d.ch}</b><span>Chemie</span></span></div>${mini(d)}`}
