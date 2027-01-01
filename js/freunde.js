@@ -50,29 +50,17 @@ G.duo={...G.cup,name:'Duo-Draft',tag:'Zusammen ziehen, zusammen spielen',min:2,m
   if(g.ph==='brk'){const h=g.bk==='h',M=g.mt?.[0];return `${h?`<div class="hts"><b style="color:${pc(0)}">${pn(0)}</b><strong>${M[2].filter(e=>!e[1]).length}:${M[2].filter(e=>e[1]).length}</strong><b style="color:${pc(1)}">${pn(1)}</b></div>`:''}<div class="bdt"><b>${h?`Wechsel ${this.subs(g,0)} / ${SUBS}`:'Aufstellung'}</b>${uhr}</div><p class="hint">${h?'Ihr wechselt gemeinsam. Wer von der Bank kommt, ist frisch (+3), hat aber keine Chemie.':'Ihr stellt gemeinsam um.'}</p>${this.board(g,0)}${this.knopf(g,h?'Zweite Halbzeit':'Fertig',true)}`}
   return G.cup.view.call(this,g)}};
 
-// ===== Boss zusammen: Jede richtige Antwort schwächt ihn, dann zieht ihr elf Spieler und greift an =====
-// Kraft des Bosses: bei null Treffern fast unschlagbar, bei allen Treffern ein Spiel auf Augenhöhe
-const BKR=[8,-3],BKL=['premium','spez'];
-G.bossk={...G.duo,name:'Boss zusammen',tag:'Erst schwächen, dann besiegen',zu:11,
- rules:['Der Boss ist die beste Elf aller Sonderkarten, mit Messi und Ronaldo auf 99.','Zuerst zehn schnelle Fragen: Jede richtige Antwort von euch macht ihn schwächer.','Dann zieht ihr abwechselnd eure Startelf, die Bank kommt zufällig dazu. Ein Spiel entscheidet.'],
- opts:[[LVL[0],'Fragen',LVL[2],0]],
- start(g,o){g.d=o.d;g.q=duSet(LOCAL?Math.ceil(10/PL())*PL():10,o.d);g.i=0;g.se=PT().map(()=>0);g.an=firstP('duell');g.hit=[0,0];G.duell.go.call(this,g)},
- quote:g=>g.hit[1]?g.hit[0]/g.hit[1]:0,
- rev(g){G.duell.rev.call(this,g);const r=duR(g.q[g.i]);range(PL()).forEach(i=>{if(LOCAL?i!==(g.an+g.i)%PL():!S.pl[i].on&&g.vo[i]==null)return;g.hit[1]++;if(g.vo[i]===r)g.hit[0]++})},
- next(g){if(g.ph!=='rev')return;if(++g.i<g.q.length)return G.duell.go.call(this,g);g.r=null;this.anf(g,2);g.bossk=1},
- act(g,p,t,v){if(!S.un)return G.duell.act.call(this,g,p,t,v);return G.duo.act.call(this,g,p,t,v)},
- zug(g){G.duo.zug.call(this,g);if(g.ph==='build'&&this.cnt(g,0)===11)for(let k=11;k<18;k++){const o=this.deal5(g,0,k);g.sq[0][k]=[o[rnd(o.length)],0]}},
- opp(g){const B=bossElf();this.foe('Der Boss');PT()[1].pat=1;g.fo[1]=B.f;g.sq[1]=B.q.map(x=>[x,0]);g.hc=0;const b=this.str(g,1).f,q=this.quote(g);
-  // Zur Hälfte zählt euer Team, zur Hälfte ein fester Maßstab: Gut gezogen lohnt sich also
-  g.hc=Math.round(((this.str(g,0).f+BMASS)/2+BKR[0]+(BKR[1]-BKR[0])*q-b)*2)/2},
- tick(g){return S.un?G.duo.tick.call(this,g):G.duell.tick.call(this,g)},
- wp(g){const k=Math.round(100-this.quote(g)*60);return `<div class="bkr"><b>Kraft</b><div class="bar"><i style="transform:scaleX(${k/100})"></i></div><b>${k} %</b></div>`},
+// ===== Boss zusammen: gemeinsam aus starken Karten ziehen, dann ein Spiel gegen den Boss in voller Stärke =====
+const BKL=['legende','spez'],BKMIN=85;
+G.bossk={...G.duo,name:'Boss zusammen',tag:'Ein Spiel, volle Kraft, keine Hilfe',
+ rules:['Der Boss ist die beste Elf aller Sonderkarten, mit Messi, Ronaldo und Neuer auf 99. Er spielt noch zwei Punkte stärker als auf seinen Karten.',`Ihr zieht abwechselnd euer Team. Dafür kommen nur Karten ab ${BKMIN}.`,'Ein Spiel entscheidet. Steht es unentschieden, geht es in die Verlängerung und ins Elfmeterschießen.'],
+ opts:null,
+ start(g){this.anf(g,2);g.bossk=1;g.hc=BHC},
+ opp(g){const B=bossElf();this.foe('Der Boss');PT()[1].pat=1;g.fo[1]=B.f;g.sq[1]=B.q.map(x=>[x,0])},
+ wp:()=>'',
  on(g){g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);g.wn=g.win?1:0;finish(g)},
- erg(g){const e=G.duo.erg.call(this,g);return{...e,w:g.wn?4:g.old?.length?1:0,z:!!g.wn,boss:1,hit:g.hit,l:g.old?.length?g.wn?BKL:['gold']:[]}},
- right:g=>S.un?'Boss':`${g.i+1} / ${g.q.length}`,
- view(g){if(!S.un)return `<p class="say">Getroffen: <b class="ok">${g.hit[0]}</b> von ${g.hit[1]}. Je mehr, desto schwächer der Boss.</p>${G.duell.view.call(this,g)}`;
-  const h=G.duo.view.call(this,g);return h}};
-const BMASS=88;
+ erg(g){const e=G.duo.erg.call(this,g);return{...e,w:g.wn?4:g.old?.length?1:0,z:!!g.wn,boss:1,l:g.old?.length?g.wn?BKL:['gold']:[]}},
+ right:()=>'Boss'};
 
 // ===== Klau-Draft gegeneinander =====
 G.raub={...G.draft,name:'Klau-Draft',tag:'Wer gewinnt, klaut dem Gegner einen Spieler',max:2,
@@ -125,6 +113,6 @@ const vLohnL=l=>l.length?`<div class="onl onm"><div class="pks">${l.map(x=>vPack
 const turnLohn=()=>LOCAL||ME<0?'':vLohnL(lohnEin([S.code,S.hist.length,'to'].join('.'),turnSieg().includes(ME)?['spez','gold']:['gold']));
 function vKoopEnd(){const r=S.res,l=LOCAL||ME<0||!r.l.length?'':vLohnL(lohnEin([S.code,S.hist.length,r.k].join('.'),r.l));
  return `<section class="end koe"><small>${G[r.k].name}</small><h1>${r.boss?r.z?'Boss besiegt!':r.old.length?'Der Boss war stärker':'Abgebrochen':r.z?'Der Draft gehört euch':r.old.length?`Aus im ${RUNDE[r.w]||'Finale'}`:'Abgebrochen'}</h1>
- ${r.boss&&r.hit?`<p class="say">${r.hit[0]} von ${r.hit[1]} Antworten waren richtig.</p>`:''}${r.old.length?`<ul class="koo">${r.old.map(([n,a,b,p],i)=>`<li><span>${r.boss?'Angriff':RUNDE[i]}</span><b>${esc(n)}</b><strong>${a}:${b}${p?`<small>${p[0]}:${p[1]} i. E.</small>`:''}</strong></li>`).join('')}</ul>`:''}${l}
+ ${r.old.length?`<ul class="koo">${r.old.map(([n,a,b,p],i)=>`<li><span>${r.boss?'Ergebnis':RUNDE[i]}</span><b>${esc(n)}</b><strong>${a}:${b}${p?`<small>${p[0]}:${p[1]} i. E.</small>`:''}</strong></li>`).join('')}</ul>`:''}${l}
  ${r.f&&r.q?.slice(0,11).every(Boolean)?`${mini({f:r.f,q:r.q})}<p class="hint">Rating ${r.r}, Chemie ${r.ch}</p>`:''}
  ${r.w?`<p class="say">Jeder von euch bekommt ${r.w} ${r.w===1?'Punkt':'Punkte'} für die Gesamtwertung.</p>`:''}${BOSS()?btn('Nochmal','pick',r.k,'gold wide')+btn('Zum Hauptmenü','hub',null,'line wide'):'<p class="say">Gleich geht’s weiter</p>'}</section>`}

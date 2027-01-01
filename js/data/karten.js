@@ -155,7 +155,8 @@ João Neves|87
 Leandro Trossard|87|LF`},
  // Eigenes Dauer-Event: läuft nie ab, ist aber fast nie zu ziehen (Chancen in GOATC)
  {id:'goat',d:'goat',im:1,n:'The GOATs',c1:'#050505',c2:'#ffd24a',von:'2027-01-01',bis:'2099-12-31',k:`Lionel Messi|99|RF|93,97,99,99,43,76
-Cristiano Ronaldo|99|ST|97,99,89,97,46,96`},
+Cristiano Ronaldo|99|ST|97,99,89,97,46,96
+Manuel Neuer|99|TW|98,95,99,99,72,98`},
  {id:'dfg',d:'ruhm',n:'Destined for Glory',c1:'#06402a',c2:'#ffe08a',von:'2026-09-25',bis:'2026-10-09',k:`Andrei Rațiu|85|||f5bhh
 Saud Abdulhamid|85|||f5acg
 Nuno Mendes|89

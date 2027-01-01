@@ -6256,6 +6256,7 @@ João Neves|rr:k+ahi:FE
 Leandro Trossard|rr:n+iwt:JIHK
 Lionel Messi|goat:t+fsg:K
 Cristiano Ronaldo|goat:r+plg:L
+Manuel Neuer|goat:O+dbADG:A
 Andrei Rațiu|dfg:wrmq:DIK:95,73,80,85,79,76
 Saud Abdulhamid|dfg:rmTq:DIFK:90,58,75,83,80,79
 Nuno Mendes|dfg:q+dwr:CH:94,77,80,86,84,80

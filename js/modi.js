@@ -47,8 +47,9 @@ function modiOpp(g){const C=G.cup;if(g.mo==='tag'){C.setz(g,tagGegner(g.td)[g.rd
 // Klauen: auf die Bank, der schwächste Ersatz rückt in die Reserve oder fliegt raus
 function klauRein(g,id){const q=g.sq[0],r=k=>q[k]?PLAYERS[q[k][0]].r:-1,tw=PLAYERS[id].pos[0]==='TW';let k=tw&&!q[11]?11:range(6).map(i=>12+i).sort((a,b)=>r(a)-r(b))[0];
  const alt=q[k];q[k]=[id,0];if(alt){const e=range(5).map(i=>18+i).sort((a,b)=>r(a)-r(b))[0];if(r(e)<PLAYERS[alt[0]].r)q[e]=alt}}
-// --- Boss: die beste Elf aus allen Sonderkarten, die es gerade gibt. Jeder Versuch und jedes Tor schwächt ihn bis Montag ---
-const BVERS=5,BL=['spez','legende'];let BSC=null;
+// --- Boss: die beste Elf aus allen Sonderkarten, die es gerade gibt. Keine Stufen, keine Schwächung: ein Versuch am Tag, immer volle Kraft ---
+// BHC = so viel stärker als auf der Karte spielt er
+const BVERS=1,BHC=2,BL=['legende','legende','spez','spez'];let BSC=null;
 function bossElf(){const w=wocheN(),k=w+'.'+KARTE.length;if(BSC?.k===k)return BSC;
  const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),da=new Set(EVENTS.filter(e=>e.von<=t||e.id==='goat').map(e=>e.id)),A=KARTE.filter(p=>p.ev&&da.has(p.ev)&&!p.w);let best=null;
  const C=['4-3-3','4-2-3-1','4-3-3 Offensiv','4-4-2'].filter(f=>FORM[11][f]);
@@ -57,20 +58,10 @@ function bossElf(){const w=wocheN(),k=w+'.'+KARTE.length;if(BSC?.k===k)return BS
   if(!best||s>best.s)best={s,f,q,nm}}
  const R=A.filter(p=>!best.nm.has(p.n)).sort((a,b)=>b.r-a.r),B=[],nimm=p=>{best.nm.add(p.n);B.push(p.id)};nimm(R.find(p=>p.pos[0]==='TW'));for(const p of R)if(B.length<7&&!best.nm.has(p.n)&&p.pos[0]!=='TW')nimm(p);
  return BSC={k,f:best.f,q:[...best.q,...B]}}
-function bossK(){const w=wocheN(),h=tagK();if(K.bo?.w!==w)K.bo={w,d:0,s:0,h,n:0};if(K.bo.h!==h){K.bo.h=h;K.bo.n=0}return K.bo}
-// Fünf Fragen am Tag, jede richtige Antwort nimmt dem Boss einen Punkt. r = Ergebnisse, gilt sofort, auch wenn man die Seite verlässt
-const BFR=5;
-function bossF(){const B=bossK(),h=tagK();if(B.f?.h!==h){B.f={h,r:[]};UI.bq=null}if(B.f.v!==window.V||!B.f.q){B.f.v=window.V;B.f.q=duSet(BFR,2);saveK()}return B.f}
-const bossFn=()=>{const B=bossK();return B.s?0:BFR-(B.f?.h===tagK()?B.f.r.length:0)};
-function vKFrag(){const B=bossK(),f=bossF(),l=UI.bq,i=l?l.i:f.r.length,kr=Math.round((1-B.d/24)*100),pk=`<div class="bfp">${range(BFR).map(k=>`<i class="${f.r[k]===1?'ok':f.r[k]===0?'no':k===i?'on':''}">${f.r[k]===1?'✓':f.r[k]===0?'×':k+1}</i>`).join('')}</div>`,
-  kb=`<div class="bok"><small>${kr<100?'So viel Kraft hat der Boss noch':'Der Boss hat noch volle Kraft'}</small><div class="bkr"><b>Kraft</b><div class="bar"><i style="transform:scaleX(${kr/100})"></i></div><b>${kr} %</b></div></div>`;
- if(i>=BFR||B.s&&!l){const n=f.r.filter(Boolean).length;return `<div class="bos"><h1 class="bfh">${n} von ${f.r.length} richtig</h1>${pk}${kb}<p class="hint">${n?`Der Boss ist heute um ${n} ${n===1?'Punkt':'Punkte'} schwächer geworden. `:''}Morgen gibt es fünf neue Fragen.</p><button class="btn gold wide" data-u="kt" data-v="boss">Zum Boss</button></div>`}
- const q=f.q[i],r=l?duR(q):-1;for(const x of [1,2])markSeen(DUM[q[0]]?'da':'fa',q[x]);
- const s=k=>{const p=PLAYERS[q[k+1]];return `<button class="due ${l?r===k?'ja':'nein':''} ${l?.a===k?'wa':''}" data-u="bfa" data-v="${k}" data-k="bf${i}.${k}" ${l?'disabled':''}>${face(p)}<b>${esc(p.n)}</b>${l?`<strong>${duW(q[0],duV(q[0],p.id))}</strong>`:''}</button>`};
- return `<div class="bos">${pk}<h2 class="duq">${duT(q[0]).startsWith('mehr')?'Wer hat ':'Wer ist '}${duT(q[0])}?</h2><div class="dup">${s(0)}<em>oder</em>${s(1)}</div>${l?`<p class="say"><b class="${l.a===r?'ok':'no'}">${l.a===r?'Richtig, der Boss wird schwächer':'Leider falsch'}</b></p><button class="btn gold wide" data-u="bfw">${i<BFR-1?'Nächste Frage':'Ergebnis'}</button>`:''}${kb}</div>`}
+function bossK(){const w=wocheN(),h=tagK();if(K.bo?.w!==w||'d' in K.bo)K.bo={w,s:0,h,n:0};if(K.bo.h!==h){K.bo.h=h;K.bo.n=0}return K.bo}
 const bossSt=()=>{const B=bossElf();return G.cup.str({n:11,hv:1,fo:[B.f],sq:[B.q.map(x=>[x,0])],tr:[]},0)};
-// Nach dem Spiel: Schaden zählen, beim Sieg gibt es einmal je Woche die große Belohnung
-function bossEnde(g){const B=bossK(),a=g.er2[0],z=1+a;if(g.win&&!B.s){B.s=1;gibPack([...BL]);melde('Boss besiegt','Spezial-Pack und Legenden-Pack für dich',1)}else if(!B.s)B.d=Math.min(24,B.d+z);saveK()}
+// Beim ersten Sieg in der Woche gibt es die große Belohnung
+function bossEnde(g){const B=bossK();if(g.win&&!B.s){B.s=1;gibPack([...BL]);melde('Boss besiegt','Zwei Legenden- und zwei Spezial-Packs für dich',1)}saveK()}
 // ===== Anzeige =====
 const mSvg=i=>`<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round">${i}</svg>`;
 const wReihe=(l)=>`<ol class="kwg">${l.map(([i,n,p,x])=>`<li><i>${i}</i>${n}<span class="pks">${p.map(t=>vPack(t)).join('')}</span>${x||''}</li>`).join('')}</ol>`;
@@ -89,10 +80,10 @@ function vKDraft(){const r=store.get('krun',null),lc=['#5fe07a','#4fb4ff','#ff9f
 function vTopf(g){const w=g.wn,n=topfZu(w);return `<div class="ergb cut sieg"><small>${w} ${w===1?'Sieg':'Siege'} am Stück</small><h2>Sichern oder riskieren?</h2><h3>In deinem Topf</h3><div class="pks">${topf(w).map(x=>vPack(x)).join('')}</div><p class="tpf">Gewinnst du Runde ${w+1}, kommt ein ${PKS[n].n} dazu. Verlierst du, bleibt nur ein Silber-Pack.</p>${btn('Weiter riskieren','risiko',null,'gold wide')}${btn(`${w} ${w===1?'Pack':'Packs'} sichern`,'sichern',null,'line wide')}</div>`}
 function vKlau(g){const im=new Set(g.sq[0].filter(Boolean).map(x=>PLAYERS[x[0]].n)),l=g.sq[1].filter(Boolean).map(x=>PLAYERS[x[0]]).filter(p=>p&&!im.has(p.n)).sort((a,b)=>b.r-a.r);
  return `<div class="bdt"><b>Greif zu</b><p>Nimm dir einen Spieler von ${pn(1)}. Er kommt auf deine Bank.</p></div><div class="kgr klg">${l.map(p=>`<button data-a="klau" data-v="${p.id}" data-k="kl${p.id}">${vKarte(p)}<span>${p.pos.slice(0,3).join(', ')}</span>${wknopf(p)}</button>`).join('')}</div>${btn('Keinen nehmen','klau',-1,'line wide')}`}
-function vKBoss(){const B=bossK(),E=bossElf(),s=bossSt(),t=K.t[K.at||0],ok=teamVoll(t),w=ok&&teamWert(t),kr=Math.round((1-B.d/24)*100),l=BVERS-B.n;
- return `<div class="bos"><div class="bok"><small>Boss der Woche, ${nochT(bisMo())}</small><h1>${B.s?'Besiegt!':'Die beste Elf aller Sonderkarten'}</h1><p>${B.s?'Am Montag kommt er mit voller Kraft zurück.':'Jeder Versuch, jedes Tor und jede richtige Antwort macht ihn schwächer, bis Montag. Schlag ihn einmal, dann gehören die Packs dir.'}</p>${B.s?'':`<div class="bkr"><b>Kraft</b><div class="bar"><i style="transform:scaleX(${kr/100})"></i></div><b>${kr} %</b></div>`}</div>${B.s?'':bossFn()?`<button class="btn line wide" data-u="kt" data-v="bfr">${bossFn()<BFR?`Weiter schwächen, noch ${bossFn()} ${bossFn()===1?'Frage':'Fragen'}`:'Mit 5 Fragen schwächen'}</button>`:'<p class="hint">Die fünf Fragen für heute sind beantwortet.</p>'}${mini({f:E.f,q:E.q.map(x=>PLAYERS[x].key)})}
- <p class="bwt"><span>Boss<b>${s.avg}</b>Chemie ${s.ch}${B.d&&!B.s?`, ${B.d} Punkte schwächer`:''}</span><span>${ok?esc(t.n):'Dein Team'}<b>${ok?w.avg:'–'}</b>${ok?`Chemie ${w.ch}`:'nicht komplett'}</span></p><div class="bol"><span class="pks">${BL.map(x=>vPack(x)).join('')}</span><p>${B.s?'Diese Woche schon geholt':'Einmal je Woche'}</p></div>
- ${ok?l>0||B.s?`<button class="btn gold wide" data-u="bos">${B.s?'Nochmal spielen':`Angreifen, noch ${l} ${l===1?'Versuch':'Versuche'} heute`}</button>`:'<p class="hint">Heute hast du alle Versuche genutzt. Morgen geht es weiter.</p>':'<button class="btn gold wide" data-u="kt" data-v="team">Team aufstellen</button>'}</div>`}
+function vKBoss(){const B=bossK(),E=bossElf(),s=bossSt(),t=K.t[K.at||0],ok=teamVoll(t),w=ok&&teamWert(t),l=Math.max(0,BVERS-B.n);
+ return `<div class="bos"><div class="bok"><small>Boss der Woche, ${nochT(bisMo())}</small><h1>${B.s?'Besiegt!':'Die beste Elf aller Sonderkarten'}</h1><p>${B.s?'Das schaffen nur wenige. Am Montag kommt der nächste Boss.':`Keine Stufen, keine Hilfe. Er spielt sogar ${BHC} Punkte stärker als auf seinen Karten. Du hast einen Versuch am Tag.`}</p></div>
+ ${ok?l>0||B.s?`<button class="btn gold wide" data-u="bos">${B.s?'Nochmal spielen':'Angreifen'}</button>`:'<p class="hint">Dein Versuch für heute ist weg. Morgen darfst du wieder ran.</p>':'<button class="btn gold wide" data-u="kt" data-v="team">Team aufstellen</button>'}${mini({f:E.f,q:E.q.map(x=>PLAYERS[x].key)})}
+ <p class="bwt"><span>Boss<b>${s.avg}</b>Chemie ${s.ch}</span><span>${ok?esc(t.n):'Dein Team'}<b>${ok?w.avg:'–'}</b>${ok?`Chemie ${w.ch}`:'nicht komplett'}</span></p><div class="bol"><span class="pks">${BL.map(x=>vPack(x)).join('')}</span><p>${B.s?'Diese Woche schon geholt':'Einmal je Woche'}</p></div></div>`}
 // ===== SBCs: Karten abgeben, Packs bekommen =====
 // n = Anzahl, f = gilt für jede Karte, sch = Schnitt mindestens, min = [wie viele, Bedingung, Text], lae = aus so vielen Ländern
 // z = wie oft je Tag (t) oder Woche (w). Liga, Land und die Spieler-Karte wechseln jeden Montag
@@ -136,9 +127,7 @@ Object.assign(KU,{
  kmo(v){K.mo=v==='x'?'':v;saveK()},
  kneu(){const mo=MODI[K.mo]?K.mo:'';if(mo==='tag'&&K.td?.d===tagK())return;store.set('krun',null);if(S)zumKlub();soloStart({m:'d',st:mo?2:K.lv,mo});if(mo==='tag'){K.td={d:tagK(),w:0,e:[],f:0};saveK()}},
  async ktei(){const t=tagText();try{if(navigator.share)await navigator.share({text:t,url:location.origin+location.pathname+'#neu'});else{await navigator.clipboard.writeText(t+' '+location.origin+location.pathname+'#neu');melde('Kopiert','Füg es einfach in euren Chat ein')}}catch{}},
- bfa(v){const B=bossK(),f=bossF(),i=f.r.length;if(UI.bq||i>=BFR||B.s)return;const ok=+v===duR(f.q[i]);f.r.push(ok?1:0);if(ok)B.d=Math.min(24,B.d+1);UI.bq={i,a:+v};saveK();ok?snd.ok():snd.pop()},
- bfw(){UI.bq=null},
- bos(){const B=bossK(),t=K.t[K.at||0];if(!teamVoll(t)||B.n>=BVERS&&!B.s)return;if(!B.s)B.n++;saveK();soloStart({m:'b',ti:K.at||0,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null),hc:B.s||!B.d?0:-B.d})},
+ bos(){const B=bossK(),t=K.t[K.at||0];if(!teamVoll(t)||B.n>=BVERS&&!B.s)return;if(!B.s)B.n++;saveK();soloStart({m:'b',ti:K.at||0,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null),hc:BHC})},
  sb(v){UI.sb=v;UI.sl=[];UI.sp1=null;UI.sbj=0;scrollTo(0,0)},sbi(v){UI.sp1=Math.min(+v,UI.sl.length);UI.km=0;UI.sbj=0},sbz(){UI.sp1=null},
  sbw(v){if(v)UI.sl[UI.sp1]=v;else UI.sl.splice(UI.sp1,1);UI.sp1=null;UI.sbj=0;snd.pop()},sbr(){UI.sl=[];UI.sbj=0},
  sba(){const s=sbcs().find(x=>x.id===UI.sb);UI.sl=sbAuto(s);UI.sbj=0;const o=sbPruef(s,UI.sl);if(!o.every(x=>x[0]))melde('Reicht noch nicht','Dir fehlen passende Karten');else snd.ok()},
