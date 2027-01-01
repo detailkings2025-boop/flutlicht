@@ -1,5 +1,8 @@
 // ===== Spielfeld: zeigt das Ergebnis der Auktion oder des Drafts als kleines Spiel mit Kreisen =====
 // Alles folgt aus Toren + Zufallszahl im Spielstand, deshalb sehen alle Geräte denselben Ablauf.
+// Art des Abschlusses und Güte der Torchance, so wie die Berechnung sie sieht
+const KIND={chip:'Lupfer',rd:'Torwart umspielt',tap:'Querpass',reb:'Abstauber',head:'Kopfball'},WHY={pen:'vom Punkt',leer:'das Tor ist leer',weit:'aus der Distanz',eck:'spitzer Winkel',frei:'frei vor dem Tor',eng:'eng gedeckt'},
+ chance=p=>p>=50?['Riesenchance','#8fdc98']:p>=25?['Gute Chance','#f3df9a']:p>=12?['Halbe Chance','#efe4c8']:['Schwierig','#c9bda0'];
 const Live={key:'',n:[],
  // Aufstellung der laufenden Halbzeit
  L(g,m){const l=g.mt[g.mi][4];return m>=45&&l[1]?l[1]:l[0]},
@@ -10,11 +13,13 @@ const Live={key:'',n:[],
   this.po=[];const c=[0,0];this.H.forEach(q=>q.cu.forEach(j=>{if(j>=0)c[j<g.n?0:1]++;this.po.push([c[0],c[1]])}));
   const e=this.ev=[],r=seeded(M[3][0]),tk=[],say=(x,s,t,p)=>{const l=tk.at(-1);if(l&&x.m-l[0]<(l[3]>p?2.6:.9)&&l[3]>=p)return;tk.push([x.m,s,t,p])};
   this.n.forEach(x=>{const s=x.s,o=1-s,F=this.T[x.m>=45&&this.T[1]?1:0][o].f,N=(s,q)=>this.nm(g,s,q,x.m),T=s=>PT()[M[s]].n;
-   if(x.goal!=null){e.push([x.m,s,x.goal,1.2],[x.m,o,0,-.4]);F.forEach((p,q)=>/[ILR]V/.test(p)&&e.push([x.m,o,q,-.25]));if(x.as>=0)e.push([x.m,s,x.as,.7]);const cold=traits(PLAYERS[this.L(g,x.m).i[s][x.goal]])[1]>=6;say(x,s,`Tor für ${T(s)}! ${N(s,x.goal)}${cold?' bleibt eiskalt':''}${x.as>=0?`, Vorlage ${N(s,x.as)}`:''}`,9)}
+   if(x.goal!=null){e.push([x.m,s,x.goal,1.2],[x.m,o,0,-.4]);F.forEach((p,q)=>/[ILR]V/.test(p)&&e.push([x.m,o,q,-.25]));if(x.as>=0)e.push([x.m,s,x.as,.7]);const cold=traits(PLAYERS[this.L(g,x.m).i[s][x.goal]])[1]>=6;say(x,s,`Tor für ${T(s)}! ${N(s,x.goal)}${({chip:' lupft ihn rein',rd:' schiebt ins leere Tor',tap:' drückt den Querpass rein',reb:' staubt ab',head:' köpft ein'})[x.kind]||(cold?' bleibt eiskalt':'')}${x.as>=0?`, Vorlage ${N(s,x.as)}`:''}`,9)}
    else if(x.save){e.push([x.m,s,0,.25+x.v],[x.m,o,x.by,.1]);say(x,s,x.v>=.3?`Glanzparade! ${N(s,0)} hält gegen ${N(o,x.by)}`:`${N(s,0)} hält den Schuss von ${N(o,x.by)}`,x.v>=.3?6:4)}
    else if(x.miss){e.push([x.m,s,x.by,x.v>=.3?-.35:-.05]);say(x,s,x.miss[0]==='P'?`Pfosten! Pech für ${N(s,x.by)}`:x.v>=.3?`Riesenchance! ${N(s,x.by)} schießt vorbei`:`${N(s,x.by)} zielt daneben`,x.v>=.3||x.miss[0]==='P'?6:4)}
-   else if(x.win){e.push([x.m,s,x.q,.17]);if(x.from!=null)e.push([x.m,o,x.from,-.14]);if(x.t!=='rec'&&!(x.t==='air'&&x.from==null))say(x,s,{int:`${N(s,x.q)} fängt den Pass ab`,fang:`${N(s,x.q)} pflückt die Flanke herunter`,tac:`${N(s,x.q)} gewinnt den Zweikampf`,air:`${N(s,x.q)} gewinnt das Kopfballduell`,blk:`${N(s,x.q)} wirft sich in den Schuss`}[x.t],x.t==='blk'?4:2)}
+   else if(x.win){e.push([x.m,s,x.q,.17]);if(x.from!=null)e.push([x.m,o,x.from,-.14]);if(x.t!=='rec'&&!(x.t==='air'&&x.from==null))say(x,s,{int:`${N(s,x.q)} fängt den Pass ab`,gkw:`${N(s,x.q)} wirft sich dazwischen und hat den Ball`,fang:`${N(s,x.q)} pflückt die Flanke herunter`,tac:`${N(s,x.q)} gewinnt den Zweikampf`,air:`${N(s,x.q)} gewinnt das Kopfballduell`,blk:`${N(s,x.q)} wirft sich in den Schuss`}[x.t],x.t==='blk'||x.t==='gkw'?5:2)}
    else if(x.t==='rcv')e.push([x.m,s,x.from,.035],[x.m,s,x.q,.02]);
+   else if(x.t==='pass'&&x.sq)say(x,s,`${N(s,x.q)} legt quer auf ${N(s,x.to)}`,4);
+   else if(x.t==='gkr')say(x,s,`${N(s,x.q)} umkurvt den Torwart`,5);
    else if(x.t==='pass'&&x.lob)say(x,s,`Langer Ball von ${N(s,x.q)} auf ${N(s,x.to)}`,1);
    else if(x.t==='pass'&&x.run)say(x,s,`${N(s,x.q)} schickt ${N(s,x.to)} in die Tiefe`,1);
    else if(x.t==='dri'){e.push([x.m,s,x.q,.15]);say(x,s,`${N(s,x.q)} lässt seinen Gegner stehen`,2)}
@@ -52,6 +57,8 @@ const Live={key:'',n:[],
   for(let i=5;i>0;i--){const [x,y,z]=this.pos(m,i*.8).b,d=Math.abs(x-bx)+Math.abs(y-by);if(d>1.5&&d<16){c.fillStyle=`rgba(255,255,255,${.22-i*.035})`;c.beginPath();c.arc(X(100-y),Y(x)-z*R*1.1,R*.36,0,7);c.fill()}}
   const by2=Y(bx),bx2=X(100-by);if(bh>.05){c.fillStyle='#0007';c.beginPath();c.ellipse(bx2,by2+2,R*.4,R*.22,0,0,7);c.fill()}c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();c.arc(bx2,by2-bh*R*1.1,R*(.42+bh*.16),0,7);c.fill();c.stroke();
   this.dom(g,m,cur);
+  // Torchance zum Zeitpunkt des Schusses
+  {let q=null;for(const x of this.n){if(x.m>m)break;if(x.t==='shot')q=x}if(q&&m-q.m<1.7&&q.p!=null){const [t,col]=chance(q.p),s1=`${t} · ${q.p} %`,s2=[this.nm(g,q.s,q.q,m),KIND[q.kind],WHY[q.why]].filter(Boolean).join(' · ');c.font='600 14px "Barlow Condensed",sans-serif';const w2=c.measureText(s2).width;c.font='800 18px "Barlow Condensed",sans-serif';const bw=Math.min(w-16,Math.max(c.measureText(s1).width,w2)+26);c.fillStyle='#0c0a08e0';c.fillRect(w/2-bw/2,h-50,bw,44);c.fillStyle=pc(q.s?b:a);c.fillRect(w/2-bw/2,h-50,4,44);c.fillStyle=col;c.fillText(s1,w/2,h-36);c.fillStyle='#efe4c8';c.font='600 14px "Barlow Condensed",sans-serif';c.fillText(s2,w/2,h-17,bw-14)}}
   // Jubel und Parade
   const big=(t,col,sub)=>{c.fillStyle='#0c0a08b8';c.fillRect(0,h/2-36,w,72);c.fillStyle=col;c.font='900 38px "Barlow Condensed",sans-serif';c.fillText(t,w/2,h/2-8);c.fillStyle='#fff';c.font='700 17px "Barlow Condensed",sans-serif';c.fillText(sub,w/2,h/2+21)};
   let L=null;for(const x of this.n){if(x.m>m)break;if(x.goal!=null||x.save||x.miss||x.t==='pen')L=x}const d=L?m-L.m:99;

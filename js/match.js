@@ -34,10 +34,10 @@ const TAC={11:{
  '4-3-3':{n:'Pressing',d:'Früh draufgehen, schnell über die Flügel',line:4,ph:70,p2:1,w:1.05,dir:.5,cnt:.3,ov:8,comp:1,safe:.5,b:0.4},
  '4-2-3-1':{n:'Ballbesitz',d:'Ruhig aufbauen, der Zehner sucht die Lücke',line:2,ph:60,p2:0,w:1,dir:.35,cnt:.3,ov:7,comp:1,safe:.8,b:0.45},
  '4-4-2':{n:'Flügelspiel',d:'Zwei kompakte Reihen, Flanken auf zwei Stürmer',line:0,ph:55,p2:0,w:1.12,dir:.65,cnt:.5,ov:5,comp:.9,safe:.5,b:0},
- '4-1-2-1-2':{n:'Kurzpass',d:'Eng durchs Zentrum, außen offen',line:2,ph:62,p2:0,w:.8,dir:.45,cnt:.3,ov:12,comp:.92,safe:.7,b:-0.15},
+ '4-1-2-1-2':{n:'Kurzpass',d:'Eng durchs Zentrum, außen offen',line:2,ph:62,p2:0,w:.8,dir:.45,cnt:.3,ov:12,comp:.92,safe:.7,b:0.1},
  '3-5-2':{n:'Überzahl',d:'Fünf Mann im Mittelfeld, Platz hinter den Außen',line:1,ph:62,p2:0,w:1.1,dir:.5,cnt:.4,ov:16,comp:.95,safe:.6,b:0.3},
  '3-4-3':{n:'Volle Offensive',d:'Viele Leute vorn, hinten anfällig für Konter',line:6,ph:72,p2:1,w:1.1,dir:.65,cnt:.3,ov:15,comp:1.05,safe:.4,b:0.6},
- '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.3}},
+ '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.15}},
 5:{
  '1-1-2':{n:'Offensive',d:'Zwei Leute vorn, viel Druck',line:4,ph:75,p2:0,w:1.05,dir:.6,cnt:.3,ov:5,comp:1,safe:.5,b:0.3},
  '2-1-1':{n:'Konter',d:'Hinten sicher stehen, dann schnell umschalten',line:-4,ph:45,p2:0,w:1,dir:.7,cnt:1,ov:8,comp:.9,safe:.5,b:0.6},
@@ -59,7 +59,7 @@ const Sim={N:900,
   const b2b=[0,1].map(s=>{let b=-1;for(let j=s*n+1;j<s*n+n;j++)if(pos[j]==='ZM'&&(b<0||at[j][1]>at[b][1]))b=j;return b});
   const U=(s,y)=>s?y:100-y,Y=(s,u)=>s?u:100-u; // Abstand zum eigenen Tor
   const D=(ax,ay,bx,by)=>Math.sqrt((ax-bx)*(ax-bx)+(ay-by)*(ay-by));
-  let bx=C,by=50,bh=0,own=-1,poss=kick,mode='dead',dead=null,fl=null,hd=0,last=-1,since=0,cnt=0,run=0,drib=null,assist=-1,held=0,go1=-1,lim=0;
+  let bx=C,by=50,bh=0,own=-1,poss=kick,mode='dead',dead=null,fl=null,hd=0,last=-1,since=0,cnt=0,run=0,drib=null,assist=-1,held=0,go1=-1,lim=0,rd=null,sv=[-99,-99];
   const cross=(F,x)=>{const t=clamp((py[F.g]-F.y0)/(F.ty-F.y0||1),0,1),c=F.x0+(F.tx-F.x0)*t;return F.side>0?Math.min(x+.9,c-2.5):Math.max(x-.9,c+2.5)};
   const kickx=j=>{const s=sd(j),u=GK(j)?5:Math.min(48,16+ro[j]*36);return[hx[j],Y(s,u)]};
   const front=s=>{let b=-1;for(let j=s*n+1;j<s*n+n;j++)if(b<0||ro[j]>ro[b]+.01||(Math.abs(ro[j]-ro[b])<.02&&Math.abs(hx[j]-C)<Math.abs(hx[b]-C)))b=j;return b};
@@ -76,22 +76,24 @@ const Sim={N:900,
    const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;
    v*=clamp(1+(q[j]-q[g])*.028,.3,1.6)*(pos[j]==='ST'?1.06:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
   // Abschluss des Schützen gegen Reflexe des Torwarts: gleiche Chance, anderes Ergebnis
-  const sk=(j,g)=>clamp(1+at[j][1]*.045-at[g][1]*.025-at[g][4]*.015,.55,1.5),wing=/LA|RA|OM/;
-  const give=(k,j,o)=>{const s=sd(j);if(s!==poss){run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
+  const sk=(j,g)=>clamp(1+at[j][1]*.045-at[g][1]*.025-at[g][4]*.015,.55,1.5),wing=/LA|RA|OM/,BASE=five?.47:.58;
+  const give=(k,j,o)=>{const s=sd(j);rd=null;if(s!==poss){run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
    own=j;poss=s;mode='own';bh=0;fl=null;held=0;hd=GK(j)?14:cnt||clear(j)?1:2+Math.floor(r()*5);drib=null;last=j;if(o)E(k,{s,q:ix(j),...o})};
-  const loose=()=>{mode='loose';own=-1;fl=null;bh=0};
+  const loose=()=>{rd=null;mode='loose';own=-1;fl=null;bh=0};
   // Erfolgsaussicht eines Passes: Kommt ein Gegner vor dem Ball an die Linie?
   const lane=(x,y,tx,ty,s,lob,bs)=>{const o=1-s,l=D(x,y,tx,ty);let p=1,nd=99;for(let i=o*n;i<o*n+n;i++){const e=D(px[i],py[i],tx,ty);if(e<nd)nd=e;if(lob||l<1)continue;const t=((px[i]-x)*(tx-x)+(py[i]-y)*(ty-y))/(l*l);if(t<.04||t>1.02)continue;const z=D(px[i],py[i],x+(tx-x)*t,y+(ty-y)*t)-1.1-t*l/bs*.2;if(z<0)p*=.22;else if(z<2.2)p*=.62+z*.17}
    const m=nd-(l/bs)*.1;if(lob)p*=clamp(.3+Math.max(0,nd-(l/bs)*.13)*.1,.3,.9);else if(m<3)p*=.62+Math.max(0,m)*.126;return[p,nd]};
-  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1;let tx,ty=gy+up*1.6,res,sx=0;
+  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1,p=Math.min(v*(o.pen||o.open?1:sk(j,g)),.93),ty0=o.ty||(k-sv[s]<34?'reb':''),thr=!o.pen&&clear(j);rd=null;
+   // Warum ist die Chance so gut oder schlecht? (für die Anzeige)
+   const why=o.pen?'pen':o.ty==='rd'?'leer':dst>19?'weit':Math.abs(bx-C)>dst*.72?'eck':thr?'frei':near(bx,by,1-s)[1]<2?'eng':'';let tx,ty=gy+up*1.6,res,sx=0;
    const side=px[g]>C+.4?-1:px[g]<C-.4?1:r()<.5?-1:1;let blk=-1;
-   if(z<Math.min(v*(o.pen?1:sk(j,g)),.93)){res='goal';tx=C+side*(4.1+r()*1.1)}
+   if(z<p){res='goal';tx=C+side*(4.1+r()*1.1)}
    else{const w=r();if(!o.pen&&w<.24){for(let i=(1-s)*n+1;i<(1-s)*n+n;i++){const t=((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(dst*dst);if(t>.05&&t<.9&&D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<2.4){blk=i;break}}}
     if(blk>=0){res='block';tx=px[blk];ty=py[blk]}
     else if(w<.72){res='save';sx=clamp(px[g]+(r()-.5)*7,C-5,C+5);tx=sx;ty=py[g]}
     else if(w<.79){res='post';tx=C+(r()<.5?-1:1)*5.9;ty=gy}
     else{res='miss';tx=C+(r()<.5?-1:1)*(7.2+r()*5)}}
-   const l=D(bx,by,tx,ty),n2=Math.max(3,Math.ceil(l/2.3));fl={k:'shot',x0:bx,y0:by,tx,ty,n:n2,i:0,res,j,g,v,side,blk,as:assist};mode='fly';own=-1;last=j;bh=0;E(k,{t:'shot',s,q:ix(j),v,d:dst,th:o.pen||o.f&&!o.th?0:clear(j)?1:0,big:v>=.3?1:0,as:assist>=0?ix(assist):-1})};
+   const l=D(bx,by,tx,ty),n2=Math.max(3,Math.ceil(l/2.3));fl={k:'shot',x0:bx,y0:by,tx,ty,n:n2,i:0,res,j,g,v,p,kind:ty0,lob:o.ty==='chip'?1:0,side,blk,as:assist};mode='fly';own=-1;last=j;bh=0;E(k,{t:'shot',s,q:ix(j),v,d:dst,th:thr?1:0,p:Math.round(p*100),kind:ty0,why,big:v>=.3?1:0,as:assist>=0?ix(assist):-1})};
   const pass=(k,j,to,tx,ty,lob,dp)=>{const l=D(bx,by,tx,ty),bs=lob?1.55:1.75+l*.01,er=l*clamp(.022-q[j]*.0022-at[j][2]*.0025,.002,.08)*(lob?1.3:1)+(at[j][2]<0&&r()<-at[j][2]*.01?4.5:0);tx=clamp(tx+(r()-.5)*2*er,1.5,W-1.5);ty=clamp(ty+(r()-.5)*2*er,2,98);
    fl={k:'pass',x0:bx,y0:by,tx,ty,n:Math.max(4,Math.ceil(l/bs)),i:0,j,to,lob,tr:{}};mode='fly';own=-1;last=j;E(k,{t:'pass',s:sd(j),q:ix(j),to:ix(to),lob,run:dp&&U(sd(j),ty)>60?1:0})};
   const corner=(k,s,x)=>{const c=x<C?.8:W-.8;let b=-1,d=1e9;for(let j=s*n+1;j<s*n+n;j++){if(pos[j]==='ST'||pos[j]==='IV')continue;const e=D(px[j],py[j],c,s?99:1);if(e<d){d=e;b=j}}if(b<0)b=s*n+n-1;dead={t:46,k:'corner',s,j:b,x:c,y:s?99.2:.8};mode='dead';own=-1;poss=s;run=0;assist=-1;cnt=0;E(k,{t:'corner',s,q:ix(b)})};
@@ -99,7 +101,15 @@ const Sim={N:900,
   const clear=j=>{const s=sd(j),o=1-s,gy=s?100:0,u=U(s,by),d=D(bx,by,C,gy);if(GK(j)||u<50)return 0;for(let i=o*n+1;i<o*n+n;i++){if(U(s,py[i])<u+.5)continue;const t=clamp(((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(d*d+.01),0,1);if(D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<t*d*.75+1.5)return 0}return d};
   const decide=k=>{const j=own,s=sd(j),o=1-s,t=T[s].tac,u=U(s,by),gy=s?100:0,[pn1,pd]=near(bx,by,o),v=k<N-14?xg(j,bx,by):0,u2=[];
    // Durchgebrochen: bis vor den Torwart ziehen, früher schießt nur, wer eingeholt wird
-   const th=clear(j);if(th&&k<N-22){if(go1!==j)lim=8+r()*8;if(th>lim&&!(pd<1.9&&th<20)){const z=6/th;drib=[bx+(C+(bx-C)*.25-bx)*z,by+(gy-by)*z];hd=2;go1=j;return}if(v>.2)return shoot(k,j,{th:1,f:five?.5:.64})}go1=-1;
+   const th=clear(j);if(th&&k<N-22){if(go1!==j)lim=8+r()*8;
+    // Querpass, wenn ein Mitspieler auf gleicher Höhe klar besser steht
+    if(th<21&&th>5){let b=-1,bv=v*1.12+.03;for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>24||ui>u+.3||ui<74)continue;const w=xg(i,px[i],py[i]),[p]=lane(bx,by,px[i]+vx[i]*6,py[i]+vy[i]*6,s,0,1.95);if(p>.6&&w*p>bv){bv=w*p;b=i}}
+     if(b>=0&&r()<.3+at[j][2]*.03){pass(k,j,b,clamp(px[b]+vx[b]*6,3,W-3),clamp(py[b]+vy[b]*6,3,97),0);fl.sq=1;ev[ev.length-1].sq=1;return}}
+    if(th>lim&&!(pd<1.9&&th<20)){const z=6/th;drib=[bx+(C+(bx-C)*.25-bx)*z,by+(gy-by)*z];hd=2;go1=j;return}if(v>.2){const g=o*n,off=D(px[g],py[g],C,gy);
+     // Vor dem Torwart: umspielen, lupfen oder schießen, je nach Technik und Abschluss
+     if(off>2.2&&th>5&&th<13&&Math.abs(bx-C)<11&&pd>2&&r()<.17+at[j][3]*.04){rd={j,g,side:bx>px[g]?1:-1,ok:r()<clamp(.5+at[j][3]*.05+(q[j]-q[g])*.012-at[g][4]*.03,.2,.85),t:0};hd=2;return}
+     if(off>2.8&&th>7&&r()<.19+at[j][3]*.015+at[j][1]*.01)return shoot(k,j,{f:BASE*1.05,ty:'chip'});
+     return shoot(k,j,{f:BASE})}}go1=-1;
    // Abseitslinie
    let l1=0,l2=0;for(let i=o*n;i<o*n+n;i++){const e=U(s,py[i]);if(e>l1){l2=l1;l1=e}else if(e>l2)l2=e}const off=Math.max(l2,u,50)+.4;
    const val=(x,y,m)=>{const uu=U(s,y);return uu*.0042+(m>=0?xg(m,x,y)*(pos[m]==='ST'?.66:wing.test(pos[m])?1.35:.95):0)+(uu>70?.05:0)};
@@ -122,7 +132,7 @@ const Sim={N:900,
    const e=Math.max(pd,.5);drib=[clamp(bx+(bx-px[pn1])/e*4,2,W-2),clamp(by+(by-py[pn1])/e*3,4,96)];hd=4};
   let last2=-1;const cel=[];
   for(let k=0;k<N;k++){
-   since++;if(cnt>0)cnt--;const o=1-poss,ub=U(poss,by),ta=T[poss].tac,td=T[o].tac;
+   let off_=0;since++;if(cnt>0)cnt--;const o=1-poss,ub=U(poss,by),ta=T[poss].tac,td=T[o].tac;
    // ---- Laufwege ----
    let o1=0,o2=0;for(let i=o*n;i<o*n+n;i++){const e=U(poss,py[i]);if(e>o1){o2=o1;o1=e}else if(e>o2)o2=e}const osl=Math.max(o2,ub,50)-.3;
    const back=clamp(ub-(five?34:30)+ta.line*.4,20,54),fro=clamp(ub+(cnt?34:27),54,95);
@@ -167,10 +177,16 @@ const Sim={N:900,
     else if(dead.k==='pen'){const j=dead.j;bx=C;by=(dead.s?100:0)+(dead.s?-1:1)*11;if(dead.t<=0){own=j;shoot(k,j,{v:clamp(.78+(q[j]-q[(1-dead.s)*n])*.008+at[j][1]*.012,.6,.9),pen:1})}}
     else if(dead.k==='corner'){bx=dead.x;by=dead.y;if(dead.t<=0){const j=dead.j,gy=dead.s?100:0;let b=-1,z=-9;for(let i=dead.s*n+1;i<dead.s*n+n;i++){if(i===j||D(px[i],py[i],C,gy)>17)continue;const [,d]=near(px[i],py[i],1-dead.s),v=d+q[i]*.2+at[i][5]*.5+r()*5;if(v>z){z=v;b=i}}if(b<0)b=near(C,gy+(dead.s?-20:20),dead.s,j)[0];
       poss=dead.s;pass(k,j,b,px[b],py[b],1);fl.head=1}}}
-   else if(mode==='own'){const j=own;const d=Math.sqrt(vx[j]*vx[j]+vy[j]*vy[j]),dir=sd(j)?1:-1,gx=d>.05?vx[j]/d:0,g2=d>.05?vy[j]/d:dir;bx+=(px[j]+gx*1.15-bx)*.45;by+=(py[j]+g2*1.15-by)*.45;held++;
+   else if(mode==='own'){const j=own;
+    // Torwart umspielen: seitlich vorbei, dann ins leere Tor, oder der Torwart ist schneller am Ball
+    if(rd&&rd.j===j){const g=rd.g,s=sd(j),past=U(s,by)>U(s,py[g])-.6;if(rd.ok)st[g]=3;go1=j;hd=9;drib=[clamp(px[g]+rd.side*(rd.ok?4.6:1.5),3,W-3),Y(s,Math.min(U(s,py[g])+1.5,98))];
+     if(!rd.ok&&D(bx,by,px[g],py[g])<2.8){give(k,g,{win:1,from:ix(j),t:'gkw'});off_=1}
+     else if(rd.ok&&(past||D(bx,by,drib[0],drib[1])<1.3)){E(k,{t:'gkr',s,q:ix(j)});shoot(k,j,{v:.88,open:1,ty:'rd'});off_=1}
+     else if(++rd.t>34){shoot(k,j,{f:BASE});off_=1}}
+    if(!off_){const d=Math.sqrt(vx[j]*vx[j]+vy[j]*vy[j]),dir=sd(j)?1:-1,gx=d>.05?vx[j]/d:0,g2=d>.05?vy[j]/d:dir;bx+=(px[j]+gx*1.15-bx)*.45;by+=(py[j]+g2*1.15-by)*.45;held++;
     // Zweikampf
     let hit=0;if(!GK(j)||held>20)for(const i of [pr1,pr2,near(px[j],py[j],1-sd(j))[0]]){if(hit||i<0||st[i]>0||sd(i)===sd(j))continue;const e=D(px[i],py[i],bx,by);if(e<1.9){const z=r(),w=clamp(.085+(q[i]-q[j])*.005+at[i][4]*.012-at[j][3]*.007+(at[i][5]-at[j][5])*.006,.015,.28);if(z<w){hit=1;st[j]=14;const u=U(sd(j),by);if(u>84&&bx>13&&bx<52&&r()<.045){dead={t:52,k:'pen',s:sd(j),j:front(sd(j))};mode='dead';own=-1;E(k,{t:'pen',s:sd(j),q:ix(j)})}else give(k,i,{win:1,from:ix(j),t:'tac'})}else if(z<w+.035+Math.max(0,(q[j]-q[i])*.003+at[j][3]*.006)){st[i]=16;E(k,{t:'dri',s:sd(j),q:ix(j)})}}}
-    if(!hit&&mode==='own'){hd--;const [,pd]=near(bx,by,1-sd(j));if(hd<=0||(pd<2.4&&hd<5)||(U(sd(j),by)>80&&hd<9))decide(k)}}
+    if(!hit&&mode==='own'){hd--;const [,pd]=near(bx,by,1-sd(j));if(!rd&&(hd<=0||(pd<2.4&&hd<5)||(U(sd(j),by)>80&&hd<9)))decide(k)}}}
    else if(mode==='loose'){let b=-1,d=1.5;for(let j=0;j<M;j++){if(st[j]>0)continue;const e=D(px[j],py[j],bx,by)-q[j]*.02;if(e<d){d=e;b=j}}if(b>=0){const s=sd(b);if(s!==poss)give(k,b,{win:1,t:'rec'});else{const rn=run,as=assist;give(k,b);run=rn;assist=as}hd=2}}
    else{fl.i++;const f=fl.i/fl.n,e=fl.k==='pass'?f*(1.35-.35*f):f;bx=fl.x0+(fl.tx-fl.x0)*e;by=fl.y0+(fl.ty-fl.y0)*e;bh=fl.lob?4*f*(1-f):0;
     if(fl.k==='pass'){const s=sd(fl.j),op=1-s;
@@ -182,13 +198,13 @@ const Sim={N:900,
       if(fl.head&&land&&r()<.06+at[op*n][5]*.025)give(k,op*n,{win:1,t:'fang'});
       else if((e<1.7&&(!fl.lob&&f>.3))||(land&&e<3)){
        if(fl.lob){const [a,d]=near(bx,by,op);if(d<2.7&&r()<clamp((fl.head?.44:.46)+(q[a]-q[to])*.02+(at[a][5]-at[to][5])*.025,.12,.85)){const s2=sd(a);if(fl.head){E(k,{s:s2,q:ix(a),win:1,t:'air'});poss=s2;run=0;cnt=0;assist=-1;const dir=s2?1:-1;fl=null;bx=px[a];by=py[a];own=-1;last=a;fl={k:'clr',x0:bx,y0:by,tx:clamp(bx+(r()-.5)*36,4,61),ty:clamp(by+dir*(20+r()*16),4,96),n:20,i:0,lob:1};mode='fly'}else give(k,a,{win:1,from:ix(fl.j),t:'air'});}
-        else{const hdr=fl.head,j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(hdr&&k<N-14&&D(bx,by,C,s?100:0)<17)shoot(k,to,{f:.62+at[to][5]*.03})}}
-       else{const j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to)}}
+        else{const hdr=fl.head,j0=fl.j;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(hdr&&k<N-14&&D(bx,by,C,s?100:0)<17)shoot(k,to,{f:.62+at[to][5]*.03,ty:'head'})}}
+       else{const j0=fl.j,sq=fl.sq;last2=j0;run++;assist=j0;E(k,{t:'rcv',s,q:ix(to),from:ix(j0)});give(k,to);if(sq&&k<N-14&&D(bx,by,C,s?100:0)<22)shoot(k,to,{f:clear(to)?BASE*1.3:1.1,ty:'tap'})}}
       else if(land)loose()}}
     else if(fl.k==='clr'){if(fl.i>=fl.n)loose()}
     else if(fl.i>=fl.n){const s=sd(fl.j),g=fl.g,F=fl,gy=s?100:0,dir=s?-1:1;fl=null;own=-1;
-     if(F.res==='goal'){E(k,{s,q:-1,goal:ix(F.j),as:F.as>=0?ix(F.as):-1,v:F.v,run,cn:since});dead={t:84,k:'goal',s:1-s,w:s,x:clamp(px[F.j]+(px[F.j]<C?-10:10),6,59),y:gy+dir*9};mode='dead';cnt=0}
-     else if(F.res==='save'){px[g]=bx;const h=r();E(k,{s:1-s,q:0,save:1,v:F.v,by:ix(F.j)});if(h<.62){poss=s;give(k,g);cnt=cnt&&T[1-s].tac.cnt>.8?cnt:0}else if(h<.82)corner(k,s,bx+(r()-.5)*8);else{fl={k:'clr',x0:bx,y0:by,tx:clamp(bx+(r()-.5)*26,8,57),ty:gy+dir*(9+r()*7),n:8,i:0};mode='fly'}}
+     if(F.res==='goal'){E(k,{s,q:-1,goal:ix(F.j),p:Math.round(F.p*100),kind:F.kind,as:F.as>=0?ix(F.as):-1,v:F.v,run,cn:since});dead={t:84,k:'goal',s:1-s,w:s,x:clamp(px[F.j]+(px[F.j]<C?-10:10),6,59),y:gy+dir*9};mode='dead';cnt=0}
+     else if(F.res==='save'){px[g]=bx;const h=r();sv[s]=k;E(k,{s:1-s,q:0,save:1,v:F.v,by:ix(F.j)});if(h<.54){poss=s;give(k,g);cnt=cnt&&T[1-s].tac.cnt>.8?cnt:0}else if(h<.72)corner(k,s,bx+(r()-.5)*8);else{fl={k:'clr',x0:bx,y0:by,tx:clamp(bx+(r()-.5)*26,8,57),ty:gy+dir*(9+r()*7),n:8,i:0};mode='fly'}}
      else if(F.res==='post'){E(k,{s,q:-1,miss:'Pfosten!',v:F.v,by:ix(F.j)});fl={k:'clr',x0:bx,y0:by,tx:clamp(C+(bx-C)*2.2+(r()-.5)*12,6,59),ty:gy+dir*(8+r()*10),n:9,i:0};mode='fly'}
      else if(F.res==='block'){E(k,{s:1-s,q:ix(F.blk),win:1,t:'blk'});if(r()<.25)corner(k,s,bx);else if(r()<.55){poss=s;give(k,F.blk)}else loose()}
      else{E(k,{s,q:-1,miss:'Vorbei!',v:F.v,by:ix(F.j)});dead={t:24,k:'gk',j:g};mode='dead';poss=1-s}}}
