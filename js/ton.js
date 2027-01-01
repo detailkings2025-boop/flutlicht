@@ -43,6 +43,7 @@ Object.assign(snd,{
  karten:fxs(function(){for(let i=0;i<5;i++){this.n(900+i*120,3600,i*.06,.1,.07);this.t(260+i*50,i*.06+.07,.05,'sine',.06,{zu:150})}}),
  raun:fxs(function(){this.n(420,800,0,1.3,.13,{an:.3,q:.6})}),
  // Pack: aufreißen, Spannung, im Tunnel Herzschlag und je Hinweis ein Schlag, dann je nach Karte ein kleiner oder großer Moment
+ pfiff:fxs(function(){for(const f of [2350,2480])this.t(f,0,.22,'square',.016,{lp:4200})}),
  riss:fxs(function(){for(let i=0;i<8;i++)this.n(1700+i*350,4200+i*320,i*.03,.05,.17);this.t(120,.24,.3,'sine',.22,{zu:45})}),
  steig:fxs(function(){this.n(300,5200,.05,.8,.09,{an:.7,q:1.4});for(let i=0;i<9;i++)this.t(220*2**(i/7),i*.083,.1,'triangle',.022+i*.005,{ech:.2})}),
  tunnel:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(160,520,.3,d+.4,.34,{an:d*.8,q:.5,in:g});this.n(700,5200,d-.8,1.2,.12,{an:1,q:1.2,in:g});for(let w=.5;w<d;w+=.72){this.t(62,w,.16,'sine',.3,{zu:40,in:g});this.t(58,w+.17,.16,'sine',.2,{zu:38,in:g})}for(const f of [110,164.8])this.t(f,.4,d+.3,'sawtooth',.03,{an:d*.9,lp:600,in:g})}),

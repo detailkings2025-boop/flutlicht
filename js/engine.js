@@ -58,9 +58,9 @@ let HT=0;  // Stand der Spielleitung: Wer die höhere Zahl hat, führt das Spiel
 // BOSS = darf Spiele auswählen: der Gastgeber und das Gerät, das gerade führt.
 const BOSS=()=>HOST||(!LOCAL&&ME===0);
 let hold=0,lastTick=Date.now(),lostAt=0,HD=null,frz=0,hq=[];  // hq = Eingaben, während noch geklärt wird, wer führt
-const pub=()=>({h:1,t:HT,id:MYID,s:JSON.parse(JSON.stringify(S)),q:{...sq},x:JSON.parse(JSON.stringify(secret))});
+const pub=()=>({v:window.V,h:1,t:HT,id:MYID,s:JSON.parse(JSON.stringify(S)),q:{...sq},x:JSON.parse(JSON.stringify(secret))});
 // Meine Angaben als Mitspieler
-const mine=()=>{const p=S?.pl[ME];return{id:MYID,n:p?.n||store_me.n.trim(),num:p?.num||store_me.num,pat:p?p.pat:store_me.pat,dk:dkp(),c:p?.c??(store_me.c||0)}};
+const mine=()=>{const p=S?.pl[ME];return{v:window.V,id:MYID,n:p?.n||store_me.n.trim(),num:p?.num||store_me.num,pat:p?p.pat:store_me.pat,dk:dkp(),c:p?.c??(store_me.c||0)}};
 // Ein anderes Gerät führt schon: einreihen und dessen Spielstand nehmen
 function yieldTo(){HOST=false;store.set('host',null);outQ=[];cand=[];clearTimeout(candT);candT=null;Net.set({h:null,t:null,s:null,q:null,x:null,a:null,...mine()});here('G',S.code);hold=0;const w=hq;hq=[];for(const x of w)send(...x)}
 // Führung übernehmen
@@ -202,7 +202,10 @@ setInterval(()=>{
 
 // ---- Raum ----
 let rejoinT;
-function onPeers(peers){
+// Jemand im Raum hat eine neuere Fassung: zwischen zwei Spielen einmal neu laden, danach geht es am selben Platz weiter
+function frisch(peers){const n=Math.max(0,...peers.map(p=>p.self?0:+p.d?.v||0));if(!S||LOCAL||!(n>window.V)||(S.ph!=='lobby'&&S.ph!=='hub')||UI.po||UI.vor||store.sget('frisch')===String(n))return;
+  store.sset('frisch',String(n));location.replace(location.pathname+'?n='+n+location.hash)}
+function onPeers(peers){setTimeout(frisch,400,peers);
   if(HOST){
     if(peers.some(p=>!p.self&&p.d?.h&&p.d.s&&(p.d.t>HT||(p.d.t===HT&&p.d.id!==MYID&&p.d.id<MYID))))yieldTo();
   }

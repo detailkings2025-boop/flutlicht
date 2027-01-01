@@ -37,6 +37,7 @@ const Live={key:'',n:[],
    else if(x.t==='cnt')say(x,s,`Konter! ${N(s,x.q)} ${x.q?'treibt den Ball nach vorn':'wirft schnell ab'}`,5);
    else if(x.t==='corner')say(x,s,`Ecke für ${T(s)}, ${N(s,x.q)} bringt sie rein`,4);
    else if(x.t==='pen')say(x,s,`Elfmeter für ${T(s)}! ${N(s,x.q)} wurde gefoult`,8);
+   else if(x.t==='abs'){e.push([x.m,s,x.q,-.06]);say(x,s,`Abseits! ${N(s,x.q)} ist zu früh gestartet`,5)}
    else if(x.t==='last')say(x,s,`Nachspielzeit! Letzter Angriff für ${T(s)}`,7);
    else if(x.kick&&!tk.length)say(x,s,'Anpfiff!',3)});
   this.tk=tk;
@@ -74,9 +75,11 @@ const Live={key:'',n:[],
   {let q=null;for(const x of this.n){if(x.m>m)break;if(x.t==='shot')q=x}if(q&&m-q.m<1.7&&q.p!=null){const [t,col]=chance(q.p),s1=`${t} · ${q.p} %`,s2=[this.nm(g,q.s,q.q,m),KIND[q.kind],WHY[q.why]].filter(Boolean).join(' · ');c.font='600 14px "Barlow Condensed",sans-serif';const w2=c.measureText(s2).width;c.font='800 18px "Barlow Condensed",sans-serif';const bw=Math.min(w-16,Math.max(c.measureText(s1).width,w2)+26);c.fillStyle='#0c0a08e0';c.fillRect(w/2-bw/2,h-50,bw,44);c.fillStyle=pc(q.s?b:a);c.fillRect(w/2-bw/2,h-50,4,44);c.fillStyle=col;c.fillText(s1,w/2,h-36);c.fillStyle='#efe4c8';c.font='600 14px "Barlow Condensed",sans-serif';c.fillText(s2,w/2,h-17,bw-14)}}
   // Jubel und Parade
   const big=(t,col,sub)=>{c.fillStyle='#0c0a08b8';c.fillRect(0,h/2-36,w,72);c.fillStyle=col;c.font='900 38px "Barlow Condensed",sans-serif';c.fillText(t,w/2,h/2-8);c.fillStyle='#fff';c.font='700 17px "Barlow Condensed",sans-serif';c.fillText(sub,w/2,h/2+21)};
-  let L=null;for(const x of this.n){if(x.m>m)break;if(x.goal!=null||x.save||x.miss||x.t==='pen')L=x}const d=L?m-L.m:99;
+  let L=null;for(const x of this.n){if(x.m>m)break;if(x.goal!=null||x.save||x.miss||x.t==='pen'||x.t==='abs')L=x}const d=L?m-L.m:99;
   if(L?.goal!=null&&d<2.3){const t=L.s?b:a;big('TOR!',pc(t),this.nm(g,L.s,L.goal,m))}
   else if(L?.t==='pen'&&d<1.6)big('Elfmeter!',pc(L.s?b:a),this.nm(g,L.s,L.q,m)+' wurde gefoult')
+  // Abseitslinie im Moment des Abspiels
+  else if(L?.t==='abs'&&d<1.5){const x=X(100-L.y);c.strokeStyle='#ffe14d';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(x,Y(0));c.lineTo(x,Y(100));c.stroke();c.setLineDash([]);c.font='800 17px "Barlow Condensed",sans-serif';const tx=clamp(x,48,w-48);c.fillStyle='#0c0a08d0';c.fillRect(tx-40,Y(0)+5,80,25);c.fillStyle='#ffe14d';c.fillText('Abseits',tx,Y(0)+18)}
   else if(g.hv&&!g.hf&&m>=45)big('Halbzeit','#f3df9a','Gleich könnt ihr wechseln')
   else if(m>=90)big('Abpfiff','#f3df9a',PT()[a].n+' gegen '+PT()[b].n)
   else if(L&&(L.save||L.miss)&&d<1.1){const lf=L.save?!L.s:!!L.s;c.fillStyle='#fff';c.font='800 16px "Barlow Condensed",sans-serif';c.fillText(L.miss||(L.v>=.3?'Glanzparade!':'Gehalten!'),X(lf?14:86),Y(12))}}};
