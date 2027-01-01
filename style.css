@@ -247,3 +247,4 @@ q{quotes:none;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nu
 .pitch>span>q{top:12px;font-size:13px;padding:0 4px}.zs{display:grid;gap:7px;width:100%}.zs .duel .pitch{aspect-ratio:1.08}
 .lgd{margin:0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;color:var(--mu)}.lgd em{font-style:normal;font-weight:800;color:#efe4c8;border:1px solid #7c6426;border-radius:7px;padding:0 5px}.lgd q{border:1px solid currentColor;border-radius:7px;padding:0 5px;margin-left:10px}
 #mev .ch{color:var(--mu);white-space:nowrap}
+.fmt{margin:14px 0 8px;text-align:center;font-size:20px;color:var(--g1)}

@@ -7,9 +7,22 @@ const FORM={11:{
  '4-1-2-1-2':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,57 ZM24,46 ZM76,46 OM50,34 ST33,13 ST67,13',
  '3-5-2':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZDM36,56 ZM64,53 RV89,49 OM50,35 ST33,13 ST67,13',
  '3-4-3':'TW50,90 IV24,74 IV50,71 IV76,74 LV12,51 ZM37,52 ZM63,52 RV88,51 LA17,23 RA83,23 ST50,12',
- '5-3-2':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 ZDM50,51 ZM25,46 ZM75,46 ST34,14 ST66,14'},
- 5:{'1-1-2':'TW50,89 IV37,69 ZM62,46 LA20,26 ST56,14','2-1-1':'TW50,89 IV28,68 IV72,68 ZM50,42 ST50,14','1-2-1':'TW50,89 IV50,69 ZM26,44 ZM74,44 ST50,14','1-0-3':'TW50,89 IV50,66 LA18,30 RA82,30 ST50,14'}};
-for(const n in FORM)for(const k in FORM[n]){const a=FORM[n][k].split(' ').map(s=>[s.match(/^[A-Z]+/)[0],s.replace(/^[A-Z]+/,'').split(',').map(Number)]);const no={TW:[1],RV:[2],LV:[3],IV:[4,5,15],ZDM:[6],ZM:a.some(x=>x[0]==='ZDM')?[8,14]:[6,8,14],OM:[10],LA:[11],RA:[7],ST:[9,19]};FORM[n][k]={f:a.map(x=>x[0]),xy:a.map(x=>x[1]),no:a.map(x=>no[x[0]].shift())}}
+ '5-3-2':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 ZDM50,51 ZM25,46 ZM75,46 ST34,14 ST66,14',
+ '4-1-4-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,58 LA13,37 ZM37,43 ZM63,43 RA87,37 ST50,13',
+ '4-4-1-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 LA13,44 ZM38,52 ZM62,52 RA87,44 OM50,31 ST50,12',
+ '4-3-2-1':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM50,57 ZM25,50 ZM75,50 OM32,29 OM68,29 ST50,11',
+ '4-2-4':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZM36,50 ZM64,50 LA13,25 RA87,25 ST36,13 ST64,13',
+ '4-2-2-2':'TW50,90 LV13,69 IV37,75 IV63,75 RV87,69 ZDM35,56 ZDM65,56 OM22,34 OM78,34 ST36,13 ST64,13',
+ '3-4-1-2':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZM37,54 ZM63,54 RV89,49 OM50,34 ST33,13 ST67,13',
+ '3-4-2-1':'TW50,90 IV24,74 IV50,71 IV76,74 LV11,49 ZM37,53 ZM63,53 RV89,49 OM29,28 OM71,28 ST50,11',
+ '5-4-1':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 LA14,40 ZM38,49 ZM62,49 RA86,40 ST50,13',
+ '5-2-3':'TW50,90 LV11,63 IV30,75 IV50,70 IV70,75 RV89,63 ZM36,48 ZM64,48 LA17,24 RA83,24 ST50,12'},
+ 5:{'1-1-2':'TW50,89 IV37,69 ZM62,46 LA20,26 ST56,14','2-1-1':'TW50,89 IV28,68 IV72,68 ZM50,42 ST50,14','1-2-1':'TW50,89 IV50,69 ZM26,44 ZM74,44 ST50,14','1-0-3':'TW50,89 IV50,66 LA18,30 RA82,30 ST50,14',
+ '2-0-2':'TW50,89 IV28,66 IV72,66 ST32,18 ST68,18',
+ '3-0-1':'TW50,89 LV18,62 IV50,70 RV82,62 ST50,16',
+ '1-1-1-1':'TW50,89 IV50,71 ZDM50,53 OM50,34 ST50,14',
+ '0-3-1':'TW50,89 ZDM50,62 LA19,38 RA81,38 ST50,14'}};
+for(const n in FORM)for(const k in FORM[n]){const a=FORM[n][k].split(' ').map(s=>[s.match(/^[A-Z]+/)[0],s.replace(/^[A-Z]+/,'').split(',').map(Number)]);const no={TW:[1],RV:[2],LV:[3],IV:[4,5,15],ZDM:[6,16],ZM:a.some(x=>x[0]==='ZDM')?[8,14]:[6,8,14],OM:[10,20],LA:[11],RA:[7],ST:[9,19]};FORM[n][k]={f:a.map(x=>x[0]),xy:a.map(x=>x[1]),no:a.map(x=>no[x[0]].shift())}}
 // Echte Nebenpositionen bekannter Spieler. Alle anderen bekommen die üblichen Nachbarpositionen.
 const SIDE={LV:'Alessandro Bastoni,David Alaba,Javier Zanetti,João Cancelo,Konrad Laimer,Thomas Vermaelen',RV:'Federico Valverde,Éder Militão,Carles Puyol,Sergio Ramos,Jérôme Boateng,Javier Zanetti,Benedikt Höwedes,Emre Can,Ibrahima Konaté,Ronald Araújo',
  IV:'Riccardo Calafiori,Jules Koundé,Jurriën Timber,Franz Beckenbauer,Aurélien Tchouaméni,Emre Can,Frank Rijkaard,Casemiro,Lothar Matthäus,Javi Martínez,Benjamin Pavard',
@@ -37,12 +50,25 @@ const TAC={11:{
  '4-1-2-1-2':{n:'Kurzpass',d:'Eng durchs Zentrum, außen offen',line:2,ph:62,p2:0,w:.8,dir:.45,cnt:.3,ov:12,comp:.92,safe:.7,b:0.1},
  '3-5-2':{n:'Überzahl',d:'Fünf Mann im Mittelfeld, Platz hinter den Außen',line:1,ph:62,p2:0,w:1.1,dir:.5,cnt:.4,ov:16,comp:.95,safe:.6,b:0.3},
  '3-4-3':{n:'Volle Offensive',d:'Viele Leute vorn, hinten anfällig für Konter',line:6,ph:72,p2:1,w:1.1,dir:.65,cnt:.3,ov:15,comp:1.05,safe:.4,b:0.6},
- '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.15}},
+ '5-3-2':{n:'Konter',d:'Tief stehen, Ball gewinnen, sofort nach vorn',line:-3,ph:48,p2:0,w:1,dir:.75,cnt:1,ov:12,comp:.88,safe:.45,b:0.15},
+ '4-1-4-1':{n:'Kontrolle',d:'Ein Abräumer, davor vier Mann im Mittelfeld',line:1,ph:58,p2:0,w:1.05,dir:0.4,cnt:0.35,ov:6,comp:0.95,safe:0.7,b:-0.1},
+ '4-4-1-1':{n:'Absichern',d:'Zwei dichte Reihen, der Zehner hängt hinter der Spitze',line:-1,ph:54,p2:0,w:1.05,dir:0.55,cnt:0.6,ov:5,comp:0.9,safe:0.6,b:0},
+ '4-3-2-1':{n:'Tannenbaum',d:'Zwei Zehner spielen eng hinter dem Stürmer',line:1,ph:58,p2:0,w:0.85,dir:0.45,cnt:0.4,ov:11,comp:0.92,safe:0.65,b:-0.06},
+ '4-2-4':{n:'Brechstange',d:'Vier Angreifer, das Mittelfeld ist dünn besetzt',line:4,ph:68,p2:1,w:1.1,dir:0.75,cnt:0.4,ov:7,comp:1.05,safe:0.35,b:0.2},
+ '4-2-2-2':{n:'Umschalten',d:'Zwei Sechser sichern, vorne wird gewirbelt',line:3,ph:68,p2:1,w:0.95,dir:0.65,cnt:0.6,ov:9,comp:1,safe:0.5,b:0},
+ '3-4-1-2':{n:'Spielmacher',d:'Alles läuft über den Zehner, zwei Spitzen warten',line:2,ph:62,p2:0,w:1.05,dir:0.55,cnt:0.4,ov:14,comp:0.95,safe:0.55,b:0},
+ '3-4-2-1':{n:'Dominanz',d:'Viel Ballbesitz und zwei Freigeister zwischen den Reihen',line:4,ph:66,p2:1,w:1.08,dir:0.45,cnt:0.3,ov:14,comp:1,safe:0.7,b:0},
+ '5-4-1':{n:'Mauern',d:'Neun Mann hinter dem Ball, vorne hofft einer',line:-4,ph:44,p2:0,w:1,dir:0.65,cnt:0.9,ov:7,comp:0.86,safe:0.5,b:0},
+ '5-2-3':{n:'Blitzangriff',d:'Hinten zu fünft, vorne drei schnelle Leute',line:-2,ph:50,p2:0,w:1.1,dir:0.8,cnt:0.9,ov:8,comp:0.92,safe:0.4,b:0.25}},
 5:{
  '1-1-2':{n:'Offensive',d:'Zwei Leute vorn, viel Druck',line:4,ph:75,p2:0,w:1.05,dir:.6,cnt:.3,ov:5,comp:1,safe:.5,b:0.3},
  '2-1-1':{n:'Konter',d:'Hinten sicher stehen, dann schnell umschalten',line:-4,ph:45,p2:0,w:1,dir:.7,cnt:1,ov:8,comp:.9,safe:.5,b:0.6},
  '1-2-1':{n:'Kurzpass',d:'Raute mit vielen Anspielstationen',line:1,ph:60,p2:0,w:1,dir:.4,cnt:.4,ov:4,comp:.95,safe:.75,b:-0.6},
- '1-0-3':{n:'Alles nach vorn',d:'Drei Stürmer, hinten fast offen',line:6,ph:85,p2:1,w:1.1,dir:.7,cnt:.3,ov:4,comp:1.05,safe:.35,b:0}}};
+ '1-0-3':{n:'Alles nach vorn',d:'Drei Stürmer, hinten fast offen',line:6,ph:85,p2:1,w:1.1,dir:.7,cnt:.3,ov:4,comp:1.05,safe:.35,b:0},
+ '2-0-2':{n:'Lange Bälle',d:'Hinten zwei, vorne zwei, das Mittelfeld wird überspielt',line:0,ph:60,p2:0,w:1,dir:0.75,cnt:0.6,ov:4,comp:1,safe:0.45,b:0.3},
+ '3-0-1':{n:'Bollwerk',d:'Drei Verteidiger und einer, der vorne lauert',line:-5,ph:42,p2:0,w:1,dir:0.75,cnt:1,ov:12,comp:0.88,safe:0.5,b:-0.35},
+ '1-1-1-1':{n:'Achse',d:'Alle durch die Mitte, kurze Wege',line:1,ph:62,p2:0,w:0.9,dir:0.5,cnt:0.4,ov:4,comp:0.95,safe:0.65,b:0},
+ '0-3-1':{n:'Alles oder nichts',d:'Ohne Verteidiger, dafür immer Druck',line:5,ph:80,p2:1,w:1.1,dir:0.65,cnt:0.4,ov:4,comp:1.02,safe:0.45,b:0}}};
 for(const n in TAC)for(const k in TAC[n])FORM[n][k].tac=TAC[n][k];
 
 // Alle Spieler und der Ball bewegen sich in kleinen Schritten über das Feld (65 breit, 100 lang). Pässe gehen durch freie Räume,

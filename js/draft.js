@@ -123,7 +123,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
   if(g.ph==='build'&&LOCAL){if(g.rdy[g.tu]){this.close(g,g.tu);if(++g.tu<N()){g.c=null;g.us=[]}else this.reveal(g)}return}
   if(w.every(i=>g.rdy[i]||(!PT()[i].on&&g.ph==='brk')))g.ph==='build'?this.reveal(g):this.go(g)},
  // Zeit um: Lücken füllt der beste passende Bankspieler, sonst ein Jugendspieler
- close(g,i){this.drop(g,i,-1);g.fo[i]||=Object.keys(FORM[g.n])[0];const q=g.sq[i],F=this.fr(g,i).f;
+ close(g,i){this.drop(g,i,-1);g.fo[i]||=shuffle(Object.keys(FORM[g.n]))[0];const q=g.sq[i],F=this.fr(g,i).f;
   for(let k=0;k<g.n;k++)if(!q[k]){let b=-1;for(let j=g.n;j<q.length;j++)if(q[j]&&this.er(g,q[j][0],F[k])>=60&&(b<0||this.er(g,q[j][0],F[k])>this.er(g,q[b][0],F[k])))b=j;if(b>=0){q[k]=q[b];q[b]=null}else q[k]=[-1,0]}},
  reveal(g){range(N()).forEach(i=>this.close(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'whistle')},
  brk(g,b,who){g.bk=b;g.who=who;g.rdy=PT().map(()=>0);g.ph='brk';g.c=mk(LOCAL?90000:60000);fx(g,'whistle')},
@@ -158,7 +158,10 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  offer5(g,i){const o=g.op[i];if(!o)return '';const F=this.fr(g,i).f,st=o.k<g.n,pos=st?F[o.k]:null,ids=this.ids(g,i),c0=this.chem(g,ids);
   return `<div class="ov ofr"><div class="panel" data-k="of${o.o.join('.')}"><div class="ofh"><div><small>${g.cap[i]<0?'Dein Kapitän':st?'Startelf':o.k<g.n+BANK[g.n][0]?'Bank':'Reserve'}${g.ty[i]===2?' · Star-Paket':''}</small><h2>${pos?POSN[pos]:o.k===g.n?'Torwart':'Freie Position'}</h2></div>${secs(g.c)}</div><div class="dcs">${o.o.map(id=>{const p=PLAYERS[id],n=[...ids];if(st)n[o.k]=id;const up=st?this.chem(g,n)-c0:0;
    return `<button class="dc ${p.r>=88?'t':''}" data-a="take" data-v="${id}" data-p="${i}" data-k="d${id}"><em>${p.r}</em>${face(p.n,'sm')}<span><b>${esc(p.n)}</b><i>${flag(p.nat)}${p.cl.slice(-3).map(c=>crest(CLUB[c])).join('')}${p.leg?'<u>Legende</u>':''}</i><i class="ps">${sideList(p).map(([a,r],k)=>`<s class="${k?'':'h'}">${a} ${r}</s>`).join('')}</i>${(t=>t&&`<i class="tgs">${t}</i>`)(tags(p))}</span>${up>=.05?`<strong>🤝 +${num(up.toFixed(1))}</strong>`:''}</button>`}).join('')}</div>${g.jo[i]?btn('Fünf neue Karten (einmal)','joker',null,'line',i):''}</div></div>`},
- forms(g,i){return `<div class="dh"><h2>Wähle deine Formation</h2></div><div class="fms">${Object.entries(FORM[g.n]).map(([k,o])=>`<button data-a="form" data-v="${k}" data-p="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.xy.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="6.500" fill="${j?pc(i):'#f3df9a'}"/>`).join('')}</svg><b>${k}</b><strong>${o.tac.n}</strong><span>${o.tac.d}</span></button>`).join('')}</div>`},
+ // Auswahl nach Abwehrkette sortiert, damit man sich bei vielen Formationen zurechtfindet
+ forms(g,i){const b=([k,o])=>`<button data-a="form" data-v="${k}" data-p="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.xy.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="6.500" fill="${j?pc(i):'#f3df9a'}"/>`).join('')}</svg><b>${k}</b><strong>${o.tac.n}</strong><span>${o.tac.d}</span></button>`,E=Object.entries(FORM[g.n]),
+  R=g.n===11?[['Viererkette','4'],['Dreierkette','3'],['Fünferkette','5']]:[['',null]];
+  return `<div class="dh"><h2>Wähle deine Formation</h2></div>${R.map(([t,c])=>`${t?`<h3 class="fmt">${t}</h3>`:''}<div class="fms">${E.filter(([k])=>!c||k[0]===c).map(b).join('')}</div>`).join('')}`},
  view(g){if(g.ph!=='build'&&g.ph!=='brk')return G.kader.view.call(this,g);
   const T=this.tot(g),b=g.ph==='build',w=b?range(N()):g.who,i=LOCAL?(b?g.tu:g.who.find(x=>!g.rdy[x])??-1):MU();
   const row=tiles(q=>({hl:!!g.rdy[q],sub:b?`${this.cnt(g,q)} / ${T} Spieler`:w.includes(q)?g.rdy[q]?'bereit':'stellt auf …':'schaut zu',tag:g.rdy[q]?'fertig':''}));
