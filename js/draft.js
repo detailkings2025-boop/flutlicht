@@ -18,6 +18,9 @@ function glueck(){const t=fcZeit(),w=Math.random(),top=()=>87+Math.abs(gau())*3.
  return shuffle(l.map(x=>clamp(Math.round(x),t<1?66:76,98)))}
 // Aus den passenden Spielern die, die dem Zielwert am nächsten liegen
 const nahe=(l,z)=>{for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w);if(c.length>2||c.length&&w>3)return c}return l};
+// Torschützen beider Teams mit Minute und Vorlage
+const vTore=M=>{const ev=M[2],X=M[4].map(l=>l.x);return ev.length?`<div class="htt">${[0,1].map(s=>`<ul>${ev.filter(e=>!!e[1]===!!s).map(e=>{const [q,x]=Sim.mins(e[0],X,ev),p=PLAYERS[e[3]],v=PLAYERS[e[4]];return `<li><i>${x?q+'+'+x:q+1}.</i><span><b>${esc(p?short(p.n):'Jugend')}</b>${v?`<small>👟 ${esc(short(v.n))}</small>`:''}</span></li>`}).join('')}</ul>`).join('')}</div>`:''};
+const vZwi=M=>`<div class="hts"><b style="color:${pc(M[0])}">${pn(M[0])}</b><strong>${M[2].filter(e=>!e[1]).length}:${M[2].filter(e=>e[1]).length}</strong><b style="color:${pc(M[1])}">${pn(M[1])}</b></div>${vTore(M)}`;
 const Live={key:'',n:[],
  // Aufstellung der laufenden Halbzeit
  L(g,m){const l=g.mt[g.mi][4];return l[hz(m,l.length)]},
@@ -52,21 +55,21 @@ const Live={key:'',n:[],
  // Ablauf des laufenden Spiels berechnen, falls dieses Gerät ihn noch nicht hat
  ready(g){const k=g.mt[g.mi][3].join()+'.'+g.mi;if(this.key!==k){this.key=k;this.build(g)}},
  note(s,q,m){let v=6;const h=m>=45&&this.t2?1:0,a=h&&this.t2[s][q]?45:0;for(const [t,x,b,d] of this.ev)if(t<=m&&t>=a&&x===s&&b===q)v+=d;this.rt.forEach((R,k)=>{if(k*45>=a)for(const [t,d] of R[s][q])if(t<=m)v+=d});return clamp(v,3.5,10)},
- stats(m){const sh=[0,0],ps=[0,0],ok=[0,0],h=hz(m,this.H.length),t=this.po[clamp(this.H.slice(0,h).reduce((a,q)=>a+q.n,0)+Math.floor((m-h*45)/45*this.H[h].n),0,this.po.length-1)];for(const x of this.n){if(x.m>m)break;if(x.t==='shot')sh[x.s]++;if(x.t==='pass')ps[x.s]++;if(x.t==='rcv')ok[x.s]++}const p=Math.round((t[0]+60)/(t[0]+t[1]+120)*100);return[[p,100-p],sh,ps,ok]},
+ stats(m){const sh=[0,0],h=hz(m,this.H.length),t=this.po[clamp(this.H.slice(0,h).reduce((a,q)=>a+q.n,0)+Math.floor((m-h*45)/45*this.H[h].n),0,this.po.length-1)];for(const x of this.n){if(x.m>m)break;if(x.t==='shot')sh[x.s]++}const p=Math.round((t[0]+60)/(t[0]+t[1]+120)*100);return[[p,100-p],sh]},
  // Aufstellung einer Seite und Statistikzeile
  side(g,s){this.lt=0;const t=g.mt[g.mi][s],m=(g.hf||0)*45,l=this.L(g,m),o=G.kader.fr(g,0,l.f[s]||'-'),no=this.nos(o.no,l.i[s]);return `<ol class="lu ${s?'r':''}" style="--c:${pc(t)}">${range(g.n).map(q=>`<li data-s="${s}" data-q="${q}"><i>${no[q]}</i><b>${l.fr[s].includes(q)?'<s>▲</s>':''}${esc(this.nm(g,s,q,m))}</b><u></u><em>6,0</em></li>`).join('')}</ol>`},
- panel(){return `<div class="stt">${['Ballbesitz','Schüsse','Pässe'].map((x,i)=>`<div><b data-t="${i}.0">0</b><span>${x}</span><b data-t="${i}.1">0</b></div>`).join('')}</div>`},
- dom(g,m,cur){const now=performance.now();if(now-(this.lt||0)<250)return;this.lt=now;const gl={};for(const [t,s,q] of g.mt[g.mi][2])if(t<=m)gl[s+'.'+q]=(gl[s+'.'+q]||0)+1;
-  document.querySelectorAll('.lu li').forEach(l=>{const s=+l.dataset.s,q=+l.dataset.q,v=this.note(s,q,m),e=l.lastChild;e.textContent=num(v.toFixed(1));e.className=v>=7.5?'ng':v>=5.7?'ny':'nx';l.classList.toggle('on',cur.s===s&&cur.q===q);l.children[2].textContent='⚽'.repeat(Math.min(3,gl[s+'.'+q]||0))});
-  const tk=this.tk.filter(x=>x[0]<=m).at(-1),te=$('#mtk');if(te&&tk){te.textContent=tk[2];te.style.setProperty('--c',pc(g.mt[g.mi][tk[1]]));te.className=tk[3]>5?'hot':''}const st=this.stats(m);document.querySelectorAll('[data-t]').forEach(e=>{const [a,b]=e.dataset.t.split('.');e.textContent=a==='2'?st[3][b]:st[a][b]+(a==='0'?'%':'')})},
+ panel(){return `<div class="stt">${['Ballbesitz','Schüsse'].map((x,i)=>`<div><b data-t="${i}.0">0</b><span>${x}</span><b data-t="${i}.1">0</b></div>`).join('')}</div>`},
+ dom(g,m,cur){const now=performance.now();if(now-(this.lt||0)<250)return;this.lt=now;const ids=this.L(g,m).i,da=g.mt[g.mi][2].filter(e=>e[0]<=m);
+  document.querySelectorAll('.lu li').forEach(l=>{const s=+l.dataset.s,q=+l.dataset.q,v=this.note(s,q,m),e=l.lastChild;e.textContent=num(v.toFixed(1));e.className=v>=7.5?'ng':v>=5.7?'ny':'nx';l.classList.toggle('on',cur.s===s&&cur.q===q);const id=ids[s][q],to=da.filter(z=>z[1]===s&&(id>=0?z[3]===id:!(z[3]>=0)&&z[2]===q)).length,vo=id>=0?da.filter(z=>z[1]===s&&z[4]===id).length:0,ic=(n,x)=>n>(to&&vo?1:3)?n+'×'+x:x.repeat(n);l.children[2].textContent=ic(to,'⚽')+(to&&vo?' ':'')+ic(vo,'👟')});
+  const tk=this.tk.filter(x=>x[0]<=m).at(-1),te=$('#mtk');if(te&&tk){te.textContent=tk[2];te.style.setProperty('--c',pc(g.mt[g.mi][tk[1]]));te.className=tk[3]>5?'hot':''}const st=this.stats(m);document.querySelectorAll('[data-t]').forEach(e=>{const [a,b]=e.dataset.t.split('.');e.textContent=st[a][b]+(a==='0'?'%':'')})},
  // Plätze aller Spieler und des Balls zur Spielminute m, zwischen zwei Schritten fließend
  pos(m,back=0){const h=hz(m,this.H.length),q=this.H[h],S=q.M*2+3,t=clamp((m-h*45)/45*q.n-.5-back,0,q.n-1),k=Math.min(Math.floor(t),q.n-2),f=t-k,a=k*S,F=q.fr,n=q.M/2,v=i=>F[a+i]+(F[a+S+i]-F[a+i])*f;
   return{P:[0,1].map(s=>range(n).map(i=>[v((s*n+i)*2),v((s*n+i)*2+1)])),b:[v(S-3),v(S-2),v(S-1)],j:q.cu[Math.round(t)]}},
  // Einblendung nach einem Tor: Karte, Name und Minute, bis sich alle zum Anstoß aufstellen
  jubel(g,m,L,ho){const e=$('#tor');if(!e)return;const M=g.mt[g.mi],X=M[4].map(l=>l.x),h=L?hz(L.m,X.length):0,st=L?(m-L.m)/45*(X[h]||Sim.N):1e9,an=st<Sim.JUBEL-14,k=an?g.mi+'.'+L.m.toFixed(2):'';
   if(e.dataset.v===k)return;e.dataset.v=k;if(!an){e.className=e.innerHTML?'weg':'';return}
-  const c=pc(M[L.s]),p=PLAYERS[this.L(g,L.m).i[L.s][L.goal]],[q,x]=Sim.mins(L.m,X,M[2]),bis=M[2].filter(z=>z[0]<=L.m+.006);
-  e.style.setProperty('--c',c);e.style.height=ho+'px';e.innerHTML=`<i class="tb"></i><span class="tk">${karte(p||JUG,'s')}</span><div><b>${esc(p?short(p.n):'Jugend')}</b><p><em>Tor</em> ${x?q+'+'+x:q+1}. Min.</p></div><strong>${bis.filter(z=>!z[1]).length}:${bis.filter(z=>z[1]).length}</strong>`;
+  const c=pc(M[L.s]),p=PLAYERS[this.L(g,L.m).i[L.s][L.goal]],[q,x]=Sim.mins(L.m,X,M[2]),bis=M[2].filter(z=>z[0]<=L.m+.006),vp=PLAYERS[bis.at(-1)?.[4]];
+  e.style.setProperty('--c',c);e.style.height=ho+'px';e.innerHTML=`<i class="tb"></i><span class="tk">${karte(p||JUG,'s')}</span><div><b>${esc(p?short(p.n):'Jugend')}</b><p><em>Tor</em> ${x?q+'+'+x:q+1}. Min.</p>${vp?`<small>Vorlage ${esc(short(vp.n))}</small>`:''}</div><strong>${bis.filter(z=>!z[1]).length}:${bis.filter(z=>z[1]).length}</strong>`;
   e.className='';void e.offsetWidth;e.className='an'},
  draw(g,m){const cv=$('#pf');if(!cv)return;this.ready(g);
   const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
@@ -186,7 +189,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  // --- Anzeige ---
  slot(g,i,k,pos,st,cp){const x=g.sq[i][k],p=x&&PLAYERS[x[0]],ds=UI.ds,sel=ds!=null&&ds!==k&&g.sq[i][ds],may=this.may(g,i),brk=g.ph==='brk',lock=!may||g.op[i]||(brk&&!x&&!(sel&&ds>=g.n&&k>=g.n))||(!x&&!sel&&g.cap[i]<0&&k>=g.n);
   const e=x?pos?this.er(g,x[0],pos):p?.r??55:0,off=pos&&p&&!isMain(p,pos),c=sel&&may&&!g.op[i]?this.tgt(g,i,ds,k):null;
-  return `<button class="sl ${x?'on':''} ${x?'cr':''} ${ds===k&&x?'ds':''} ${lock?'lk':''} ${c?['dm','cn','cn bst'][c.z]:''} ${c?.pos?'tg':''}" ${st?`style="${st}"`:''} data-u="ds" data-v="${k}" data-n="${i}" ${lock?'disabled':''} data-k="s${k}">${x?zk(x[0],'m',pos):'<span class="pl">+</span>'}${c?.pos?`<span class="tv ${c.j==null?'':c.v>c.j?'up':c.v<c.j?'dw':'eq'}">${c.j==null?c.pos:c.j+' →'} <strong>${c.v}</strong></span>`:x&&e!==(p?.r??55)?`<em class="${e>=88?'t':e<75?'l':''}">${e}</em>`:''}${x?this.pill(this.nt(g,i,x[0])):''}<b>${x?esc(p?short(p.n):'Jugend'):pos||(k===g.n?'TW':'Frei')}</b>${x?`<i class="${off?effR(p,pos)>=p.r-8?'nb':'bad':''}">${pos?`<span class="cx">${'◆'.repeat(cp[k])}${'◇'.repeat(3-cp[k])}</span>`:''}</i>`:''}</button>`},
+  return `<button class="sl ${x?'on':''} ${x?'cr':''} ${ds===k&&x?'ds':''} ${lock?'lk':''} ${c?['dm','cn','cn bst'][c.z]:''} ${c?.pos?'tg':''}" ${st?`style="${st}"`:''} data-u="ds" data-v="${k}" data-n="${i}" ${lock?'disabled':''} data-k="s${k}">${x?zk(x[0],'m',pos):'<span class="pl">+</span>'}${c?.pos?`<span class="tv ${c.j==null?'':c.v>c.j?'up':c.v<c.j?'dw':'eq'}">${c.j==null?c.pos:c.j+' →'} <strong>${c.v}</strong></span>`:x&&e!==(p?.r??55)?`<em class="${e>=88?'t':e<75?'l':''}">${e}</em>`:''}${x?this.pill(this.nt(g,i,x[0])):''}<b>${x?esc(p?short(p.n):'Jugend'):pos||(k===g.n?'TW':'Frei')}</b>${x?`<i class="${off?effR(p,pos)>=p.r-8?'nb':'bad':''}">${pos?`<span class="po">${pos}</span><span class="cx">${'◆'.repeat(cp[k])}${'◇'.repeat(3-cp[k])}</span>`:''}</i>`:''}</button>`},
  // Trainer: im Draft einer aus fünf, im Dream-Team jeder. Gleiche Liga oder gleiches Land bringt einen Chemiepunkt je Spieler
  trL:(g,i)=>g.ph==='edit'?range(TRAIN.length):g.to?.[i]||[],
  trC(g,i,t){const ids=this.ids(g,i),F=this.fr(g,i).f,s=x=>this.chemR(g,ids,F,i,x).reduce((a,b)=>a+b,0);return s(t)-s(null)},
@@ -210,7 +213,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
   const T=this.tot(g),b=g.ph==='build',w=b?range(N()):g.who,i=LOCAL?(b?g.tu:g.who.find(x=>!g.rdy[x])??-1):MU();
   const row=tiles(q=>({hl:!!g.rdy[q],sub:b?`${this.cnt(g,q)} / ${T} Spieler`:w.includes(q)?g.rdy[q]?'bereit':'stellt auf …':'schaut zu',tag:g.rdy[q]?'fertig':''}));
   if(LOCAL&&b&&!g.c)return `<div class="cover cut" style="--c:${pc(i)}">${jersey(pc(i),PT()[i].num,PT()[i].pat)}<h2>${pn(i)} baut sein Team</h2><p>Die Zeit läuft ab deinem Tippen.</p>${btn('Los','go',null,'gold')}</div>`;
-  const M=g.mt?.[g.mi],sc=M&&!b&&g.bk==='h'?`<div class="hts"><b style="color:${pc(M[0])}">${pn(M[0])}</b><strong>${M[2].filter(e=>!e[1]).length}:${M[2].filter(e=>e[1]).length}</strong><b style="color:${pc(M[1])}">${pn(M[1])}</b></div>`:'';
+  const M=g.mt?.[g.mi],sc=M&&!b&&g.bk==='h'?vZwi(M):'';
   const top=`${sc}<div class="bdt">${b?`<b>${i>=0?this.cnt(g,i):0} / ${T}</b>`:`<b>${g.bk==='h'?i>=0&&w.includes(i)?`Wechsel ${this.subs(g,i)} / ${SUBS}`:'Halbzeit':'Aufstellung'}</b>`}${bar(g.c)}<span class="clk" data-clk="${g.c.i}|${g.c.a}|${g.c.r}|${g.c.d}">${clk(left(g.c))}</span></div>`;
   // Zuschauer sehen beide Teams live, in der Halbzeit samt Wechseln
   if(i<0||!w.includes(i)){const h=!b&&g.bk==='h';return `${top}<p class="hint">${h?'Du siehst live, wer wie wechselt.':'Die anderen stellen gerade auf.'}</p>${h?this.chl(g,w):''}${b?'':`<div class="zs">${h?'<p class="lgd"><em>85</em> Stärke <q class="ny">6,4</q> Note 1. Halbzeit</p>':''}${this.duels(g,w,1)}</div>`}${row}`}
