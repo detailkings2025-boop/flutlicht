@@ -894,9 +894,11 @@ const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];retu
  FC_LIGA.forEach(([k,n,l])=>{LIGN[k]=n;LLAND[k]=l});for(const k in FC_NAT)if(!NAT[k])still(NAT,k,FC_NAT[k]);
  // Alle Ligen aus EA FC 27. Wer auch in den Minispielen vorkommt, behält Namen und Schlüssel
  const P2=['TW','ZIV','LV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','ST'],NEUN=new Set(KARTEN_NEU.split('\n').map(l=>l.split('|')[0]));let c='',lg='';
- for(const z of FC_RAW.split('\n')){const a=z.split('|');if(z[0]==='>'){c=a[0].slice(1);lg=a[2];if(a[1]){still(CLUB,c,a[1]);still(LIGA,c,lg.replace(/^w/,''))}continue}
+ // Wechsel nach dem Datenstand von EA: Schlüssel -> heutiger Verein, steht in wechsel.js
+ const VLG={};FC_RAW.split('\n').forEach(z=>{if(z[0]==='>'){const a=z.split('|');if(a[2][0]!=='w')VLG[a[0].slice(1)]=a[2]}});
+ for(const z of FC_RAW.split('\n')){const a=z.split('|'),neu=WECHSEL[a[0]];if(z[0]==='>'){c=a[0].slice(1);lg=a[2];if(a[1]){still(CLUB,c,a[1]);still(LIGA,c,lg.replace(/^w/,''))}continue}
   const m=a[1][0]==='*',fr=a[1][0]==='!',n=m||fr?a[1].slice(1):a[1],r=+a[4],q=m&&byName[n],id=q?1e4+q.id:1e6+parseInt(a[0],36);
-  const p=rein(add(id,{n,nat:a[2],pos:[...a[3]].map(x=>P2[x.charCodeAt(0)-65]),cl:[c],r,lg,st:a[5].match(/../g).map(Number),key:m||NEUN.has(n)?n:'f'+a[0],t:art(r),fr,w:lg[0]==='w'}));if(!fr&&!roh[n]&&!p.w)roh[n]=p}
+  const p=rein(add(id,{n,nat:a[2],pos:[...a[3]].map(x=>P2[x.charCodeAt(0)-65]),cl:[neu||c],r,lg:neu?VLG[neu]:lg,st:a[5].match(/../g).map(Number),key:m||NEUN.has(n)?n:'f'+a[0],t:art(r),fr,w:lg[0]==='w'}));if(!fr&&!roh[n]&&!p.w)roh[n]=p}
  // Icons und Heroes. Werte der Minispiele liegen etwas höher als die Kartenwerte, deshalb umgerechnet. Bekannte Werte stehen in FCW
  const fc=p=>FCW[p.n]??(p.ik?Math.round(85+(p.r-86)*.85):p.r>80?Math.round(80+(p.r-80)*.7):p.r);
  for(const p of PLAYERS)if(!p.x&&!tab[1e4+p.id]){const k=add(1e4+p.id,{n:p.n,nat:p.nat,pos:p.pos,cl:p.cl,r:fc(p),ik:p.ik,he:p.he,leg:p.leg,l2:p.l2,key:p.n,t:p.ik?'ik':p.he?'he':art(fc(p))});
