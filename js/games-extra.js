@@ -4,23 +4,20 @@ Object.assign(ICON,{
  imp:'<path d="M3 11c5-3 8-1 13 1 5-2 8-4 13-1 0 8-3 13-8 13-2 0-4-2-5-4-1 2-3 4-5 4-5 0-8-5-8-13z"/><path class="f" d="M7 14l6 2-3 3zM25 14l-6 2 3 3z"/>'});
 // ===== Wer bin ich? =====
 const POSL={TW:'Torwart',LV:'Linksverteidiger',IV:'Innenverteidiger',RV:'Rechtsverteidiger',ZDM:'defensiver Mittelfeldspieler',ZM:'zentraler Mittelfeldspieler',OM:'offensiver Mittelfeldspieler',LA:'Linksaußen',RA:'Rechtsaußen',ST:'Stürmer'};
-const WHO=PLAYERS.filter(p=>p.r>=85&&p.cl.length>=1&&!p.x&&!p.l2).map(p=>p.id);
 G.wer={name:'Wer bin ich?',tag:'Fünf Hinweise, ein Fußballer',
  rules:['Nach und nach erscheinen fünf Hinweise zu einem Fußballer.','Wer früh buzzert, holt bis zu 5 Punkte. Nach dem letzten Hinweis gibt es noch 1.','Falsch kostet 1 Punkt, und du bist für diesen Spieler raus.'],
  opts:[['n','Spieler',[[6,'6 kurz'],[10,'10'],[16,'16 lang']],1]],
- hints(p){const c=p.cl.map(x=>CLUB[x]);const ini=p.n.split(' ').map(w=>w[0]+'.').join(' ');
-  return[['Position',`Ich bin ${POSL[p.pos[0]]}${p.leg?' und habe meine Karriere beendet':''}.`],['Nation',`Nationalität: ${NAT[p.nat]}`],[c.length>1?'Verein':'Name',c.length>1?`Ich trug das Trikot von: ${c[0]}`:`Mein Name hat ${p.n.replace(/[^\p{L}]/gu,'').length} Buchstaben.`],[c.length>1?'Vereine':'Verein',c.length>1?`Meine Stationen: ${c.join(', ')}`:`Mein Verein: ${c[0]}`],['Initialen',ini]]},
- start(g,o){g.q=draw('wer',WHO,o.n);g.i=0;this.go(g)},
- go(g){g.att=[];openBuzz(g);g.t=mk(48000);g.ph='q'},
+ start(g,o){g.d=o.d;g.q=whoSet(o.n,o.d);g.i=0;this.go(g)},
+ go(g){g.att=[];openBuzz(g);g.hs=rnd(1e6);g.t=mk(48000);g.ph='q'},
  shown:g=>Math.min(5,1+Math.floor(el(g.t)/8000)),worth(g){return[6-this.shown(g),1]},
  alts:g=>PLAYERS[g.q[g.i]].al,act:()=>false,
  reveal(g){g.b=null;pauseC(g.t);g.ph='rev';g.r=mk(8000)},
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.t)&&!candT){this.reveal(g);return true}},
- right:g=>`Spieler ${g.i+1} / ${g.q.length}`,
+ right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
  view(g){const p=PLAYERS[g.q[g.i]];markSeen('wer',p.id);const rev=g.ph==='rev',w=g.att.find(a=>a[2]);
   return `<div class="kar ${rev?'rev':''}">${rev?`<div class="hero">${face(p.n)}<div><small>${w?pn(w[0])+' hatte es':'Das wusste keiner'}</small><h2>${esc(p.n)}</h2></div></div>`:'<h2 class="ct">Wer bin ich?</h2>'}
-  <ol id="kst" class="hints">${this.hints(p).map(([a,b],i)=>`<li class="${rev?'':'hid'}"><span class="y">${a}</span><b>${esc(b)}</b><em>${5-i}</em></li>`).join('')}</ol>${rev?'':'<p class="worth">Jetzt wert: <b id="kw"></b></p>'}</div>${attempts(g)}${buzzer(g)}${waitRev(g)}
+  <ol id="kst" class="hints">${whoHints(p,g.hs,g.d).map(([a,b],i)=>`<li class="${rev?'':'hid'}"><span class="y">${a}</span><b>${esc(b)}</b><em>${5-i}</em></li>`).join('')}</ol>${rev?'':'<p class="worth">Jetzt wert: <b id="kw"></b></p>'}</div>${attempts(g)}${buzzer(g)}${waitRev(g)}
   ${tiles(i=>({score:g.sc[i],hl:g.b?.w===i,win:w&&w[0]===i,out:g.b?.out.includes(i),tag:g.b?.w===i?'dran':''}))}`},
  frame(g){G.karussell.frame.call(this,g)}};
 

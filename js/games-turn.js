@@ -2,17 +2,17 @@
 G.hagel={rot:g=>g.i,name:'Fragenhagel',tag:'Alle antworten gleichzeitig',
  rules:['Jede Frage geht an alle gleichzeitig. Tippt geheim eure Antwort.','Dann deckt die App alle Antworten auf und prüft sie.','Jede richtige Antwort zählt 1 Punkt.'],
  opts:[['n','Fragen',[[10,'10 kurz'],[20,'20'],[30,'30 lang']],1]],
- start(g,o){g.q=draw('h',range(HAGEL.length),o.n);g.i=0;this.go(g)},
+ start(g,o){g.d=o.d;g.q=hagelSet(o.n,o.d);g.i=0;this.go(g)},
  go(g){g.in={};g.ans=null;g.t=mk(LOCAL?120000:30000);g.ph='q';secret.h={}},
  act(g,p,t,v){if(t!=='ans'||g.ph!=='q'||g.in[p])return false;const s=String(v||'').slice(0,40).trim();secret.h[p]=s;g.in[p]=1;fx(g,'pop');if(LOCAL&&g.in)g.t=mk(120000);if(Object.keys(g.in).length>=N())this.rev(g)},
- rev(g){const a=HAGEL[g.q[g.i]].a;g.ans=PT().map((_,i)=>secret.h[i]||'');g.ok=g.ans.map(x=>x&&match(x,a)?1:0);g.ok.forEach((o,i)=>g.sc[i]+=o);g.ph='rev';g.r=mk(8000);fx(g,g.ok.some(Boolean)?'ok':'no')},
+ rev(g){const a=qGet(g.q[g.i]).a;g.ans=PT().map((_,i)=>secret.h[i]||'');g.ok=g.ans.map(x=>x&&match(x,a)?1:0);g.ok.forEach((o,i)=>g.sc[i]+=o);g.ph='rev';g.r=mk(8000);fx(g,g.ok.some(Boolean)?'ok':'no')},
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&(due(g.t)||PT().every((p,i)=>g.in[i]||!p.on))){this.rev(g);return true}},
- right:g=>`Frage ${g.i+1} / ${g.q.length}`,
- view(g){const q=HAGEL[g.q[g.i]];markSeen('h',q.id);
+ right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
+ view(g){const qk=g.q[g.i],q=qGet(qk);qk[0]==='h'&&q.id!=null?markSeen('h',q.id):markSeen('q',qk);
   const top=`<div class="dots">${g.q.map((_,i)=>`<i class="${i<g.i?'d':i===g.i?'n':''}"></i>`).join('')}</div>`;
   const row=tiles(i=>({score:g.sc[i],hl:g.ph==='q'?!!g.in[i]:!!g.ok[i],tag:g.ph==='q'&&g.in[i]?'abgegeben':''}));
-  if(g.ph==='rev')return top+`<div class="card q"><header><span>Fußball</span></header><h2 class="s">${esc(q.f)}</h2><div class="sol"><small>Lösung</small><strong>${esc(q.a[0])}</strong></div></div>
+  if(g.ph==='rev')return top+`<div class="card q"><header><span>Fußball</span></header><h2 class="s">${esc(q.f)}</h2><div class="sol"><small>Lösung</small><strong>${esc(qSol(q))}</strong></div></div>
    <div class="given n${N()}">${g.ans.map((a,i)=>`<div class="${g.ok[i]?'ok':'no'}" style="--c:${pc(i)}"><b>${a?esc(a):'–'}</b><span>${g.ok[i]?'+1':'0'}</span></div>`).join('')}</div>${waitRev(g)}${row}`;
   return top+secretFor(g,'h'+g.t.i%1e6+'.'+g.i,i=>`<div class="card q"><header><span>Fußball</span>${secs(g.t)}</header><h2>${esc(q.f)}</h2>${bar(g.t)}</div>${i<0?'':g.in[i]?`<div class="done">Abgegeben. Warte auf die anderen.</div>`:`<form class="big" data-f="ans" data-p="${i}" data-k="h${g.i}.${i}"><input id="h${g.i}-${i}" class="auto" maxlength="40" placeholder="Deine Antwort" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Abgeben</button></form>`}`)+row}};
 // Geheime Antworten bleiben beim Gastgeber, bis aufgedeckt wird
@@ -22,10 +22,10 @@ const secret={h:{},w:{},e:{},i:{}};
 G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum die Liste füllen',
  rules:['Nennt reihum einen Eintrag der Liste. Jeder Treffer bringt 1 Punkt.','Falsch oder zu langsam kostet ein Herz. Jeder hat zwei.','Wer als Letzter übrig bleibt, bekommt 3 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.L=draw('l',range(LISTS.length),o.n);g.li=0;g.turn=firstP('liste');this.go(g)},
+ start(g,o){g.d=o.d;g.L=listSet(o.n,o.d);g.li=0;g.turn=firstP('liste');this.go(g)},
  go(g){g.f={};g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(30000)},
  act(g,p,t,v){if(g.ph!=='q'||p!==g.turn)return false;if(t==='pass'){this.miss(g,'gepasst');return}
-  if(t!=='say')return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const E=LISTS[g.L[g.li]].e;
+  if(t!=='say')return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const E=LST(g.L[g.li]).e;
   // erst exakte Treffer, dann mit Tippfehler-Toleranz
   let i=E.findIndex((e,k)=>g.f[k]==null&&e.al.some(a=>norm(a)===norm(s)));if(i<0)i=E.findIndex((e,k)=>g.f[k]==null&&match(s,e.al));
   if(i>=0){g.f[i]=p;g.sc[p]++;g.last=[p,E[i].n,1,i];fx(g,'ok');if(Object.keys(g.f).length===E.length)return this.end(g);this.pass(g);return}
@@ -36,8 +36,8 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
  end(g){g.ph='rev';g.r=mk(25000)},solve(g){g.sv=-1;this.end(g)},
  next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,'Zeit abgelaufen');return true}},
- right:g=>`Liste ${g.li+1} / ${g.L.length}`,
- view(g){const L=LISTS[g.L[g.li]];markSeen('l',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn),n=Object.keys(g.f).length;
+ right:g=>`${DN[g.d-1]} · ${g.li+1} / ${g.L.length}`,
+ view(g){const L=LST(g.L[g.li]);markSeen('l',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn),n=Object.keys(g.f).length;
   const l=g.last;
   return `<div class="lhead"><div><b class="big">${n}</b><span>/ ${L.e.length} gefunden</span></div><div class="r"><h2>${esc(L.t)}</h2><p>${esc(L.s)}</p></div></div>
    <div class="list ${L.e.length>16?'c2':''}">${L.e.map((e,i)=>{const o=g.f[i],on=o!=null;return `<div class="${on?'on':rev?'mis':''} ${l&&l[3]===i?'new':''}" style="--c:${on?pc(o):'#6b5c3a'}"><i>${i+1}</i><b>${on||rev?esc(e.n):''}</b><em>${(on||rev)&&e.v?esc(e.v):''}</em></div>`}).join('')}</div>
@@ -50,10 +50,10 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
 G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einsortieren',
  rules:['Wähle eine Karte und setze sie an die richtige Stelle, von niedrig nach hoch.','Richtig bringt 1 Punkt. Falsch kostet ein Herz.','Wer als Letzter übrig bleibt, bekommt 2 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.L=draw('hl',range(HL.length),o.n);g.li=0;g.turn=firstP('hl');this.go(g)},
- go(g){const E=HL[g.L[g.li]].e;const ids=shuffle(range(E.length)).slice(0,13);const mid=[...ids].sort((a,b)=>a-b)[6];g.ln=[mid];g.st=mid;g.po=ids.filter(i=>i!==mid);g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(35000)},
+ start(g,o){g.d=o.d;g.L=hlSet(o.n,o.d);g.li=0;g.turn=firstP('hl');this.go(g)},
+ go(g){const E=HLG(g.L[g.li]).e;const ids=shuffle(range(E.length)).slice(0,13);const mid=[...ids].sort((a,b)=>a-b)[6];g.ln=[mid];g.st=mid;g.po=ids.filter(i=>i!==mid);g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(35000)},
  act(g,p,t,v){if(t!=='put'||g.ph!=='q'||p!==g.turn||!Array.isArray(v))return false;const [id,at]=v;if(!g.po.includes(id)||at<0||at>g.ln.length)return false;
-  const E=HL[g.L[g.li]].e,x=E[id].v,lo=at?E[g.ln[at-1]].v:-1e9,hi=at<g.ln.length?E[g.ln[at]].v:1e9;const ok=x>=lo&&x<=hi;
+  const E=HLG(g.L[g.li]).e,x=E[id].v,lo=at?E[g.ln[at-1]].v:-1e9,hi=at<g.ln.length?E[g.ln[at]].v:1e9;const ok=x>=lo&&x<=hi;
   g.po=g.po.filter(i=>i!==id);if(ok)g.ln.splice(at,0,id);else{let k=g.ln.findIndex(i=>E[i].v>x);if(k<0)k=g.ln.length;g.ln.splice(k,0,id)}
   g.last=[p,id,ok?1:0];if(ok){g.sc[p]++;fx(g,'ok')}else{g.lv[p]--;fx(g,'no')}this.adv(g)},
  adv(g){const al=range(N()).filter(i=>g.lv[i]>0);if(al.length<=1){if(al.length)g.sc[al[0]]+=2;g.sv=al[0]??-1;g.ph='rev';g.r=mk(20000);return}
@@ -61,8 +61,8 @@ G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einso
  solve(g){g.sv=-1;g.last=null;g.ph='rev';g.r=mk(20000)},
  next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){g.lv[g.turn]--;g.last=[g.turn,-1,0];fx(g,'no');this.adv(g);return true}},
- right:g=>`Liste ${g.li+1} / ${g.L.length}`,
- view(g){const L=HL[g.L[g.li]];markSeen('hl',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const f=v=>L.u&&v>=10000?v.toLocaleString('de-DE'):num(v);
+ right:g=>`${DN[g.d-1]} · ${g.li+1} / ${g.L.length}`,
+ view(g){const L=HLG(g.L[g.li]);markSeen('hl',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const f=v=>L.u&&v>=10000?v.toLocaleString('de-DE'):num(v);
   if(!g.po.includes(UI.sel))UI.sel=null;const show=rev?[...g.ln,...g.po].sort((a,b)=>L.e[a].v-L.e[b].v):g.ln;
   const card=(i,o='')=>`<span class="hc ${o}">${pic(L.x,L.e[i].n)}<b>${esc(L.e[i].n)}</b>${rev||i===g.st||(g.last&&g.last[1]===i&&!g.last[2])?`<em>${f(L.e[i].v)}</em>`:''}</span>`;
   const gap=k=>my&&UI.sel!=null?`<button class="gap" data-a="put" data-v="${j([UI.sel,k])}" data-p="${g.turn}" aria-label="Hier einfügen">+</button>`:'';
@@ -94,26 +94,27 @@ const TC=['FCB','BVB','LEV','RBL','S04','SGE','BMG','SVW','HSV','VFB','WOB','RMA
 // Vereine mit genug bekannten Spielern, um in Leicht und Mittel eine Zeile zu tragen
 let bigC;const BIG=x=>(bigC??=TC.filter(c=>PLAYERS.filter(p=>p.r>=84&&has(p,c)).length>=12)).includes(x);
 G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Drei in einer Reihe',
- rules:['Wähle ein Feld und nenne einen Spieler oder Trainer, der zu Zeile und Spalte passt. Beispiel: Spanien und Manchester City, da geht Pep Guardiola.','Vereine zählen für die ganze Karriere, auch bei Leihen, in der Jugend und als Trainer. Bei Titeln zählt, wer ihn als Spieler oder Trainer gewonnen hat, egal mit welchem Team. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Leicht: große Vereine, viele bekannte Lösungen, zwei Tipps. Mittel: ein Tipp. Schwer: auch knifflige Felder, ein Tipp.','Der zweite Tipp für ein Feld zeigt dir vier Namen, einer davon passt. Liegst du zwei Felder zurück oder findet reihum keiner etwas, gibt es einmal einen Tipp mehr. Deine Tipps bleiben stehen, bis das Feld belegt ist, und nur du siehst sie.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
- opts:[['n','Runden',[[1,'1'],[3,'3'],[5,'5']],1],['d','Schwierigkeit',[[1,'Leicht'],[2,'Mittel'],[3,'Schwer']],0]],
+ rules:['Wähle ein Feld und nenne einen Spieler oder Trainer, der zu Zeile und Spalte passt. Beispiel: Spanien und Manchester City, da geht Pep Guardiola.','Vereine zählen für die ganze Karriere, auch bei Leihen, in der Jugend und als Trainer. Bei Titeln zählt, wer ihn als Spieler oder Trainer gewonnen hat, egal mit welchem Team. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Leicht: große Vereine, viele bekannte Lösungen, zwei Tipps. Mittel: ein Tipp. Schwer: auch knifflige Felder, ein Tipp. Profi: kein Tipp, 35 Sekunden.','Der zweite Tipp für ein Feld zeigt dir vier Namen, einer davon passt. Liegst du zwei Felder zurück oder findet reihum keiner etwas, gibt es einmal einen Tipp mehr. Deine Tipps bleiben stehen, bis das Feld belegt ist, und nur du siehst sie.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
+ opts:[['n','Runden',[[1,'1'],[3,'3'],[5,'5']],1],['d','Schwierigkeit',[[1,'Leicht'],[2,'Mittel'],[3,'Schwer'],[4,'Profi']],0]],
  // Je Stufe: bekannte Spieler je Kästchen, ab welcher Stärke sie zählen, Länder-Spalten von/bis, Tipps, Bedenkzeit
- lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:2,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:1,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000}})[g.d||1],
+ lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:2,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:1,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000},4:{k:1,r:77,a:0,b:1,t:0,c:35000}})[g.d||1],
  team:i=>i,teams:()=>N(),
  start(g,o){g.rn=o.n;g.d=o.d||1;g.ri=0;g.st=firstP('ttt');this.go(g)},
  go(g){const n=g.n=N()>=3?4:3;let best=null;
   // Jedes Kästchen braucht bekannte Spieler (ab Stärke 84 oder Legende), nicht irgendwen, der mal ausgeliehen war
   const TP=Object.keys(POK).map(k=>'p:'+k).filter(x=>PLAYERS.some(p=>has(p,x))),V=this.lv(g),cnt={},q=(x,y)=>cnt[x+y]??=PLAYERS.filter(p=>p.r>=V.r&&has(p,x)&&has(p,y)).length;
   // Gesperrt: was in der letzten Runde dran war, Vereine auch aus der vorletzten. Gilt auch über Spiele hinweg
-  const old=store.get('tcl',[]),b1=old[0]||[],b2=old[1]||[],hit=x=>b1.includes(x)?x[0]==='c'?9:2:b2.includes(x)&&x[0]==='c'?3:0;
+  // Was in den letzten zehn Runden oft kam, macht anderen Platz
+  const old=store.get('tcl',[]),b1=old[0]||[],b2=old[1]||[],oft={};old.flat().forEach(x=>oft[x]=(oft[x]||0)+1);const hit=x=>b1.includes(x)?x[0]==='c'?9:2:b2.includes(x)&&x[0]==='c'?3:0;
   let got=0;for(let t=0;t<4500;t++){
    // Vereine der letzten Runde sind tabu. Findet sich nichts, lieber etwas weniger Lösungen als eine Wiederholung
    const st=Math.floor(t/900),kk=[V.k,Math.max(1,V.k-1),1,1,0][st],no=x=>x[0]==='c'&&st<4&&hit(x)>3;if(best&&t%900===0)break;
    // Länder mal oben, mal links. Links nur zusammen mit Vereinen und Titeln oben, denn Land und Land passt nie
-   const side=rnd(3)===0,cs=shuffle(TC.filter(x=>!no(x)&&(g.d===3||n===4||BIG(x)))),A=shuffle(side?[...shuffle(TN).slice(0,1+rnd(2)),...cs].slice(0,n):cs.slice(0,n)),fit=m=>[...TC,...TP,...(side?[]:TN)].filter(y=>!A.includes(y)&&!no(y)&&A.every(x=>q(x,y)>=m));
-   let f=fit(kk);if(f.length<n)continue;f=shuffle(f).sort((x,y)=>hit(x)-hit(y));const nn=side?0:V.a+rnd(V.b-V.a+1),na=f.filter(y=>y[0]==='n'),pp=f.filter(y=>y[0]==='p').slice(0,rnd(4)?side&&n===4?2:1:0),b=shuffle([...pp,...na.slice(0,Math.min(nn,n-pp.length)),...f.filter(y=>y[0]==='c'),...na.slice(nn)].slice(0,n));if(b.length<n||new Set(b).size<n)continue;
+   const side=rnd(3)===0,cs=shuffle(TC.filter(x=>!no(x)&&(g.d>=3||n===4||BIG(x)))),A=shuffle(side?[...shuffle(TN).slice(0,1+rnd(2)),...cs].slice(0,n):cs.slice(0,n)),fit=m=>[...TC,...TP,...(side?[]:TN)].filter(y=>!A.includes(y)&&!no(y)&&A.every(x=>q(x,y)>=m));
+   let f=fit(kk);if(f.length<n)continue;f=shuffle(f).sort((x,y)=>hit(x)+(oft[x]||0)-hit(y)-(oft[y]||0));const nn=side?0:V.a+rnd(V.b-V.a+1),na=f.filter(y=>y[0]==='n'),pp=f.filter(y=>y[0]==='p').slice(0,rnd(4)?side&&n===4?2:1:0),b=shuffle([...pp,...na.slice(0,Math.min(nn,n-pp.length)),...f.filter(y=>y[0]==='c'),...na.slice(nn)].slice(0,n));if(b.length<n||new Set(b).size<n)continue;
    let mi=99,su=0;for(const x of A)for(const y of b){const k=q(x,y);mi=Math.min(mi,k);su+=Math.min(k,5)}
-   const s=Math.min(mi,V.k)*100+(g.d===3?0:Math.min(su/n/n,3.5)*25)-A.concat(b).reduce((z,x)=>z+hit(x),0)*8+rnd(110);if(!best||s>best[0])best=[s,A,b];if(++got>11)break}
-  g.R=best[1];g.C=best[2];store.set('tcl',[[...g.R,...g.C],b1]);g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.tx={};g.ph='q';g.c=mk(this.lv(g).c)},
+   const s=Math.min(mi,V.k)*100+(g.d>=3?0:Math.min(su/n/n,3.5)*25)-A.concat(b).reduce((z,x)=>z+hit(x)*8+(oft[x]||0)*(x[0]==='c'?14:6),0)+rnd(110);if(!best||s>best[0])best=[s,A,b];if(++got>24)break}
+  g.R=best[1];g.C=best[2];store.set('tcl',[[...g.R,...g.C],...old].slice(0,10));g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.tx={};g.ph='q';g.c=mk(this.lv(g).c)},
  tipsLeft(g,p){const c=t=>g.ce.filter(x=>x&&x[0]===t).length,m=this.team(p),back=Math.max(...range(this.teams()).map(c))-c(m);
   // Tipps je nach Stufe, dazu höchstens einer: bei Rückstand oder wenn reihum keiner etwas gefunden hat
   if(back>=2||g.ms>=N())(g.tx||={})[p]=1;return this.lv(g).t+(g.tx?.[p]||0)-g.tu[p]},
@@ -150,7 +151,7 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
  won(g){const n=g.n,at=(r,c)=>r>=0&&c>=0&&r<n&&c<n?g.ce[r*n+c]:null;for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const [a,b] of [[0,1],[1,0],[1,1],[1,-1]]){const l=[0,1,2].map(i=>[r+a*i,c+b*i]);const v=l.map(q=>at(...q));if(v.every(Boolean)&&v[0][0]===v[1][0]&&v[1][0]===v[2][0])return l.map(([x,y])=>x*n+y)}return null},
  next(g){g.ri++;if(g.ri>=g.rn)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,-1,'Zeit abgelaufen');return true}},
- right:g=>`${['Leicht','Mittel','Schwer'][(g.d||1)-1]} · ${g.ri+1} / ${g.rn}`,
+ right:g=>`${DN[(g.d||1)-1]} · ${g.ri+1} / ${g.rn}`,
  // Knopf für einen neuen Tipp zum gewählten Feld
  tipBtn(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Vier Namen zeigen':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''},
  // Alle freigeschalteten Tipps eines Spielers. Sie stehen dauerhaft da, aber nur auf seinem eigenen Gerät

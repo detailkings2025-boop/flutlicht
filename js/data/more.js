@@ -10,7 +10,7 @@ David Beckham|gb-eng|ACM,MUN,PSG,RMA||CL||TOT
 Kylian Mbappé|fr|ASM,PSG,RMA||WM
 Johan Cruyff|nl|BAR||CL|BAR
 Francesco Totti|it|ROM||WM
-Ronaldo|br|ACM,BAR,INT,RMA||WM
+Ronaldo Nazário|br|ACM,BAR,INT,RMA|Ronaldo|WM
 Zlatan Ibrahimović||ACM,BAR,INT,JUV,MUN,PSG
 Franz Beckenbauer|de|FCB,HSV||CL,DFB,EM,WM|FCB
 Ronaldinho|br|ACM,BAR,PSG||CL,WM
@@ -56,13 +56,14 @@ Didier Drogba||CHE||CL
 Mario Balotelli|it|ACM,INT,LIV,MCI
 James Rodríguez||ASM,FCB,RMA||CL
 Fernando Torres|es|ACM,ATM,CHE,LIV||CL,EM,WM
-Samuel Eto’o||BAR,CHE,INT,RMA|Samuel Eto'o|CL
+Samuel Eto'o||BAR,CHE,INT,RMA|Samuel Eto’o|CL
 Lukas Podolski|de|ARS,FCB,INT||DFB,WM
 Alfredo Di Stéfano|ar,es|RMA||CL|RMA
 Carlo Ancelotti|it|ACM,ROM||CL|ACM,CHE,FCB,JUV,NAP,PSG,RMA
 Gerard Piqué|es|BAR,MUN||CL,EM,WM
 Gerd Müller|de|FCB||CL,DFB,EM,WM
 Roberto Baggio|it|ACM,INT,JUV
+Sergio Agüero|ar|ATM,BAR,MCI
 Sergio Ramos|es|PSG,RMA||CL,EM,WM
 Jürgen Klopp|de|||CL,DFB|BVB,LIV|SGE
 Olivier Giroud|fr|ACM,ARS,CHE||CL,WM
@@ -70,7 +71,7 @@ Franck Ribéry|fr|FCB||CL,DFB
 Romelu Lukaku|be|CHE,INT,MUN,NAP,ROM
 Gary Lineker|gb-eng|BAR,TOT
 Marco van Basten|nl|ACM||CL,EM
-Ryan Giggs||MUN||CL|MUN
+Ryan Giggs||MUN||CL|MUN|MCI
 George Best||MUN||CL
 Xabi Alonso|es|FCB,LIV,RMA||CL,DFB,EM,WM|CHE,LEV,RMA
 Marcus Rashford|gb-eng|BAR,MUN
@@ -91,7 +92,7 @@ Lothar Matthäus|de|BMG,FCB,INT||DFB,EM,WM
 David Villa|es|ATM,BAR||CL,EM,WM
 Fabio Cannavaro|it|INT,JUV,NAP,RMA||WM
 Hugo Lloris|fr|TOT||WM
-Raúl|es|RMA,S04||CL,DFB|RMA
+Raúl|es|RMA,S04||CL,DFB|RMA|ATM
 Michael Ballack|de|CHE,FCB,LEV||DFB
 Oliver Kahn|de|FCB||CL,DFB,EM
 Bobby Charlton|gb-eng|MUN||CL,WM
@@ -101,15 +102,15 @@ Paolo Maldini|it|ACM||CL
 David de Gea|es|ATM,MUN
 Joachim Löw|de|SGE,VFB||DFB,WM|VFB
 Jude Bellingham|gb-eng|BVB,RMA||CL,DFB
-Éric Cantona|fr|MUN|Eric Cantona
+Eric Cantona|fr|MUN|Éric Cantona
 Sergio Busquets|es|BAR||CL,EM,WM
 John Terry|gb-eng|CHE||CL
 Ivan Rakitić|hr|BAR,S04||CL,DFB
 Michael Owen|gb-eng|LIV,MUN,RMA
 Paulo Dybala|ar|JUV,ROM||WM
 Romário|br|BAR||WM
-Marcelo da Silva Júnior|br,es|RMA|Marcelo Vieira/Marcelo|CL
-Son Heung-min||HSV,LEV,TOT
+Marcelo|br,es|RMA|Marcelo Vieira/Marcelo da Silva Júnior|CL
+Heung-min Son||HSV,LEV,TOT|Son Heung-min
 Luís Figo|pt|BAR,INT,RMA||CL
 Casemiro|br|MUN,RMA||CL
 Jérôme Boateng|de|FCB,HSV,MCI||CL,DFB,WM
@@ -128,7 +129,7 @@ Edwin van der Sar|nl|JUV,MUN||CL
 Raphaël Varane|fr|MUN,RMA||CL,WM
 Mario Götze|de|BVB,FCB,SGE||DFB,WM
 David Silva|es|MCI||EM,WM
-N’Golo Kanté|fr|CHE|N'Golo Kanté|CL,WM
+N'Golo Kanté|fr|CHE|N’Golo Kanté|CL,WM
 Yaya Touré||ASM,BAR,MCI||CL
 Dennis Bergkamp|nl|ARS,INT
 Jordan Henderson|gb-eng|CHE,LIV||CL
@@ -156,8 +157,8 @@ Petr Čech||ARS,CHE||CL
 Rio Ferdinand|gb-eng|MUN||CL
 Virgil van Dijk|nl|LIV||CL
 Lilian Thuram|fr|ASM,BAR,JUV||EM,WM
-Alisson|br|LIV,ROM|Alisson Becker|CL
-Henrich Mchitarjan||ARS,BVB,INT,MUN,ROM|Henrikh Mkhitaryan
+Alisson Becker|br|LIV,ROM|Alisson|CL
+Henrikh Mkhitaryan||ARS,BVB,INT,MUN,ROM|Henrich Mchitarjan
 Achraf Hakimi|es|BVB,INT,PSG,RMA||CL
 Víctor Valdés|es|BAR,MUN||CL,EM,WM
 Nani|pt|MUN||CL,EM
@@ -165,6 +166,7 @@ Arda Turan|tr|ATM,BAR
 Ashley Cole|gb-eng|ARS,CHE,ROM||CL
 Kevin Keegan|gb-eng|HSV,LIV||CL|MCI
 Javier Mascherano|ar|BAR,LIV||CL
+Harry Maguire|gb-eng|MUN
 David Luiz|br|ARS,CHE,PSG||CL
 Diogo Jota|pt|ATM,LIV
 Pierre-Emerick Aubameyang||ACM,ARS,ASM,BAR,BVB,CHE||DFB
@@ -189,7 +191,7 @@ Leonardo Bonucci|it|ACM,INT,JUV||EM
 Álvaro Arbeloa|es|LIV,RMA||CL,EM,WM|RMA
 Emmanuel Adebayor||ARS,ASM,MCI,RMA,TOT
 Álvaro Morata|es|ACM,ATM,CHE,JUV,RMA||CL,EM
-Bruno Miguel Borges Fenandes|pt|MUN|Bruno Fernandes
+Bruno Fernandes|pt|MUN|Bruno Miguel Borges Fenandes
 Deco|pt|BAR,CHE||CL
 Pedri|es|BAR||EM,WM
 Ashley Young|gb-eng|INT,MUN
@@ -207,7 +209,7 @@ André Schürrle|de|BVB,CHE,LEV,WOB||DFB,WM
 Edin Džeko||INT,MCI,ROM,S04,WOB
 Shinji Kagawa||BVB,MUN||DFB
 Marc-André ter Stegen|de|BAR,BMG||CL
-Chicharito||LEV,MUN,RMA|Javier Hernández
+Javier Hernández||LEV,MUN,RMA|Chicharito
 Gabriel Batistuta|ar|INT,ROM
 Memphis Depay|nl|ATM,BAR,MUN
 Patrice Evra|fr|ASM,JUV,MUN||CL||PSG
@@ -227,8 +229,8 @@ Raúl Albiol|es|NAP,RMA||EM,WM
 Gavi|es|BAR||WM
 Arda Güler|tr|RMA|Αrda Güler|CL
 Filippo Inzaghi|it|ACM,JUV||CL,WM|ACM
-Falcao||ASM,ATM,CHE,MUN|Radamel Falcao
-İlkay Gündoğan|de|BAR,BVB,MCI||CL,DFB
+Radamel Falcao||ASM,ATM,CHE,MUN|Falcao
+İlkay Gündoğan|de|BAR,BVB,MCI||CL,DFB||S04
 Rafael van der Vaart|nl|HSV,RMA,TOT
 Makoto Hasebe||SGE,WOB||DFB
 Gheorghe Hagi||BAR,RMA
@@ -240,7 +242,7 @@ Dejan Lovren|hr|LIV||CL
 Guus Hiddink|nl|||CL|CHE,RMA
 Clarence Seedorf|nl|ACM,INT,RMA||CL|ACM
 Jens Lehmann|de|ACM,ARS,BVB,S04,VFB|||ARS
-Chwitscha Kwarazchelia||NAP,PSG|Khvicha Kvaratskhelia|CL
+Khvicha Kvaratskhelia||NAP,PSG|Chwitscha Kwarazchelia|CL
 Ansu Fati|es|ASM,BAR
 Per Mertesacker|de|ARS,SVW||DFB,WM
 Takumi Minamino||ASM,LIV
@@ -256,7 +258,7 @@ César Azpilicueta|es|ATM,CHE||CL
 Declan Rice|gb-eng|ARS||||CHE
 Roberto Mancini|it|||EM|INT,MCI
 Julián Álvarez|ar|ATM,MCI|Julián Alvarez|CL,WM
-Shkodran Mustafi|de|ARS,S04||WM
+Shkodran Mustafi|de|ARS,S04||WM||HSV
 Isco|es|RMA||CL
 Luke Shaw|gb-eng|MUN
 Antonio Rüdiger|de|CHE,RMA,ROM,VFB||CL||BVB
@@ -267,7 +269,7 @@ Mauro Icardi|ar,it|INT,PSG||||BAR
 Karl-Heinz Rummenigge|de|FCB,INT||CL,DFB,EM
 Jamie Carragher|gb-eng|LIV||CL
 Carlo Biotti|it|ACM
-Thiago|es|BAR,FCB,LIV|Thiago Alcântara|CL,DFB|BAR
+Thiago Alcántara|es|BAR,FCB,LIV|Thiago Alcântara/Thiago|CL,DFB|BAR
 Cafu|br|ACM,ROM||CL,WM
 Branislav Ivanović||CHE||CL
 Peter Schmeichel||MCI,MUN||CL,EM
@@ -285,7 +287,7 @@ Cole Palmer|gb-eng|CHE,MCI||CL
 Jakub Błaszczykowski|pl|BVB,WOB||DFB
 Daniele De Rossi|it|ROM||WM|ROM
 Martin Ødegaard||ARS,RMA
-Julio Cesar Soares Espíndola|br|INT|Júlio César|CL
+Júlio César|br|INT|Julio Cesar Soares Espíndola|CL
 Thomas Vermaelen|be|ARS,BAR,ROM||CL
 Santi Cazorla|es|ARS||EM
 Joe Hart|gb-eng|MCI,TOT
@@ -295,7 +297,7 @@ Bruno Alves|pt|||EM
 Bacary Sagna|fr|ARS,MCI
 Sergio Romero|ar|ASM,MUN
 Claudio Ranieri|it|ROM|||ASM,ATM,CHE,INT,JUV,NAP,ROM
-Trent Alexander-Arnold|gb-eng|LIV,RMA||CL
+Trent Alexander-Arnold|gb-eng|LIV||CL||RMA
 Mário Zagallo|br|||WM
 Mauricio Pochettino|ar|PSG|||CHE,MUN,PSG,TOT
 Fábio Coentrão|pt|ASM,RMA||CL
@@ -316,14 +318,14 @@ Dani Olmo|es|BAR,RBL||DFB,EM,WM
 Phil Jones|gb-eng|MUN
 Denis Dmitrijewitsch Tscheryschew|es|RMA|Denis Cheryshev|CL
 Marouane Fellaini|be|MUN
-Koke Resurrección|es|ATM|Koke
+Koke|es|ATM|Koke Resurrección
 Raphinha|br|BAR
 Timo Werner|de|CHE,RBL,TOT,VFB||CL,DFB
 Marcello Lippi|it|||CL,WM|INT,JUV,NAP
 Paul Breitner|de|FCB,RMA||CL,DFB,EM,WM
 Ciro Immobile|it|BVB,JUV||EM
 Fernandinho|br|MCI
-Leonardo Nascimento de Araújo|br|ACM,PSG|Leonardo Araújo|WM|ACM,INT
+Leonardo|br|ACM,PSG|Leonardo Araújo/Leonardo Nascimento de Araújo|WM|ACM,INT
 Kyle Walker|gb-eng|ACM,MCI,TOT||CL
 Michael Olise|fr|FCB||DFB||CHE,MCI
 Vicente del Bosque|es|RMA||CL,EM,WM|RMA
@@ -348,7 +350,7 @@ Tomáš Rosický||ARS,BVB
 Atsuto Uchida||S04||DFB
 Claudio Bravo||BAR,MCI
 Jan Vertonghen|be|TOT
-Kepa|es|ARS,CHE,RMA|Kepa Arrizabalaga|CL
+Kepa Arrizabalaga|es|ARS,CHE,RMA|Kepa|CL
 Rodrygo|br|RMA||CL
 Rudi Völler|de|LEV,ROM,SVW||CL,WM|LEV,ROM
 Granit Xhaka||ARS,BMG,LEV||DFB
@@ -393,7 +395,7 @@ Ibrahim Afellay|nl|BAR,S04||CL
 Giovanni van Bronckhorst|nl|ARS,BAR||CL|LIV
 Lorenzo Insigne|it|NAP||EM
 Pedro|es|BAR,CHE,ROM||CL,EM,WM
-Claude Makelélé|fr|CHE,PSG,RMA|Claude Makélélé|CL
+Claude Makélélé|fr|CHE,PSG,RMA|Claude Makelélé|CL
 Marco Materazzi|it|INT||CL,WM
 Rafael Márquez||ASM,BAR||CL
 Adil Rami|fr|ACM||WM
@@ -407,7 +409,7 @@ Marcos Rojo|ar|MUN
 Luis Aragonés|es|ATM,RMA|||ATM,BAR
 Kingsley Coman|fr|FCB,JUV,PSG||CL,DFB
 Nico Williams|es|||EM,WM
-Robert Pires|fr|ARS||EM,WM
+Robert Pirès|fr|ARS|Robert Pires|EM,WM
 Stephan El Shaarawy|it|ACM,ASM,ROM
 Paul Gascoigne|gb-eng|TOT
 Jack Grealish|gb-eng|MCI||CL
@@ -428,7 +430,8 @@ Marc Cucurella|es|BAR,CHE,RMA|Marc Hagit Cucurella|EM,WM
 João Moutinho|pt|ASM||EM
 Daniel Sturridge|gb-eng|CHE,LIV,MCI||CL
 Christian Pulisic||ACM,BVB,CHE||CL,DFB
-Tito Vilanova|es|BAR|||BAR
+Tito Vilanova|es||||BAR|BAR
+Takefusa Kubo||RMA||||BAR
 Luigi Riva|it||Gigi Riva|EM
 Unai Emery|es||||ARS,PSG
 Bixente Lizarazu|fr|FCB||CL,DFB,EM,WM||PSG
@@ -441,7 +444,7 @@ Eric Dier|gb-eng|ASM,FCB,TOT
 Miralem Pjanić||BAR,JUV,ROM
 Ivica Olić|hr|FCB,HSV,WOB||DFB
 Martín Demichelis|ar|ATM,FCB,MCI||DFB|FCB,RBL
-Adriano Leite Ribeiro|br|INT,ROM|Adriano
+Adriano|br|INT,ROM|Adriano Leite Ribeiro
 Ryan Babel|nl|LIV
 Edgar Davids|nl|ACM,BAR,INT,JUV,TOT||CL
 Fernando Gago|ar|RMA,ROM
@@ -456,11 +459,11 @@ Matthijs de Ligt|nl|FCB,JUV,MUN
 John O’Shea||MUN|John O'Shea|CL
 Alexis Mac Allister|ar|LIV||WM
 Massimiliano Allegri|it|NAP|||ACM,JUV,NAP
-Douglas Costa de Souza|br|FCB,JUV|Douglas Costa|DFB
-David Ospina Ramírez||ARS,NAP|David Ospina
+Douglas Costa|br|FCB,JUV|Douglas Costa de Souza|DFB
+David Ospina||ARS,NAP|David Ospina Ramírez
 Aurélien Tchouaméni|fr|ASM,RMA||CL
 Jules Koundé|fr|BAR
-Serge Gnabry|de|ARS,FCB,SVW||CL,DFB
+Serge Gnabry|de|ARS,FCB,SVW||CL,DFB||VFB
 Zbigniew Boniek|pl|JUV,ROM||CL
 Nuri Şahin|tr|BVB,LIV,RMA,SVW||DFB|BVB
 Florian Wirtz|de|LEV,LIV||DFB
@@ -513,7 +516,7 @@ Maarten Stekelenburg|nl|ASM,ROM
 Gianluca Zambrotta|it|ACM,BAR,JUV||WM
 Glen Johnson|gb-eng|CHE,LIV
 Dejan Stanković||INT||CL
-Wálter Samuel|ar|INT,RMA,ROM|Walter Samuel|CL
+Walter Samuel|ar|INT,RMA,ROM|Wálter Samuel|CL
 Javi Martínez|es|FCB||CL,DFB,EM,WM
 Rüştü Reçber|tr|BAR
 Gervinho||ARS,ROM
@@ -528,9 +531,9 @@ Alphonso Davies||FCB||CL,DFB
 Ezequiel Garay|ar|RMA
 Nemanja Matić||CHE,MUN,ROM
 Reece James|gb-eng|CHE||CL
-Marcos Aoas Correa|br|PSG,ROM|Marquinhos|CL
+Marquinhos|br|PSG,ROM|Marcos Aoas Correa|CL
 Łukasz Fabiański|pl|ARS
-Danilo Luiz da Silva|br|JUV,MCI,RMA|Danilo|CL
+Danilo|br|JUV,MCI,RMA|Danilo Luiz da Silva|CL
 Juan Sebastián Verón|ar|CHE,INT,MUN
 Pierre Littbarski|de|||DFB,WM|WOB
 Juan Cuadrado||CHE,INT,JUV
@@ -542,7 +545,7 @@ Pau Cubarsí|es|BAR||WM
 Matthias Ginter|de|BMG,BVB||DFB,WM
 Alexandre Lacazette|fr|ARS
 Lúcio|br|FCB,INT,JUV,LEV||CL,DFB,WM
-Andy Robertson||LIV,TOT||CL
+Andrew Robertson||LIV,TOT|Andy Robertson|CL
 Ander Herrera|es|MUN,PSG
 Luka Jović||ACM,RMA,SGE||CL,DFB
 Aaron Lennon|gb-eng|TOT
@@ -569,10 +572,10 @@ Gianni Rivera|it|ACM||CL,EM
 Unai Simón|es|||EM,WM
 Peter Shilton|gb-eng|||CL
 Iago Aspas|es|LIV
-Brahim Abdelkader Díaz|es|ACM,MCI,RMA|Brahim Díaz|CL
+Brahim Díaz|es|ACM,MCI,RMA|Brahim Abdelkader Díaz|CL
 José Antonio Reyes|es|ARS,ATM,RMA
 Hajime Hosogai||LEV,VFB
-Éder Gabriel Militão|br|RMA|Éder Militão|CL
+Éder Militão|br|RMA|Éder Gabriel Militão|CL
 Dominik Szoboszlai||LIV,RBL||DFB
 Eric Maxim Choupo-Moting||FCB,HSV,PSG,S04|Éric Maxim Choupo-Moting
 Osvaldo Ardiles|ar|PSG,TOT||WM|TOT
@@ -601,14 +604,14 @@ Mark Schwarzer||CHE||DFB
 Breel Embolo||ASM,BMG,S04
 Ederson|br|MCI||CL
 Nigel de Jong|nl|ACM,HSV,MCI
-Eiður Guðjohnsen||ASM,BAR,CHE,TOT||CL
+Eidur Gudjohnsen||ASM,BAR,CHE,TOT|Eiður Guðjohnsen|CL
 Rafael|br|MUN|Rafael Pereira da Silva
 Gilberto Silva|br|ARS||WM
-André Onana||INT,MUN
+André Onana||INT,MUN||||BAR
 Martín Cáceres|uy|BAR,JUV||CL
 Jérémy Toulalan|fr|ASM
 Fernando Hierro|es|RMA||CL|RMA
-Álvaro Negredo|es|MCI,RMA||EM
+Álvaro Negredo|es|MCI||EM||RMA
 Marcos Llorente|es|ATM,RMA||CL,WM
 Sol Campbell|gb-eng|ARS,TOT
 Giacinto Facchetti|it|INT||CL,EM
@@ -625,23 +628,23 @@ Victor Moses||CHE,INT,LIV
 Scott McTominay||MUN,NAP
 Jorge Valdano|ar|RMA||WM|RMA
 Lisandro Martínez|ar|MUN||WM
-Bernd Leno|de|ARS,LEV,VFB
+Bernd Leno|de|ARS,LEV||||VFB
 Carlos Queiroz|pt||||RMA
 Hernanes|br|INT,JUV
 Txiki Begiristain|es|BAR
 Kalidou Koulibaly|fr|CHE,NAP
-Danijel Subašić|hr|ASM
+Danijel Šubašić|hr|ASM|Danijel Subašić
 Paulo Futre|pt|ACM,ATM||CL
-Jorge Luiz Frello Filho|it|ARS,CHE,NAP|Jorginho|CL,EM
+Jorginho|it|ARS,CHE,NAP|Jorge Luiz Frello Filho|CL,EM
 Hamit Altıntop|tr|FCB,RMA,S04||DFB
 Sepp Maier|de|FCB||CL,DFB,EM,WM
 Daniel Van Buyten|be|FCB,HSV,MCI||CL,DFB
 Matteo Darmian|it|ACM,INT,MUN
 Gerald Vanenburg|nl|||CL,EM
-Medhi Benatia||FCB,JUV,ROM||DFB
+Mehdi Benatia||FCB,JUV,ROM|Medhi Benatia|DFB
 Radja Nainggolan|be|INT,ROM
 Adam Lallana|gb-eng|LIV||CL
-Rodrigo de Paul|ar|ATM|Rodrigo De Paul|WM
+Rodrigo De Paul|ar|ATM|Rodrigo de Paul|WM
 Gabriel Martinelli|br|ARS
 Neto|br|ARS,BAR,JUV
 Nuno Mendes|pt|PSG||CL
@@ -649,7 +652,7 @@ Bradley Barcola|fr|LIV,PSG||CL
 Gunnar Nordahl||ACM,ROM
 Yoann Gourcuff|fr|ACM
 Kevin Trapp|de|PSG,SGE
-Sead Kolašinac||ARS,S04
+Sead Kolašinac||ARS,S04||||VFB
 José María Giménez|uy|ATM
 Julio Salinas|es|ATM,BAR||CL
 Andy Carroll|gb-eng|LIV
@@ -660,7 +663,7 @@ Rodrigo Bentancur|uy|JUV,TOT
 Roberto Ayala|ar|ACM,NAP
 Jérémy Ménez|fr|ACM,ASM,PSG,ROM
 Gaël Clichy|fr|ARS,MCI
-Olexandr Sintschenko||ARS,MCI|Oleksandr Zinchenko/Oleksandr Sintschenko
+Oleksandr Sintschenko||ARS,MCI|Oleksandr Zinchenko/Olexandr Sintschenko
 David Raya|es|ARS||EM,WM
 Denzel Dumfries|nl|INT,RMA
 Manuel Akanji||BVB,INT,MCI||CL,DFB
@@ -715,7 +718,7 @@ Christian Panucci|it|ACM,ASM,CHE,INT,RMA,ROM||CL
 Dani Ceballos|es|ARS,RMA||CL
 Eduardo Alves da Silva|hr|ARS|Eduardo da Silva
 Philippe Senderos||ACM,ARS
-Aljaksandr Hleb||ARS,BAR,VFB,WOB|Aliaksandr Hleb
+Aliaksandr Hleb||ARS,BAR,VFB,WOB|Aljaksandr Hleb
 Alex Song||ARS,BAR
 Mauro Camoranesi|it|JUV,VFB||WM
 Jerzy Dudek|pl|LIV,RMA||CL
@@ -723,7 +726,7 @@ Mathieu Debuchy|fr|ARS
 Seydou Keita||BAR,ROM||CL
 Alberto Aquilani|it|ACM,JUV,LIV,ROM
 Sami Hyypiä||LEV,LIV||CL|LEV
-Guti|es|RMA||CL
+José María Gutiérrez|es|RMA|Guti|CL
 Joey Barton|gb-eng|MCI
 Zinho|br|||WM
 Dayot Upamecano|fr|FCB,RBL||DFB
@@ -732,7 +735,7 @@ Kurt Zouma|fr|CHE||CL
 David Seaman|gb-eng|ARS,MCI
 Ademola Lookman||ATM,RBL
 Ben Chilwell|gb-eng|CHE||CL
-Andrew Cole|gb-eng|ARS,MCI,MUN|Andy Cole|CL
+Andy Cole|gb-eng|ARS,MCI,MUN|Andrew Cole|CL
 Wout Weghorst|nl|MUN,WOB
 Michy Batshuayi|be|BVB,CHE,SGE
 Ferland Mendy|fr|RMA||CL||PSG
@@ -775,7 +778,7 @@ Corentin Tolisso|fr|FCB||CL,DFB,WM
 Vedad Ibišević||PSG,S04,VFB
 Lucas Torreira|uy|ARS,ATM
 Patrik Schick||LEV,RBL,ROM||DFB
-Mike Maignan|fr|ACM
+Mike Maignan|fr|ACM,PSG
 Massimo Ambrosini|it|ACM||CL||ROM
 Daniel Güiza|es||Daniel González Güiza|EM||BAR
 Carlos Alberto Parreira|br|||WM
@@ -798,8 +801,8 @@ Jürgen Kohler|de|BVB,FCB,JUV||CL,EM,WM
 Guillermo Stábile|ar|NAP
 Ivan Strinić|hr|ACM,NAP
 Luiz Gustavo|br|FCB,WOB||CL,DFB
-Loris Karius|de|LIV,S04
-Alcides Ghiggia|it,uy|ACM,ROM||WM
+Loris Karius|de|LIV,S04||||MCI,VFB
+Alcides Ghiggia|uy,it|ACM,ROM||WM
 Jon Andoni Goikoetxea|es|BAR||CL
 Matheus Cunha|br|ATM,MUN,RBL
 Fernando Santos|pt|||EM
@@ -820,9 +823,9 @@ Gabriel Heinze|ar|MUN,PSG,RMA,ROM
 Leandro Trossard|be|ARS
 Leonardo Spinazzola|it|JUV,NAP,ROM||EM
 Manu Trigueros|es|BAR
-Thorgan Hazard|be|BMG,BVB,CHE||DFB
+Thorgan Hazard|be|BMG,BVB||DFB||CHE
 Piotr Zieliński|pl|INT,NAP
-Saúl|es|ATM,CHE|Saúl Ñíguez
+Saúl Ñíguez|es|ATM,CHE|Saúl|||RMA
 João Neves|pt|PSG||CL
 Fermín López|es|BAR||EM
 Wynton Rufer||SVW||DFB
@@ -831,7 +834,7 @@ Adama Traoré|es|BAR||CL
 Jan Koller||ASM,BVB
 Roque Santa Cruz|es|FCB,MCI||DFB
 Lars Bender|de|LEV
-Kevin Kurányi|de|S04,VFB
+Kevin Kuranyi|de|S04,VFB|Kevin Kurányi
 Łukasz Piszczek|pl|BVB||DFB|BVB
 Marcel Schmelzer|de|BVB||DFB
 Robin Gosens|de|INT,S04
@@ -841,7 +844,7 @@ Thomas Partey||ARS,ATM
 Joe Gomez|gb-eng|LIV||CL
 Nathan Aké|nl|CHE,MCI||CL
 José Pedro Cea|uy||Pedro Cea|WM
-Kacha Kaladse||ACM|Kakha Kaladze|CL
+Kakha Kaladze||ACM|Kacha Kaladse|CL
 Iván Zamorano||INT,RMA
 Dwight Yorke||MUN||CL
 Mirko Vučinić||JUV,ROM
@@ -888,11 +891,11 @@ Andrea Belotti|it|ROM||EM
 Richard Witschge|nl|BAR
 Alex Sandro|br|JUV
 Karim Adeyemi|de|BAR,BVB||||FCB
-Thomas Hitzlsperger|de|FCB,VFB,WOB
-Joel Matip||LIV,S04|Joël Matip|CL,DFB
+Thomas Hitzlsperger|de|VFB,WOB||||FCB
+Joël Matip||LIV,S04|Joel Matip|CL,DFB
 Jérémy Doku|be|MCI
 Charles De Ketelaere|be|ACM
-Joško Gvardiol|hr|MCI,RBL||DFB
+Josko Gvardiol|hr|MCI,RBL|Joško Gvardiol|DFB
 Niko Kranjčar|hr|TOT
 Hugo Almeida|pt|SVW||DFB
 Endrick|br|RMA
@@ -924,7 +927,7 @@ Morgan De Sanctis|it|ASM,JUV,NAP,ROM
 Nahuel Molina|ar|ATM,ROM||WM
 Harry Redknapp|gb-eng||||TOT
 Francesco Toldo|it|ACM,INT
-Justin Kluivert|fr,nl|RBL,ROM
+Justin Kluivert|nl,fr|RBL,ROM
 Igor Tudor|hr|JUV|||JUV,TOT
 Moise Kean|it|JUV,PSG
 Esteban Granero|es|RMA
@@ -936,7 +939,7 @@ Lucas Paquetá|br|ACM
 Mamadou Sakho|fr|LIV,PSG
 Andoni Iraola|es||||LIV
 Enzo Maresca|it|JUV|||CHE,MCI|ACM
-Juan Schiaffino|it,uy|ACM,ROM|Juan Alberto Schiaffino|WM
+Juan Schiaffino|uy,it|ACM,ROM|Juan Alberto Schiaffino|WM
 Renato Augusto|br|LEV
 Nicolás Tagliafico|ar|||WM
 Asmir Begović||ACM,CHE
@@ -949,13 +952,13 @@ Deniz Undav|de|VFB||DFB||SVW
 Sergiño Dest||ACM,BAR
 Bruno Guimarães|br|ARS
 Gerónimo Rulli|ar|MCI||WM
-Randal Kolo|fr|JUV,PSG,SGE,TOT|Randal Kolo Muani
+Randal Kolo Muani|fr|JUV,PSG,SGE,TOT|Randal Kolo
 Christian Benteke|be|LIV
 Mason Greenwood|gb-eng|MUN
 Aleix Vidal|es|BAR||||RMA
-Xavi Simons|nl|PSG,RBL,TOT
+Xavi Simons|nl|PSG,RBL,TOT||||BAR
 Folarin Balogun||ARS,ASM
-Alejandro Baldé|es|BAR|Alejandro Balde
+Alejandro Balde|es|BAR|Alejandro Baldé
 David James|gb-eng|LIV,MCI
 Christoph Kramer|de|BMG,LEV||WM
 Rogério Ceni|br|||WM
@@ -974,7 +977,7 @@ Roberto Di Matteo|it|CHE||CL|CHE,S04
 Exequiel Palacios|ar|LEV||DFB,WM
 Gregory van der Wiel|nl|PSG
 Theofanis Gekas||LEV,SGE
-Simão Sabrosa|pt|ATM,BAR
+Simão Sabrosa|pt|ATM,BAR|Simão
 Mateja Kežman||ATM,CHE,PSG
 Mathieu Flamini|fr|ACM,ARS
 Brian Clough|gb-eng|||CL
@@ -995,7 +998,7 @@ Eduardo dos Reis Carvalho|pt|CHE|Eduardo Carvalho|EM
 Lorik Cana|fr|PSG
 Luis de la Fuente|es|||EM,WM
 Marc Guéhi|gb-eng|CHE,MCI
-Rafael Alcántara|br,es|BAR,INT,PSG|Rafinha|CL
+Rafinha Alcántara|br,es|BAR,INT,PSG|Rafinha/Rafinha/Rafael Alcántara|CL
 Fernando Morientes|es|ASM,LIV,RMA||CL
 Marcel Sabitzer||BVB,FCB,MUN,RBL
 Cédric Soares|pt|ARS,INT||EM
@@ -1004,16 +1007,17 @@ Emil Forsberg||RBL||DFB
 Mousa Dembélé|be|TOT
 Antony|br|MUN|Antony dos Santos
 Martín Zubimendi|es|ARS||EM,WM
+Benjamin Šeško||MUN,RBL
 Djibril Sidibé|fr|ASM||WM
 Giampiero Boniperti|it|JUV
-Sébastien Haller||BVB,SGE||DFB
+Sebastian Haller||BVB,SGE|Sébastien Haller|DFB
 Malo Gusto|fr|CHE
 Valdo|br|PSG
 Arne Slot|nl||||LIV
 Stefan Kießling|de|LEV
 Ángel Correa|ar|ATM||WM
 Kenan Yıldız|tr|JUV||||FCB
-Tomislav Marić|de|BMG,WOB|||VFB
+Tomislav Marić|hr,de|BMG,WOB|||VFB
 Loïc Rémy|fr|CHE
 Marko Pjaca|hr|JUV,S04
 Roy Makaay|nl|FCB||DFB
@@ -1048,13 +1052,13 @@ José Nasazzi|uy|||WM
 Jorge Burruchaga|ar|||WM
 Diego López|es|ACM,RMA||CL
 Claudio Gentile|it|JUV||WM
-João Miranda|br|ATM,INT|Miranda
+Miranda|br|ATM,INT|João Miranda
 Carles Rexach|es|BAR|||BAR
 Ruben Amorim|pt||Rúben Amorim||ACM,MUN
 Thiago Neves|br|HSV
 Rodrigo|es|RMA
 Simone Zaza|it|JUV
-Wilfredo Caballero|ar|CHE,MCI|Willy Caballero|CL
+Willy Caballero|ar|CHE,MCI|Wilfredo Caballero|CL
 Willy Sagnol|fr|ASM,FCB||CL,DFB|FCB
 Manuel Agudo Durán|es|BAR,MCI|Nolito
 Fábio Simplício|br|ROM
@@ -1068,8 +1072,8 @@ Yussuf Poulsen||HSV,RBL||DFB
 Alessio Romagnoli|it|ACM,ROM
 Adriano Correia Claro|br|BAR|Adriano Correia|CL
 Moacir Rodrigues dos Santos|br|ATM|Moacir Rodrigues Santos
-Tim Wiese|de|SVW||DFB
-Pierre Emile Højbjerg||FCB,S04,TOT|Pierre-Emile Højbjerg|DFB
+Tim Wiese|de|SVW||DFB||LEV
+Pierre-Emile Højbjerg||FCB,S04,TOT|Pierre Emile Højbjerg|DFB
 Warren Zaïre-Emery|fr|PSG||CL
 Alejandro Garnacho|ar|CHE,MUN||||ATM
 Asier Illarramendi|es|RMA||CL
@@ -1100,7 +1104,7 @@ Stefan Savić||ATM,MCI
 Fábio Santos Romeu|br,pt|ASM|Fábio Santos
 Juliano Belletti|br|BAR,CHE||CL,WM
 Donyell Malen|nl|BVB,ROM||||ARS
-Gabriel|br|ARS|Gabriel Magalhães
+Gabriel Magalhães|br|ARS|Gabriel
 Gilmar|br|||WM
 Robin Le Normand|es|ATM||EM
 Duncan Edwards|gb-eng|MUN
@@ -1129,7 +1133,7 @@ Alessandro Altobelli|it|INT,JUV||WM
 Domenico Berardi|it|JUV||EM
 Gerard Deulofeu|es|ACM,BAR
 Tom Heaton|gb-eng|MUN
-Cenk Tosun|de,tr|SGE
+Cenk Tosun|tr,de|SGE
 Milan Badelj|hr|HSV
 Günter Netzer|de|BMG,RMA||DFB,EM,WM
 Stefan Effenberg|de|BMG,FCB,WOB||CL,DFB
@@ -1139,12 +1143,13 @@ Uwe Rahn|de|BMG,SGE
 Wim Jansen|nl|||CL
 Hugo Campagnaro|ar|INT,NAP
 Sigfried Held|de|BVB||EM|S04
-Jesé Rodríguez|es|PSG,RMA|Jesé|CL
+Jesé|es|PSG,RMA|Jesé Rodríguez|CL
 Otto Rehhagel|de|||DFB,EM|BVB,FCB,SVW
 Tinga|br|BVB
 Toninho Cerezo|br|ROM
 Michael Dawson|gb-eng|TOT
 Antonio Cabrini|it|JUV||CL,WM
+Wilfried Zaha|gb-eng|MUN
 Fábio Júnior Pereira|br|ROM|Fábio Júnior
 Erik Durm|de|BVB,SGE||DFB,WM
 Milan Škriniar||INT,PSG
@@ -1157,10 +1162,10 @@ Mariano||RMA|Mariano Díaz|CL
 Gerald Asamoah|de|S04||DFB|S04
 Joan García|es|BAR|Joan Garcia|WM
 Joris Mathijsen|nl|HSV
-Yan Diomandi||RBL,RMA
+Yan Diomande||RBL,RMA|Yan Diomandi
 Hans Gillhaus|nl|||CL
 Óscar Tabárez|uy||||ACM
-Hans Jörg Butt|de|FCB,HSV,LEV|Hans-Jörg Butt|DFB
+Hans-Jörg Butt|de|FCB,HSV,LEV|Hans Jörg Butt|DFB
 Ricardo Costa|pt|WOB
 Zvjezdan Misimović||FCB,WOB||DFB
 Mathew Ryan||ARS,ROM
@@ -1185,7 +1190,7 @@ John Charles||JUV,ROM
 Nils Liedholm||ACM|||ACM,ROM
 Angelo Ogbonna|it|JUV
 Jack Butland|gb-eng|MUN
-Adem Ljajić||INT,ROM
+Adam Ljajić||INT,ROM|Adem Ljajić
 Raúl García|es|ATM
 Sérgio Conceição|pt|INT||CL|ACM
 Vittorio Pozzo|it|||WM|ACM
@@ -1196,12 +1201,12 @@ Admir Mehmedi||LEV,WOB
 Leopoldo Luque|ar|||WM
 Callum Hudson-Odoi|gb-eng|CHE,LEV||CL
 Pedro Porro|es|MCI,TOT||WM||BAR
-Steven Nzonzi|fr|ROM||WM
+Steven Nzonzi|fr|ROM||WM||PSG
 Antonio Adán|es|ATM,RMA
 Rade Bogdanović||ATM,SVW||DFB
 Andrej Panadić|hr|HSV
 Roman Bürki||BVB||DFB
-Emerson|it|CHE,ROM|Emerson Palmieri|CL,EM
+Émerson Palmieri|it|CHE,ROM|Emerson Palmieri/Emerson|CL,EM
 Jurriën Timber|nl|ARS
 Franco Armani|ar|||WM
 Nico Schlotterbeck|de|BVB
@@ -1216,7 +1221,7 @@ Alejandro Grimaldo|es|ATM,LEV|Álex Grimaldo|DFB,EM,WM||BAR
 Riccardo Calafiori|it|ARS,ROM
 Iñigo Martínez|es|BAR
 John Barnes|gb-eng|LIV
-Diego Ribas da Cunha|br|ATM,JUV,SVW,WOB|Diego|DFB
+Diego|br|ATM,JUV,SVW,WOB|Diego Ribas da Cunha|DFB
 Dean Huijsen|es|JUV,RMA,ROM
 Hakan Yakin||PSG,VFB|Hakan Yakın
 Helmut Schön|de|||DFB,EM,WM
@@ -1304,12 +1309,12 @@ Steven Zuber||SGE,VFB
 Michael Rummenigge|de|BVB,FCB||DFB
 Giacomo Bonaventura|it|ACM
 Luiz Adriano|br|ACM
-Danilo Luís Hélio Pereira|pt|PSG|Danilo Pereira|EM
+Danilo Pereira|pt|PSG|Danilo Luís Hélio Pereira|EM
 Tim Borowski|de|FCB,SVW||DFB
 Mattia Perin|it|JUV
 Thomas Delaney||BVB,SVW||DFB
 Papu Gómez|ar|||WM
-Elliott Anderson|gb-eng|MCI|Elliot Anderson
+Elliot Anderson|gb-eng|MCI|Elliott Anderson
 Alen Halilović|hr|ACM,BAR,HSV
 Keita Baldé||ASM,INT|Keita Balde|||BAR
 Tiemoué Bakayoko|fr|ACM,ASM,CHE,NAP
@@ -1326,7 +1331,7 @@ Alexander Manninger||ARS,JUV,LIV
 Lorenzo Pellegrini|it|ROM
 Robert Andrich|de|LEV||DFB
 Federico Dimarco|it|INT
-Geremi Njitap||CHE,RMA|Geremi
+Geremi||CHE,RMA|Geremi Njitap
 Ledley King|gb-eng|TOT
 Federico Macheda|it|MUN,VFB
 Micah Richards|gb-eng|MCI
@@ -1381,7 +1386,7 @@ Jannik Vestergaard||BMG,SVW
 Lars Stindl|de|BMG
 Mitchell Langerak||BVB,VFB||DFB
 França|br|LEV|Françoaldo Sena de Souza
-Gio Reyna||BMG,BVB|Giovanni Reyna|DFB
+Giovanni Reyna||BMG,BVB|Gio Reyna|DFB
 Gérald Passi|fr|ASM
 Senne Lammens|be|MUN
 Hugo Ekitiké|fr|LIV,PSG,SGE|Hugo Ekitike
@@ -1406,7 +1411,7 @@ Francisco Trincão|pt|BAR
 Dario Šimić|hr|ACM,ASM,INT||CL
 Sergio Reguilón|es|ATM,MUN,RMA,TOT
 Quique Setién|es|ATM|||BAR
-Ádám Szalai||RMA,S04,VFB
+Ádám Szalai||S04||||RMA,VFB
 Santiago Arias||ATM,LEV
 Jeison Murillo||BAR,INT
 Hal Robson-Kanu|gb-eng|ARS
@@ -1454,12 +1459,12 @@ Marko Livaja|hr|INT
 Serge Aurier||PSG,TOT
 Giovanni Simeone|ar|NAP
 Joshua Zirkzee|nl|FCB,MUN||CL,DFB
-Diego Laxalt|it,uy|ACM,INT
+Diego Laxalt|uy,it|ACM,INT
 Kiko Casilla|es|RMA||CL
 Ørjan Nyland||RBL||DFB
 Roberto Pereyra|ar|JUV
 Yéremi Pino|es||Yéremy Pino/Yeremi Pino|WM
-Álvaro Fernández Carreras|es|CHE,MUN,RMA|Álvaro Fernández
+Álvaro Carreras|es|MUN,RMA|Álvaro Fernández/Álvaro Fernández Carreras|||CHE
 Giuliano Simeone|ar|ATM
 Guillermo Varela|uy|MUN,SGE||||RMA
 Tita|br|LEV
@@ -1476,7 +1481,7 @@ Vlad Chiricheș||NAP,TOT
 Konrad Laimer||FCB,RBL||DFB
 Donny van de Beek|nl|MUN,SGE
 Alou Diarra|fr|FCB,LIV
-Thilo Kehrer|de|ASM,PSG,S04
+Thilo Kehrer|de|ASM,PSG,S04||||VFB
 Benjamin Henrichs|de|ASM,LEV,RBL||DFB
 Rob Holding|gb-eng|ARS
 Gelson Fernandes||MCI,SGE|Gélson Fernandes|DFB
@@ -1511,7 +1516,7 @@ Max Morlock|de|||WM
 Eduardo Salvio|ar|ATM
 Germán Pezzella|ar|||WM
 Bas Dost|nl|SGE,WOB||DFB
-Rafael Tolói|br,it|ROM||EM
+Rafael Tolói|it,br|ROM||EM
 Youssoufa Moukoko|de|BVB
 Lutsharel Geertruida|nl|RBL
 Hans-Peter Briegel|de|||EM
@@ -1526,10 +1531,10 @@ Antoni Ramallets|es|BAR
 Jean-Clair Todibo|fr|BAR,S04
 Youssouf Fofana|fr|ACM,ASM
 Curtis Jones|gb-eng|INT,LIV
-Felix Kalu Nmecha|de|BVB,MCI,WOB|Felix Nmecha
+Felix Nmecha|de|BVB,MCI,WOB|Felix Kalu Nmecha
 Markus Babbel|de|FCB,HSV,LIV,VFB||DFB,EM|VFB
 Horst Köppel|de|BMG,VFB||EM|BMG,BVB,SGE
-Serdar Taşçı|de|FCB,VFB||DFB
+Serdar Tasci|de|FCB,VFB|Serdar Taşçı|DFB
 João Pedro|br|CHE
 Matteo Politano|it|INT,NAP,ROM
 Jordan Veretout|fr|ROM
@@ -1567,7 +1572,7 @@ Allan|br|NAP
 Ethan Ampadu||CHE,RBL
 Manuel Ugarte|uy|MUN,PSG
 Jean-Alain Boumsong|fr|JUV
-Udo Lattek|de|BAR,BMG,BVB,FCB,LEV||CL,DFB|BAR,BMG,BVB,FCB,S04
+Udo Lattek|de|LEV||CL,DFB|BAR,BMG,BVB,FCB,S04|BAR,BMG,BVB,FCB
 Josip Šimunić|hr|HSV
 Carlos Gamarra||ATM,INT
 Cosmin Contra||ACM,ATM
@@ -1577,7 +1582,7 @@ Ulf Kirsten|de|LEV||DFB|LEV
 Juan Carlos Valerón|es|ATM
 Maxi López|ar,it|ACM,BAR||CL
 Johnny Rep|nl|||CL
-Pablo Daniel Osvaldo|ar,it|INT,JUV,ROM|Dani Osvaldo
+Pablo Daniel Osvaldo|it,ar|INT,JUV,ROM|Dani Osvaldo
 Ciro Ferrara|it|JUV,NAP||CL|JUV
 Adrián López Álvarez|es|ATM|Adrián López
 Héctor Cúper|ar||||INT
@@ -1602,16 +1607,16 @@ Jack Cork|gb-eng|CHE
 Taribo West||ACM,INT
 Rainer Bonhof|de|BMG||DFB,EM,WM|BMG
 Alfredo Foni|it|JUV||WM|INT,ROM
-Mehmet Zeki Çelik|tr|JUV,ROM|Zeki Çelik
+Zeki Çelik|tr|JUV,ROM|Mehmet Zeki Çelik
 Emile Smith Rowe|gb-eng|ARS,RBL
 Thiago Almada|ar|ATM||WM
 Thomas Berthold|de|FCB,ROM,SGE,VFB||DFB,WM
-Amauri|br,it|JUV,NAP
+Amauri|it,br|JUV,NAP
 Wesley Fofana|fr|CHE
 Roberto Bettega|it|JUV
 Michael Gregoritsch||HSV,S04
 Federico Fernández|ar|NAP
-Lukáš Hrádecký||ASM,LEV,SGE|Lukas Hradecky|DFB
+Lukas Hradecky||ASM,LEV,SGE|Lukáš Hrádecký|DFB
 Cristian Ansaldi|ar|ATM,INT
 Jonas Hofmann|de|BMG,BVB,LEV||DFB
 Stefano Pioli|it|JUV|||ACM,INT
@@ -1624,13 +1629,13 @@ Gordon Milne|gb-eng|LIV
 Gabriel Armando de Abreu|br|ARS,ATM|Gabriel Paulista
 Michael Rensing|de|FCB,LEV||DFB
 Bernd Schneider|de|LEV,SGE
-Sebastian Boenisch|de|LEV,S04,SVW||DFB
+Sebastian Boenisch|pl,de|LEV,S04,SVW||DFB
 Karl-Heinz Riedle|de|BVB,LIV,SVW||CL,WM
 Lukas Klostermann|de|RBL||DFB
 Alessandro Schöpf||FCB,S04
 Klaus Allofs|de|SVW||DFB,EM
 Joaquín Correa|ar|INT
-Vanja Milinković-Savić||MUN,NAP
+Vanja Milinković-Savić||NAP||||MUN
 Çağlar Söyüncü|tr|ATM
 Angeliño|es|MCI,RBL,ROM||DFB
 Sotirios Kyrgiakos||LIV,SGE,WOB|Sotiris Kyrgiakos
@@ -1639,13 +1644,13 @@ Mahamadou Diarra||ASM,RMA
 Armand Traoré|fr|ARS,JUV||||ASM
 Doniéber Alexander Marangon|br|LIV,ROM|Doni
 Billy Wright|gb-eng||||ARS
-Waldemar Anton|de|VFB
+Waldemar Anton|de|BVB,VFB
 Stephen Warnock|gb-eng|LIV
 Lucas Pérez Martínez|es|ARS|Lucas Pérez|||ATM
 Ryan Sessegnon|gb-eng|TOT
 Salih Özcan|tr|BVB,WOB
 Jeffrén|es|BAR|Jeffrén Suárez
-Tom Huddlestone|gb-eng|TOT
+Tom Huddlestone|gb-eng|TOT||||MUN
 David Raum|de|RBL||DFB
 Marten de Roon|nl|ROM
 Royston Drenthe|nl|RMA
@@ -1708,7 +1713,7 @@ James Trafford|gb-eng|MCI
 Milos Kerkez||ACM,LIV
 Jarell Quansah|gb-eng|LEV,LIV
 Ethan Nwaneri|gb-eng|ARS,BVB
-Víctor Muñoz|es|LIV,RMA||WM
+Víctor Muñoz|es|LIV,RMA||WM||BAR
 Ludovic Magnin||SVW,VFB
 Ayyoub Bouaddi|fr|MCI
 Franco Mastantuono|ar|RMA
@@ -1739,7 +1744,7 @@ Marcos Senesi|ar|TOT
 Jens Petter Hauge||ACM,SGE
 Axel Tuanzebe||MUN,NAP
 Giuseppe Favalli|it|ACM,INT||CL
-Steve Sidwell||ARS,CHE
+Steve Sidwell|gb-eng|ARS,CHE
 Houssem Aouar|fr|ROM
 Ömer Toprak|tr|BVB,LEV,SVW
 Lovro Majer|hr|WOB
@@ -1750,7 +1755,7 @@ Jetro Willems|nl|SGE||DFB
 Jonathan Woodgate|gb-eng|RMA,TOT
 Vikash Dhorasoo|fr|ACM,PSG
 Ciprian Marica||S04,VFB
-Sergio Gómez|es|BVB,MCI||CL
+Sergio Gómez|es|BVB,MCI||CL||BAR
 Angelo Palombo|it|INT
 Tomáš Galásek||BMG||DFB
 Steve McClaren|gb-eng||||MUN,WOB
@@ -1823,14 +1828,14 @@ Kevin Kampl|de|BVB,LEV,RBL||DFB
 Steven Bergwijn|nl|TOT
 Xaver Schlager||RBL,WOB||DFB
 Leon Bailey||LEV,ROM
-Marco Storari|it|ACM,JUV,NAP,ROM||CL
+Marco Storari|it|ACM,JUV,NAP||CL||ROM
 Óscar Míguez|uy||Óscar Omar Míguez|WM
 Luis Alberto|es|LIV||||BAR
 Tahith Chong|nl|MUN,SVW
 Jacek Krzynówek|pl|LEV,WOB
 Marco Delvecchio|it|INT,ROM
 Robin Koch|de|SGE
-Tanguy Ndombele|fr|NAP,TOT
+Tanguy Ndombélé|fr|NAP,TOT|Tanguy Ndombele
 Noa Lang|nl|NAP
 Jesper Grønkjær||ATM,CHE,VFB
 Dado Pršo|hr|ASM
@@ -1852,13 +1857,13 @@ Terry Venables|gb-eng|CHE,TOT|||BAR,TOT
 Albert Ferrer|es|BAR,CHE||CL
 Sergio Batista|ar|||WM
 Erwin Koeman|nl|||EM
-Kaan Ayhan|de,tr|S04,SGE
+Kaan Ayhan|tr,de|S04,SGE
 Hans van Breukelen|nl|||CL,EM
 Carlos Alonso González|es|RMA|Santillana
 Giuseppe Signori|it|INT
 Paolo Montero|uy|JUV|||JUV
 Michael Reiziger|nl|ACM,BAR||CL
-Cha Bum-kun||LEV,SGE||DFB
+Bum-kun Cha||LEV,SGE|Cha Bum-kun|DFB
 Duško Tošić||SVW||DFB
 Felipe Caicedo||INT,MCI
 Cláudio Ibrahim Vaz Leal|br||Branco|WM
@@ -1878,7 +1883,7 @@ Enrico Albertosi|it|ACM||EM
 Mauro Ramos|br|||WM
 Américo Gallego|ar|||WM
 Pepe|br|||WM
-Eugen Polanski|de,pl|BMG|||BMG
+Eugen Polanski|pl,de|BMG|||BMG
 Horst Eckel|de|||WM
 Miguel Ángel Moyà|es|ATM|Miguel Ángel Moyá
 Joel Robles|es|ATM
@@ -1940,7 +1945,7 @@ Ralf Fährmann|de|S04,SGE
 Florian Neuhaus|de|BMG
 Borja Valero|es|INT||||RMA
 Marco Friedl||FCB,SVW
-Ahmed Hossam||ROM,TOT|Mido
+Mido||ROM,TOT|Ahmed Hossam
 Davide Santon|it|INT,ROM
 Chris Eagles|gb-eng|MUN||CL
 Simone Barone|it|||WM
@@ -1999,8 +2004,9 @@ Ozan Kabak|tr|LIV,S04,VFB
 Davide Frattesi|it|INT,ROM
 Djed Spence|gb-eng|INT,TOT
 Edmond Tapsoba||LEV||DFB
-Kamil Grabara|pl|JUV,WOB
+Kamil Grabara|pl|JUV,LIV,WOB
 Benoît Badiashile|fr|ASM,CHE,NAP
+Matěj Kovář||LEV,MUN||DFB
 Victor Boniface||LEV,SVW||DFB
 Hansi Müller|de|INT,VFB||EM
 Nicola Zalewski|pl|INT,ROM
@@ -2030,7 +2036,7 @@ Andreas Beck|de|VFB
 Klaus Fischer|de|S04||DFB|S04
 Rick Karsdorp|nl|ROM
 Aly Cissokho|fr|LIV
-Aleix García Serrano|es|LEV,MCI|Aleix García
+Aleix García|es|LEV,MCI|Aleix García Serrano
 Borna Sosa|hr|VFB
 Nordi Mukiele|fr|LEV,PSG,RBL||DFB
 Andrea Poli|it|ACM,INT
@@ -2038,7 +2044,7 @@ Freddy Rincón||NAP,RMA
 Ross Turnbull|gb-eng|CHE
 Ludovic Obraniak|pl|SVW
 Amine Harit||S04||||PSG
-Roman Petrowitsch Neustädter||BMG,S04|Roman Neustädter
+Roman Petrowitsch Neustädter|de|BMG,S04|Roman Neustädter
 Malang Sarr|fr|ASM,CHE
 Marcelo Gallardo|ar|ASM,PSG
 Ignacio Zoco|es|RMA||CL,EM
@@ -2093,13 +2099,13 @@ Okan Buruk|tr|INT
 Heinz Flohe|de|||DFB,WM
 Amin Younes|de|BMG,NAP,S04,SGE
 György Sárosi|||||JUV,ROM
-José Santamaría|es,uy|RMA||CL
+José Santamaría|uy,es|RMA||CL
 Thomas Helmer|de|BVB,FCB||DFB,EM
 José Ángel Iribar|es|||EM
 Roque Máspoli|uy|||WM
 Frederik Rønnow||S04,SGE
 Roberto Dinamite|br|BAR
-Ernst Willimowski|de,pl|VFB|Ernst Wilimowski|DFB
+Ernst Willimowski|pl,de|VFB|Ernst Wilimowski|DFB
 Mark Flekken|nl|LEV
 Khéphren Thuram-Ulien|fr|ASM,JUV|Khéphren Thuram|||BAR
 Jesús Fernández|es|RMA|Jesús Fernández Collado|CL
@@ -2108,6 +2114,7 @@ Karlheinz Förster|de|VFB||EM
 Martin Hinteregger||BMG,SGE
 Łukasz Skorupski|pl|ROM
 Kerem Demirbay|de,tr|HSV,LEV||||BVB,S04
+Tomáš Kalas||CHE,S04
 Paulo Gazzaniga|ar|TOT
 Malik Tillman|de|FCB,LEV||CL
 Fernando Francisco Reges|br,pt|MCI|Fernando Reges/Fernando
@@ -2116,17 +2123,17 @@ Nathaniel Chalobah|gb-eng|CHE,NAP
 Diego Moreira|be,pt|ACM,CHE
 goro yro|fr|MUN|Leny Yoro
 Pablo Barrios|es|ATM
-Samuel Omorodion|es|ATM|Samu Aghehowa
+Samuel Omorodion|es|ATM|Samu Aghehowa/Samu Omorodion
 Zózimo|br|||WM
 Jimmy Armfield|gb-eng|||WM
 Chuba Akpom|gb-eng|ARS
 Bobby Zamora|gb-eng|TOT
 Frank Baumann|de|SVW||DFB
-Aílton|br|HSV,S04,SVW|Aílton Gonçalves da Silva|DFB
+Ailton|br|HSV,S04,SVW|Aílton Gonçalves da Silva/Aílton|DFB
 Andreas Herzog||FCB,SVW||DFB
 Jens Jeremies|de|FCB||DFB
 Zdeněk Zeman|||||NAP,ROM
-Pau López|es|ROM
+Pau López|es|ROM||||TOT
 Krystian Bielik|pl|ARS
 Marko Rog|hr|NAP
 Marius Wolf|de|BVB,SGE||DFB
@@ -2184,7 +2191,7 @@ Norman Hunter|gb-eng|||WM
 Marco Bode|de|SVW||DFB,EM
 Santos Urdinarán|uy|||WM
 Mapou Yanga-Mbiwa|fr|ROM
-Mevlüt Erdinç|fr,tr|PSG
+Mevlüt Erdinç|tr,fr|PSG
 José Martínez Sánchez|es|RMA|Pirri|CL
 Ryan Mason|gb-eng|TOT|||TOT
 Carlos Bianchi|ar|PSG|||ATM,PSG,ROM
@@ -2211,9 +2218,9 @@ Mitchell Weiser|de|FCB,LEV,SVW||DFB
 Hércules Brito Ruas|br||Brito|WM
 Wolfgang Dremmler|de|FCB||DFB
 Enrique Guaita|ar,it|ROM||WM
-Yıldıray Baştürk|de|LEV,VFB
+Yıldıray Baştürk|tr,de|LEV,VFB
 Víctor Machín Pérez|es|ATM|Vitolo
-Stefan Ortega Moreno|de|MCI|Stefan Ortega|CL
+Stefan Ortega Moreno|de,es|MCI|Stefan Ortega|CL
 Rani Khedira|de|RBL,VFB
 Oliver Glasner|||||SGE,WOB
 Paul Verhaegh|nl|WOB
@@ -2238,12 +2245,13 @@ Carlos Salcedo||SGE||DFB
 Gonçalo Paciência|pt|S04,SGE
 Luis del Sol|es|JUV,RMA,ROM||CL,EM
 Carsten Jancker|de|FCB||CL,DFB
-Emil Audero|it|JUV|Emil Audero Mulyadi
+Emil Audero|it|INT,JUV|Emil Audero Mulyadi
 Gerson|br|ROM|Gerson Santos Putin
+Rey Manaj||BAR,INT
 Yann M’Vila|fr|INT|Yann M'Vila
 Michel Hidalgo|fr|ASM||EM
 Jonathan Ikoné|fr|PSG
-Alexander Schlager||RBL,SVW
+Alexander Schlager||SVW||||RBL
 Timothy Fosu-Mensah|nl|LEV,MUN||DFB
 Marco Fabián||SGE||DFB
 Faouzi Ghoulam|fr|NAP
@@ -2257,12 +2265,12 @@ Bartosz Salamon|pl|ACM
 Joey Veerman|nl|BVB
 Tal Ben Haim||CHE,MCI
 Adri van Tiggelen|nl|||EM
-Marin Pongračić|de,hr|BVB,WOB||||FCB
+Marin Pongračić|hr,de|BVB,WOB||||FCB
 Danny Murphy|gb-eng|LIV,TOT
 Gabriel Obertan|fr|MUN||||PSG
 Scott Sinclair|gb-eng|CHE,MCI
 Younès Kaboul|fr|TOT|Younes Kaboul
-Gilberto da Silva Melo|br|INT,TOT
+Gilberto|br|INT,TOT|Gilberto da Silva Melo
 Cristian Brocchi|it|ACM,INT||CL|ACM
 Paolo Cannavaro|it|NAP
 Marek Heinz||BMG,HSV
@@ -2271,7 +2279,7 @@ Stéphane Henchoz||HSV,LIV
 Cristiano Zanetti|it|INT,JUV,ROM
 Stéphane Chapuisat||BVB||CL
 Daniel Jensen||SVW||DFB
-Andrés D’Alessandro|ar|WOB|Andrés D'Alessandro
+Andrés D'Alessandro|ar|WOB|Andrés D’Alessandro
 Jaroslav Drobný||HSV,SVW
 César Sánchez|es|RMA,TOT||CL
 Ricardo Oliveira|br|ACM||CL
@@ -2281,7 +2289,7 @@ Hans Sarpei||LEV,S04,WOB||DFB
 Marcelo Zalayeta|uy|JUV,NAP
 Sylvain Distin|fr|MCI,PSG
 Iván de la Peña|es|BAR
-Jordi Codina|es|RMA
+Jordi Codina|es|RMA|Jordi Codina Rodríguez
 Nampalys Mendy|fr|ASM
 Juan Pablo Carrizo|ar|INT
 Germán Burgos|ar|ATM
@@ -2314,7 +2322,7 @@ Mauro Bellugi|it|INT,NAP
 Pierino Prati|it|ACM,ROM||CL,EM
 Jupp Derwall|de|||EM
 Ronnie Whelan||LIV||CL
-Thorsten Fink|de|FCB||DFB|HSV
+Thorsten Fink|de|FCB||DFB|HSV|BVB
 Oliver Skipp|gb-eng|TOT
 Thomas Strunz|de|FCB,VFB||DFB,EM
 Aymen Abdennour||ASM,SVW
@@ -2330,7 +2338,7 @@ Angelo Stiller|de|FCB,VFB||DFB
 Marwin Hitz||BVB,WOB||DFB
 Ibrahima Traoré|fr|BMG,VFB
 Eliseu|pt|||EM
-Arnau Tenas|es|PSG|Arnau Francisco Tenas Bazan
+Arnau Tenas|es|BAR,PSG|Arnau Francisco Tenas Bazan
 Christoph Daum|de||||LEV,SGE,VFB
 Pirmin Schwegler||LEV,SGE
 Daniel Maldini|it|ACM
@@ -2342,7 +2350,7 @@ Myles Lewis-Skelly|gb-eng|ARS
 Erik Jendrišek||S04||DFB
 Nico Schulz|de|BMG,BVB||DFB
 Fabrizio Miccoli|it|JUV||||ACM
-Levin Öztunali|de|HSV,LEV,SVW|Levin Öztunalı
+Levin Öztunalı|de|HSV,LEV,SVW|Levin Öztunali
 Vladimir Jugović||ASM,ATM,INT,JUV||CL
 Rabiu Afolabi||ASM,NAP
 Márcio Roberto dos Santos|br||Márcio Santos|WM
@@ -2357,7 +2365,7 @@ Ante Ćorić|hr|ROM
 Johan Micoud|fr|SVW||DFB,EM
 Mattia Caldara|it|ACM,JUV
 Rolando Mandragora|it|JUV
-Roberto Trashorras|es|BAR
+Roberto Trashorras|es|BAR||||RMA
 Vampeta|br|INT,PSG||WM
 Pedro Obiang|es|||||ATM
 Zlatko Čajkovski|hr||||FCB
@@ -2389,14 +2397,14 @@ André Clarindo dos Santos|br|ARS|André Santos
 Nicola Legrottaglie|it|ACM,JUV
 Santiago Ezquerro|es|ATM,BAR
 Alessandro Gamberini|it|NAP
-Ümit Davala|de|ACM,INT,SVW||DFB
+Ümit Davala|tr,de|ACM,INT,SVW||DFB
 Kerlon|br|INT|Kerlon Moura Souza
 Oleguer|es|BAR|Oleguer Presas|CL
 Jon Flanagan|gb-eng|LIV
 Eduardo César Gaspar|br,pt|ARS|Edu
 Leandro Cufré|ar|ASM,ROM
 Efraín Juárez||BAR||||RMA
-Paulo Sérgio Silvestre do Nascimento|br|FCB,LEV,ROM|Paulo Sérgio|CL,DFB,WM
+Paulo Sérgio|br|FCB,LEV,ROM|Paulo Sérgio Silvestre do Nascimento|CL,DFB,WM
 Marco Motta|it|JUV,ROM
 Gustavo Poyet|uy|CHE,TOT|Gus Poyet
 Jake Livermore|gb-eng|TOT
@@ -2419,7 +2427,7 @@ Mile Svilar|be|ROM
 Mario Corso|it|INT||CL|INT
 Fiete Arp|de|FCB,HSV
 Bernard Genghini|fr|ASM||EM
-Stefan Schwarz||ARS,LEV
+Stefan Schwarz||ARS||||LEV
 Carsten Ramelow|de|LEV
 Søren Lerby||ASM,FCB||CL,DFB|FCB
 Huub Stevens|nl|||DFB|HSV,S04,VFB
@@ -2479,15 +2487,15 @@ Winston Bogarde|nl|ACM,BAR,CHE||CL
 Marco Benassi|it|INT
 Steed Malbranque|fr|TOT
 Lennart Karl|de|FCB||DFB||SGE
-Rio Ngumoha|gb-eng|LIV
+Rio Ngumoha|gb-eng|LIV||||CHE
 Andrea Bertolacci|it|ACM||||ROM
 Pedro Mosquera|es|RMA
-Wendell Nascimento Borges|br|LEV
+Wendell|br|LEV|Wendell Nascimento Borges
 Lewis Baker|gb-eng|CHE
-José Mauri|ar,it|ACM
+José Mauri|it,ar|ACM
 Thomas Linke|de|FCB,S04||CL,DFB
 Tony Woodcock|gb-eng|ARS||CL
-Álvaro Domínguez|es|ATM,BMG,RMA
+Álvaro Domínguez|es|ATM,BMG||||RMA
 Felipe|br|ATM|Felipe Augusto de Almeida Monteiro
 Felix Passlack|de|BVB||DFB
 Riccardo Ferri|it|INT
@@ -2496,7 +2504,7 @@ Ray Wilson|gb-eng|||WM
 Jérôme Rothen|fr|ASM,PSG
 Riccardo Orsolini|it|JUV
 Pablo García|uy|ACM,ATM,RMA|Pablo Gabriel García
-Marcos Lopes|pt|ASM,MCI
+Marcos Lopes|pt|ASM,MCI|Rony Lopes
 Raffaele Palladino|it|JUV
 Antonio López|es|ATM
 Angel Gomes|gb-eng|MUN
@@ -2511,7 +2519,7 @@ Raúl Bravo|es|RMA
 Jerko Leko|hr|ASM
 Olivier Dacourt|fr|INT,ROM
 Marco Donadel|it|ACM,NAP
-Anderson Luiz de Carvalho|br,es|ASM,PSG|Nenê
+Anderson Luiz de Carvalho|es,br|ASM,PSG|Nenê
 Mariano Pernía|es|ATM
 Jeremy Toljan|de|BVB||||VFB
 Jérémie Aliadière|fr|ARS
@@ -2573,19 +2581,19 @@ James Garner|gb-eng|MUN
 Thomas Brdarić|de|LEV,VFB,WOB|||WOB
 Raúl de Tomás|es|RMA
 Reinier|br|BVB,RMA||DFB
-Romeo Benetti|it|ACM,INT,JUV,ROM
-Leonardo Bittencourt|br,de|BVB,SVW
+Romeo Benetti|it|ACM,JUV,ROM||||INT
+Leonardo Bittencourt|de,br|BVB,SVW
 Omar Larrosa|ar|||WM
 Bill Nicholson|gb-eng|TOT|||TOT
 Jair da Costa|br|INT,ROM||CL,WM
-Ernesto Mascheroni|it,uy|INT||WM
+Ernesto Mascheroni|uy,it|INT||WM
 Ismail Jakobs|de|ASM
 Tommaso Rocchi|it|INT,JUV
 Tiago Ilori|pt|LIV
 Cristiano Biraghi|it|INT
 Rubén Galván|ar|||WM
 Yvon Le Roux|fr|ASM,PSG||EM
-Yunus Musah|gb-eng|ACM
+Yunus Musah|gb-eng|ACM||||ARS
 Fabian Rieder||VFB||DFB
 Koni De Winter|be|ACM,JUV
 Ethan Mbappé|fr|PSG
@@ -2605,7 +2613,7 @@ Fabian Ernst|de|HSV,S04,SVW||DFB
 Reinaldo da Cruz Oliveira|br|PSG|Reinaldo
 Oliver Burke||RBL,SVW
 Vivian Woodward|gb-eng|CHE,TOT
-Pierluigi Gollini|it|NAP,ROM,TOT
+Pierluigi Gollini|it|NAP,ROM,TOT||||MUN
 Ivano Bordon|it|INT||WM
 Maximilian Eggestein|de|SVW
 Amadou Diawara||NAP,ROM
@@ -2666,7 +2674,7 @@ Kévin Constant|fr|ACM
 Gerard López|es|ASM,BAR|||BAR
 Bruce Grobbelaar||LIV||CL
 Jan Heintze||LEV||CL
-Héctor Rial|ar,es|RMA||CL
+Héctor Rial|es,ar|RMA||CL
 Thomas Kraft|de|FCB||DFB
 Raphael Wicky||ATM,HSV,SVW|Raphaël Wicky|DFB
 Vicente Feola|br|||WM
@@ -2675,12 +2683,12 @@ Albert Celades|es|BAR,RMA
 Alfio Basile|ar||||ATM
 Rubén Sosa Ardáiz|uy|BVB,INT|Rubén Sosa
 Lothar Emmerich|de|BVB||DFB
-Sepp van den Berg|nl|LIV
-Thomas Christiansen|es|BAR
+Sepp van den Berg|nl|LIV,S04
+Thomas Christiansen|es|||||BAR
 John Sivebæk||ASM,MUN||EM
 Alex Teixeira Santos|br|LIV|Alex Teixeira
 Jacinto Quincoces|es|RMA|||ATM,RMA
-Oğuzhan Özyakup|nl,tr|ARS
+Oğuzhan Özyakup|tr,nl|ARS
 John van ’t Schip|nl||John van 't Schip|EM
 Walter Winterbottom|gb-eng|MUN
 Paul Mariner|gb-eng|ARS
@@ -2709,9 +2717,9 @@ Schubert Gambetta|uy|||WM
 Pietro Ferraris|it|INT,NAP||WM
 Pietro Serantoni|it|INT,JUV,ROM||WM|ROM
 Sebastian Jung|de|SGE,WOB||DFB
-Robson Ponte|de|LEV,WOB
+Robson Ponte|br,it,de|LEV,WOB
 Gabriel Vasconcelos Ferreira|br|ACM,NAP|Gabriel
-Luka Romero|ar,es|ACM
+Luka Romero|es,ar|ACM
 Igor Matanović|hr|SGE
 Igor Jovićević|hr|RMA
 José Ángel Valdés Díaz|es|ROM|José Ángel Valdés/José Ángel
@@ -2730,10 +2738,10 @@ Ferruccio Valcareggi|it|ACM||EM|ROM
 Georges-Kévin Nkoudou|fr|ASM,TOT|Georges-Kévin N’Koudou|||PSG
 Davie Selke|de|HSV,RBL,SVW||||VFB
 Gregorio Benito|es|RMA|Goyo Benito
-Marcus Bettinelli|gb-eng|CHE
+Marcus Bettinelli|gb-eng|CHE,MCI
 Patrick Owomoyela|de|BVB,SVW||DFB||HSV
 Marco Marchionni|it|JUV
-Vincenzo Grifo|de|BMG
+Vincenzo Grifo|it,de|BMG
 Justin Fashanu|gb-eng|MCI
 Ivica Ivušić|hr|INT
 Júnior|br||Jenílson Ângelo de Souza|WM
@@ -2743,11 +2751,11 @@ Santiago Denia Sánchez|es|ATM|Santi Denia
 Tommy Taylor|gb-eng|MUN
 Mattia Cassani|it|JUV
 Pablo Maffeo|es|MCI,VFB
-Santiago Bueno|uy|BAR
+Santiago Bueno|uy|||||BAR
 Isacio Calleja|es|ATM||EM
 Kiko|es|ATM
 Marc Roca|es|FCB|Marc Roca Junqué
-Émerson|de|HSV|Émerson Luiz Firmino
+Émerson|de,br|HSV|Émerson Luiz Firmino
 David Ngog|fr|LIV,PSG|David N’Gog
 Jonathan Zebina|fr|JUV,ROM
 Paul Konchesky|gb-eng|LIV,TOT
@@ -2789,7 +2797,7 @@ Stefan Reinartz|de|LEV,SGE
 Alex Stepney|gb-eng|CHE,MUN||CL
 Faas Wilkes|nl|INT
 Abel Ruiz|es|BAR
-Rubén Iván Martínez Andrade|es|BAR|Rubén Iván Martínez
+Rubén Iván Martínez Andrade|es|BAR|Rubén Iván Martínez/Rubén Martínez
 Juan Miranda|es|BAR,S04
 Lukas Nmecha|de|MCI,WOB
 Andrea Petagna|it|ACM,NAP
@@ -2835,10 +2843,9 @@ Iván Piris|it|ROM
 Kiernan Dewsbury-Hall|gb-eng|CHE
 Branimir Hrgota||BMG,SGE||DFB
 Daniele Padelli|it|INT,LIV
-Miguel Andreolo|it,uy|NAP|Michele Andreolo|WM
+Miguel Andreolo|uy,it|NAP|Michele Andreolo|WM
 Aldo Olivieri|it|||WM|INT,JUV
 Velibor Vasović||||CL|PSG
-Yann Aurel Bisseck|de|INT|Yann Bisseck
 Leonardo Pavoletti|it|NAP
 Lesley Ugochukwu|fr|CHE
 Mateusz Klich|pl|WOB
@@ -2864,19 +2871,19 @@ Grischa Prömel|de|VFB
 Jeff Reine-Adélaïde|fr|ARS
 Pedro Chirivella|es|LIV
 Emerson Thome|br|CHE
-Diego Alonso|it,uy|ATM
+Diego Alonso|uy,it|ATM
 Lionel Charbonnier|fr|||WM
 Ânderson Polga|br|||WM
 Karl Mai|de|FCB||WM
 Josuha Guilavogui|fr|ATM,WOB||DFB
 Tony Dunne||MUN||CL
-Vahid Haschemian||FCB,HSV|Vahid Hashemian|DFB
+Vahid Hashemian||FCB,HSV|Vahid Haschemian|DFB
 Ben Woodburn||LIV||CL
 Felix Kroos|de|SVW
 Pietro Pellegri|it|ACM,ASM
 Iván Marcano|es|ROM
 Severino Reija|es|||EM
-Óscar García Junyent|es|BAR
+Óscar García Junyent|es|BAR|Óscar García
 Abdoulay Konko|fr|||||JUV
 Stuart Taylor|gb-eng|ARS,MCI
 Chris Kirkland|gb-eng|LIV
@@ -2886,10 +2893,11 @@ Danny Mills|gb-eng|MCI
 Luca Castellazzi|it|INT
 Nicolas Douchez|fr|PSG
 Djamel Abdoun|fr|MCI||||PSG
+Sylvan Ebanks-Blake|gb-eng|MUN
 Léo Baptistão|br|ATM
 Gert Engels|de|BMG
 Øyvind Leonhardsen||LIV,TOT
-Tolgay Arslan|de,tr|HSV
+Tolgay Arslan|de,tr|HSV||||BVB
 Felipe Mattioni|br|ACM
 Pierre Womé||INT,ROM,SVW
 Pascal Feindouno|fr|ASM
@@ -2901,7 +2909,7 @@ Lloyd Kelly|gb-eng|JUV
 Manuel del Moral Fernández|es|ATM|Manuel del Moral/Manu del Moral
 Timothée Atouba||HSV,TOT
 Karim Haggui||LEV,VFB
-Víctor Ruiz|es|NAP
+Víctor Ruiz|es|NAP||||BAR
 Francisco Pavón|es|RMA
 Pedro Munitis|es|RMA
 Branko Oblak||FCB,S04
@@ -2909,14 +2917,14 @@ Fabio Liverani|it|NAP
 Salvador Sadurní|es|BAR
 Oliver Kirch|de|BMG,BVB|||BMG,HSV
 Eusebio Di Francesco|it|ROM|||ROM
-Rhian Brewster|gb-eng|LIV
+Rhian Brewster|gb-eng|LIV||||CHE
 Ricardo Roberto Barreto da Rocha|br|RMA|Ricardo Rocha|WM
 Igor Bišćan|hr|LIV
 Matías Silvestre|ar|ACM,INT
 Javier Urruticoechea|es|BAR
 José Ramón Alexanko|es|BAR||CL
 Pavel Kuka||VFB||DFB
-Breno Vinícius Rodrigues Borges|br|FCB|Breno Borges/Breno|DFB
+Breno|br|FCB|Breno Borges/Breno Vinícius Rodrigues Borges|DFB
 José Francisco Molina|es|ATM
 Christian Schulz|de|SVW||DFB
 Mohamadou Idrissou||BMG,SGE|Mohammadou Idrissou
@@ -2927,7 +2935,7 @@ Dennis Viollet|gb-eng|MUN
 Juan Gómez González|es|RMA|Juanito|||ATM
 Mohamed Kallon||ASM,INT
 Peter Withe|gb-eng|||CL
-Raffael Caetano de Araújo|br|BMG,S04|Raffael
+Raffael|br|BMG,S04|Raffael Caetano de Araújo
 Bernardo Corradi|it|INT,MCI
 Flemming Povlsen||BVB||EM
 John Jensen||ARS,HSV||EM
@@ -2935,10 +2943,10 @@ Lars Ricken|de|BVB||CL
 Bruno Uvini Bortolança|br|NAP,TOT|Bruno Uvini
 Paulo Sérgio Rosa|br||Viola|WM
 Ezekiel Fryers|gb-eng|MUN,TOT|Zeki Fryers
-Samed Yeşil|de|LEV,LIV
+Samed Yeşil|de|LEV,LIV|Samed Yesil
 Juan Manuel Asensi|es|BAR
 Attilio Demaría|ar,it|INT||WM
-Serey Dié||CHE,VFB
+Serey Dié||VFB||||CHE
 Franco Selvaggi|it|INT,ROM||WM
 Jonas Thern||NAP,ROM
 Paulo César Lima|br||Paulo César Caju|WM
@@ -2994,11 +3002,11 @@ Feliciano Rivilla|es|ATM||EM||RMA
 Michael Tarnat|de|FCB,MCI||CL,DFB
 Isaac Hayden|gb-eng|ARS
 Hennes Weisweiler|de|||DFB|BAR,BMG
-Ezequiel Ponce|ar,es,it|ROM
+Ezequiel Ponce|es,it,ar|ROM
 Daniel Schwaab|de|LEV,VFB
 Andreas Görlitz|de|FCB||DFB
 Marlon Santos|br|BAR|Marlon
-Éverton Santos|br|PSG
+Éverton Santos|br|PSG|Éverton Leandro dos Santos Pinto
 Rafael Borré||ATM,SGE,SVW|Rafael Santos Borré
 Tom Ince|gb-eng|LIV
 Julio Alberto Moreno|es|ATM,BAR|Julio Alberto
@@ -3010,20 +3018,20 @@ Ryan Kent|gb-eng|LIV
 Giacomo Losi|it|ROM
 André Cruz|br|ACM,NAP
 Dino Sani|br|ACM||CL,WM
-Rômulo|it|JUV
+Rômulo|br,it|JUV
 Mark Lawrenson|gb-eng|LIV||CL
 Carlos Lapetra|es|||EM
 Dženis Burnić||BVB,VFB
 Jean-Pierre Adams|fr|PSG
-Ivo Iličević|de,hr|HSV
-Álvaro Fernández|es|ASM
+Ivo Iličević|hr,de|HSV
+Álvaro Fernández|es|||||ASM
 Kenny Sansom|gb-eng|ARS
 Flavio Roma|it|ACM,ASM
 Michael Johnson|gb-eng|MCI
 Dario Knežević|hr|JUV
 Justin Hoyte|gb-eng|ARS
 Ted Drake|gb-eng|ARS|||CHE
-Simon Terodde|de|VFB
+Simon Terodde|de|HSV,S04,VFB
 Gai Assulin|es|MCI||||BAR
 Roberto Fernández Bonillo|es|BAR|Robert Fernández
 Reinhard Libuda|de|BVB,S04||DFB
@@ -3038,7 +3046,7 @@ Luciano Galletti|ar|ATM,NAP
 Matteo Brighi|it|JUV,ROM
 Joaquín Caparrós|es|||||RMA
 Germán Denis|ar|NAP
-Bruno Zuculini|ar,it|MCI
+Bruno Zuculini|it,ar|MCI
 Marcelo Bordon|br|S04,VFB
 Herbert Kilpin|gb-eng|ACM|||ACM|INT
 Guilherme Siqueira|br|ATM||||INT
@@ -3063,12 +3071,12 @@ Arnold Mühren|nl|MUN||EM
 Sébastien Pocognoli|be||||ASM
 Erich Ribbeck|de||||BMG,BVB,FCB,LEV,SGE
 Charlie Daniels|gb-eng|TOT
-Ezequiel Schelotto|ar,it|INT
+Ezequiel Schelotto|it,ar|INT
 Luis Carniglia|ar|||CL|ACM,JUV,RMA,ROM
 Anfilogino Guarisi|br|||WM
 Dion Dublin|gb-eng|MUN
 Eusebio Tejera|uy|||WM
-Wim Suurbier|nl|ASM,S04||CL
+Wim Suurbier|nl|S04||CL||ASM
 Berry van Aerle|nl|||CL,EM
 Michael Skibbe|de|S04|||BVB,LEV,SGE
 Rubén Pérez|es|ATM|Rubén Pérez del Mármol
@@ -3084,7 +3092,7 @@ Antonio Angelillo|ar,it|ACM,INT,ROM|Antonio Valentín Angelillo
 Bernhard Klodt|de|S04||WM
 Jérémie Bréchet|fr|INT
 Miguel Ángel Alonso|es|BAR|Periko Alonso
-Rodrigo Zalazar|uy|SGE
+Rodrigo Zalazar|uy|S04,SGE
 Alemão|br|ATM,NAP
 Tomasz Wałdoch|pl|S04||DFB
 Gökhan Töre|tr|HSV||||CHE,LEV
@@ -3095,7 +3103,7 @@ Roberto Anzolin|it|JUV
 Olaf Marschall|de|||DFB
 Ravel Morrison|gb-eng|MUN
 Rubens Fernando Moedim|br|JUV|Rubinho
-Marcin Bułka|pl|PSG
+Marcin Bułka|pl|PSG||||CHE
 Franco Foda|de|LEV,VFB||DFB
 Giancarlo Bercellino|it|JUV||EM
 Gernot Rohr|de|FCB
@@ -3150,7 +3158,7 @@ Tim Kleindienst|de|BMG
 Mario Genta|it|JUV||WM
 Nicola Leali|it|JUV
 Nigel Clough|gb-eng|LIV,MCI
-Benjamin Lecomte|fr|ASM
+Benjamin Lecomte|fr|ASM,ATM
 Zlatan Alomerović|de|BVB
 Manu García|es|MCI
 Rubén Olivera|uy|ATM,JUV
@@ -3198,7 +3206,7 @@ Cliff Bastin|gb-eng|ARS
 Kees Kist|nl|PSG
 Vitorino Antunes|pt|ROM
 Ricardo López Felipe|es|ATM,MUN|Ricardo
-Lincoln Cássio de Souza Soares|br|S04|Lincoln
+Lincoln|br|S04|Lincoln Cássio de Souza Soares
 Peter Niemeyer|de|SVW||DFB
 Erwin Hoffer||NAP,SGE
 Lorenzo Ariaudo|it|JUV
@@ -3236,7 +3244,7 @@ Georg Niedermeier|de|VFB||||FCB
 Armin Veh|de|BMG|||HSV,SGE,VFB,WOB
 Aníbal Paz|uy|||WM
 Pietro Arcari|it|ACM,NAP||WM
-Josep Martínez|es|BAR,INT,RBL||DFB
+Josep Martínez|es|INT,RBL||DFB||BAR
 Devyne Rensch|nl|ROM
 Karl Del’Haye|de|BMG,FCB|Karl Del'Haye|EM
 Julian Schuster|de|VFB
@@ -3255,7 +3263,7 @@ Oscar Garré|ar|||WM
 Giuseppe Dossena|it|||WM
 David Barral|es|||||RMA
 Jean-Marc Ferreri|fr|||CL,EM
-Olcay Şahan|de,tr|||||BMG,LEV
+Olcay Şahan|tr,de|||||BMG,LEV
 Josip Radošević|hr|NAP
 Carlos Alcaraz|ar|JUV|Charly Alcaraz
 Boris Živković|hr|LEV,VFB
@@ -3273,8 +3281,8 @@ Marcelo Trobbiani|ar|||WM
 Luke Ayling|gb-eng|ARS
 Ismaël Gharbi|es|PSG
 Tom Bischof|de|FCB||DFB
-Valentín Carboni|ar|INT
-Jonas Urbig|de|||DFB
+Valentín Carboni|it,ar|INT
+Jonas Urbig|de|FCB||DFB
 Can Uzun|tr|SGE
 Héctor Fort|es|BAR
 Jesús Garay|es|BAR
@@ -3317,7 +3325,7 @@ Daniel Xuereb|fr|PSG
 Eraldo Pecci|it|NAP
 Ernesto Chevantón|uy|ASM|Ernesto Javier Chevantón
 Junior Malanda|be|WOB||DFB
-Vitaly Janelt|de|RBL
+Vitaly Janelt|de|||||HSV,RBL
 Pol Lirola|es|JUV
 Alberto Bueno|es|RMA
 Mario Pizziolo|it|||WM
@@ -3328,7 +3336,7 @@ Jan Schlaudraff|de|BMG,FCB||DFB
 Valerio Fiori|it|ACM
 Abel Resino|es|ATM|||ATM
 Rodrigo Possebon|br,it|MUN
-Enzo Zidane|es,fr|RMA||CL||JUV
+Enzo Zidane|fr,es|RMA||CL||JUV
 Adaílson Pereira Coelho|br|WOB|Abuda
 Carlos Vinícius|br|ASM,NAP,TOT
 Josemi|es|LIV||CL
@@ -3339,15 +3347,15 @@ Miguel Oviedo|ar|||WM
 Adrián González|es|RMA
 Giovanni Silva de Oliveira|br|BAR
 José María Romero|es|ACM,ATM|José Mari
-Antonio Donnarumma|it|NAP
+Antonio Donnarumma|it|ACM||||NAP
 Trevor Sinclair|gb-eng|MCI
 Luca Cigarini|it|NAP
-Willy Aubameyang||ACM,BVB
+Willy Aubameyang||ACM||||BVB
 Luis García Fernández|es|RMA
 Alexander Zickler|de|FCB||CL
 Laurent Robert|fr|PSG
 Miguel Reina|es|ATM,BAR
-Roberto Óscar Bonano|ar|BAR|Roberto Bonano
+Roberto Óscar Bonano|ar|BAR|Roberto Bonano/Roberto Oscar Bonano
 Andrea Carnevale|it|NAP,ROM
 Ulrich Biesinger|de|||WM
 Andreas Thom|de|LEV||DFB
@@ -3441,10 +3449,10 @@ Hrvoje Milić|hr|NAP
 Paulo Assunção|br|ATM
 João Domingos Pinto|pt|||CL
 Steve Hodge|gb-eng|TOT
-Sinan Kurt|de,tr|FCB
+Sinan Kurt|de,tr|FCB||||BMG
 William Ayache|fr|PSG
 Patric|es|BAR|Patricio Gabarrón
-Alex Werner|ar|ATM|Axel Werner
+Alex Werner|ar|ATM|Axel Werner/Áxel Werner
 Jean-Kévin Augustin|fr|ASM,PSG,RBL
 Pachín|es|RMA||CL
 Sergi Canós|es|BAR,LIV
@@ -3495,9 +3503,9 @@ Clément Chantôme|fr|PSG
 Bruno Peres|br|ROM
 Samuele Longo|it|INT
 Artur Jorge|pt|||CL|PSG
-Tiago Djaló|pt|JUV
+Tiago Djaló|pt|JUV||||ACM
 Álex Collado|es|BAR
-Angelo Sormani|br,it|ACM,NAP,ROM||CL|NAP,ROM
+Angelo Sormani|it,br|ACM,NAP,ROM||CL|NAP,ROM
 Klaus Toppmöller|de||||HSV,LEV,SGE
 Elías Mendes Trindade|br|ATM|Elias/Elias Mendes Trindade
 Sandro Puppo|it|INT,ROM|||BAR,JUV
@@ -3505,7 +3513,7 @@ Domènec Balmanya|es|BAR|||ATM,BAR
 Franck Sauzée|fr|ASM||CL
 Jorge Otero|es|ATM
 Steve Archibald||BAR,TOT
-Sergio Sánchez|es|RMA|Sergio Sánchez Ortega
+Sergio Sánchez|es||Sergio Sánchez Ortega|||RMA
 Tim Flowers|gb-eng|MCI
 Giuseppe Furino|it|JUV
 Albano Bizzarri|ar|RMA
@@ -3516,6 +3524,7 @@ Salvatore Bagni|it|INT,NAP
 Niclas Jensen||BVB,MCI
 Nicolai Müller|de|HSV,SGE
 Dennis Diekmeier|de|HSV,SVW
+Philipp Köhn|de|ASM,RBL||||S04,VFB
 Albert Brülls|de|BMG||DFB
 Uwe Reinders|de|SVW
 Francesco Moriero|it|ACM,INT,NAP,ROM
@@ -3524,7 +3533,7 @@ Antonello Cuccureddu|it|JUV
 Júlio César da Silva|br|BVB,JUV,SVW|Júlio César|CL
 Alfréd Schaffer||FCB,HSV,SGE|||FCB,ROM
 Oka Nikolov|de|SGE
-Mehmet Ekici|de,tr|FCB,SVW
+Mehmet Ekici|tr,de|FCB,SVW
 Carlos Riolfo|uy|||WM
 Bruno Giordano|it|NAP
 Roberto Miranda|br|||WM
@@ -3552,11 +3561,11 @@ Fabio Cudicini|it|ACM,ROM||CL
 Juan Carlos González|uy|||WM
 Luigi De Agostini|it|INT,JUV
 Humberto Coelho|pt|PSG
-Soualiho Meïté|fr|ACM
+Soualiho Meïté|fr|ACM,ASM
 Attilio Lombardo|it|JUV||CL|MCI
 Manuel Sanchís|es|RMA|Manuel Sanchís Martínez|CL||BAR
 Marcos Alonso Peña|es|ATM,BAR|Marcos Alonso||ATM|RMA
-Sonny Kittel|de|HSV,SGE
+Sonny Kittel|de,pl|HSV,SGE
 Stephan Engels|de|||DFB
 Felix Wiedwald|de|SGE,SVW
 El Bilal Touré||VFB||DFB
@@ -3572,6 +3581,7 @@ Rinus Israël|nl|||CL
 Carlos Tapia|ar|||WM
 Lajos Détári||SGE||DFB
 Bruno Chizzo|it|ACM||WM
+Daniel Peretz||FCB,HSV
 Ansgar Knauff|de|BVB,SGE
 Giuseppe Zappella|it|ACM
 Cristian Volpato|it|ROM
@@ -3601,7 +3611,7 @@ Pascal Cygan|fr|ARS
 Harald Konopka|de|BVB||DFB
 Donis Avdijaj|de|S04
 Anastasios Donis||JUV,VFB|Tasos Donis
-Reece Oxford|gb-eng|TOT
+Reece Oxford|gb-eng|BMG||||TOT
 José Marcelo Ferreira|br|INT|Zé Maria
 Zé Elias|br|INT,LEV
 Jerome Sinclair|gb-eng|LIV
@@ -3628,9 +3638,9 @@ Borja González|es|ATM|Borja Bastón
 Annibale Frossi|it|INT|||INT,NAP
 Antonio Doblas|es|NAP|Toni Doblas
 Caio Henrique|br|ASM,ATM
-Stephy Mavididi|gb-eng|ARS,JUV
+Stephy Mavididi|gb-eng|JUV||||ARS
 Éric Di Meco|fr|ASM||CL
-Max Grün|de|FCB,WOB||DFB
+Max Grün|de|BMG,WOB||DFB||FCB
 Marc Stendera|de|SGE||DFB
 Mark Uth|de|S04
 Paolo Orlandoni|it|INT
@@ -3650,18 +3660,19 @@ Marco Ballotta|it|INT
 Dominik Kohr|de|LEV,SGE
 Stan Collymore|gb-eng|LIV
 Jay Simpson|gb-eng|ARS
-Valérien Ismaël|fr|FCB,SVW||DFB|WOB
+Valérien Ismaël|de,fr|FCB,SVW||DFB|WOB
 David Jones|gb-eng|MUN
 Alcides Araújo Alves|br|CHE,S04
 Damià Abella Pérez|es|BAR|Damià Abella
 Júlio Sérgio Bertagnoli|br|ROM
 Patrice Loko|fr|PSG
 Alex Pritchard|gb-eng|TOT
-Atakan Karazor|de,tr|VFB||DFB||BVB
+Wjatschaslau Hleb||HSV|Vyacheslav Hleb|||VFB
+Atakan Karazor|tr,de|VFB||DFB||BVB
 Ben Davies|gb-eng|LIV
 Philipp Bargfrede|de|SVW
-Steve Marlet|fr|WOB
-Rubén Rochina|es|BAR
+Steve Marlet|fr|WOB||||PSG
+Rubén Rochina|es|||||BAR
 Wilfried Hannes|de|BMG,S04
 Andrzej Juskowiak|pl|BMG,WOB
 Lars Lukas Mai|de|FCB,SVW||DFB
@@ -3688,8 +3699,9 @@ Michael Folorunsho|it|NAP
 Holger Hieronymus|de|HSV||CL|HSV
 Wolfram Wuttke|de|BMG,HSV,S04
 Taylor Harwood-Bellis|gb-eng|MCI
-Gerhard Tremmel|de|FCB,SVW
+Gerhard Tremmel|de|SVW||||FCB
 Maurizio Gaudino|de|MCI,SGE,VFB
+Walid Cheddira|it|NAP
 Giuseppe Galderisi|it|ACM,JUV
 Marco Russ|de|SGE,WOB||DFB
 Llorenç Serra Ferrer|es||Lorenzo Serra Ferrer||BAR
@@ -3727,7 +3739,7 @@ Claudio Sala|it|NAP
 Iván Fresneda|es|RMA
 Wesley|br|ROM|Wesley França
 Alejo Véliz|ar|TOT
-Álvaro Rodríguez|uy|RMA
+Álvaro Rodríguez|es,uy|RMA
 Brajan Gruda|de|RBL
 Miguel de las Cuevas|es|ATM
 Jacobo Ramón|es|RMA
@@ -3736,18 +3748,19 @@ Victor Skripnik||SVW|Viktor Skrypnyk/Viktor Skripnik|DFB|SVW
 Bernd Krauss|de|BMG,BVB|||BMG,BVB
 Chema|es|RMA,VFB|Chema Andrés
 Paolo Barison|it|ACM,NAP,ROM|||ACM
-Thiago Pitarch|es|ATM,RMA
+Thiago Pitarch|es|RMA||||ATM
 Luis María Echeberría|es|||EM
 Vicente Miera|es|RMA|||ATM
-Hendrik Bonmann|de|BVB||DFB
-Timo Baumgartl|de|VFB
+Hendrik Bonmann|de|BVB||DFB||S04
+Timo Baumgartl|de|S04,VFB
 Federico Mattiello|it|JUV
 Juan Alonso|es|RMA||CL
 Pascal Stenzel|de|BVB,VFB||DFB
 Rodri|es|BAR|Sergio Rodríguez García
 Artur Moraes|br|ROM
 Paolo Conti|it|ROM
-Janis Blaswich|de|BMG||DFB
+Victor Pálsson||S04||||LIV
+Janis Blaswich|de|BMG,LEV,RBL||DFB
 Florian Lejeune|fr|MCI
 Marcos Assunção|br|ROM
 Allan|br|LIV,SGE
@@ -3757,8 +3770,8 @@ Oriol Riera|es|BAR
 Cristiano Lupatelli|it|ROM
 Jack Harrison|gb-eng|MCI||||LIV,MUN
 Leandro Cabrera|uy|ATM
-Tomás Reñones|es|ATM,BAR|Tomás Reñones Crego
-Sylvain N'Diaye|fr|ASM
+Tomás Reñones|es|ATM|Tomás Reñones Crego|||BAR
+Sylvain N'Diaye|fr|ASM|Sylvain N’Diaye
 Luis Rijo|uy|||WM
 Álvaro Mejía|es|RMA|Álvaro Mejía Pérez
 Ásgeir Sigurvinsson||FCB,VFB||DFB
@@ -3834,7 +3847,7 @@ Lee Sharpe|gb-eng|MUN
 Steve McMahon|gb-eng|LIV,MCI
 Clive Allen|gb-eng|ARS,CHE,MCI,TOT|||TOT
 David di Tommaso|fr|ASM|David Di Tommaso
-Sílvio Manuel Azevedo Ferreira Sá Pereira|pt|ATM|Sílvio Manuel Pereira
+Sílvio Manuel Azevedo Ferreira Sá Pereira|pt|ATM|Sílvio Manuel Pereira/Sílvio
 Francisco Bru|es|BAR|||RMA
 Miguel Tendillo|es|RMA
 Lisandro Ezequiel López|ar|INT
@@ -3843,7 +3856,7 @@ George Armstrong|gb-eng|ARS
 Massimo Maccarone|it|ACM
 Lucas Bernardi|ar|ASM
 Ryan Fredericks|gb-eng|TOT
-Mustafa İzzet|gb-eng,tr|CHE|Muzzy Izzet
+Mustafa İzzet|tr,gb-eng|CHE|Muzzy Izzet
 Javier Farinós|es|INT
 Paul Parker|gb-eng|CHE,MUN
 José María Zárraga|es|RMA||CL
@@ -3869,7 +3882,7 @@ Carlo Mazzone|it|ROM|||NAP,ROM
 Júnior Caiçara|br|S04
 Dário Essugo|pt|CHE
 Jordi Roura|es|BAR|Jordi Roura Solà
-Samuel Iling-Junior|gb-eng|JUV
+Samuel Iling-Junior|gb-eng|JUV||||CHE
 Ferran Jutglà|es|BAR
 Adam Aznou||FCB||||BAR
 Gabriel Moscardo|br|PSG
@@ -3881,7 +3894,7 @@ Jean-François Domergue|fr|||EM
 Nico Claesen|be|TOT,VFB
 Tomasz Hajto|pl|S04||DFB
 Jorge Franco Alviz|es||Jorge Franco/Burgui|||RMA
-Réver Humberto Alves Araújo|br|WOB
+Réver Humberto Alves Araújo|br|WOB|Réver
 Alfred Nijhuis|nl|BVB
 Lars Unnerstall|de|S04
 Jean-François Larios|fr|ATM
@@ -3896,7 +3909,7 @@ Aurelio Milani|it|INT||CL
 Andreas Reinke|de|HSV,SVW||DFB
 Marvin Friedrich|de|BMG,S04
 Leart Paçarada|de||Leart Paqarada|||LEV,SVW
-Timon Wellenreuther|de|S04
+Timon Wellenreuther|de|S04,WOB
 Mark Robins|gb-eng|MCI,MUN
 Michael Robinson||LIV,MCI||CL
 Iván Cuéllar|es|ATM
@@ -3917,7 +3930,7 @@ Leonardo Rodríguez|ar|BVB
 Marco Antônio de Mattos Filho|br|ROM|Marquinho
 Francisco Villarroya|es|RMA
 Ado|br|||WM
-Thomas Eisfeld|de|ARS
+Thomas Eisfeld|de|ARS||||BVB
 Aloísio Pires Alves|br|BAR
 Giuseppe Sabadini|it|ACM
 Juan Manuel López|es|ATM
@@ -3957,7 +3970,7 @@ Carlo Nash|gb-eng|MCI
 Elias Kachunga|de|BMG
 Bruno Cheyrou|fr|LIV
 Bruno Cirillo|it|INT
-Tobias Weis|de|SGE,VFB
+Tobias Weis|de|SGE||||VFB
 Danny da Costa|de|LEV,SGE||DFB
 Michael Bella|de|||EM
 Gerhard Strack|de||Gerd Strack|DFB
@@ -3983,7 +3996,7 @@ Carles Busquets|es|BAR
 Coen Moulijn|nl|||CL
 Juan Carlos Unzué|es|BAR
 Michael Schulz|de|BVB,SVW
-Valdet Rama|de|WOB
+Valdet Rama|de|||||WOB
 Ruggiero Rizzitelli|it|FCB,ROM||DFB
 Javi Montero|es|ATM,HSV
 Lucien Agoumé|fr|INT
@@ -4019,7 +4032,7 @@ Erland Johnsen||CHE,FCB
 Damien Le Tallec|fr|BVB
 Nando Rafael|de|BMG
 Peter van Vossen|nl|||CL
-Tayfun Korkut|de||||LEV,VFB
+Tayfun Korkut|tr,de||||LEV,VFB
 Manolo|es|ATM
 Domingo Cisma|es|ATM
 Joe Corrigan|gb-eng|MCI
@@ -4041,7 +4054,7 @@ Esteban Suárez|es|ATM|Esteban Andrés Suárez
 Joaquim Rifé|es|BAR|||BAR
 Igor Protti|it|NAP
 Raimond van der Gouw|nl|MUN||CL
-Dario Krešić|hr|LEV,VFB
+Dario Krešić|hr|LEV||||VFB
 Youri Mulder|nl|S04
 Francis Jeffers|gb-eng|ARS
 Rubén Ayala|ar|ATM
@@ -4051,7 +4064,7 @@ Natan Bernardo de Souza|br|NAP
 Luther Blissett|gb-eng|ACM
 Alberto Cerri|it|JUV
 Eladio Silvestre|es|BAR
-Wilson Odobert|fr|TOT
+Wilson Odobert|fr|TOT||||PSG
 Malcolm Macdonald|gb-eng|ARS
 Mario Martín|es|RMA||CL
 Willy Kambwala|fr|MUN
@@ -4073,7 +4086,7 @@ Terry Neill||ARS|||ARS,TOT
 Roberto Muzzi|it|ROM
 Josep Seguer|es|BAR|||BAR
 Gianluca Caprari|it|ROM||||INT
-Nahuel|ar,es||Matías Nahuel/Matías Nahuel Leiva|||BAR
+Nahuel|es,ar||Matías Nahuel/Matías Nahuel Leiva|||BAR
 Wallace Fortuna dos Santos|br|ASM
 Paolo Castellini|it|ROM
 Joel Fry|gb-eng|MCI
@@ -4094,9 +4107,9 @@ Paweł Kryszałowicz|pl|SGE
 Simon Dawkins|gb-eng|TOT
 Onel Hernández|de|||||SVW,WOB
 Jay Dasilva|gb-eng|CHE
-Markus Schubert|de|S04
+Markus Schubert|de|S04,SGE
 Hilal El-Helwe|de|||||WOB
-Ronael Pierre-Gabriel|fr|ASM
+Ronael Pierre-Gabriel|fr|ASM|Ronaël Pierre-Gabriel
 Daniele Gastaldello|it|JUV
 Hannes Wolf||BMG,RBL
 Florian Kohfeldt|de||||SVW,WOB|SVW
@@ -4155,7 +4168,7 @@ Massimo Donati|it|ACM
 Vratislav Greško||INT,LEV
 Rainer Zobel|de|FCB||CL,DFB
 Bertie Mee|gb-eng||||ARS
-Ron-Thorben Hoffmann|de|FCB||CL
+Ron-Thorben Hoffmann|de|FCB,S04||CL||RBL
 Allan Nielsen||FCB,TOT
 Javi Moreno|es|ACM,ATM||||BAR
 Antoine Bernede|fr|PSG|Antoine Bernède
@@ -4164,9 +4177,9 @@ Jürgen Kurbjuhn|de|HSV||DFB
 Jurandir de Freitas|br||Jurandir|WM
 Fin Bartels|de|SVW
 Maximilian Beister|de|HSV
-Yasin Öztekin|de|BVB
+Yasin Öztekin|tr,de|BVB
 Giulian Biancone|fr|ASM
-Sebastian Polter|de|WOB
+Sebastian Polter|de|S04,WOB||||SVW
 Antonio Pinilla|es|BAR
 Nestor Combin|fr|ACM,JUV
 Tunay Torun|tr|HSV,VFB
@@ -4176,8 +4189,8 @@ Mirko Slomka|de|S04|||HSV,S04
 Tim Hoogland|de|S04,VFB
 Fritz Walter|de|VFB
 Ludwig Goldbrunner|de|FCB|||FCB
-Rubén Botta|ar|INT
-Sebastian Langkamp|de|HSV
+Rubén Botta|it,ar|INT
+Sebastian Langkamp|de|HSV,SVW||||FCB
 Nando|es|BAR,RMA|Fernando Muñoz|CL
 Kévin Malcuit|fr|ASM,NAP
 Mal Donaghy||CHE,MUN
@@ -4205,9 +4218,9 @@ Bruno N’Gotty|fr|ACM,PSG|Bruno Ngotty
 Nicolás Navarro|ar|NAP
 Mateo Pavlović|hr|SVW
 Gilles Grimandi|fr|ARS,ASM
-David Cobeño|es|RMA
+David Cobeño|es|||||RMA
 Dimas Teixeira|pt|JUV
-Gonzalo Sorondo|br,uy|INT
+Gonzalo Sorondo|uy,br|INT
 Luís Vidigal|pt|NAP|José Luís Vidigal
 Peter Storey|gb-eng|ARS
 Dave Sexton|gb-eng||||CHE,MUN
@@ -4225,7 +4238,7 @@ Moacir Claudino Pinto|br|||WM
 Daniel García Lara|es|BAR,RMA
 Joel Antônio Martins|br|||WM
 Agustín Rodríguez Santiago|es|RMA
-Urko Pardo|be|BAR|Urko Rafael Pardo
+Urko Pardo|be||Urko Rafael Pardo|||BAR
 Pep Chavarría|es|CHE
 Washington Ortuño|uy|||WM
 Ettore Puricelli|it,uy|ACM|||ACM
@@ -4241,7 +4254,7 @@ Xavi Torres|es|BAR
 Gianpietro Marchetti|it|JUV
 Danny Blum|de|SGE||DFB||S04
 Diego Sinagra|it|NAP
-Lukas Raeder|de|FCB||CL,DFB
+Lukas Raeder|de|FCB||CL,DFB||S04
 David Johnson|gb-eng|LIV,MCI||CL
 Michael Brown|gb-eng|MCI,TOT
 Gerard Plessers|be|HSV|Gérard Plessers|DFB
@@ -4252,13 +4265,13 @@ Juanfran|es|RMA
 Ali Benarbia|fr|ASM,MCI,PSG
 Jimmy Rimmer|gb-eng|ARS,MUN||CL
 Francisco Álvarez Uría|es|RMA|Francisco Javier Uría
-Renato Cesarini|ar|JUV|||JUV
+Renato Cesarini|ar,it|JUV|||JUV
 Malcolm Allison|gb-eng||||MCI
 Shaun Goater||MCI,MUN
 Joseíto|es|RMA|José Iglesias Fernández|CL
 Rodrí|es|BAR|Francisco Rodríguez García||BAR
 Adrián Embarba Blázquez|es|RMA
-Jens Grahl|de|VFB
+Jens Grahl|de|SGE,VFB
 Lucas Torró|es|SGE||||RMA
 Heinz Stuy|nl|||CL
 Rubén Cano|es|ATM
@@ -4269,7 +4282,7 @@ Brooklyn Beckham|gb-eng|ARS
 Cristo|es|RMA|Cristo González
 José Ángel Pozo|es|MCI,RMA
 Alberto Grassi|it|NAP
-André Campos Moreira|pt|ATM
+André Campos Moreira|pt|ATM|André Moreira
 Luigi Sartor|it|INT,JUV,ROM
 Macauley Chrisantus|es|HSV
 Léo Bonatini|br|JUV
@@ -4284,7 +4297,7 @@ Steffen Baumgart|de|WOB|||HSV
 Paul Freier|de|LEV
 Jeremy Dudziak||BVB,HSV||||S04
 Domènec Torrent|es|||CL,DFB|BAR,FCB
-Rodri|es|BAR
+Rodri|es|||||BAR
 Germano de Figueiredo|pt|||CL
 Júlio César Santos Correa|br|ACM,RMA
 Marcelino Pérez|es|ATM
@@ -4292,16 +4305,16 @@ Jordi Ferrón|es|BAR
 Fred Pentland|gb-eng||||ATM
 Eduardo Costa|br|ASM
 Spartaco Landini|it|INT,NAP||CL
-William Vainqueur|fr|ROM
+William Vainqueur|fr|ASM,ROM
 José Manuel Casado|es|BAR|José Manuel Casado Bizcocho
 Luigi Simoni|it|JUV,NAP|||INT,NAP
 Ilie Sánchez|es|||||BAR
 Eddy Pieters Graafland|nl|||CL
 José Ufarte|es|ATM|||ATM
-Tolga Ciğerci|de|BMG,WOB
+Tolga Ciğerci|tr,de|BMG,WOB
 Marco D'Alessandro|it|ROM
 Marc Cardona|es|BAR
-Massimo Bruno|be,it|RBL
+Massimo Bruno|it,be|RBL
 Adam Clayton|gb-eng|MCI
 Julian Pollersbeck|de|HSV
 Wálter Machado da Silva|br|BAR|Silva Batuta
@@ -4309,6 +4322,7 @@ Nigel Spink|gb-eng|||CL
 Pelé|pt|INT
 Landry Bonnefoi|fr|JUV
 Valentin Eysseric|fr|ASM
+Renat Dadashov||SGE||||RBL
 Klaus Wunder|de|FCB,SVW||CL
 Saul Malatrasi|it|ACM,INT,ROM||CL
 Adam Matysek|pl|LEV
@@ -4367,12 +4381,12 @@ Antonio Vojak|it|JUV,NAP|||NAP
 Gianluca Gaetano|it|NAP
 Dean Marney|gb-eng|TOT
 Martin Lanig|de|SGE,VFB
-Tom Krauß|de|RBL
+Tom Krauß|de|RBL,S04
 Juan Cámara|es|BAR|Juan del Carmen Cámara
 Arthur Zagre|fr|PSG|Arthur Zagré
 Robert Moreno|es||||ASM,BAR,ROM
 Sebastian Hoeneß|de|||DFB|FCB,VFB
-Giulio Donati|de,it|INT,LEV
+Giulio Donati|it,de|INT,LEV
 Mimoun Azaouagh|de|S04||||SGE
 Ralf Falkenmayer|de|LEV,SGE
 Hans Dorfner|de|FCB
@@ -4389,7 +4403,7 @@ Jay Emmanuel-Thomas|gb-eng|ARS
 Julian Koch|de|BVB
 Marcel Risse|de|LEV
 Steffen Hofmann|de|FCB
-Vinicius Souza|br|WOB
+Vinicius Souza|br|WOB|Vinícius Souza
 Wolfgang Feiersinger||BVB||CL
 Ivan Buljan|hr|HSV
 Maurizio Ganz|it|ACM,INT
@@ -4403,13 +4417,14 @@ Carlos Secretário|pt|RMA
 Rafael Guijosa|es|BAR
 Pierre-Alain Frau|fr|PSG
 Georg Volkert|de|HSV,VFB||DFB
-Tommy Doyle|gb-eng|MCI
+Tommy Doyle|gb-eng|HSV,MCI
 Héctor Vilches|uy|||WM
 Roman Kosecki|pl|ATM
 Timothée Dembélé|fr|PSG|Timothée Pembélé
 Héctor Núñez|uy||||ATM
 Stipe Perica|hr|CHE
 Virgilio Fossati|it|INT|||INT
+Toni Silva||LIV||||CHE
 Daniel Ginczek|de|BVB,VFB,WOB
 Kevin Stöger||BMG,VFB
 Daniele Adani|it|INT
@@ -4429,7 +4444,7 @@ Roger García Junyent|es|BAR
 Johan de Kock|nl|S04
 Josip Tadić|hr|LEV
 Pat Crerand||MUN|Paddy Crerand|CL
-Sergio Araujo|ar|BAR
+Sergio Araujo|ar|||||BAR
 Jacopo Sala|it|HSV||||CHE
 Mike Doyle|gb-eng|MCI
 Ruben Buriani|it|ACM,NAP,ROM
@@ -4467,7 +4482,7 @@ Claudio Olinto de Carvalho|br|JUV|Nené
 Eugenio Bersellini|it||||INT
 Alberto da Costa Pereira|pt|||CL
 Gary Stevens|gb-eng|TOT
-Daniel Heuer Fernandes|de|HSV
+Daniel Heuer Fernandes|de,pt|HSV||||BVB
 Gerson Guimarães Junior|br|||||ATM
 Christian Maicon Hening|br|SGE,WOB|Chris|||VFB
 Benito Carbone|it|INT,NAP,ROM
@@ -4490,7 +4505,7 @@ Chuks Aneke|gb-eng|ARS
 Rino Marchesi|it||||INT,JUV,NAP
 Antonio Carlos Ortega|es|BAR
 Alessandro Melli|it|ACM
-Scott Wootton|gb-eng|LIV,MUN
+Scott Wootton|gb-eng|MUN||||LIV
 Zsolt Lőw|||||CHE,FCB,PSG,RBL
 Juan Carlos Rodríguez|es|ATM,BAR||CL
 Pascal Olmeta|fr|||CL
@@ -4523,7 +4538,7 @@ Craig Lindfield|gb-eng|LIV
 Adrian Heath|gb-eng|MCI
 Fausto Rossi|it|JUV
 Vasco Regini|it|NAP
-Óscar Plano|es|RMA
+Óscar Plano|es|||||RMA
 Sabino Barinaga|es|RMA|Sabino Barinaga Alberdi||ATM
 Mathias Schober|de|HSV,S04||DFB
 Nikolas Nartey||VFB||DFB
@@ -4549,7 +4564,7 @@ Stefano Borgonovo|it|ACM||CL
 Rodrigo Becão|br|ACM
 César Navas|es|||||RMA
 Giuseppe Mascara|it|NAP
-Rouwen Hennings|de|HSV
+Rouwen Hennings|de|||||HSV
 Gustavo Nery|br|SVW|Gustavo Nery de Sá da Silva
 Cristian Hidalgo|es|||||BAR
 Pablo Amo|es|ATM
@@ -4560,7 +4575,7 @@ Martin Chivers|gb-eng|TOT
 Han-Noah Massengo|fr|ASM
 Ramón Guzmán|es|BAR|||BAR
 Fabrice Abriel|fr|PSG
-Robert Navarro|es|ASM,BAR
+Robert Navarro|es|ASM||||BAR
 Granddi Ngoyi|fr|PSG|Granddi N'Goyi
 António Sousa|pt|||CL
 Todd Kane|gb-eng|CHE
@@ -4577,11 +4592,11 @@ Pedro Mario Álvarez|es|BAR|Pedro Mario Álvarez Abrante|||ATM
 Hélder Cristóvão|pt|PSG
 Ramón Encinas|es|BAR|||RMA
 Larnell Cole|gb-eng|MUN
-Sercan Sararer|de|VFB
+Sercan Sararer|tr,de|VFB
 Mathias Abel|de|HSV,S04||||BVB
 Rudolf Hoffmann|de|VFB|Rudi Hoffmann|DFB
 Peer Kluge|de|BMG,S04||DFB
-Fabiano Santacroce|br,it|NAP
+Fabiano Santacroce|it,br|NAP
 Moritz Volz|de|ARS|||FCB,RBL|S04
 Camel Meriem|fr|ASM
 Julien Rodriguez|fr|ASM
@@ -4623,7 +4638,7 @@ Bruno Pesaola|it|NAP,ROM|||NAP
 Hugo Novoa|es|RBL||DFB
 Erwin Waldner|de|VFB||DFB
 Neil Ruddock|gb-eng|LIV,TOT
-Diant Ramaj|de|SGE
+Diant Ramaj|de|BVB,SGE||||VFB
 Charlie George|gb-eng|ARS
 Gabriel Vidović|de,hr|FCB
 Andrea Orlandi|es,it|BAR
@@ -4652,7 +4667,7 @@ Julio Pleguezuelo|es|ARS,BAR
 Luis Miró|es|BAR|||BAR,ROM
 Marius Müller|de|RBL,S04,WOB
 Josep Planas|es|BAR|||BAR
-Michael Zetterer|de|SVW
+Michael Zetterer|de|SGE,SVW
 Zoltan Sebescen|de|LEV,WOB|Zoltán Sebescen
 Gil Bastião Dias|pt|ASM,VFB|Gil Dias
 Marnon Busch|de|SVW
@@ -4754,13 +4769,13 @@ Leon Dajaku|de|FCB,VFB||DFB
 Romain Faivre|fr|ASM
 Felipe|br|INT|Felipe dal Belo
 Attila Sallustro|it|NAP|||NAP
-Stefano Celozzi|de|FCB,SGE,VFB
+Stefano Celozzi|de,it|SGE,VFB||||FCB
 Benjamin Lauth|de|HSV,VFB
 Justin Edinburgh|gb-eng|TOT
 Gonzalo Colsa|es|ATM
-Víctor Manuel Fernández Gutiérrez|es|RMA|Víctor
+Víctor Manuel Fernández Gutiérrez|es||Víctor|||RMA
 Levon Hayrapetyan|de|||||HSV
-Christofer Heimeroth|de|BMG,S04
+Christofer Heimeroth|de|BMG,S04||||BVB
 Johnny Hansen||FCB||CL,DFB
 Christian Nerlinger|de|BVB,FCB||DFB
 Jörg Albertz|de|HSV||||BMG
@@ -4799,7 +4814,7 @@ Dennis Gentenaar|nl|BVB
 Marcial Pina|es|ATM,BAR
 Juan Antonio Ipiña|es|ATM,RMA|||RMA
 Kevin Richardson|gb-eng|ARS
-Robin Yalçın|de|VFB
+Robin Yalçın|de,tr|VFB
 Francesco Romano|it|ACM,NAP
 Rodolfo Esteban Cardoso|ar|HSV,SVW|Rodolfo Cardoso||HSV
 Ameen Al-Dakhil|be|VFB|Ameen al-Dakhil|DFB
@@ -4827,11 +4842,12 @@ Frans Krätzig|de|FCB,VFB
 Daniel Thioune|de||||HSV,SVW
 Max Alleyne|gb-eng|MCI
 Fabian Guedes|br|ASM|Bolívar
-Samuel Sáiz|es|RMA
+Samuel Sáiz|es|ATM||||RMA
 Raffaele Di Gennaro|it|INT
 Allan|br|MCI
 Paulo Nagamura|br|||||ARS
 Jofre Torrents|es|BAR
+Yannick Boli|fr|PSG
 Quentin Ndjantou|fr|PSG||CL
 Jaime Sánchez Fernández|es|RMA||CL
 Olivier Veigneau|fr|ASM
@@ -4860,7 +4876,7 @@ Alex Cordaz|it|INT
 William Garbutt|gb-eng|ARS|||ACM,NAP,ROM
 Michele Padovano|it|JUV,NAP||CL
 Victor Agali||S04||DFB
-José Aurelio Suárez|es|BAR
+José Aurelio Suárez|es|||||BAR
 Joe Rothwell|gb-eng|MUN
 Alberto Abalde|es|RMA
 Pelé|pt|ACM,ASM
@@ -4905,7 +4921,7 @@ Adolfo Aldana|es|RMA
 Desmond N'Ze|it|INT
 Franck Dja Djédjé|fr|PSG|Franck Dja Djedje
 Abdelaziz Ahanfouf|de|||||VFB
-Thorsten Kirschbaum|de|VFB
+Thorsten Kirschbaum|de|LEV,VFB
 Daniel Gordon|de|BVB
 Adam Eckersley|gb-eng|MUN
 Jack Crompton|gb-eng|MCI,MUN|||MUN
@@ -4914,6 +4930,7 @@ Davide Petrucci|it|MUN||||ROM
 Alex Nyarko||ASM,PSG
 Paco Llorente|es|ATM,RMA|Francisco Llorente Gento
 Felip Ortiz|es|BAR
+Samuel Okwaraji||VFB||||ROM
 Bruno Montelongo|uy|ACM
 Patxi Ferreira|es|ATM
 Jeff Chabot|de|VFB||DFB||RBL,SGE
@@ -4921,7 +4938,7 @@ Valerio Verre|it|ROM
 Ángel Atienza|es|RMA||CL
 Peter Taylor|gb-eng|TOT
 Akaki Gogia|de|WOB
-Facundo Colidio|ar,it|INT
+Facundo Colidio|it,ar|INT
 Denis Thomalla|de|RBL
 Ronald Borchers|de|SGE|Ronny Borchers|DFB
 Udo Horsmann|de|FCB||CL,DFB
@@ -4965,8 +4982,8 @@ Lars Bastrup||HSV||CL
 Jürgen Röber|de|FCB,LEV,SVW||DFB|BVB,VFB,WOB
 Félix Ruiz|es|RMA
 Marco Kurz|de|BVB,S04,VFB
-Alexander Meyer|de|VFB
-Sérgio da Silva Pinto|de|S04|Sérgio Pinto
+Alexander Meyer|de|BVB,VFB||||HSV
+Sérgio da Silva Pinto|de,pt|S04|Sérgio Pinto
 Deniz Naki|de|||||LEV
 Lucas Perrin|fr|HSV
 Robin Dutt|de||||LEV,SVW
@@ -4990,7 +5007,7 @@ Ronan Le Crom|fr|PSG
 Caio|br|SGE|Caio Alves
 Chad Deering||S04,SVW,WOB
 Matteo Contini|it|NAP||||ACM
-Aykut Erçetin|de|VFB
+Aykut Erçetin|de|||||VFB
 Alberto Rivera Pizarro|es|RMA
 Christian Tiffert|de|VFB
 Alan Tate|gb-eng|MUN
@@ -5016,7 +5033,7 @@ Riccardo Meggiorini|it|INT
 Shaleum Logan|gb-eng|MCI
 Japhet N’Doram|fr|ASM|Japhet N'Doram
 Marcelo Pagani|ar|INT
-Cebrails Makreckis|de|LEV|Cebrail Makreckis
+Cebrails Makreckis|de||Cebrail Makreckis/Čebrails Makreckis|||BVB,LEV
 Chris Lawler|gb-eng|LIV
 Christian Giménez|ar|RMA
 Felipe Lopes|br,pt|VFB,WOB|Felipe Aliste Lopes
@@ -5045,7 +5062,7 @@ Luke Daniels|gb-eng|MUN
 Mick Channon|gb-eng|MCI
 Graziano Bini|it|INT
 Dario Bonetti|it|ACM,JUV,ROM
-Patrick Rakovsky|de|S04
+Patrick Rakovsky|de|||||S04
 Massimo Briaschi|it|JUV||CL
 Thomas Dähne|de|RBL
 Paul Nardi|fr|ASM
@@ -5053,6 +5070,7 @@ Giancarlo Cella|it|INT
 Luciano Chiarugi|it|ACM,NAP
 John Lukic|gb-eng|ARS
 José Luis Romero|es|BAR|||ATM,BAR
+Ivan Lucic|hr|FCB
 Héctor Hernández Marrero|es|ATM
 Hugo Leal|pt|ATM,PSG
 Benjamin Uphoff|de|VFB
@@ -5087,7 +5105,7 @@ Thomas Ouwejan|nl|S04
 Ashley Fletcher|gb-eng|MUN
 Cameron Humphreys|gb-eng|MCI
 Mohammed Gargo||||||BVB,FCB
-Sinan Gümüş|de|VFB
+Sinan Gümüş|de,tr|||||VFB
 Joe Riley|gb-eng|MUN
 James Weir|gb-eng|MUN
 Paqui|es|BAR
@@ -5119,7 +5137,7 @@ Roberto Olabe del Arco|es|ATM
 Álvaro Benito|es|RMA|Álvarito Benito
 Joel Latibeaudiere|gb-eng|MCI
 Andrejs Ciganiks||LEV|Andrejs Cigaņiks|||S04
-Rogério|br|JUV
+Rogério|br|WOB||||JUV
 Domenico Morfeo|it|ACM,INT
 Antonio Rodríguez Dovale|es|BAR|Toni Dovale
 Markus Münch|de|BMG,FCB,LEV
@@ -5164,7 +5182,7 @@ Francesco Zagatti|it|ACM|||ACM
 Antonio Pacheco|uy|INT|Antonio Pacheco D'Agosti
 Víctor Mollejo|es|ATM
 António André|pt|||CL
-Mateo Klimowicz|ar,de|VFB||||BVB
+Mateo Klimowicz|de,ar|VFB||||BVB
 Luke Steele|gb-eng|MUN
 Juan Vizcaíno|es|ATM
 Marc Ziegler|de|BVB,VFB
@@ -5192,6 +5210,7 @@ Peter Nielsen||BMG||DFB,EM
 Karl-Heinz Feldkamp|de||||BVB,SGE
 Jean-Michel Larqué|fr|PSG
 David Álvarez Aguirre|es||Kily Álvarez|||ATM
+Simon Falette||SGE||DFB
 Atınç Nukan|tr|RBL
 Okan Aydın|de,tr|LEV
 Yanko Daučík|es|ATM,RMA|Yanko Daucik
@@ -5232,6 +5251,7 @@ Benedikt Röcker|de|VFB
 Claudio Terzi|it|NAP
 Brooke Norton-Cuffy|gb-eng|||||ARS,CHE
 Rômulo Cardoso|br|RBL|Rômulo José Cardoso da Cruz
+Devis Vásquez||ACM,ROM
 Cristian Ugalde|es|BAR
 Andrea Silenzi|it|NAP
 Eddie Newton|gb-eng|CHE
@@ -5260,14 +5280,14 @@ Gilberto Noletti|it|ACM,JUV
 Bruno Bolchi|it|INT
 Farès Bahlouli|fr|ASM
 Matheus Vivian|br|SGE|Matheus Coradini Vivian
-Tim Leibold|de|VFB
+Tim Leibold|de|HSV||||VFB
 Murdo MacLeod||BVB||DFB
 Erik Thommy|de|VFB
 Manuel Baum|de||||S04
 José Manuel Rodríguez Benito|es||Chema Rodríguez|||ATM
 Johnny Mølby||BMG||DFB,EM
 Jérôme Alonzo|fr|PSG
-Kevin Müller|de|VFB
+Kevin Müller|de|S04||||VFB
 Janek Sternberg|de|HSV,SVW
 Iván Sánchez Aguayo|es|ATM|Iván Sánchez
 Francesco Colonnese|it|INT,NAP,ROM
@@ -5286,9 +5306,9 @@ Max Besuschkow|de|SGE,VFB
 Jesús Landáburu|es|ATM,BAR
 Jorge Miramón|es|ATM
 Rubén Alcaraz|es|BAR
-Xavier Quintillà i Guasch|es|BAR|Xavi Quintillà
+Xavier Quintillà i Guasch|es||Xavi Quintillà|||BAR
 Pepín||ROM|José Machín|||BAR
-Eric Oelschlägel|de|SVW
+Eric Oelschlägel|de|BVB,SVW
 Marco Lanna|it|ROM
 Lino Marzorati|it|ACM
 Adrián Dalmau|es|RMA
@@ -5309,7 +5329,7 @@ Ignacio Fideleff|ar|NAP
 Tote|es|ATM,RMA
 Lawrence Vigouroux||LIV,TOT
 Michel Bensoussan|fr|PSG
-Vitinho|br|BAR|Victor Hugo Santana Carvalho
+Vitinho|br||Victor Hugo Santana Carvalho|||BAR
 Jesús Solana|es|RMA|Jesús Ángel Solana
 Alan Brazil||MUN,TOT
 Stjepan Andrijašević|hr|ASM
@@ -5356,6 +5376,7 @@ Ronald Maul|de|HSV
 Agostinho Cá|pt|||||BAR
 Sean Dundee|de|LIV,VFB
 Florian Jungwirth|de||||HSV
+Stephen Clemence|gb-eng|TOT
 Andrew Sinkala||FCB||DFB
 Antonio Rosati|it|NAP
 Julien Serrano|fr|ASM
@@ -5383,12 +5404,12 @@ Federico Bessone|ar|BAR
 Angelo Alessio|it|JUV|||CHE,JUV
 Jorge Casado|es|RMA
 Khalid Sinouh|nl|HSV
-Adam Ledwoń|de,pl|LEV
+Adam Ledwoń|pl,de|LEV
 Ron Saunders|gb-eng||||MCI
 Benjamin Auer|de|BMG
 Jörg Berger|de||||S04,SGE
 Maximilian Riedmüller|de|FCB
-Tanguy Coulibaly|fr|VFB
+Tanguy Coulibaly|fr|VFB||||PSG
 Mario Carević|hr|VFB
 Luke Brattan|gb-eng|MCI
 Kees van Wonderen|nl||||S04
@@ -5407,7 +5428,7 @@ George Allison|gb-eng|ARS|||ARS
 Torsten Kracht|de|SGE,VFB
 Dieter Brenninger|de|FCB,VFB||DFB
 Larry Lloyd|gb-eng|LIV||CL
-Victoriano Rivas|es|ATM|Nano Rivas
+Victoriano Rivas|es||Nano Rivas|||ATM
 Stefano Beltrame|it|JUV
 Stefano Sabelli|it|ROM
 Mark Walters|gb-eng|LIV
@@ -5447,6 +5468,7 @@ Cristian Bucchi|it|NAP
 Domenico Marocchino|it|JUV
 Giovanni Sacco|it|JUV
 Roberto Trotta|ar|ROM
+Rob Jones|gb-eng|LIV
 Patrick Bauer|de|VFB
 Finn Jeltsch|de|VFB||DFB
 David Henen|be|ASM
@@ -5480,7 +5502,7 @@ Ylli Sallahi|de|FCB
 James West|gb-eng|MUN|||MUN
 John Swift|gb-eng|CHE
 Josef Zinnbauer|de||||HSV
-Romain Habran|fr|PSG
+Romain Habran|fr|||||PSG
 Ray Clarke|gb-eng|TOT
 Francisco Rodríguez|es|WOB|Francisco Rodriguez
 Souleymane Mamam|be|MUN
@@ -5515,7 +5537,7 @@ Fernando Marqués|es|ATM|José Fernando Marqués Martín
 Nacho Monsalve|es|ATM
 Iván González|es||Iván González López|||RMA
 Marcel Meeuwis|nl|BMG
-Thomas Reis|de|SGE,VFB|||S04
+Thomas Reis|de|SGE|||S04|VFB
 Edward Linskens|nl|||CL
 Vincent Muratori|fr|ASM
 Henk Wery|nl|||CL
@@ -5585,7 +5607,7 @@ Giuseppe Gemiti|de|SGE
 Yannick Kamanan|fr|TOT
 Simone Romagnoli|it|ACM
 Roberto Massimo|de|VFB
-Sefa Yılmaz|de|WOB
+Sefa Yılmaz|tr,de|||||WOB
 Robert Firth|gb-eng||||RMA
 Rüdiger Vollborn|de|LEV||DFB|LEV
 Amara Diané|fr|PSG
@@ -5658,7 +5680,7 @@ Rubén Martín Pulido|es|RMA|Rubén Pulido
 Marco Haber|de|VFB||DFB
 Ioannis Masmanidis|de|LEV||||WOB
 Matthias Langkamp|de|WOB
-Sebastian Tyrała|de|BVB
+Sebastian Tyrała|pl,de|BVB
 Thomas Kessler|de|SGE
 Michael Appleton|gb-eng|MUN
 Michael Fink|de|BMG,SGE||||VFB
@@ -5669,7 +5691,7 @@ Markus Pröll|de|SGE
 Christopher Schorch|de|||||RMA
 Stuart Pearson|gb-eng|MUN
 Darren Huckerby|gb-eng|MCI
-Rouven Sattelmaier|de|FCB,VFB
+Rouven Sattelmaier|de|FCB||||VFB
 Leslie Knighton|gb-eng||||ARS,CHE
 Stewart Houston||CHE,MUN|||ARS
 Simone Benedetti|it|INT
@@ -5691,6 +5713,7 @@ Hans-Jürgen Wittkamp|de|BMG,S04
 Marc Arnold|de|BVB
 Eduardo Luís Marques Kruss Gomes|pt||Eduardo Luís|CL
 Giuseppe Bruscolotti|it|NAP
+Stephen Jordan|gb-eng|MCI
 Jean-Sébastien Jaurès|fr|BMG
 Enrique Corrales Martín|es||Enrique Corrales|||RMA
 Mario Cvitanović|hr|NAP
@@ -5727,7 +5750,7 @@ Rick Hoogendorp|nl|WOB
 Nicolás Amodio|uy|NAP
 Sixto Peralta|ar|INT
 Vic Akers|gb-eng||||ARS
-Simone Loria|it|JUV,ROM
+Simone Loria|it|ROM||||JUV
 Sebastian Svärd||ARS,BMG
 Ryan Smith|gb-eng|ARS
 Antonino Bernardini|it|ROM
@@ -5745,7 +5768,7 @@ Hanno Behrens|de|HSV
 Cléber Reis|br|HSV|Cleber Janderson Pereira Reis
 Tomislav Gomelt|hr|TOT
 Valerio Lorenzo Rosseti|it|JUV|Valerio Rosseti
-Andrés Prieto Albert|es|RMA|Andrés Prieto
+Andrés Prieto Albert|es||Andrés Prieto|||RMA
 Marco Rigoni|it|JUV
 Philip Heise|de|VFB||||BMG,LEV
 Jack Robson|gb-eng|MUN|||MUN
@@ -5759,7 +5782,7 @@ Lee Chapman|gb-eng|ARS
 Matti Steinmann|de|HSV|Ville Matti Steinmann
 Marlon Ritter|de|BMG||||S04
 Martín Mantovani|ar,it|ATM|Martín Maximiliano Mantovani
-Leopold Zingerle|de|FCB
+Leopold Zingerle|de|FCB,RBL
 Jorginho|pt|MCI
 Fabrice Begeorgi|fr|SVW
 Michele Somma|it|JUV,ROM
@@ -5884,7 +5907,7 @@ David Burrows|gb-eng|LIV
 Charles Takyi|de|HSV|||S04|S04
 Daniele Mannini|it|NAP
 Markus Brzenska|de|BVB
-Tobias Schweinsteiger|de||||FCB,HSV
+Tobias Schweinsteiger|de||||FCB,HSV|FCB
 Eckhard Krautzun|de||||WOB
 Daishawn Redan|nl|CHE
 Kevin Schindler|de|SVW|||SVW
@@ -5900,23 +5923,23 @@ Christian Wück|de|WOB
 Abdelkader Oueslati|fr|ATM
 Pedro Martín|es|ATM
 Maurizio Iorio|it|INT,ROM
-Williamis Souza|br|PSG|Willamis de Souza Silva
+Williamis Souza|br|PSG|Willamis de Souza Silva/Willamis Souza
 Jan Siewert|de||||BVB
 İlkay Durmuş|de,tr|VFB
 Sergio Sánchez Sánchez|es|ATM
-Xavier Amaechi|gb-eng|HSV
+Xavier Amaechi|gb-eng|HSV||||ARS
 Thomas Zdebel|pl|LEV|Tomasz Zdebel
 Juan Armet|es||||RMA
 Gerardo Bruna|ar|LIV
 Reinhold Mathy|de|FCB||DFB
 Martin Pieckenhagen|de|HSV
-Sascha Dum|de|LEV
+Sascha Dum|de|LEV||||S04
 Lucio Filomeno|ar|INT
 Lilian Brassier|fr|SGE
 Rodrigo Alvim|br|WOB
 Mustafa Kučuković|de|HSV||||S04
 Marco Reich|de|SVW
-Krešo Ljubičić|de,hr|SGE
+Krešo Ljubičić|hr,de|SGE
 Christoph Knasmüllner||FCB||||INT
 Carlos Grossmüller|uy|S04
 Benedikt Fernandez|de|LEV
@@ -5925,7 +5948,7 @@ Nathan Byrne|gb-eng|TOT
 Tony Hateley|gb-eng|CHE,LIV
 Karim Laribi|it|INT
 Mario Vušković|hr|HSV
-Ronny Teuber|de|BVB
+Ronny Teuber|de|||||BVB
 Juan González|uy|ATM
 Juan Maldonado Jaimez Júnior|br|ARS|Juan Maldonado Jaimez
 Billy Koumetio|fr|LIV
@@ -6008,12 +6031,12 @@ Heinz Steinmann|de|SVW||DFB
 Sergio Aguza|es|RMA
 Marc-Aurèle Caillard|fr|ASM
 Juan Eduardo Lescano|ar|RMA
-Robert Costa|es|BAR
+Robert Costa|es|||||BAR
 Xavier Gravelaine|fr|ASM,PSG
 Kevin Méndez|uy|ROM
 João Alves|pt|PSG|João Resende Alves
 Dominique Casagrande|fr|PSG
-Stephen Sama|de|LIV,VFB
+Stephen Sama|de|LIV,VFB||||BVB
 Pol García|es|BAR,JUV
 Juan Lozano|be|RMA
 Colin Irwin|gb-eng|LIV
@@ -6021,6 +6044,7 @@ Ralf Sievers|de|SGE||DFB
 Samuel Firmino de Jesus|br|SVW
 Jack Dunn|gb-eng|LIV
 Franco Cordova|it|INT,ROM
+Sanchez Watt|gb-eng|ARS
 Mickey Thomas||CHE,MUN
 Mandela Egbo|gb-eng|BMG
 José Alberto Percudani|ar||José Percudani|||ATM
@@ -6029,7 +6053,7 @@ Amara Simba|fr|ASM,PSG
 Mamadou Doucouré|fr|BMG,PSG
 David Córcoles|es|BAR
 Jean Carlos Silva Rocha|br|RMA
-Viktor Maier|de|WOB
+Viktor Maier|de|||||HSV,WOB
 Jordi Vinyals|es|BAR
 Peter Hyballa|de|LEV|||LEV
 Peter Kupferschmidt|de|FCB||DFB
@@ -6081,7 +6105,7 @@ Claude Quittet|fr|ASM
 Manfred Schwabl|de|FCB
 Lluís Pujol|es|BAR
 Roger Van Gool|be|||DFB
-Willi Lippens|de|BVB
+Willi Lippens|nl,de|BVB
 Frank Rohde|de|HSV
 Dietrich Weise|de|SGE|||SGE
 Peter Kunter|de|SGE||DFB
@@ -6134,9 +6158,9 @@ Derek Acorah|gb-eng|LIV
 Miguel Ángel Cordero Sánchez|es|RMA|Miguel Ángel Cordero
 Jean Carlos Dondé|br|HSV
 Lennard Sowah|de|||||ARS,HSV
-Aykut Özer|tr|SGE
+Aykut Özer|de,tr|SGE
 Axel Roos|de|||DFB
-Yusuf-Muri Adewunmi|de|HSV|Yusuf Adewunmi
+Yusuf-Muri Adewunmi|de||Yusuf Adewunmi|||HSV
 Herbert Burdenski|de|S04,SVW|||BVB,SVW
 William Bianda|fr|ROM
 Frank Pagelsdorf|de|BVB|||HSV
@@ -6157,7 +6181,7 @@ Luis Mario Cabrera|ar|ATM|Mario Cabrera
 Juan Francisco Rodríguez Herrera|es|ATM
 Kyle Scott|gb-eng|CHE
 Niklas Andersen|de|SVW||||HSV,S04,SGE
-René Klingbeil|de|BMG,HSV
+René Klingbeil|de|HSV||||BMG
 Fabian Müller|de|||||FCB
 Chris Kiwomya|gb-eng|ARS
 Abdoulkader Thiam|fr|ASM
@@ -6173,7 +6197,8 @@ Christoph Dabrowski|de|SVW||DFB
 Marc-André Kruska|de|BVB||||SVW
 Tim Walter|de|HSV,VFB|||FCB,HSV,VFB
 Evans Kondogbia|fr|INT
-Stephan Loboué|de|WOB
+Aleš Chvalovský||||||LIV,VFB
+Stephan Loboué|de|||||WOB
 Francis Piasecki|fr|PSG
 Daniel Fuzato|br|ROM
 Marcel Titsch-Rivero|de|SGE
@@ -6182,7 +6207,7 @@ Alexander Bugera|de|FCB
 Simone Muratore|it|JUV
 Ante Čović|hr|VFB
 Jean-Manuel Mbom|de|SVW
-Sam Schreck|de|LEV
+Sam Schreck|de|LEV||||HSV
 Clemente Villaverde Huelga|es|ATM
 Ilombe Mboyo|be|RMA
 Geraldão|br|PSG
@@ -6234,7 +6259,7 @@ Peter Meyer|de|BMG
 Cedric van der Gun|nl|BVB
 Martin Kobylański|de,pl|SVW
 Bernard Pardo|fr|PSG
-Toni Tapalović|de|S04
+Toni Tapalović|de,hr|S04
 Godwin Antwi|es|LIV
 Yannik Keitel|de|VFB||DFB
 Giuseppe Materazzi|it|JUV
@@ -6257,7 +6282,7 @@ Enric Vallès|es|BAR
 Willie Young||ARS,TOT
 Reiner Maurer|de|FCB,VFB||DFB
 Ramon Llorens|es|BAR|Ramón Llorens i Pujadas||BAR
-Sherjill MacDonald|nl|HSV|Sherjill Mac-Donald
+Sherjill MacDonald|nl||Sherjill Mac-Donald|||HSV
 Burak Kaplan|tr|LEV
 Mark Crossley|gb-eng|MUN
 Rolando Zárate|ar|RMA
@@ -6281,7 +6306,7 @@ Oliver Gill|gb-eng|MUN
 Alessandro Zanoli|it|NAP
 Paul Stewart|gb-eng|LIV,MCI,TOT
 Stefano Torrisi|it|ATM
-Özkan Yildirim|de|SVW|Özkan Yıldırım
+Özkan Yildirim|de,tr|SVW|Özkan Yıldırım
 Tom Taiwo|gb-eng|CHE
 Enea Masiero|it|INT|||INT
 Gianluigi Savoldi|it|JUV
@@ -6298,7 +6323,7 @@ Elia Legati|it|ACM,ASM
 Enrico Fantini|it|JUV
 Giuseppe Bigogno|it||||ACM,INT
 Jimmy Walker|gb-eng|TOT
-Tiago Calvano|br|BAR
+Tiago Calvano|br|||||BAR
 Sébastien Hamel|fr|ASM
 Marcin Mięciel|pl|BMG
 Lal Hilditch|gb-eng|MUN|||MUN
@@ -6322,7 +6347,7 @@ Devante Cole|gb-eng|MCI
 Víctor Curto|es|BAR
 Jonathan Carril Regueiro|es||Jonathan Carril|||ATM,BAR
 José Antonio Solano|es||José Antonio Solano Moreno|||BAR
-José Ramón de la Fuente|es|BAR
+José Ramón de la Fuente|es|||||BAR
 Alun Evans|gb-eng|LIV
 Grant Ward|gb-eng|TOT
 Kahê|br|BMG
@@ -6355,7 +6380,7 @@ Mirosław Okoński|pl|HSV||DFB
 Oliver Hüsing|de|SVW
 Josep Moratalla|es|BAR
 José Omar Perdomo Machado|es|ATM
-Roberto Crivello|it|JUV
+Roberto Crivello|it|||||JUV
 Prince Owusu|de|||||VFB
 Peter Houseman|gb-eng|CHE
 Arturo Calabresi|it|ROM
@@ -6415,7 +6440,7 @@ Giuseppe Colucci|it|ROM
 Jeff Blockley|gb-eng|ARS
 Martín Domínguez|es|BAR
 Francisco García Hernández|es|RMA
-Óscar Sánchez Fuentes|es|ATM
+Óscar Sánchez Fuentes|es|||||ATM
 Riccardo Marchizza|it|ROM
 Matty Willock|gb-eng|MUN
 Daniel Horlaville|fr|PSG
@@ -6433,7 +6458,7 @@ Jürgen Pahl|de|SGE||DFB
 Nizamettin Çalışkan|de,tr|BVB
 Helmut Winklhofer|de|FCB,LEV||DFB
 Siegfried Reich|de|BMG,BVB,WOB
-Stefan Buck|de|FCB|||RBL,SGE
+Stefan Buck|de||||RBL,SGE|FCB
 Ludwig Müller|de|BMG
 Jérôme Gnako|fr|ASM
 Keith Weller|gb-eng|CHE,TOT
@@ -6535,7 +6560,7 @@ Víctor Torres Mestre|es|RMA
 Francisco Bonet Serrano|es|RMA
 Tommy Baldwin|gb-eng|ARS,CHE,MUN
 Fábio Paím|pt|CHE
-Torsten Oehrl|de|SVW
+Torsten Oehrl|de|SVW||||FCB
 Fabio Morena|de|||||HSV,VFB
 David Hodgson|gb-eng|LIV||CL
 Reinhard Stumpf|de|||DFB
@@ -6595,7 +6620,7 @@ Wyn Davies||MCI,MUN
 Richie Wellens|gb-eng|MUN
 Herbert Heidenreich|de|BMG
 Noé Acosta|es|RMA
-Sebastian Hertner|de|VFB
+Sebastian Hertner|de|||||S04,VFB
 Marvin Pourie|de|S04|Marvin Pourié|||BVB,LIV
 Lajos Kovács|||||ROM,VFB
 Massimo Agostini|it|ACM,NAP,ROM
@@ -6610,7 +6635,7 @@ Helmut Schneider|de|FCB|||BVB,FCB
 Herbert Laumen|de|BMG,SVW
 Wolfgang Kneib|de|BMG
 Erich Berko|de|||||VFB
-Sven Mende|de|VFB
+Sven Mende|de|HSV||||S04,VFB
 Michael Mutzel|de|SGE,VFB||||WOB
 Martín Rivas|uy|INT
 Gianluigi Roveta|it|JUV
@@ -6628,6 +6653,7 @@ Miguel Azeez|gb-eng|ARS
 Ogechika Heil|de|HSV
 Martin Wasinski|be|S04
 Heiner Backhaus|de|||||BMG,S04,SVW
+Jess Vanstrattan|nl|JUV
 Domenico Penzo|it|JUV,NAP,ROM
 Jude Soonsup-Bell|gb-eng|CHE
 Richard Vanigli|it|ACM
@@ -6648,7 +6674,7 @@ Rodney Marsh|gb-eng|MCI
 Eduardo Belza|uy|ATM
 Trevor Storton|gb-eng|LIV
 Lothar Buchmann|de||||SGE,VFB
-Yusuf Kabadayı|de,tr|S04
+Yusuf Kabadayı|de,tr|S04||||FCB
 Dieter Koulmann|de|FCB||DFB
 Ayman Aourir|de|LEV||DFB
 Merlin Polzin|de||||HSV
@@ -6672,8 +6698,9 @@ Erminio Favalli|it|INT,JUV
 Stefano Bettarini|it|INT
 Félix Lacuesta|fr|ASM
 Jamie Clapham|gb-eng|TOT
-Kenneth Kronholm|de|WOB
+Kenneth Kronholm|de|||||WOB
 Mauro Bonomi|it|NAP
+Sofyane Cherfa|fr|||||ASM
 Nicola Caccia|it|NAP
 Gerd Zimmermann|de|BMG||DFB
 Andrea Campagnolo|it|ROM
@@ -6696,7 +6723,7 @@ John Best|gb-eng|LIV
 Paul Warhurst|gb-eng|MCI
 Gabriele Moncini|it|JUV
 Juan José Jiménez Collar|es|RMA
-Benedikt Pliquett|de|HSV
+Benedikt Pliquett|de|||||HSV
 César Gómez|es|ROM||||RMA
 Maximiliano Estévez|ar|RMA
 Kristijan Đorđević||S04,VFB
@@ -6719,7 +6746,7 @@ Rúben Lameiras|pt|TOT
 Davide Di Molfetta|it|ACM
 Patricio Toranzo|ar|BAR
 Daniyel Cimen|de|SGE
-Sebastian Hofmann|de|VFB
+Sebastian Hofmann|de|||||VFB
 Filipe Morais|pt|CHE
 Pascal Testroet|de|SVW||||S04
 Patrick Platins|de|WOB
@@ -6763,6 +6790,7 @@ Alex Guerci|it|ACM
 Nakor Bueno|es|BAR
 Jaime Seoane Valenciano|es|RMA
 Djibril Sidibé|fr|ASM
+Thomas Poppler Isherwood|gb-eng||Thomas Isherwood|||FCB
 Grégory Thil|fr|RMA
 Ben Williams|gb-eng|MUN
 Robert Fleßers|de|BMG
@@ -6802,7 +6830,7 @@ Filip Tapalović|hr|S04|||HSV
 Roy Präger|de|HSV,WOB
 André Gumprecht|de|LEV
 Michael Kraft|de||||SGE,SVW
-Volkan Ünlü|de|S04
+Volkan Ünlü|tr,de|S04
 Marco van Hoogdalem|nl|S04||DFB
 Marijo Marić|hr|VFB
 Michael Woods|gb-eng|CHE
@@ -6887,6 +6915,7 @@ Conor Thomas|gb-eng|LIV
 Raffaele Di Fusco|it|NAP
 Danny Granville|gb-eng|CHE,MCI
 Darren Caskey|gb-eng|TOT
+Paolo Tornaghi|it|INT
 Doug Livermore|gb-eng|LIV|||TOT
 Pierre Vermeulen|nl|PSG
 Ralf Weber|de|SGE
@@ -6900,7 +6929,7 @@ Erik Majetschak|de|RBL
 Grant Hall|gb-eng|TOT
 Alessandro Riedle|de||||BMG|LIV,VFB
 Sebastián Herrera Zamora|es|BAR
-Dimo Wache|de|BMG
+Dimo Wache|de|BMG||||LEV
 Ansgar Brinkmann|de|SGE
 Fritz Pott|de|||DFB
 Wolfgang Hesl|de|HSV
@@ -6940,7 +6969,7 @@ Pierre Ducrocq|fr|PSG
 Neil Shipperley|gb-eng|CHE
 Juan Carlos Menseguez|ar|WOB
 Marek Leśniak|pl|LEV
-Umut Koçin|de,tr|RBL
+Umut Koçin|de,tr|RBL||||HSV
 Ken Shellito|gb-eng|CHE|||CHE
 Nigel Spackman|gb-eng|CHE,LIV
 Rory Allen|gb-eng|TOT
@@ -6954,7 +6983,7 @@ Attilio Tesser|it|NAP
 Cenk Güvenç|de,tr|||||ATM
 Terry Anderson|gb-eng|ARS
 Uli Maslo|de||||BVB,S04
-Marcelo Pletsch|br,de|BMG
+Marcelo Pletsch|de,br|BMG
 Jake Cain|gb-eng|LIV
 Benno Möhlmann|de|HSV,SVW|||HSV
 Willi Evseev|de|WOB
@@ -6986,7 +7015,7 @@ Krzysztof Król|pl|||||RMA
 Günther Schäfer|de|VFB|||VFB
 Egon Coordes|de|SVW,VFB|||HSV,VFB
 Andrea Papetti|it|INT
-Torben Rhein|de|FCB
+Torben Rhein|de|||||FCB
 Nico Frommer|de|BMG,RBL,SGE,VFB
 Salvatore Lanna|it|ACM
 Peter Krieger|de|VFB||DFB
@@ -7001,11 +7030,11 @@ Nils Schmäler|de|VFB
 Kurt Pinkall|de|BMG
 Lorenzo Tassi|it|INT
 Erwin Hadewicz|de|FCB,VFB
-Steffen Lang|de|VFB
+Steffen Lang|de|||||VFB
 Mark Angel|gb-eng|BAR
 José Antonio Ríos Reina|es|RMA
 Ray Lewington|gb-eng|CHE
-Sidney Raebiger|de|RBL||DFB
+Sidney Raebiger|de|RBL||DFB||SGE
 Enrico Maaßen|de||||BVB
 Danny Röhl|de||||FCB,RBL
 Chris Fairclough|gb-eng|TOT
@@ -7062,7 +7091,7 @@ Jesús María Zubiarraín Arguiñano|es|ATM
 Mattia Maggio|de,it|HSV||||VFB
 Jean-Michel Badiane|fr|PSG
 Gustavo Lazzaretti|br|CHE
-Rodrigo José Queiroz das Chagas|br|LEV|Rodrigo José Queiroz Chagas
+Rodrigo José Queiroz das Chagas|br|LEV|Rodrigo José Queiroz Chagas/Rodrigo
 Renato Cipollini|it|INT
 Tyrell Belford|gb-eng|LIV
 Sergio Cirio|es|BAR
@@ -7117,13 +7146,13 @@ Phillipp Steinhart|de|FCB
 Joe Maguire|gb-eng|LIV
 Jonatan Lucca|br|ROM
 Fali|es|BAR|Rafael Romero
-Roberto Pinto|de|VFB
+Roberto Pinto|pt,de|VFB
 Luke Hendrie|gb-eng|MUN
 James Horsfield|gb-eng|MCI
 Francesco Margiotta|it|JUV
 Maurice Multhaup|de|S04
 Marcel Hilßner|de|SVW
-Saër Sène|fr|FCB
+Saër Sène|fr|||||FCB,PSG
 Gerard Wiekens|nl|MCI
 Rej Volpato|it|JUV
 Éric Cubilier|fr|ASM,PSG
@@ -7160,12 +7189,12 @@ Gary Coulibaly|fr|ASM
 Andreas Sassen|de|HSV
 Jürgen Gelsdorf|de|LEV|||BMG,LEV
 Jason Crowe|gb-eng|ARS
-Timo Röttger|de|LEV,RBL
+Timo Röttger|de|RBL||||LEV
 Steffen Karl|de|BVB,MCI
 Carsten Wolters|de|BVB
 Stefan Reisch|de|||DFB
 Thomas Hengen|de|BVB,WOB||DFB
-Michael Melka|de|BMG
+Michael Melka|de|BMG||||BVB
 Alexander Meyer|de|LEV
 Otto Tibulski|de|S04|Otto Tibulsky|DFB
 Franz Islacker|de|||DFB
@@ -7270,7 +7299,7 @@ Claus Reitmaier|de|BMG,WOB
 Uwe Möhrle|de|WOB
 Abu Ogogo|gb-eng|ARS
 Stefan Wächter|de|HSV
-Sebastian Schachten|de|BMG
+Sebastian Schachten|de|BMG||||SVW
 Erdal Öztürk|de|||||FCB
 Andy Booth|gb-eng|TOT
 Alexander Dercho|de|SGE|Alexander Krük/Alexander Wulf|||BMG
@@ -7300,11 +7329,11 @@ Daniel Klewer|de|||DFB
 Martin Hayes|gb-eng|ARS
 Fernando Llorente Mañas|es|ATM
 Brian Marwood|gb-eng|ARS
-Thomas Sobotzik|de|SGE,VFB
+Thomas Sobotzik|de|SGE||||VFB
 Albino Carraro|it||||INT
 Fred Hill|gb-eng|MCI
 Garry Flitcroft|gb-eng|MCI
-Torben Joneleit|de|ASM
+Torben Joneleit|de|||||ASM
 Adam Phillips|gb-eng|LIV
 Fabrice Hartmann|de|RBL
 Gordon Davies||CHE,MCI
@@ -7312,7 +7341,7 @@ Lukas Krüger|de|RBL
 Jonas David|de|HSV
 Oliver Barth|de||||VFB
 Daniel Reiche|de|WOB
-Matthias Hamrol|de|RBL
+Matthias Hamrol|de|RBL||||BMG,WOB
 Alessio Innocenti|ar,it|ACM
 Heinz Gründel|de|HSV,SGE
 David Kopacz|de,pl|VFB||||BVB
@@ -7340,7 +7369,7 @@ Giulio Zignoli|it|ACM
 Marcel Żyłła|de,pl||Marcel Zylla|||FCB
 Paul Lake|gb-eng|MCI
 Dominik Franke|de|RBL,WOB
-Tobias Raschl|de|BMG
+Tobias Raschl|de|BVB||||BMG
 Yannick Quesnel|fr|ASM
 José María Quevedo|es|ATM
 Marc Fernández Gracia|es|BAR
@@ -7357,19 +7386,19 @@ Ramón Montesinos|es|BAR
 Riccardo Piscitelli|it|ACM
 Bernard Lambourde|fr|CHE
 Willi Entenmann|de|VFB|||VFB
-Ricardo Pérez de Zabalza|es|ATM|Ricardo Pérez de Zabalza Goytre
+Ricardo Pérez de Zabalza|es||Ricardo Pérez de Zabalza Goytre|||ATM
 Andreas Buck|de|VFB
 Jimmy Smith|gb-eng|CHE
 Laurent Charvet|fr|CHE,MCI
 Horst Buhtz|de||||BVB
 Onur Ayık|de,tr|SVW
 José Orlando Semedo|pt||José Semedo|CL
-Tony Coton||MCI,MUN
+Tony Coton|gb-eng|MCI,MUN
 James Norris|gb-eng|LIV
 Willie Carlin|gb-eng|LIV
 Barbaros Barut|de,tr|FCB
 Bekim Kastrati|de|BMG
-Benjamin Kirsten|de|LEV
+Benjamin Kirsten|de|||||LEV
 Kevin Pannewitz|de|WOB
 Bert Murray|gb-eng|CHE
 Ulrich Surau|de|BMG
@@ -7426,7 +7455,7 @@ Matteo Ardemagni|it|ACM
 Markus Kauczinski|de|S04
 Kevin Bukusu|de|LEV
 Marco Grimm|de|FCB,VFB||DFB
-Sebastian Enderle|de|VFB
+Sebastian Enderle|de|||||VFB
 Marvin Braun|de|VFB
 Simone Pasa|it|INT
 Martin Spanring|de|S04,VFB
@@ -7440,7 +7469,7 @@ Ian Foster|gb-eng|LIV
 Mike Everitt|gb-eng|ARS
 Hermann Lindemann|de|SGE|||BVB
 Wolf Werner|de||||BMG,FCB,SVW
-Tobias Rathgeb|de|VFB|||VFB
+Tobias Rathgeb|de||||VFB|VFB
 Chris Perry|gb-eng|TOT
 Christian Haas|de|||||VFB
 Gianluca Galasso|it|ROM
@@ -7477,13 +7506,14 @@ Eberhard Trautner|de|VFB
 Jürgen Hartmann|de|HSV,VFB
 Detlev Dammeier|de|HSV,WOB
 Jörg Bode|de|HSV
-Frederic Löhe|de|BMG
+Frederic Löhe|de|||||BMG
 Rainer Schütterle|de|VFB
 Josef Kaczor|de|SGE|Jupp Kaczor
 Carlos Pellicer Vázquez|es|BAR
 Ray Putterill|gb-eng|LIV
 Roland Gerber|de|||DFB
 Oscar Corrochano|de,es|SGE|||SGE
+Royal-Dominique Fennell|de|||||VFB
 Steven Irwin|gb-eng|LIV
 Harald Karger|de|SGE
 István Sztani||SGE|István Sztáni||VFB
@@ -7497,7 +7527,7 @@ Ernst Poertgen|de|S04||DFB
 Ryan Kavuma-McQueen|gb-eng|CHE
 Luís Filipe|pt|||||ATM
 Giovanni Bia|it|INT,NAP
-Ferdinand Oswald|de|FCB
+Ferdinand Oswald|de|||||FCB,S04
 Ferdinand Wenauer|de|||DFB
 Harvey Esajas|nl|ACM
 Leandro de Deus Santos|br|BVB
@@ -7523,7 +7553,7 @@ Karl Höger|de||||HSV,SVW
 Giorgio Mariani|it|INT,NAP
 Renan Wagner|br|INT
 Jeremy Karikari|de|RBL||||HSV,VFB
-Ángel Herrero Morales|es|RMA
+Ángel Herrero Morales|es||Ángel Herrero|||RMA
 Andreas Ivan|de|S04||||VFB
 Theo Schneider|de|BVB
 Mahmut Yılmaz|de,tr|HSV|Mahmut Yilmaz
@@ -7548,14 +7578,14 @@ Manuel Iori|it|ACM
 Ilija Aračić|hr||||VFB
 Imre Varadi|gb-eng|MCI
 Lorenzo Stovini|it|ROM
-Steven Lewerenz|de|HSV,RBL
+Steven Lewerenz|de|RBL||||HSV
 Joachim Stadler|de|BMG||DFB
 Julian Riedel|de|LEV
 Júlio Regufe Alves|pt|ATM
 Marcel Ketelaer|de|BMG,HSV
 Sergio Ayala|es|BAR
 Marc Lorenz|de|||||S04
-Tim Heubach|de|BMG
+Tim Heubach|de|||||BMG
 Klaus Schmidt|||||ASM,SGE
 Kevin Wolze|de|||||WOB
 Klaus Scheer|de|S04||DFB
@@ -7564,7 +7594,7 @@ Enrico Lanzi|it|ACM
 Manuel Fischnaller|it|JUV
 Matthias Holst|de|HSV
 Christian Negouai|fr|MCI
-Lars Leese|de|BMG,LEV
+Lars Leese|de|LEV||||BMG
 Marco Pinato|it|ACM
 Lars Unger|de|SVW
 Michel Vonk|nl|MCI
@@ -7581,7 +7611,7 @@ Martin Driller|de|BVB
 Matteo Liviero|it|JUV
 Matthias Hamann|de|FCB
 Maximilian Heidenreich|de|SGE,WOB
-Michael Ratajczak|de|BVB
+Michael Ratajczak|de|BVB||||S04
 Gordon Ferry|gb-eng|ARS
 Marciel Silva da Silva|br|ROM|Marciel
 Yusuf Mersin|tr|LIV
@@ -7589,9 +7619,9 @@ Mathias Bossaerts|be|MCI
 Nick Tanner|gb-eng|LIV
 Lukas Fröde|de|SVW
 Noah Korczowski|de|||||S04,WOB
-Tomás González Rivera|es|ATM
+Tomás González Rivera|es|||||ATM
 Eric Lanini|it|JUV
-Taifour Diane||BMG,LEV|Taifour Diané
+Taifour Diane||LEV|Taifour Diané|||BMG
 Alessandro Lambrughi|it|ACM
 Juan Mauri|ar|ACM
 Peter Knäbel|de||||HSV
@@ -7605,7 +7635,7 @@ Michele Rocca|it|INT
 Yanni Regäsel|de|SGE
 Rainer Ulrich|de||||FCB,VFB
 Reinhold Wosab|de|BVB||DFB
-Sebastian Heidinger|de|RBL|||RBL
+Sebastian Heidinger|de|RBL|||RBL|FCB
 Sergio Buenacasa|es|JUV
 Raphaël Diarra|fr|ASM
 Didier Martel|fr|PSG
@@ -7613,13 +7643,13 @@ Herbert Pohl|de|||DFB
 Luca Saudati|it|ACM
 Luigi Lavecchia|it|JUV
 Mirco Gasparetto|it|ACM
-Sergej Evljuskin|de|WOB
+Sergej Evljuskin|de|||||WOB
 Jimmy Algerino|fr|ASM,PSG
 Maximiliano Uggè|it|INT
 Zvonko Kurbos|de,fr|ASM|Tony Kurbos
 Alan Foggon|gb-eng|MUN
-Stephan Hanke|de|LEV||DFB
-Roli Pereira de Sa|fr|PSG
+Stephan Hanke|de|LEV||DFB||HSV
+Roli Pereira de Sa|fr|||||PSG
 James Smith|gb-eng|LIV
 Lukas Boeder|de|LEV||||S04
 Francisco José Rodríguez Gaitán|es|RMA
@@ -7634,11 +7664,12 @@ Floribert N'Galula|be|MUN
 Uwe Erkenbrecher|de|SVW|||WOB
 Werner Görts|de|LEV,SVW
 Romano Perticone|it|ACM
-Yannick Stark|de|SGE
+Yannick Stark|de|||||SGE
 Angelo Vaccaro|de,it|VFB||||SGE
 Luca Palmiero|it|NAP
 Ashley Smith-Brown|gb-eng|MCI
 Alan Harper|gb-eng|LIV,MCI
+Milija Aleksic|gb-eng|TOT
 Borja Pérez|es|RMA
 Emmanuel Dorado|fr|PSG
 Dion Conroy|gb-eng|CHE
@@ -7654,31 +7685,31 @@ Bertrand Reuzeau|fr||||PSG
 Francis Cagigao|es|BAR
 Bobby Brown|gb-eng|CHE
 Carlo Volpi|it|JUV
-Törles Knöll|de|HSV
+Törles Knöll|de|HSV||||SGE
 Christophe Robert|fr|ASM
 Claude Arribas|fr|PSG
 Colin Viljoen|gb-eng|CHE,MCI
 Davide Dionigi|it|ACM,NAP
 Djibril Diawara|fr|ASM
-Özkan Koçtürk|de|LEV
+Özkan Koçtürk|de,tr|LEV
 Gaetano Fontana|it|NAP
 Gary Woods|gb-eng|MUN
 Giuliano Musiello|it|JUV,ROM
 Daniel Simmes|de|BVB
 Paul Thomik|de,pl||Paweł Thomik|||FCB
 Jürgen Rische|de|WOB||DFB||RBL
-Abdullah Keseroğlu|de,tr|||||BMG,LEV
+Abdullah Keseroğlu|tr,de|||||BMG,LEV
 Dieter Zembski|de|SVW
 Kévin Diaz|fr|ASM
 Kévin Rimane|fr|PSG
 Rudolf Wojtowicz|pl|LEV
 Roland Koch|de||||VFB
 Manuel Abreu|fr,pt|PSG
-Nico-Stéphàno Pellatz|de|SVW|Nico Pellatz
+Nico-Stéphàno Pellatz|de|SVW|Nico Pellatz|||WOB
 Marco Pacione|it|JUV
 Carlos Llorens|es|ATM
 Nicolas Laspalles|fr|PSG
-Ünal Alpuğan|de|S04
+Ünal Alpuğan|de,tr|S04
 Philippe Raschke|fr|ASM
 Raúl Nogués|ar|ASM
 Samir Amirèche|fr|PSG
@@ -7726,7 +7757,7 @@ Mauro Sandreani|it|ROM
 Michele Nappi|it|ROM
 Manfred Ritschel|de|BVB,S04
 Omar Torri|it|ACM
-Vitor Huvos|br|ATM
+Vitor Huvos|br||Vítor Huvos|||ATM
 Pablo Quatrocchi|ar|WOB|Pablo Quattrocchi
 Paco Casal|uy|ATM
 Raffaele De Martino|it|ROM
@@ -7841,7 +7872,7 @@ Max Schäfer|de||||FCB
 Moses Barnett|gb-eng|ARS
 Kévin Monzialo|fr|||||JUV
 Neil Edwards|gb-eng|LIV
-Robert Dekeyser|de|FCB
+Robert Dekeyser|be,de|FCB
 Neil Wood|gb-eng|MUN
 Marino Biliškov|hr|WOB
 Ole Bjørnmose||HSV,SVW||DFB
@@ -7876,14 +7907,14 @@ Yvan Erichot|fr|ASM
 Cimo Röcker|de|SVW
 Berkay Dabanlı|de,tr|||||LEV
 Harald Klose|de|LEV,S04
-Kağan Söylemezgiller|de,tr|||||VFB
+Kağan Söylemezgiller|tr,de|||||VFB
 Bernd Schmidt|de|SVW
 Soner Uysal|de,tr|HSV|||HSV
 Bernhard Lippert|de||||SGE
 Uwe Krause|de|ASM
 Sören Bertram|de|HSV
 Dieter Schlindwein|de|SGE,SVW||DFB
-Robert Wulnikowski|de|RBL,S04
+Robert Wulnikowski|de,pl|||||RBL,S04
 Kai Hesse|de|||||S04
 Adam Lewis|gb-eng|LIV
 Gabriele Aldegani|it|ACM
@@ -7891,8 +7922,8 @@ Manfred Pohlschmidt|de|HSV,S04
 Horst Franz|de||||BVB,S04
 Michael Lusch|de|BVB||DFB
 Josef Müller|de|SVW|||SVW
-Robert Nikolic|de|BVB
-Vitus Nagorny|de|WOB
+Robert Nikolic|de|BVB||||LEV
+Vitus Nagorny|de|WOB||||FCB
 Thomas Franck|de|BVB
 Franz Gerber|de|FCB
 Hüzeyfe Doğan|de,tr|LEV
@@ -7912,8 +7943,8 @@ Ramon ALFONSEDA|es|BAR|Ramon Alfonseda
 John Cunliffe|gb-eng|MUN
 Dieter Schwemmle|de|VFB
 Michael Schröder|de|HSV,VFB
-Stefan Blank|de|S04,SVW,VFB
-Wayne Cegielski||TOT,VFB
+Stefan Blank|de|SVW,VFB||||S04
+Wayne Cegielski||TOT||||VFB
 Maboula Ali Lukunku|fr|ASM|Ali Lukunku
 Umberto Eusepi|it|ROM
 Giorgio Mastropasqua|it|JUV
@@ -7932,7 +7963,8 @@ Sascha Maier|de|VFB
 Joscha Wosz|de|RBL
 Dieter Winter|de|WOB|||WOB
 Hans Arnold|de|VFB|||VFB
-Marijan Kovačević|de,hr|HSV,VFB,WOB|||VFB
+Andreas Menger|de|SGE|||SGE
+Marijan Kovačević|hr,de|HSV,VFB,WOB|||VFB
 Kai Oswald|de|VFB|||VFB
 Herwart Koppenhöfer|de|FCB,VFB|Herward Koppenhöfer|DFB
 Dietmar Roth|de|S04,SGE||DFB
@@ -7944,28 +7976,40 @@ Karl-Heinz Kamp|de|SVW|||SVW
 Peter Pumm||FCB||DFB
 Günter Breitzke|de|BVB||DFB||LEV
 Horst Bertl|de|BVB,HSV||DFB
+Sascha Jusufi|de|HSV,S04||DFB
 Lothar Geisler|de|BVB||DFB
 Oliver Freund|de|SVW||DFB
 Alexander Schur|de|SGE|||SGE
 Markus Krösche|de||||LEV|SVW
 Michael Sziedat|de|SGE||DFB
 Peter Velhorn|de|FCB||DFB
+Richard Ackerschott|de|SVW|||SVW
+Leon Bätge|de|SGE||DFB||WOB
+Thomas Kastenmaier|de|BMG,FCB||DFB|BMG
 Adrian Spyrka|de|BVB|||BMG
 Andreas Fischer|de|HSV,LEV||DFB
+Robert Klauß|de|RBL|||RBL
 Maurice Parry||LIV|||SGE
 Bernhard Trares|de|SVW||DFB|HSV,S04,VFB|SGE
 Eren Şen|de|HSV|||HSV
+Willi Lindner|de|SGE|||SGE
 Helmut Bracht|de|BVB|||BVB
 Michael Klinkert|de|BMG,S04||DFB
 Paul Oßwald|de||||SGE
 Peter Wynhoff|de|BMG||DFB
+Hans Klodt|de|S04||DFB
 Gerhard Kentschke|de|LEV|||LEV
 Günter Güttler|de|FCB,S04||DFB
 Horst Ehrmantraut|de|SGE|||SGE
+Sven Demandt|de|LEV|||BMG
+Jörg Sievers|de|WOB||DFB
 Jan Zimmermann|de||||BVB,RBL|BMG,LEV
+Uwe Harttgen|de|SVW||DFB
 Ludwig Hinterstocker|de|VFB||DFB
 Gustav Jung|de|FCB||DFB
 Karl-Heinz Mrosko|de|FCB||DFB
+Willibert Kremer|de|BMG|||LEV
+Walter Berg|de|S04||DFB
 Jörg Neun|de|BMG||DFB
 Giuseppe Gola|it|JUV|||JUV
 Frank Hartmann|de|FCB||DFB
@@ -7975,7 +8019,10 @@ Georg Gawliczek|de|S04|||HSV,S04
 Georg Schneider|de|FCB|||FCB
 Paweł Wojtala|pl|HSV,SVW||DFB
 Gerrit Müller|de||||VFB|VFB
+Wolfgang Trapp|de|SGE||DFB
 Manfred Stefes|de|BMG|||BMG,BVB
+Horst Schnoor|de|HSV||DFB
+Walter Bechtold|de|SGE||DFB
 Marc Kienle|de|VFB|||VFB
 Matthias Hönerbach|de|LEV|Mathias Hönerbach||SVW
 Marinus Bester|de|HSV,S04,SVW||DFB
@@ -7984,18 +8031,25 @@ Jörg Kretzschmar|de|BMG,WOB||DFB
 André Kilian|de||||HSV|S04
 Armin Kraaz|de|SGE|||SGE
 Arrigo Morselli|it|ACM|||ACM
+Bernhard Wessel|de|BVB||DFB
 Günter Brocker|de|S04|||S04,SVW
 Matthias Ruländer|de|BVB,SVW,WOB||DFB
 Demir Hotić||VFB||DFB
+Jörg Schmadtke|de|BMG,LEV|||BMG
 Marco Grote|de||||SVW|HSV,SVW
+Willi Rutz|de|VFB|||VFB
 Daniel Jungwirth|de||||VFB|BMG,FCB
 Dennis Grassow|de|FCB||DFB
 Frank Schmöller|de|HSV||DFB
 Davide Corti|it|ACM|||ACM
 Hubert Schieth|de|SGE||DFB
+Uwe Stöver|de|LEV||DFB
+Wolf-Rüdiger Krause|de|WOB|||WOB
+Günter Wienhold|de|SGE||DFB
 Erwin Spinnler|de|BMG|||BMG
 Heinz Michallik|de|BMG||DFB
 Michael Kostner|de|HSV,SGE||DFB||FCB
+Uwe Scherr|de|S04||DFB
 Jürgen Kalb|de|||DFB
 Helmut Schimeczek|de|SVW||DFB
 Helmut Schmidt|de|BVB,FCB||DFB
@@ -8006,18 +8060,29 @@ Josef Nehl|de|LEV||DFB
 Jürgen Luginger|de|LEV,S04|||LEV,S04
 Kurt Eigl|de|HSV,LEV||DFB
 Michael Koch|de|HSV||DFB
+Rüdiger Wenzel|de|SGE||DFB
+Sören Seidel|de|SVW||DFB||BMG
+Walter Risse|de|HSV|||WOB
+Wolfgang Grobe|de|FCB||DFB
 Adolf Riebe||FCB|||HSV
 Horst Trimhold|de|BVB,SGE||DFB
 Otto Knefler|de||||BVB,SGE
 Gerhard Krug|de|HSV||DFB
 Hartmut Huhse|de|||DFB
 Herbert Moll|de|FCB|||FCB
+Rüdiger Ziehl|de||||WOB|WOB
 Klaus Hänel|de|SVW||DFB
 Matthias Hemmersbach|de|||DFB
+Sven Benken|de|SVW||DFB
+Thomas Rohrbach|de|SGE||DFB
+Tobias Homp|de|HSV||DFB
+Torsten Fröhling|de|HSV|||S04
+Willi Soya|de|S04||DFB
 Dieter Seeler|de|HSV||DFB
 Alexander Ende|de||||BMG|LEV
 Franz Dietl|de|FCB|||FCB
 Friedhelm Groppe|de|BVB||DFB
+Roland Weidle|de|VFB||DFB
 Hans-Jürgen Sperlich|de|HSV||DFB
 Helmut Müller|de|SGE||DFB
 Peter Wulf|de|HSV||DFB
@@ -8025,10 +8090,15 @@ Fritz Thelen|de|S04|||BVB
 Klaus Beverungen|de|||DFB
 Lothar Weise|de|VFB||DFB
 Ludwig Landerer|de|FCB,SGE||DFB
+Oswald Pfau|de||||BVB
 Otto Baitinger|de|VFB||DFB
+Walter Nachtwey|de|SVW||DFB
+Wilfried Kemmer|de|WOB|||WOB
+Wilhelm Friedrich Boyens|de|HSV||DFB
 Friedhelm Frontzeck|de|BMG||DFB
 Hans Göbbels|de|BMG||DFB
 Heinz de Lange|de|BMG||DFB
+Werner Sottong|de||||BMG
 Benedetto Muzzicato|de,it||||SVW
 Deji Beyreuther|de|SGE||DFB
 Dieter Praxl|de|VFB||DFB
@@ -8036,7 +8106,13 @@ Dietmar Rompel|de|SGE|||SGE
 Gustav Carstens|de|HSV||DFB
 Olaf Ansorge|de||||WOB
 Ernst Kreuz|de|HSV,SGE||DFB
+Richard Dörfel|de|HSV||DFB
 Helmut Nerlinger|de|BVB,FCB||DFB
+Rudi Agte|de|HSV|||HSV
+Rolf Blessing|de|VFB||DFB
+Fritz Kosar|de|FCB||DFB
+Günter Jansen|de|||DFB
+Werner Vollack|de|S04||DFB
 Franz Seybold|de|VFB|||VFB
 Oskar Hartl|de|VFB||DFB
 Helmut Fendel|de|||DFB
@@ -8046,79 +8122,123 @@ Günther Nasdalla|de|FCB||DFB
 Hermann Straschitz|de|BVB||DFB
 Hans Bornemann|de|S04||DFB
 Dirk Hofmann|de|BVB|||SVW
+Heinrich Kokartis|de|SVW||DFB
 Heinz Lettl|de|FCB|||FCB
+Helmut Pabst|de|S04||DFB
 Herbert Briem|de|VFB|||VFB
 Holger Friz|de|||DFB
 Horst Barth|de|SVW||DFB
 Hubert Stapelfeldt|de|HSV||DFB
+Richard Job|de|LEV|||LEV
+Thomas Klepper|de|SGE||DFB
 Karl Becker|de|VFB|||VFB
 Karl-Heinz Borutta|de|FCB,S04||DFB
 Josef Weilbächer|de|SGE||DFB
 Karl-Heinz Mülhausen|de|BMG||DFB
 Klaus Winkler|de|BMG,HSV||DFB
+Richard Steimle|de|VFB||DFB
 Detlef Spincke|de|HSV||DFB
 Manfred Pfeiffer|de|BVB||DFB
 Paul Jahnel|de|||DFB
 Peter Loontiens|de|||DFB
+Friedhelm Renno|de|LEV|||LEV
+Werner Huber|de|FCB||DFB
+Willi Knauer|de|FCB||DFB
+Rolf Eisele|de|VFB||DFB
+Rudolf Grosser|de|FCB||DFB
+Thomas Mayer|de|FCB||DFB
+Ulrich Kohn|de|BMG||DFB
+Walter Bühler|de|VFB||DFB
 Albert Jansen|de|BMG||DFB
 Lambert Pfeiffer|de|BMG||DFB
+Theo Kirchberg|de|LEV|||LEV
 Ernst Sontow|de|HSV,S04||DFB
 Heinz Papenhoff|de|LEV|||LEV
+Willi Mecke|de|S04||DFB
 Julian Klamt|de|WOB|||WOB
 Bernd Heemsoth|de|SVW||DFB
+Richard Mademann|de|S04
 Kerim Çalhanoğlu|de,tr|S04
 Nick Bätzner|de|||||VFB
+Rudi Lorch|de|VFB
+Thomas Hoersen|de|BMG
+Steve Tunga|de|||||BVB
 Armindo Sieb|de|FCB||||RBL
 Felix Irorere|de|SGE||||BVB
 Hans Anapak|de|||||LEV,S04
 Gillian Jurcher|de|||||HSV
 Lenn Jastremski|de|||||FCB,WOB
+Ângelo|br|CHE
 Klaus-Willi Baumanns|de|BMG
 Jamie Lawrence|de|FCB
 Julian Hettwer|de|||||BVB,S04
+Burkhard Kick|de|WOB
 Burkhard Segler|de|BVB,FCB,LEV
+Steffen Dangelmayr|de|VFB
 Enzo Barrenechea|ar|JUV
 Eric Martel|de|RBL
 Johan Bakayoko|be|RBL
+Reinhold Zech|de|VFB
+Steffen Handschuh|de|VFB
 Emrehan Gedikli|de,tr|LEV
 Lorenzo Balestro|it|JUV
 Harvey White|gb-eng|TOT
 Luca Schuler|de|S04
 Lorenz Hilkes|de|BMG,VFB||||FCB
+Lukas Schneller|de|FCB
+Steffen Kocholl|de|VFB
 Nicky Summerbee|gb-eng|MCI
+Tony Coleman|gb-eng|MCI
 Leo Bunk|de|VFB
 Noel Knothe|de|SGE
 Kevin Lewis|gb-eng|LIV
+Samed Onur|de,tr|LEV
 Carlo Vecchione|it|JUV
+Matheo Raab|de|HSV
 Christopher Scott|de|FCB||||LEV
+Stefan Drljača|de|BVB,VFB
 Carsten Baumann|de|SVW
 Carsten Kammlott|de|RBL
 Carsten Lakies|de|FCB
 Carsten Marquardt|de|S04
+Carsten Wehlmann|de|HSV
 Marvin Pieringer|de|S04
+Reda Khadra|de|||||BVB
 Bastian Strietzel|de|||||BMG,RBL
 John McLaughlin|gb-eng|LIV
 Harry Clarke|gb-eng|ARS
 Cataldo Cozza|de,it|||||LEV
-Noah Ohio|gb-eng,nl|RBL||||MCI,MUN
+Noah Ohio|nl,gb-eng|RBL||||MCI,MUN
 Irene Paredes|es|BAR,PSG
 Egbert Zimmermann|de|||||VFB
+Michael Wagner|de|||||FCB
+Waldemar Josef|de|WOB
 Patrick Göbel|de|||||BVB
+Michael Müller|de|||||WOB
+Vanderson|br|ASM
+Thomas Kies|de|VFB
 Marcel Kaffenberger|de|||||SGE
+Tim Kübel|de|||||BVB,S04
+Jonas Wieszt|de|||||VFB
 Haymenn Bah-Traoré|de|||||BVB
 Jayden Braaf|nl|||||BVB,MCI
+Shola Shoretire|gb-eng|MUN||||MCI
+Uwe Schneider|de|SGE,VFB
 Massih Wassey||||||BVB,S04,WOB
 Julian Rijkhoff|nl|||||BVB
+Robin Meißner|de|HSV
 Joselpho Barnes|de|||||S04
 Cezary Tobollik|pl|SGE
 Julián Malatini|ar|SVW
 Andrey Santos|br|CHE,MUN
+Thomas Geyer|de|||||VFB
 Mehmet Can Aydin|tr|S04||||BMG
 Nemanja Motika|de|FCB
 Nnamdi Collins|de|SGE||||BVB
 Matteo Anzolin|it|||||JUV
 Lasse Günther|de|||||FCB
 Kenny Nagera|fr|PSG
+Thomas Meißner|de|||||BVB
 Konstantin Fring|de|||||BVB
 Matthis Abline|fr|ASM
 Dejan Galjen|de|SVW||||VFB
@@ -8128,24 +8248,35 @@ Castello Lukeba|fr|RBL
 Edoardo Bove|it|ROM
 Andy Diouf|fr|INT||||PSG
 Mario Šuver|de,hr|||||BVB,VFB
+Phil Harres|de|||||BVB
 Henning Matriciani|de|S04
+Tim Schreiber|de|RBL
+Will Fish|gb-eng|MUN
 Ernest Poku|nl|LEV
 Lovro Zvonarek|hr|FCB
 Matías Soulé|ar|JUV,ROM
 Julian Ulbricht|de|||||HSV
+Reece Devine|gb-eng|||||MCI,MUN
 Bleron Krasniqi|de|S04
+Yannik Jaeschke|de|||||SVW
 Jonas Sonnenberg|de|||||WOB
-Kamal Bafounta|es,fr|||||BVB
+Kamal Bafounta|fr,es|||||BVB
+Timo Bornemann|de|||||BVB
 Ole Pohlmann|de|BVB||||WOB
 Marco Pašalić|hr|BVB||||VFB
 Emanuel Mirchev|de|||||HSV
 Lukas Pinckert|de|||||HSV
+Soufiane Messeguem|de|||||WOB
 Beyhan Ametov|de|||||BVB
 Jason Çeka|de|||||S04
 Jesaja Herrmann|de|||||WOB
+Boris Tomiak|de|||||S04
+Noah Atubolu|de|SGE
 Albin Thaqi|de|||||BVB,S04
 Christiaan Pförtner|de|FCB
+Sergio López|de,es|||||RMA
 Achim Glückler|de|VFB
+Davide Marfella|it|NAP
 Christian Brucia|de|||||SGE
 Christian Claaßen|de|HSV
 Christian Eggert|de|BVB||||S04
@@ -8155,6 +8286,7 @@ Florian Kleinhansl|de|||||VFB
 Davide Itter|de|||||SGE,WOB
 Paul Glatzel|de,gb-eng|||||LIV
 Abdenego Nankishi|de|SVW||||VFB
+Alexander Kuschmann|de|||||BVB
 Maxime Estève|fr|RBL
 Christian Hausmann|de|LEV
 Christian Hauser|de|||||FCB
@@ -8162,22 +8294,33 @@ Julian Niehues|de|||||BMG
 Christian Knappmann|de|||||BMG,BVB
 Abdoulaye Kamara|fr|BVB,PSG
 Christian Müller|de|RBL
+Roberto Fernández|es|||||BAR
 Christian Reimann|de|RBL
 Christian Sauter|de|||||VFB
 Martín Satriano|uy|INT
 Lorenz Assignon|fr|VFB
 Nathan Bitumazala|fr|PSG
 Eyüp Aydın|de,tr|||||FCB
+Vicky López|es|BAR
 Carla Camacho||RMA||||ATM
+Soumaïla Coulibaly|fr|BVB||||PSG
 Kempes Tekiela|de,pl|||||BVB
 Marcel Stutter|de|||||WOB
 Leonhard Münst|de|||||VFB
 David Blacha|pl|||||BVB
+Ryan Adigo||||||BMG,HSV
+Christoph Müller|de|||||S04,SGE
+Christoph Semmler|de|||||BMG
 Ilyes Hamache|fr|S04
 James McAtee|gb-eng|MCI
+Tyler Morton|gb-eng|LIV
+Sergio Santos|es|RMA
 CJ Egan-Riley|gb-eng|MCI
+Thierno Ballo||||||CHE,LEV
 Casey Stoney|gb-eng|LIV
 Christopher Lamprecht|de|WOB
+Steph Houghton|gb-eng|ARS,MCI
+Sophie Bradley|gb-eng|LIV
 Marcel Beifus|de|WOB
 Rachel Yankey|gb-eng|ARS
 Fara Williams|gb-eng|CHE
@@ -8190,50 +8333,72 @@ Anita Asante|gb-eng|CHE
 Paul Linz|de|SVW
 Eniola Aluko|gb-eng|JUV
 Dilan Markanday|gb-eng|TOT
+Toni Duggan|gb-eng|ATM,BAR,MCI
 Katie Chapman|gb-eng|CHE
+Tim Sechelmann|de|||||BVB
 Dieter Fern|de|LEV
 Iker Bravo|es|LEV||||BAR,RMA
 Guille Bueno|es|BVB
 Matej Maglica|hr|VFB
+Umar Saho|es|||||S04,SGE
 Alexis Tibidi|fr|VFB||||MCI
 Flávio Nazinho|pt|ASM
 Claudio Marasa|it|||||LEV
+Uwe Bialon|de|VFB
 Keke Topp|de|S04,SVW
 Fabio Chiarodia|it|BMG,SVW
 Mattia Zanotti|it|INT
+Jan-Pascal Reckert|de|||||BVB
+Xavier Simons|gb-eng|CHE
+Sekou Yansané|fr|PSG
 Martin Adeline|fr|HSV||||PSG
 Peter González|es|RMA
+Ralf Raps|de|SGE
 Fabio Blanco|es|||||BAR,SGE
+Soungoutou Magassa|fr|ASM
 Estanis Pedrola|es|BAR
 Björn Hardley|nl|MUN
 Lucas Copado|de|FCB
 Melkamu Frauendorf|de|||||LIV
 Luca Stanga|it|ACM
 Jahn Herrmann|de|||||FCB
+William Mikelbrencis|fr|HSV
 Justin Njinmah|de|BVB,SVW
 Oliver Wähling|de,gb-eng|||||VFB
 Jason Mbock|fr|||||ASM
 Elijah Krahn|de|HSV
 Cleiton|br|WOB
 Dariusz Stalmach|pl|SVW||||ACM
+Silvano Vos|nl|ACM
 Mitch Kniat|de|||||BMG
 Fally Mayulu|fr|||||WOB
+Timo Çeçen|de|||||SGE,VFB
+Roland Mall|de|VFB
 Jeanuël Belocian|fr|LEV,WOB
 Angel Chibozo||||||INT,JUV
 Antonio Tikvić|de,hr|||||FCB,HSV,SGE
+Vinícius Tobias|br|RMA
 Antonio Foti||SGE||||BVB
+Tom Rothe|de|BVB
+Tim Akinola|gb-eng|||||ARS
 Henning Bürger|de|S04,SGE
+Robin Rosenberger|de|||||SGE
 Giovane|br|NAP
 Enzo Leopold|de|BMG
 Norbert Siegmann|de|SVW,VFB
 Mika Mármol|es|BAR
+Saël Kumbedi|fr|WOB||||PSG
 Cesare Casadei|it|CHE,INT
 Julien Duranville|be|BVB
+Hans-Jakob Klingen|de|BMG
+Thomas Rausch|de|||||FCB
 Lotte Keukelaar|nl|RMA
 Danique Tolhoek|nl|SGE
 Christian Mawissa|fr|ASM
+Justin Heekeren|de|||||BMG
 Noël Aséko|de|FCB,SGE
 Jannis Lang|de|WOB
+Niklas Heeger|de|||||VFB
 Marcel Podszus|de|BMG||||LEV
 Heinz Godyla|de|LEV
 Norbert Heßling|de|S04
@@ -8242,9 +8407,11 @@ Facundo Buonanotte|ar|CHE
 Manfred Mattes|de|||||SGE
 Jovan Milošević||SVW,VFB
 Maxwell Gyamfi|de|||||BVB,HSV,S04
+Rodney Elongo-Yombo|de|BVB
 Anselmo García MacNulty|es|WOB
 Leonardo Scienza|br|||||S04
 Mika Biereth||ARS,ASM
+Sidi Sané|de,fr|S04||||LEV
 Fabio Di Michele Sánchez|de,it|WOB
 Muhammed Damar|de,tr|WOB||||SGE
 Edan Diop|fr|ASM
@@ -8258,32 +8425,51 @@ Giacomo Faticanti|it|ROM
 Rafael Brand|de|||||HSV,SVW
 Madjid Albry|de|||||SVW
 Burak Çoban|de,tr|||||VFB
+Thomas Kastanaras|de|VFB
+Tim Oermann|de|LEV,WOB
 Rafa Marín|es|NAP||||RMA
 Aday Ercan|de,tr|||||BVB
+Ruben Providence||ROM||||PSG
 Leroy Lita|gb-eng|||||CHE
 Calvin Brackelmann|de|||||HSV,S04
+Silas Ostrzinski|de|BVB
 Ilyes Housni|fr|PSG
 Bjarne Pudel|de|||||BVB
 Edmund Kaczor|de|FCB
+Sanoussy Ba|de|RBL
+Stanis Idumbo|be|ASM
 Marcel Wenig|de|SGE||||FCB
 Baran Moğultay|de,tr|||||BVB
 Ayman Kari|fr|PSG
+Dennis Seimen|de|VFB
 Charles Herrmann|de|BMG||||BVB
+Tom Sanne|de|HSV
+Yanis Massolin|fr|INT
+Skelly Alvero|fr|SVW
 Dženan Pejčinović|de|VFB,WOB||||FCB
+Jakob Golz|de|||||HSV
 Paris Brunner|de|ASM,BVB
+Johannes Schenk|de|FCB
+Shim Mheuka|gb-eng|CHE
 Cédric Stoll|fr|ASM
 Bent Andresen|de|HSV
 Laurin Ulrich|de|VFB
+Valon Zumberi|de|HSV
 Falko Michel|de|||||BVB,VFB
 Davino Knappe|de|||||VFB
 Edwin Schwarz|de|||||FCB
+Walter Krause|de|HSV
 Klaus Santanius|de|S04
+Sandro Plechaty|de|||||BVB,S04
 José-Enrique Ríos Alonso|de,es|||||VFB
+Felix Wienand|de|||||S04
 Leon Deichmann|de|||||HSV
 Jakob Bookjans|de|||||SGE
 Dale Jennings|gb-eng|||||FCB,LIV
+Álex Jiménez|es|ACM||||RMA
 Fabian Hürzeler|de|||||FCB
 Daniel Alabi|de|||||VFB
+Daniel Batz|de|BMG
 Daniel Cartus|de|LEV
 Daniel Dziwniel|pl|||||SGE
 Daniel Embers|de|BMG
@@ -8291,30 +8477,41 @@ Daniel Ernemann|de|||||FCB
 George Ilenikhena|fr|ASM
 Daniel Felgenhauer|de|BMG
 Daniel Gunkel|de|||||SGE
+Daniel Ischdonat|de|LEV
+Tomas Galvez||||||MCI,TOT
 Mehmet Ibrahimi|de|RBL
 Daniel Mingrone|de|||||SVW
 Daniel Sager|de|||||HSV
 Pierre Ekwah|fr|||||CHE
 Daniel Schumann|de|LEV
-Daniel Vier|br,de|||||SGE,VFB
+Daniel Vier|de,br|||||SGE,VFB
 Daniel Ziebig|de|||||HSV
 Daniel von der Bracke|de|||||LEV
+Marco Aulbach|de|||||SGE
 Danijel Prskalo|hr|||||S04
 Danko Bošković|de|||||WOB
+Semir Telalović|de|BMG
 Franz Grigutsch|de|SGE
 Moses Otuali|de|||||BVB,HSV,SGE,WOB
 Dario Venitucci|it|JUV
 Coli Saco|fr|NAP||||ACM
+Álex Valle|es|||||BAR
 Jermain Nischalke|de|||||BVB
+Renato Veiga|pt|CHE,JUV
+Tobias Steffen|de|||||LEV
 David Herold|de|BMG||||FCB
 Adedire Mebude||HSV||||MCI
 Arnau Ortiz|es|ATM
 Mamin Sanyang|de|||||FCB
+Teoman Gündüz|de,tr
+Hans Hauser|de|VFB
 Felix Schiller|de|||||SVW
 Jordan Majchrzak|pl|ROM||||VFB
 Beatriz García|es|BAR
+Shea Lacey|gb-eng|MUN
 Francesco Camarda|it|ACM
 Grant-Leon Ranos||BMG||||BVB,FCB
+Yasmine Zouhir||RMA,ROM
 Javi Fernández|es|FCB||||ATM
 Fabian Ewertz|de|||||LEV
 Christian Heide|de|SGE
@@ -8326,6 +8523,7 @@ Maxi Oyedele|pl|MUN
 Peter Langer|de|LEV
 Dario Gebuhr|de|SGE
 Nicolai Remberg|de|HSV
+Veit Stange|de|BMG||||VFB
 Nacho Ferri|es|SGE
 Niccolò Pisilli|it|ROM
 Mehdi Loune|de|||||SGE
@@ -8333,16 +8531,21 @@ Dejan Janjatović|de|||||FCB
 Kassoum Ouattara|fr|ASM
 Michael Spies|de|BMG,HSV,VFB,WOB
 Joane Gadou|fr|BVB,PSG
+Saïmon Bouabré|fr|ASM
+Robert Ramšak|de|RBL||||FCB
 Almugera Kabar|de|BVB
 Luca Stephenson|gb-eng|||||LIV
 Oludare Olufunwa|gb-eng|||||LIV
+Tidiam Gomis|fr|RBL
 Kjell Wätjen|de|BVB
 Denis Lapaczinski|de|||||S04,VFB
 Denis Omerbegović|de|||||BVB
 Denis Tahirović|hr|||||S04
 Deniz Vural|de,tr|||||SGE
 Gonzalo García|es|RMA
+Taylan Bulut|de|S04||||LEV
 David Odogu|de|ACM,WOB
+Max Schmitt|de|FCB
 Joan Tincrès|fr|ASM
 Dennis Chessa|de|||||FCB
 Dennis Riemer|de|WOB
@@ -8351,24 +8554,36 @@ Dennis Vogt|de|BVB||||S04
 Denny Herzig|de|||||LEV
 Pio Esposito|it|INT
 Daniele Ghilardi|it|ROM
+Lucien Hawryluk|de|||||BVB
+Samuel Bamba|de|BVB
 Felix Allgaier|de|||||S04
 Manuel Ángel|es|RMA
+Tarek Buchmann|de|FCB
+Yannik Lührs|de|BVB
 Mikey Moore|gb-eng|TOT
+Anthony Pavlešić|hr|||||FCB
 Harry Amass|gb-eng|MUN
 Detlev Szymanek|de|S04
 Nikolaos Chatzis|de|||||VFB
+Jonas Kersken|de|BMG
+Vitor Reis|br|MCI
 Felipe Sánchez|ar|S04
 David Jiménez|es|RMA
 Nicolò Turco|it|||||JUV
+Jens Jaschob|de|SVW
+Mio Backhaus|de|SVW
 Petar Sučić|hr|INT
+Timon Burmeister|de|||||HSV,WOB
 Ivan Mihaljević|hr|||||FCB
 Nicolas Oliveira|de,es|HSV
 Angelo Brückner|de|||||FCB
 Max Scholze|de|||||FCB
 Bryan Hein|de|HSV
+Robin Velasco|de|||||HSV
 Lasse Rosenboom|de|||||SVW
 Daouda Beleme|de|||||HSV
 Leon Fust|de|||||FCB
+Tom Ritzy Hülsmann|de|FCB
 Lorenzo Aguado|es|RMA
 Afonso Moreira|pt|LEV
 Leon Opitz|de|||||HSV,SVW
@@ -8387,8 +8602,11 @@ Dieter Allig|de|SGE
 Dieter Bernhardt|de|||||FCB
 Dieter Brefort|de|HSV
 Brian Fariñas|es|BAR
+Dieter Ferner|de|LEV
+Steffen Meuer|de|||||BMG
 Dieter Götz|de|S04
 Dieter Kitzmann|de|SGE
+Dieter Rudolf|de|SGE
 Dieter Weinkauff|de|BVB
 Dietmar Demuth|de|LEV
 Dietmar Erler|de|BVB
@@ -8396,7 +8614,9 @@ Dietmar Grabotin|de|VFB
 Dietmar Hirsch|de|BMG
 Nathaniel Brown|de|FCB,SGE
 Dietmar Schacht|de|S04
+Tom Gaal|de|||||BMG,WOB
 Martin Dausch|de|||||VFB
+Fran González|es|RMA
 Dirk Bakalorz|de|BMG,SGE
 Dirk Caspers|de|||||BMG,S04
 Dirk Flock|de|SVW
@@ -8406,8 +8626,11 @@ Dirk Hupe|de|BVB
 Dirk Schlegel|de|LEV,VFB
 Bilal Nadir|fr|HSV
 Dirk Wolf|de|BMG,SGE
+Rodrigo Mendoza|es|ATM
+Tyrique George|gb-eng|CHE
 Marcus Ziegler|de|VFB
 Lou Bogaert|fr|WOB
+Uwe Leifeld|de|S04
 Noah Ganaus|de|||||VFB
 Hendry Blank|de|BVB||||LEV
 Oliver Held|de|S04
@@ -8415,10 +8638,14 @@ Lukas Nottbeck|de|||||BVB,S04
 Luca Raimund|de|VFB
 Alfie Dorrington|gb-eng|TOT
 Elias Baum|de|SGE
+Tom Berger|de|SVW||||WOB
+Tim-Justin Dietrich|de|S04,SVW
 Enrique Lofolomo|de|||||BMG
 Marco Wolf|de|||||LEV,VFB
 Bilal Yalçınkaya|de,tr|||||HSV
+Richard Meier|de|||||FCB
 Per Lockl|de|||||BMG,VFB
+Yannick Eduardo|nl|RBL
 Jakob Sachse|de|||||RBL,S04
 Daniel Yáñez|es|RMA
 Maximilian Hennig|de|||||FCB
@@ -8429,6 +8656,7 @@ Julian Kudala|de|||||VFB
 Dennis Lütke-Frie|de|||||BVB,SVW
 Jonas Bauer|de|||||SGE
 Franz Roggow|de|||||BVB
+Tiago Estêvão|de,pt|||||BMG,BVB,LEV
 Domenico Sbordone|de,it|SGE||||FCB
 Dominic Peitz|de|||||SVW
 Mattis Daube|de|||||SVW
@@ -8436,18 +8664,24 @@ Dominik Jansen|de|||||BMG,S04
 Micah Hamilton|gb-eng|MCI
 Leon Sommer-Deiss|de|||||HSV,WOB
 Dominik Rohracker|de|||||FCB
+Stephen Kanu Famewo||SGE||||VFB
 Ken Izekor|de|LEV
 Fran Sol|es|||||RMA
 Kofi Amoako|de|HSV,WOB
+Sebastian Hornung|de|||||VFB
 Luca Bazzoli|de,it|VFB
 Maurice Krattenmacher|de|FCB
 Max Lamby|de|||||S04
 Christoph Siefkes|de|||||LEV
 Andrea Natali|it|LEV||||ACM,BAR
+Kauã Santos|br|SGE
 Moritz Flotho|de|||||S04
 Niklas Castelle|de|S04
+Philipp Schulze|de|WOB
 Antonin Cartillier|fr|ASM
 Madi Monamay|be|LEV
+Samuele Di Benedetto|de,it|VFB
+Frank Böse|de|||||FCB
 Jannik Hofmann|de|||||VFB
 Ingo Schlösser|de|SGE||||LEV
 Michael Okeke|gb-eng|||||MCI
@@ -8455,45 +8689,56 @@ Carlos Espí|es|RMA
 Hans-Joachim Wagner|de|BVB||||S04
 João Souza|br|TOT
 Gentrit Limani|de|||||HSV,SGE
+Bernd Schrage|de|BMG
 Amara Nallo|gb-eng|LIV
 Filippo Mane|it|BVB
+Thomas Lässig|de|||||HSV
 Gibson Adu|de|||||FCB
 Noel Futkeu|de|SGE
 Gabriel Marušić|hr|FCB
+Tjark Scheller|de|||||S04
 Alphadjo Cisse|it|ACM
 Ingo Pickenäcker|de|BMG
 Michael Guht|de|SGE
 Manfred Bär|de|S04
 Alexander Lorenz|de|SGE
 Joel Imasuen||SVW||||S04
+Renato Levy|de|SGE
 Marko Mladenović|de|SGE
 Mamadou Coulibaly|fr|ASM
+Said El Mala|de||Saïd El Mala|||BMG
 Peter Assion|de|VFB
-Alejo Sarco|ar,it|BMG,LEV
+Alejo Sarco|it,ar|BMG,LEV
 Jesse Bisiwu|be|BAR
+Suat Türker|de|||||FCB,VFB
 Mathys Angély|fr|WOB
 Nuha Jatta|de|RBL||||VFB
 Lucas Michal|fr|ASM
 Kurt Kremm|de|FCB
 Bennit Bröger|de|WOB
 Dubravko Kolinger|de,hr|||||VFB
+Thorsten Ott|de|FCB
 Markus Mohren|de|BMG
 Marcel Rozgonyi|de|S04
 Marek Trejgis|pl|HSV
 Abdoul Koné|fr|RBL
 Oliver Otto|de|VFB
 Guido Della Rovere|it|||||FCB
+Reigan Heskey|gb-eng|MCI
 Michael Zepek|de|||||LEV
 Nosa Edward Obaretin|it|NAP||||ACM
 Adin Ličina|de|||||FCB,JUV
 Noah Codjo-Evora|fr,pt|FCB
+Siegfried Bronnert|de|SGE
 Eckhard Deterding|de|SVW
 Eckhard Müller|de|VFB
 Fabio Baldé|de,pt|HSV
 Kaden Amaniampong|de|||||VFB
 Lukas Laupheimer|de|||||VFB
 Benjamin Boakye|de|VFB
+Tom Barth|de|||||VFB
 Leon Reichardt|de|||||VFB
+Rinto Hanashiro||||||SGE,VFB
 Jakov Šuver|de,hr|||||VFB
 Felix Paschke|de|HSV||||BVB
 Elijah Scott|de|||||VFB
@@ -8501,10 +8746,13 @@ David Tritschler|de|||||VFB
 Frederik Schumann|de|||||VFB
 Karl-Heinz Borutta|de|WOB
 Felix Meyer|de|||||RBL,S04
+Uwe Greiner|de|LEV,VFB
+Yannis Becker|de|||||SVW
 Edson Rolando Silva Sousa|pt|TOT
 Niklas Jessen|de|BVB||||FCB
 Ben Hüning|de|||||BVB
 David Lelle|de|BVB,RBL||||S04
+Sebastian Bönig|de|||||FCB
 Paul Pöpperl|de|||||S04
 Emmanuel Gyamfi|de|S04
 Mika Hanraths|de|||||BMG,S04
@@ -8512,34 +8760,46 @@ Moussa Cissé|fr|||||PSG,VFB
 Michael Parensen|de|||||BVB
 Florencia Quiñones|ar|BAR
 Aboubaka Soumahoro|fr|HSV||||PSG
+Robin Schuster|de|||||VFB
 Lukas Frenkert|de|||||S04
 Klaus-Dieter Jank|de|SVW,VFB
+Viggo Gebel|de|RBL
+Raul Paula|de,pt|||||VFB
 Edwin Westenberger|de|SGE
 Jack Fletcher|gb-eng|MUN||||MCI
 Alexandre Azevedo|de,pt|||||VFB
+Timo Schlieck|de|RBL||||BVB
 Egon Flad|de|S04||||VFB
 Egwin Wolf|de|BVB
+Yannick Kakoko|de|||||FCB
 Judit Pujols||BAR,WOB
 Ismail Harnafi|de|||||BMG
 Chuki|es|SVW
 Kelsey Owusu|de|||||HSV,S04
+Tim Köhler|de|RBL||||VFB
 Ousmane Diallo|es|||||BVB
 Costantino Favasuli|it|NAP
+Gavin Didzilatis|de|||||HSV
+Samuele Inácio|it|BVB
 Kaan İnanoğlu|tr|||||SGE
+Tino Kaufmann|de|||||RBL,VFB
 Max Grüger|de|S04
 Hans Jörg|de|FCB
 Jürgen Radschuweit|de|LEV
 Ndriqim Halili|de|||||HSV,VFB
 Massimo Filardi|it|NAP
 Filimon Gerezgiher|de|||||VFB
+Roman Grill|de|FCB
 Ayodele Thomas|nl|RBL
 Marcus Rabenhorst|de|||||HSV
 Francis Onyeka|de|LEV
 Mauro Zalazar|es,uy|S04
 Jahmai Simpson-Pusey|gb-eng|MCI
 Alberto Costa|pt|JUV
+Thorsten Walther|de|VFB
 Jakob Zickler|de|||||BMG,BVB
 Otto Stange|de|HSV
+Fred-Werner Bockholt|de|LEV
 Michael Böhnke|de|SVW
 David Preu|de|||||VFB
 Maurice Boakye|de|||||HSV,VFB
@@ -8552,6 +8812,7 @@ Manuel Braun|de|WOB
 Kurt Ritter|de|SGE
 Nick Cherny|de|||||BVB
 Niklas Swider|de|||||BMG
+Robinio Vaz|fr|ROM
 Emre Aydınel|de,tr|||||BVB
 Behar Neziri|de|||||FCB
 Mario Pokar|de|||||SGE
@@ -8560,19 +8821,28 @@ Luca Erlein|de|LEV
 Irune Dorado||RMA||||ATM
 Aljoscha Hyde|de|||||SVW
 Landon Emenalo|gb-eng|CHE||||ASM
+Wisdom Mike|de|FCB||||BMG
 Joel Agyekum|de|HSV
 Rainer Behrends|de|WOB
 Patrick Schorr|de|||||SGE
 Ekrem Engin|de,tr|||||BMG
+Nils Ramming|de|||||SGE
+Zaid Tchibara||S04||||LEV
 Elard Ostermann|de|HSV
+Valentin Herr|de|LEV
+Vivienne Lia||ARS,SGE
 Karl Berger|de|VFB
 Peter Remmert|de|S04
 Elia Soriano|de,it|||||SGE
 Emanuel Centurión|ar|VFB
 Harald Krämer|de|SGE
 Noah Pesch|de,hr|BMG||||LEV
+Víctor Valdepeñas|es|RMA
+Silvia Cristóbal|es|RMA
+Tidiane Touré|de,fr|S04
 Ilies Belmokhtar|fr|ASM
 Frank Nouble|gb-eng|||||CHE
+Joachim Jüriens|de|SGE
 Ender Konca|tr|SGE
 Alisson Santos|br|NAP
 Kauã Prates|br|BVB
@@ -8587,12 +8857,21 @@ Jannik Sommer|de|||||SGE
 David Santos Daiber|de,pt|FCB
 Florian Pflügler|de|||||FCB
 Erdal Akdarı|de,tr|||||HSV
+Stanislav Fehler|de|||||BVB,S04
 Guido Erhard|de|WOB
+Stefan Simon|de|||||SGE
 Erich Seckler|de|LEV
 Antonio Vergara|it|NAP
+Jakub Zieliński|pl|WOB
+Salim Musah|de|SVW
+Wesley Adeh|de|SVW
 Mick Schmetgens|de|SVW
 Joyeux Masanka Bungi|be|RBL||||VFB
+Hannes Hermann|de|||||HSV
+Robin Littig|de|||||VFB
+Vitalie Becker|de|S04
 Mertcan Ayhan|de,tr|S04
+Florian Hellstern|de|VFB
 Julian Lüers|de|||||VFB
 Kenny Freßle|de|||||VFB
 Phil Beckhoff|de|||||BMG,S04
@@ -8602,32 +8881,41 @@ Lauri Penna|de|||||VFB
 Ernst Abbé|de|SGE
 Maycon Cardozo|br|FCB
 Oskar Wójcik|pl|SVW
+Wael Mohya|de|BMG
 Joshua Eze|de|LEV
 Destiny Elimoghale|it|||||JUV
 Ernst Savkovic|de|BVB
 Persis Oteng||RBL||||TOT
 Mudaser Sadat|de|||||FCB
 Pape Cabral|fr|ASM
+Younes Ebnoutalib|de|SGE
 Mathis Jangéal|fr|PSG
 André Luiz|br|NAP
 Jorge Cestero|es|RMA
 Magnus Dalpiaz||ACM||||FCB
 Dennis Duah|de|||||HSV
 Dimitrie Deumi-Nappi|de|||||BMG
+Tim van der Leij|nl|||||VFB
 Jan Urbich|de|BMG
 Mark Müller|de|||||SGE
 Jeremiah Mensah|de|LEV
 Paul Scholl|de|||||FCB
 Mika Wallentowitz|de|S04||||SVW
 Jannic Ehlers|de|||||SVW
+Robert Deziel Jr.||||||FCB,RMA
+Tobias Weigel|de|||||SGE
 Marc Schnier|de|||||BVB
 Jan Bürger|de|WOB
 Marvin Dills|de|SGE
+Steffen Korell|de|BMG
+Samba Konaté|fr|RBL
 Joshua Endres|de|||||RBL
 Jesse Derry|gb-eng|CHE
+Tyler Fletcher||MUN||||MCI
 Alexander Staff|de|SGE
 Deniz Ofli|de,tr|FCB
 Filip Pavić|de,hr|FCB
+Tim Binder|de|FCB
 Montrell Culbreath|de|LEV
 Naiara Sanmartín||RMA||||ATM
 Jacob Devaney|gb-eng|||||MUN
@@ -8637,14 +8925,20 @@ Konstantin Gerhardt|de|||||BMG
 Davis Asante|de|||||SVW
 Otávio|br|SGE
 Louis Lemke|de|HSV
+Shafiq Nandja|de|HSV
 Evangelos Nessos|de|||||LEV
+Thomas Kloss|de|SGE
+Ulf-Volker Probst|de|WOB
 Kushtrim Asallari|de|||||BMG
 Karl-Heinz Brücken|de|BVB,LEV
 Jascha Brandt|de|||||SVW
 Francis Bugri|de|BVB
+Samuel Nibombé|be|ASM
 Fousseny Doumbia|de|SGE
 Max Mergner|de|||||FCB
 Eryk Grzywacz|pl|WOB
+Steffen Menze|de|SGE
+Hermann Rülander|de|SVW
 Fabian Aupperle|de|||||VFB
 Fabian Broghammer|de|||||SGE,VFB
 Fabian Bröcker|de|||||HSV
@@ -8653,12 +8947,18 @@ Fabian Weiß|de|||||VFB
 Jannik Löhden|de|||||SVW
 Fahri Akyol|de,tr|||||HSV
 Paulo Fritschi|de|||||VFB
+Thomas Rathgeber|de|||||S04
 Falk Schindler|de|||||HSV
+Thomas Zechel|de|LEV,S04
+Jerik von der Felsen|de|||||VFB
 Phil Halbauer|de|||||S04
 Niko Iličević|de,hr|SGE
+Sofie Junge Pedersen||INT,JUV
 Fatih Candan|de,tr|||||S04
+Sankhoun Diawara|fr|ACM
 Ilane Touré|fr|ASM
 Floyd Samba|de,gb-eng|MCI
+Tony Reitz|de|||||BMG,BVB
 Kevin Manthey|de|||||SVW
 Antonijo Janjić|de,hr|||||VFB
 Max Dombrowka|de|||||FCB
@@ -8667,16 +8967,22 @@ Mattis Hoppe|de|||||VFB
 Jan Leszczyński|pl|BMG
 Ferdinand Heidkamp|de|BVB
 Raif Adam|de|||||HSV
+Vincenzo Onofrietti|de,it|||||BVB,S04
 Jonas Feddersen|de|||||BVB
 Florian Hinterberger|de|LEV
+Luca Podlech|de|S04
 Luca Vozar|de|S04
 Ertuğrul Yiğit|de,tr|VFB
 Paul Erevbenagie|de|SVW
+Robert Brace|gb-eng|TOT
 Louis Kolbe|de|||||SGE
 Oliver Rölke|de|||||VFB
 Luca Berreth|de|||||VFB
+Yannick Michaelis|de|||||BMG
 Ouassim Karada|de|||||SGE
 Alex Watson|gb-eng|LIV
+Stefan Siedschlag|de|||||HSV
+Taycan Etçibaşı|de,tr|||||BVB,S04
 Justin Janitzek|de|||||FCB,VFB
 Jung In-gyom||||||BMG,LEV,S04
 Jannis Boziaris|de|||||VFB
@@ -8686,7 +8992,9 @@ Marius Duhnke|de|||||FCB
 Mathieu Nguefack|de|BMG
 Fritz Fleck|de|BMG||||BVB
 Enis Redzepi|de|||||VFB
+Wesley Schenk|de|FCB
 Manfred Dubski|de|S04
+Safouane Benzahra|nl|ASM
 Omar Sillah|de|||||HSV
 Anis Soubeir|fr|ASM
 Alexander Guiddir|de|||||S04
@@ -8703,50 +9011,67 @@ Holger Wehlage|de|SVW
 Jason Bissi Mouelle|de|HSV
 Kenny Schmidt|de|||||SVW
 Deli Hajdini|de|||||VFB
+Theodor Rieländer|de|BVB,LEV
 Manfred Burghartswieser|de|FCB
 Kilian Sauck|de|||||BMG
+Yannick Tonye|de|||||S04
 Michael Hecht|de|FCB
-Niko Horvat|be,hr|||||BMG
+Niko Horvat|hr,be|||||BMG
 Jan-Luca Riedl|de|BVB||||BMG
 Anas Slimani|de|||||BMG
 Janina Haye|de|HSV
+Sebastian Wolf|de|||||VFB
 Jannes von Diczelski|de|HSV
 Lukas Bornschein|de|||||HSV
 Melvin Gomes|fr|ASM
 Florian Brügmann|de|||||HSV
 Florian Müller|de|||||FCB
 Florian Weichert|de|HSV
+Uwe Brunn|de|BMG
 Herbert Stöckl|de|FCB
+Thomas Herbst|de|BMG,FCB
 Julian Leist|de|||||FCB
 Paul Holz||BVB,S04
 Francesco Volpe|it|JUV
+Francis Hédoire|fr|PSG
+Wolfgang Reichel|de|S04
+Klaus Funk|de|SGE,SVW,VFB
 Frank Elser|de|VFB
 Frank Gerster|de|FCB,SGE
 Frank Klobke|de|SVW
+Frank Lehmann|de|||||SGE,VFB
 Frank Löning|de|||||SVW
 Frank Posch|de|VFB
 Frank Saborowski|de|LEV
 Frank Schön|de|S04
 Frank Wiblishauser|de|FCB
 Frank Würzburger|de|SGE
+Thomas Richter|de|||||VFB
 Franz Hiller|de|SVW
 Franz Krauthausen|de|FCB,S04
+Jörg Hoßbach|de|HSV,WOB
 Rainer Rühle|de|VFB
 Irsen Latifovic|de|VFB
+Werner Habiger|de|VFB
 Fred Klaus|de|HSV
 Muhittin Bastürk|de,tr|||||BMG
+Friederike Repohl||LEV,WOB
 Friedhelm Schütte|de|S04
+Sascha Boller|de|||||SGE,VFB
 Marco Calamita|it|||||VFB
 Mona Lohmann||BMG,SVW
 Maximilian Güll|de|||||BVB
+Volkan Okumak|de,tr|||||LEV
 Friedrich Wagner|de|S04
 Marius Müller|de|||||SGE
 Horst Schauß|de|FCB
+Tobias Haitz|de|||||LEV
 Michael Molata|de|HSV
 Klaus Hopfstock|de|BMG
 Matthias Örüm|de|||||SGE
 Lucas Gafarot|es|||||BAR
 David Costas|es|BAR
+Udo Schrötter|de|||||VFB
 Dennis Wegner|de|||||SVW
 Fabian Franke|de|RBL||||HSV
 Holger Ballwanz|de|HSV,WOB
@@ -8754,39 +9079,57 @@ Michael Stuckmann|de|||||BMG
 Burak Altıparmak|de,tr|||||WOB
 Danilo Dittrich|de|||||WOB
 Guido Kopp|de|BMG
+Timo Letschert|nl|HSV
 Josipa Bokanović|hr|||||LEV
 Dominik Nothnagel|de|||||BVB,VFB
 Hauke Wahl|de|WOB
+Venus El-Kassem||LEV,SVW
+Werner Grau|de|S04
 Ralf Haub|de|SGE
 Holger Brügmann|de|WOB
+Werner Ipta|de|FCB,S04
+Rudolf Krätschmer|de|BMG
+Thomas Siewert|de|S04
 Norbert Hönnscheidt|de|SGE
+Kathrin Längert|de|FCB
 Georg Bogeschdorfer|de|FCB
 Peter Kleeschätzky|de|WOB
+Tim Albutat|de|S04
 Georg Metzger|de|||||FCB
+Robert Schick|de|||||WOB
 Christian Hofmeister|de|HSV
+Wolfgang Kampf|de|HSV
 Helmut Heeren|de|BVB
 Julius Biada|de|||||LEV,S04
 Jörg Bach|de|HSV
 Gerald Klews|de|||||HSV
+Thiago Rockenbach|br|RBL||||SVW
 Gerd Kasperski|de|BVB,S04
 Gerd Klier|de|HSV
 Gerd Peehs|de|BVB
 Manfred Kempers|de|BMG
 Erik Zenga|de|||||LEV
+Sven Kreyer|de|||||LEV
+Shkëmb Miftari|de|||||S04,VFB,WOB
 Horst Freund|de|BVB
 Gerhard Wörn|de|VFB
 Alexander Caspary|de|SGE
+Ronny Hebestreit|de|||||FCB
 Franck Honorat|fr|BMG
 Gerrit Wegkamp|de|||||FCB,S04
+Jürgen Stars|de|HSV
 Alexander Thamm|de|||||S04
 Helmut Huttary|de|VFB
 Gianluca Marzullo|de,it|||||LEV
 Claus-Dieter Kröger|de|HSV
 Erwin Jung|de|SVW
+Walter Pradt|de|||||SGE
+Gilberto|es,it,pt
 Markus Lösch|de|SGE
 Giovanni Cannata|it|||||LEV
 Giovanni Speranza|it|SGE
 Fritz Kress|de|FCB
+Tammo Harder|de|||||BVB,S04
 Nick Weber|de|||||BVB
 Giuseppe Catizone|de,it|VFB
 Javier Noblejas|es|||||RMA
@@ -8797,38 +9140,52 @@ Günther Weiß|de|FCB
 John Thöle|de|||||SVW
 Julian Derstroff|de|||||BVB
 Günter Schlipper|de|S04
+Uwe Koschinat|de|WOB
 Marco Weißhaupt|de|HSV
+Til Bettenstaedt|de|S04
+Vittorio Caporale|it|NAP
 Marco Capparella|it|NAP
+Thomas Kläsener|de|RBL,S04
 Marcel Schuon|de|||||VFB
 Ralf Augustin|de|BVB
 Marcel Großkreutz|de|||||BVB
 Guido Hoffmann|de|BMG,LEV
+Guido Koltermann|de|WOB||||LEV
 Gunnar Weiß|de|VFB
 Jürgen Weber|de|BVB,SVW
+Stefan Meissner|de|WOB
 Günter Drews|de|LEV
 Günter Eisele|de|VFB
 Günter Pangerl|de|LEV
 Günther Michl|de|FCB
+Sebastian Huke|de|||||WOB
 Günther Rybarczyk|de|FCB
 Manuel Bölstler|de|||||VFB
 Michael Kroninger|de|S04
 Josef Hofmeister|de|BVB,SGE
+Uwe Igler|de|S04
 Eren Taskin|de|||||S04
+Gert Girschkowski|de|HSV
 Florent Mollet|fr|S04
+Ulrich van den Berg|de|S04
 Karsten Oswald|de|||||FCB
 Gerhard Schrader|de|WOB
 Manfred Schnalke|de|VFB
+Thorsten Tönnies|de|||||SVW
 Manuela Zinsberger||BVB,FCB
 Philipp Serrek|de|||||BVB
+Sven Michel|de|||||BMG,BVB
 Otis Breustedt|de|||||SVW
 Erich Schmeil|de|||||FCB
 Fabian Burdenski|de|||||SVW
+Mark Redl|de|||||BVB
 Hans-Gerd Schildt|de|BVB,SVW
 Hans-Heinrich Pahl|de|WOB
 Hans-Joachim Andree|de|BVB,SGE
 Hans-Joachim Weller|de|VFB
 Hans-Jürgen Bargfrede|de|SVW
 Hans-Jürgen Brunner|de|WOB
+Timo Hammel|de|||||VFB
 Hans-Jürgen Wittfoht|de|VFB
 Hans-Peter Boy|de|SGE
 Hans-Werner Grünwald|de|FCB
@@ -8856,6 +9213,7 @@ Hans-Werner Kremer|de|HSV
 Julian Schauerte|de|||||LEV
 Jan Hammes|de|||||BMG
 Jens Bochert|de|HSV
+Josef Lechler|de|FCB
 Jörg Nowotny|de|LEV
 Jürgen Boduszek|de|BVB
 Jürgen Dringelstein|de|HSV
@@ -8876,8 +9234,10 @@ Lothar Dittmer|de|HSV
 Manfred Wasner|de|HSV
 Ralf Becker|de|LEV||||VFB
 Marko Schröder|de|LEV
+Markus Kolke|de|SVW||||SGE
 Marvin Stefaniak|de|WOB
 Maximilian Oesterhelweg|de|||||SGE
+Michael Frech|de|||||HSV
 Michel Feuillerat|fr|ASM
 Mike Kahlhofen|de|SGE
 Niklas Dams|de|||||BMG,BVB
@@ -8886,16 +9246,38 @@ Oswald Semlits|de|BVB
 Patrick Mainka|de|||||BVB,SVW
 Rainer Borgmeier|de|S04
 Rainer Dörr|de|SGE
+Reiner Edelmann|de|S04
+Rinik Carolus|de|||||HSV
+Robert Pötzschke|de|HSV
+Robin Himmelmann|de|||||S04
+Rudolf Schmidt|de|FCB
+Sascha Samulewicz|de|||||BVB
 Harald Beck|de|VFB
+Harald Ebertz|de|VFB
 Harald Kohr|de|VFB
 Harald Preuß|de|VFB
+Siegbert Feghelm|de|SGE
+Thomas Lander|de|S04
+Thorsten Rohwer|de|||||SVW
+Urban Klausmann|de|SVW
+Uwe Dreyer|de|SVW
+Uwe Höfer|de|S04
+Walter Plaggemeyer|de|SVW
+Walter Szaule|de|BVB
+Willi Götz|de|SVW
+Wolfgang Lüttges|de|LEV
 Harry Gniech|de|LEV
+Robert Glatzel|de|HSV,WOB
+Stefan Dinauer|de|FCB
 Hartmut Konschal|de|SVW
 Kylian Hazard|be|||||CHE
 Kenan Karaman|tr|S04||||VFB
 Marianela Szymanowski|ar|ATM
+Jörg Kaessmann|de|BMG
 Kai Bruckmann|de|S04
+Thomas Brechler|de|||||WOB
 Daniel Ripic|hr|||||VFB
+Stefan Hoffmann|de|||||BMG,BVB
 Patrick Schmidt|de|||||S04,VFB
 André Mandt|de|||||LEV
 Markus Schwiderowski|de|BVB,S04
@@ -8903,17 +9285,21 @@ Dawid Kownacki|pl|SVW
 Oliver Dittberner|de|||||HSV
 Ralf Bulang|de|||||SVW
 Heinz-Dieter Lömm|de|S04
+Heinz-Josef Koitka|de|HSV,SGE
 Heinz-Werner Eggeling|de|BVB
 Heinz Tochtermann|de|VFB
 Heinz Wittmann|de|BMG
 Daley Sinkgraven|nl|LEV
 Helmut Gulich|de|SGE
 Hendrik Liebers|de|||||LEV
+Lee Grant|gb-eng|MUN
 Herbert Demange|de|S04
 Herbert Meyer|de|BVB,SVW
+Sebastian Hille|de|||||BVB
 Herbert Schröder|de|FCB,SVW
 Hermann-Dieter Bellut|de|SGE,WOB
 Hermann Lindner|de|VFB
+Serkan Göcer|de|||||S04
 Hervenogi Unzola|de|||||BVB,LEV
 Jörn Neumeister|de|||||BVB
 Johannes Rahn|de|||||VFB
@@ -8922,48 +9308,74 @@ Michael Wenczel|de|SGE
 Jörg Wolff|de|VFB
 Hayley Raso||MCI,RMA,SGE
 Demi Stokes|gb-eng|MCI
+Virginia Torrecilla|es|ATM,BAR
 Gorka Unda|es|||||RMA
 Ellis Plummer|gb-eng|||||MCI
 Holger Aden|de|LEV
 Holger Anthes|de|SGE
+Holger Gehrke|de|S04
+Holger Hiemann|de|HSV,WOB
 Holger Stein|de|HSV
+Thorsten Kohn|de|HSV,WOB
+Timmy Thiele|de|||||BVB,S04,SVW
+Werner Biskup|de|LEV
 Horst-Werner Schlierer|de|VFB
 Horst Haug|de|VFB
 Horst Knauf|de|LEV
+Horst Mühlmann|de|S04
 Raphael Schaschko|de|VFB
 Dieter Tippelt|de|HSV,SVW
 Heribert Dittrich|de|S04
+Waldomir Pacheco Buca|br|HSV
 Hubert Clute-Simon|de|S04
 Hubert Schöll|de|HSV
 Hugo Dausmann|de|SVW
+Sören Pirson|de|BVB
 Michael Bochtler|de|VFB
 Alessandro Caruso|de|||||VFB
+René Lewejohann|de|||||S04
 Michael Habryka|de,pl|WOB||||SVW
+Peter Martin|de|||||BVB
+Markus Krauss|de|||||VFB
 Kevin Schulze|de|||||WOB
+Ulrike Schmetz|de|FCB
 Nahikari García|es|RMA
 Joachim Trautmann|de|WOB
 Marco Küntzel|de|BMG
 Michael Wollitz|de|S04
 Ivan Paurević|de,hr|||||BVB
 Ingo Peter|de|BVB
+Katarzyna Kiedrzynek|pl|PSG,WOB
+Sven Schimmel|de|||||VFB
 Lars Schlichting|de|||||HSV
 Ralf Obermüller|de|VFB
 Gerrit Nauber|de|||||LEV
+Uwe Eckel|de|HSV
 Jürgen-Michael Galbierz|de|S04
 Norbert Ivangean|de|FCB
+Sascha Wolf|de|S04
 Isabelle Linden|de|LEV
+Tobias Pachonik|de|||||S04
 Issam Aledrissi||||||BVB,S04
 Ivan Ćosić|hr|||||FCB,SGE,VFB
 Mario Klinger|de|S04
+Walter Hohnhausen|de|BVB
+Saša Janić|de,hr|VFB
 Jacek Dembiński|pl|HSV
 Marc Beckers|de|BMG
+Thomas Hagn|de|||||FCB,VFB
+Thomas Eichin|de|BMG
 Jakob Dallevedove|de|||||S04
+Shergo Biran|de|||||WOB
 Ralf Schmitt|de|SGE
+Thomas Vogel|de|BMG,HSV
 Jan-André Sievers|de|||||HSV
 Jan Fießer|de|||||S04,SGE
 Jan Mauersberger|de|FCB
 Jan Schanda|de|WOB
+Alexander Schwolow|de|S04
 Claus Vogler|de|HSV
+Siegfried Köstler|de|BVB
 Markus Beierle|de|SGE||||VFB
 Jean-Pierre de Keyser|de|LEV
 Jens-Peter Fischer|de|HSV
@@ -8973,11 +9385,14 @@ Michael Künast|de|SGE
 Jerome Assauer|de|||||BMG
 Pierre Dell’Oste|fr|ASM
 Jesús Brenes|es|||||ATM
-Matías Cenci|ar,it|||||ATM
+Matías Cenci|it,ar|||||ATM
 Joachim Benfeld|de|FCB
 Joachim Gehrmann|de|BMG
 Joachim Schwabe|de|||||VFB
 Joachim Weber|de|SGE
+Wolfgang Vöge|de|BVB,LEV
+Reinhold Daschner|de|FCB
+Jonas Deumeland|de|||||WOB
 Jonas Erwig-Drüppel|de|||||S04
 Jonas Grüter|de|||||SGE
 Jonas Strifler|de|||||S04
@@ -8986,7 +9401,9 @@ Marcus Hoffmann|de|RBL
 Julian Grundt|de|||||SVW
 Julian Loose|de|||||S04
 Christoph Hanses|de|SVW
+Timur Temeltaş|tr|||||LEV
 Raffael Tonello|it|||||SGE
+Jörg Albracht|de|S04
 Jörg Bergen|de|||||FCB
 Jörg Jung|de|BMG
 Jörg Sauerland|de|BVB
@@ -8999,17 +9416,24 @@ Jürgen Friedrich|de|SGE
 Jürgen Marek|de|FCB
 Jürgen Mössmer|de|||||SGE
 Jürgen Prange|de|VFB
+Jürgen Rollmann|de|SVW
+Jürgen Rynio|de|BVB
 Jürgen Schmid|de|||||FCB
 Jürgen Täuber|de|S04
 Klaus Beckfeld|de|BVB
+Udo Mai|de|S04
 Kai-Bastian Evers|de|||||BVB
 Kai Achilles|de|||||SVW
 Kai Gehring|de|||||VFB
 Kai Steffen|de|HSV
+Thomas Krisp|de|BMG
+Roger Roebben|be|BMG
 Chioma Ubogagu|gb-eng|ARS,RMA,TOT
 Karin Danner|de|FCB
+Riccardo Baich|de|HSV
 Karl-Heinz Lappe|de|||||FCB
 Karl-Heinz Wohland|de|FCB
+Karl Darlow|gb-eng|MUN
 Karl Deuerling|de|FCB
 Christian Derflinger||||||FCB,HSV
 Abner Felipe|br|||||RMA
@@ -9020,16 +9444,23 @@ Philip Hauck|de|||||WOB
 Karl Schneider|de|FCB
 Karlheinz Meininger|de|SVW
 Karsten Fischer|de|WOB
+Thomas Kurz|de|||||FCB
 Ralf Faber|de|SVW
 Peter Woldmann|de|HSV
 Kathleen Radtke|de|MCI
+Katja Schroffenegger|it|FCB,INT,LEV
+Tim Petersen|de|||||HSV
 Kevin Artmann|de|||||FCB,SVW
+Nils Bahr|de|HSV
 Kevin Möhwald|de|SVW
 Kevin Scheidhauer|de|WOB||||S04
+Walace|br|HSV
 Kim Falkenberg|de|||||LEV
 Bernd Eufinger|de|SGE
 Andreas Fehse|de|LEV
+Özkan Gümüş|tr|HSV
 Pascal Reinhardt|de|||||FCB
+Simon Kranitz|de|||||VFB
 Christoph Zimmermann|de|||||BMG,BVB
 Fabian Eisele|de|||||VFB
 Klaus-Dieter Bone|de|||||FCB,S04
@@ -9043,61 +9474,96 @@ Klaus Senger|de|S04
 Klaus Walleitner|de|FCB
 Luca Dürholtz|de|||||LEV
 Dennis Erdmann|de|||||S04
+Thomas Kraus|de|||||BMG
 Jean-Luc Dompé|fr|HSV
 Erik Wille|de|||||SGE
+Raif Husić|de|FCB,SVW
+Timo Brauer|de|||||HSV,S04
 Daniel Wein|de|||||FCB
+Wilfried Feldhaus|de|SVW
 Matt Crooks|gb-eng|||||MUN
+Alexander Ogrinc|de|||||VFB
 Alexander Mühling|de|||||BMG,LEV
 Bentley Baxter Bahn|de|||||HSV
+Tiziano Polenghi|it|INT
 Markus Osthoff|de|BMG
 Denis Streker|de|||||SGE
+Jennifer Martens||SVW,WOB
 Michael Kessel|de|||||BMG
 Philip Türpitz|de|||||S04
+Reagy Ofosu|de|||||HSV
+Ronald Feuerhahn|de|WOB
+Rupert Gerl|de|BVB
 Mohamed El-Bouazzati|de|||||BVB
 Nico Knystock|de|||||BVB
 Olivier Caillas|de,fr|||||S04
 Maximilian Mehring|de|||||SGE
 Alex Greenwood|gb-eng|MCI
+Wolfgang Sühnholz|de|FCB
+Thomas Walter|de|||||VFB
+Wolfgang Matz|de|WOB
+Stefan Frühbeis|de|||||FCB
+Timothée Kolodziejczak|fr,pl|BMG,S04
 Cihan Kaptan|de,tr|||||BVB,LEV
 Norman Theuerkauf|de|||||SGE,SVW
+Uwe Bracht|de|SVW
 Christian Pospischil|de|||||BMG,SGE
 Kristin Demann|de|FCB,WOB
 Kristoffer Andersen|be|||||BMG
 Norbert Ziegler|de|LEV
+Sebastian Albert|de|RBL
+Uwe Klein|de|WOB
 Markus Reiter|de|BMG
+Marco Kostmann|de|||||HSV
+Siegfried Grams|de|BMG,S04
+Jürgen Welp|de|S04
 Antonio Barreca|it|ASM
 Markus Gröger|de|||||SGE
 Markus Kurth|de|LEV
 Michele Rizzi|de,it|||||VFB,WOB
 Patrick Pflücke|de|||||BVB
+Robert Frese|de|SVW
 Peter Stichler|de|S04
+Tolcay Ciğerci|de,tr|HSV||||WOB
 Leah Williamson|gb-eng|ARS
 Lena Petermann|de|HSV,SVW
 Marinko Miletić|de,hr|||||BMG
 Leonhard Haas|de|||||FCB,HSV
 Hans-Peter Gummlich|de|HSV
+Peter Haak|de|SVW
 Holger Haltenhof|de|HSV
 Heiko Racky|de|SGE
 Lucas Scholl|de|FCB
+Thomas Stratos|de|HSV
 Franz Pfanne|de|||||BVB
 Björn Pistauer|de|SGE
 Dieter Ungewitter|de|SGE||||VFB
+Tjorben Uphoff|de|||||S04,SVW
+Willi Hölzgen|de|LEV
+Robert Bauer|de|SVW
+Ivan Provedel|it|INT
 Benjamin Kirchhoff|de|||||SGE,VFB
 Boubacar Barry|de|||||SVW
 Melike Pekel|tr|FCB,PSG
+Sascha Eichmeier|de|||||LEV
 Dimitrios Ferfelis|de|||||SVW
 Lothar Schämer|de|SGE
 Lothar Skala|de|SGE
+Arvid Rinast|de|||||WOB
 Nicolas Jüllich|de|||||FCB
 Luka Tankulic|de|||||BVB,WOB
 Lukas Kiefer|de|||||VFB
 Lutz Schwerinski|de|WOB
+Waldemar Slomiany|de,pl
+Willi Marzok|de|LEV
 Alicilio Pinto Silva Junior|br|||||RMA
 Mahir Savranlıoğlu|tr|||||S04
 Malte Beermann|de|||||SVW
 Manfred Günther|de|VFB
+Manfred Seifert|de|FCB
 Manfred Wirth|de|SGE
 Manuel Hegen|de|||||VFB
+Manuel Lenz|de|||||S04
 László Bénes||BMG,HSV
 Manfred Pomp|de|LEV
 Marc Heider|de|||||SVW
@@ -9115,6 +9581,7 @@ Marcus Mlynikowski|de|||||SVW
 Marcus Piossek|de,pl|||||BVB
 Marcus Steegmann|de|BVB||||HSV
 Marie-Louise Eta||HSV,SVW
+Mario Bäger|de|||||BMG
 Mario Erb|de|||||FCB
 Mario Hohn|de|||||VFB
 Mario Kontny|de|SVW
@@ -9153,16 +9620,20 @@ Dennis Engelman|de|||||LEV
 Michael Hertwig|de|FCB
 Frank Glaß|de|LEV
 Michael Jakobs|de|S04
+Michael Jürgen|de|SVW
 Burak Çamoğlu|de,tr|||||BVB
 Michael Klauß|de|||||VFB
 Michael König|de|SGE
 Michael Lerchl|de|RBL||||FCB
 Hans-Peter Kirchwehm|de|S04
+Hubert Makel|de|LEV
 Michael Oelkuch|de|VFB||||FCB,SVW
 Michael Ohnesorge|de|||||S04
 Michael Opitz|de|S04
 Michael Oscislawski|de,pl|||||BVB
+Michael Probst|de|FCB
 Michael Prus|de|S04
+Michael Rechner|de|||||HSV
 Michael Rundio|de|VFB
 Andaç Güleryüz|de,tr|||||WOB
 Michael Schmidt|de|HSV
@@ -9170,21 +9641,29 @@ Michael Stegmayer|de|FCB,WOB
 Mark Schierenberg|de|S04
 Nico Granatowski|de|||||WOB
 Michał Janicki|pl|WOB||||BVB
+Simon Skarlatidis|de|||||VFB
+Vladimir Rankovic|de|||||FCB
 Mike Möllensiep|de|S04
 Mirko Dickhaut|de|SGE
 Mirosław Spiżak|pl|LEV
+Synne Jensen||ATM,WOB
+Jarno Peters|de|||||BVB,S04
 Dan-Patrick Poggenberg|de|||||WOB
 Marvin Weiss|de|||||VFB
 Ludwig Sklarski|de|FCB
 Marvin Büyüksakarya|de,tr|||||VFB
 Katie Zelem|gb-eng|JUV||||MUN
+Uwe Behrens|de|SVW
 Maik Odenthal|de|||||BMG
 Nedim Hasanbegović|de|||||BVB,S04
+Sergi Palencia|es|||||BAR
+Vincent-Louis Stenzel|de|||||BVB
 Neşat Gülünoğlu|tr|ROM
 Nicky Wood|gb-eng|MUN
 Nico Däbritz|de|WOB
 Nico Hillenbrand|de|BVB
 Nico Klotz|de|||||VFB
+Ridvan Balci|de,tr|||||BMG,S04
 Oskar Gasecki|pl|||||BVB
 Dries Wouters|be|S04
 Niklas Hörber|de|||||SVW
@@ -9192,14 +9671,19 @@ Nikolaos Nakas|de|||||VFB
 Nils Teixeira|de|||||LEV
 Florijon Belegu|de|||||SGE
 Paterson Chato|de|||||BVB,LEV,S04
+René Guder|de|||||HSV
 Marco Hober|de|||||BVB
 Odsonne Édouard|fr|PSG
 Norbert Elgert|de|S04
 Norbert Eilenfeldt|de|S04
+Wilhelm Mense|de|SVW
 Norbert Lücke|de|LEV
 Norbert Runge|de|BVB
 Jorge Marco de Oliveira Moraes|br|ASM
+William|br|S04,WOB
 Axel Borgmann|de|||||S04
+Ruben Aguilar|fr|ASM
+Thomas Didillon-Hödl|fr|ASM
 Kusi Kwame|de|||||HSV
 Maurice Pluntke|de|||||BMG
 Monica Hickmann Alves|br|ATM
@@ -9213,9 +9697,11 @@ Oliver Straube|de|HSV
 Osman Köse|de|||||S04
 Alexander Siebeck|de|RBL
 Karl-Heinz Emig|de|WOB
+Serdar Bingöl|de,tr|||||BVB,S04
 Giuliano Modica|ar|||||SGE
 Pascal Breier|de|VFB
 Pascal Schmidt|de|||||S04
+Patric Klandt|de|||||SGE
 Patrice M’Bock|fr|||||FCB
 Patrick Bick|de|RBL
 Patrick Mayer|de|||||SGE,VFB
@@ -9227,26 +9713,33 @@ Alessandro Abruscia|it|||||VFB
 Peter Barfuß|de|HSV
 Peter Bengsch|de|WOB
 Michel Niemeyer|de|||||RBL
+Marius Funk|de|VFB
 Peter Czernotzky|de|BVB
 Onur Capin|de,tr|||||SVW
 Manuel Farrona Pulido|de,es|||||HSV
+Carl Klaus|de|||||VFB,WOB
 Peter Deißenberger|de|SGE
 Nikita Parris|gb-eng|MCI
+Peter Endrulat|de|BVB,S04
 Daniele Gabriele|de,it|||||VFB
+Tim Häußler|de|||||FCB
 Peter Gruber|de|FCB
 Maik Łukowicz|de,pl|SVW
 Peter Grünberger|de|FCB
 Peter Hobday|gb-eng|SGE
 Peter Klimke|de|LEV
+Tugay Uzan|de,tr|||||WOB
 Peter Quallo|de|BVB
 Peter Rübenach|de|LEV
 Peter Salisch|de|S04
 Peter Sichmann|de|LEV
+Peter Sirch|de|FCB
 Peter Southey|gb-eng|TOT
 Peter Szech|de|LEV
 Peter Werner|de|FCB
 Peter Zanter|de|LEV
 Jordan Brown|de|||||HSV
+Sebastian Schonlau|de|HSV
 John Clay|gb-eng|MCI
 Philip Albrecht|de|||||HSV
 Ivana Andrés|es|INT,RMA
@@ -9255,24 +9748,36 @@ Jérémie Boga||CHE,JUV
 Piotr Tyszkiewicz|pl|WOB
 Josef Röckenwagner|de|FCB
 Christopher Mandiangu|de|||||BMG
+Sam Lammers|nl|SGE
+Tobias Henneböle|de|||||SGE,WOB
 Dieter Suchanek|de|WOB
 Dirk Spannuth|de|||||SVW
 Manfred Balcerzak|de|BVB
 Harry Sieber|de|FCB
 Joaquín Zeballos|uy|||||BAR
+Wolfgang Berg|de|BVB
 Marc Brašnić|de,hr|LEV
+Wilfried Klinge|de|LEV
+Tobias Schäper|de|||||BVB
 Hans-Dieter Mangold|de|S04
 Otto Jaworski|de|FCB
 Andreas Hahn|de|BVB
 Frank Möller|de|SGE
 Hans-Dieter Wacker|de|SGE
 Evans Nyarko|de|||||BVB,HSV
+Suat Serdar|de|S04
 Pedro Aguilar|es|S04
+Tim Skarke|de|S04
+Thaer Bawab||||||BAR,RMA
 Ole Käuper|de|SVW
+Siegmar Bieber|de|S04
+Siri Worm|nl|SGE,TOT
 Rachid Belarbi|de|S04
 Rainer Aigner|de|FCB
+Rainer Berg|de|||||FCB
 Rainer Budde|de|S04
 Dodi Lukébakio|be|WOB
+Reiner Künkel|de|FCB
 Ralf Allgöwer|de|VFB
 Ralf Balzis|de|HSV,SGE
 Ralf Brunnecker|de|HSV
@@ -9280,22 +9785,53 @@ Ralf Ewen|de|WOB||||LEV
 Ken Gipson|de|RBL||||VFB
 Ralf Regenbogen|de|S04
 Ralf Schneider|de|||||SGE
+Rogier Krohne|nl|||||S04
 Oliver Gensch|de|||||FCB
 Jesper Verlaat|nl|SVW||||BVB
+Reinhard Lippert|de|FCB
+Hans-Jürgen Gundelach|de|SGE,SVW
+Renaud Connen|fr|ASM
+René Deffke|de|WOB
+René Schnitzler|de|BMG||||LEV
+Richard Cyron|pl|HSV
+Richard Mamajewski|de|FCB
 Meryem Yamak|tr|FCB
+Robbert te Loeke|nl|||||SVW
+Walter Volkert|de|HSV
+Robert Matiebel|de|||||HSV
 Ahmet Arslan|de,tr|HSV
+Robert Vujević|hr|VFB
 Laura Coombs|gb-eng|MCI
 Philipp Eggersglüß|de|||||SVW,WOB
 Paul Grischok|de,pl|||||LEV
+Rolf Baumann|de|VFB
+Rolf Meyer|de|BVB,SVW
+Roman Geschlecht|de,pl|LEV,S04
+Romas Dressler|de|||||HSV
+Ronny Kujat|de|RBL
 Dren Hodja|de|||||S04
+Roswitha Bindl|de|FCB
 Nico Rinderknecht|de|SGE
+Rudi Entenmann|de|VFB
+Ivo Grbić|hr|ATM
+Rubén Martínez|es|||||BAR
+Niklas Bolten|de|||||BMG,VFB
 Joachim Krug|de|WOB
 Lorenzo Di Livio|it|ROM
+Risa Shimizu||LIV,MCI
+Sam Williamson|gb-eng|MCI
+Tim Erfen|de|||||BMG
+Sascha Amstätter|de|SGE
+Sascha Marquet|de|||||LEV
+Sascha Wolfert|de|||||SGE
 Patrick Erras|de|SVW
 Hans-Peter Alt|de|||||FCB
+Rudolf Böck|de|FCB
+Wolfgang Comploy|de|FCB
 Peter Crhak|de|||||FCB
 Harald Greifenegger|de|||||FCB
 Günter Haslbeck|de|||||FCB
+Karl Haymann|de|FCB
 Jörg Horn|de|BVB
 Norbert Hoyer|de|SVW
 Anton Huber|de|FCB
@@ -9303,63 +9839,182 @@ Georg Hutsteiner|de|FCB
 Jürgen Kiefert|de|SVW
 Fritz Kienzler|de|FCB
 Manuel Mirbach|de|S04
+Andreas Nagel|de|LEV
 Edgar Nobs|de|HSV,WOB
+Jonas Omlin||BMG,LEV
 Dieter Regh|de|LEV
 Ludwig Reitter|de|FCB
 Björn Rother|de|||||LEV,SVW
 Franz-Josef Schmedding|de|BVB
 Josef Staudner|de|||||FCB
+Tomas Tomic|de|FCB
 Gerhard Wagner|de|SGE
 Martin Wiercimok|de|BVB
 Ludger Winkel|de|S04
 Dirk Wojewsky|de|HSV
 Otto Ziegler|de|FCB
+Albert Voß|de|SVW
 Josef Bader|de|FCB
 Louis Samson|de|||||S04
 Matthias Stammann|de|LEV,WOB
+Sebastian Backer|de|FCB
+Sebastian Hauck|de|RBL
+Sebastian Kneißl|de|CHE||||SGE
+Sebastian Patzler|de|||||SVW
+Sebastian Plate|de|BMG
+Sebastian Schoof|de|LEV
 Kiko Femenía|es|||||BAR,RMA
+Serhan Zengin|de,tr|||||SVW
+Shaban Ismaili||RBL||||VFB
+Shanice van de Sanden|nl|WOB
+Siegfried Beyer|de|HSV
+Siegfried Böhringer|de|VFB
+Simon Henzler|de|VFB
 Ilyes Chaïbi|fr|ASM
 Berkan Algan|de,tr|||||HSV
+Tomislav Zivic|hr|||||VFB
 Eric Schaaf|de|||||BMG,SGE
 Nicolai Rapp|de|SVW
 Paul Francke|de|FCB
+Stefan Brasas|de|SVW
+Stefan Ertl|de|BMG
+Stefan Holze|de|WOB
+Stefan Jarosch|de|||||VFB
+Stefan Kohn|de|LEV,S04,SVW
+Stefan Lottermann|de|SGE
+Stefan Rieß|de|||||FCB
+Stefan Ronneburg|de|||||SVW
+Stefan Schmitt|de|VFB
+Stefan Schürf|de|||||FCB
+Stefan Studer|de|SGE||||HSV
+Stefan Wöber|de|||||SGE
+Stefan Zinnow|de|SGE
 Erik Willaarts|nl|BMG
 Hugo Maradona|ar|NAP
+Stephan Kling||FCB,HSV
+Stephan Täuber|de|S04,WOB
+Stephanie Goddard|de|SVW
+Steven Ruprecht|de|||||BVB
+Volker Schöttner|de|SVW
+Radosław Majecki|pl|ASM
+Sven Boy|de|||||WOB
+Sven Günther|de|SGE
+Sven Hartwig|de|||||VFB
+Sven Ratke|de|WOB
+Sven Schaffrath|de|||||LEV
+Sven Schmitt|de|SGE
 Christos Albanis||||||SGE,SVW
+Tom Nattermann|de|RBL
+Torben Rehfeldt|de|||||SVW
+Thore Jacobsen|de|SVW||||HSV
 Enis Bytyqi|de|||||SVW
 Malte Karbstein|de|||||SVW
+Robin Becker|de|LEV
+Tobias Schwede|de|||||SVW
 Marc Wachs|de|||||SGE
+Tanju Öztürk|de|||||LEV,S04
 Abdullah Dogan|de,tr|||||SVW
+Taygun Kuru|de|||||FCB
 Lion Schweers|de|BMG
+Telmo Teixeira-Rebelo|de,pt|||||SGE
 Benedict dos Santos|de|||||VFB
 Alexander Groiß|de|||||VFB
 Georgia Stanway|gb-eng|ARS,FCB
 Keira Walsh|gb-eng|BAR,MCI
+Florian Müller|de|VFB
 Gabi Nunes|br|ATM
+Ringo Herrig|de|||||BVB,S04,SGE,VFB
+Thomas Epp|de|SGE||||VFB
+Thomas Gomminginger|de|VFB
+Thomas Hinz|de|HSV
+Thomas Kruse|de|S04
+Thomas Lasser|de|SGE
 Dani Fernández|es|||||RMA
+Thomas Radlspeck|de|||||FCB
+Thomas Reichenberger|de|LEV,SGE
+Thomas Romeikat|de|LEV
+Thomas Seeliger|de|WOB
+Thomas Zetzmann|de|||||BVB
 Hermann Lindemann|de|FCB
+Thorsten Albustin|de|BMG
+Thorsten Flick|de|NAP,SGE
+Thorsten Nehrbauer|de|LEV
+Thorsten Wörsdörfer|de|FCB,S04||||LEV
+Thorsten Wittek|de|LEV
+Tim Gutberlet|de|BVB||||FCB
+Tim Jerat|de|||||LEV
+Tim Kruse|de|||||LEV
+Timo Heinze|de|||||FCB
+Tobias Feisthammel|de|||||VFB
+Tobias Rühle|de|||||VFB
+Tobias Willers|de|RBL
+Tomasz Wisio|pl|RBL
+Tommaso Romito|it|NAP
+Toni Gänge|de|||||SVW
+Toni Jurascheck|de|RBL
+Torsten Wohlert|de|BVB
 Maurice Hehne|de|||||SVW
 Guillermo Burdisso|ar|ROM
 Mel Lawley|gb-eng|MCI
+Tuncay Nadaroğlu|tr|||||SGE
 Filip Faletar|hr|||||S04
 Beth England|gb-eng|CHE,LIV,TOT
 Felix Beiersdorf|de|RBL
 Fırat Suçsuz|de,tr|||||RBL
 Lars Toborg|de|||||SVW
+Ufuk Özbek|tr|||||BVB,S04
+Ulf Kliche|de|FCB
 Alexander Sieghart|de|||||FCB
+Ulrich Bittorf|de|LEV
 Joshua Bitter|de|S04||||SVW
 Florian Valot|fr|||||ASM,PSG
 Davinia Vanmechelen|be|PSG
+Sari van Veenendaal|nl|ARS,ATM
+Andy Lonergan|gb-eng|LIV
+Uwe Bindewald|de|SGE
+Uwe Grauer|de|BVB||||S04
+Uwe Jähnig|de|HSV
+Uwe Kleina|de|S04
+Uwe Mackensen|de|HSV
+Uwe Müller|de|SGE
+Uwe Schreml|de|SGE
+Uwe Tschiskale|de|FCB,S04
+Uwe Zimmermann|de|WOB
 Daniel Engelbrecht|de|||||LEV
 Chloe Kelly|gb-eng|ARS,MCI
+Victor Lopes|de,pt|VFB
+Vivaldo Nascimento|br|SGE
+Volker Abramczik|de|S04
+Volker Ohling|de|SVW
+Walter Modick|de|FCB
+Walter Posner|de|BMG,LEV
+Werner Adler|de|BMG
+Werner Gass|de|VFB
+Werner Köddermann|de|BVB
+Werner Pfeifer|de|VFB
+Werner Steinkirchner|de|FCB
+Wilfried Ahnefeld|de|WOB
+Wilhelm Reisinger|de|FCB
+Willi Mumme|de|BVB
+Winfried Geier|de|S04
+Wolfgang April|de|SGE
+Wolfgang Bordel|de|||||SVW
+Wolfgang Gierlinger|de|FCB
+Wolfgang Homberg|de|BVB
+Wolfgang Patzke|de|LEV,S04
+Wolfgang Schlief|de|SVW
+Wolfgang Schüler|de|BVB
 Frank Plagge|de|WOB
+Yilmaz Örtülü|de|SGE
 Fernando Abreu|br,it|||||ATM
 Matthias Strohmaier|de|||||FCB
 Moritz Sprenger|de|||||WOB
 Maximilian Rossmann|de|||||WOB
 David Sauerland|de|||||BVB
+Dominik Reimann|de|BVB
 Janni Serra|de|||||BVB
 Damir Bektić|de|||||SVW
+Robin Ziegele|de|WOB
 Patrik Džalto|hr|LEV||||RBL,VFB
 Philipp Müller|de|HSV||||WOB
 Klaus Meul|de|LEV
@@ -9368,15 +10023,21 @@ Heinz-Willi Raßmanns|de|BMG
 Manfred Walz|de|BVB
 Maurice Neubauer|de|||||S04
 Heinz Pier|de|LEV
+Wenanty Fuhl|pl|S04
+Uwe Weigert|de|SGE
+Rudolf Schonhoff|de|S04
 Gerd Simons|de|SGE
 Gaëtan Charbonnier|fr|||||PSG
+Marcelo Salinas|pt|||||BVB,WOB
 Cagatay Kader|de|||||BMG,LEV,S04
 Aurélio Buta|pt|SGE
 Guilherme Ramos|pt|HSV
 Jules Schwadorf|de|||||LEV
 Gedson Fernandes|pt|TOT
 Friedrich Lehmann|de|BVB
+Rémy Descamps|fr|PSG
 Fabian Graudenz|de|||||HSV
+Semih Dağlar|de,tr|||||BVB
 Alain Vandeputte|fr|PSG
 Albrecht Wachsmann|de|FCB,SGE
 Miles Müller|de|||||S04
@@ -9387,7 +10048,7 @@ Alexander Conrad|de|BVB,SGE
 Alexander Hessel|de|||||SVW
 Alexander Langlitz|de|||||S04
 Alexander Ziolkewitz|de|SVW
-Chiquinho|br,de|BMG
+Chiquinho|de,br|BMG
 Alexis Nicolas|gb-eng|CHE
 Alfons Sikora|de|BVB
 Alfred Brecht|de|FCB
@@ -9395,10 +10056,13 @@ Ali Pala|de|||||VFB
 Ali Çamdalı|de|||||BMG,LEV
 Andrine Hegerberg||PSG,ROM
 Antonio Pangallo|de,it|||||FCB
+Reinhold Jessl|de|SGE
+Stephan Ritz|de|BVB
 Andrea Sánchez|es|ATM,BAR
 Christian Beer|de|LEV
 Dario Schumacher|de|||||S04
 Mapi León|es|ATM,BAR
+Sergio Akieme|es|BAR
 Fabian Gmeiner||||||HSV,VFB
 Florentino|pt|ASM
 Dominic Volkmer|de|||||SVW
@@ -9410,22 +10074,29 @@ Michael Schlicht|de|||||RBL
 Kristijan Jakić|hr|SGE
 Jann Bangert|de|||||SGE
 Britta Carlson|de|HSV,WOB
+Sarah Günther-Werlein|de|HSV
 Alessia Russo|gb-eng|ARS,CHE,MUN
 Amalie Vangsgaard||JUV,PSG
 Benito Raman|be|S04
 Dennis Rosin|de|||||HSV,SVW
 Justin Möbius|de|WOB
+Taylan Duman|de,tr|BVB
 Alexander Hettich|de|||||LEV
 Manfred Bergfeld|de|BMG
 Markus Falkenstein|de|LEV
+Tim Wendel|de|||||S04
 Frederikke Thøgersen||INT,ROM
 Leon Jensen|de|||||SVW
 Mariona Caldentey|es|ARS,BAR
 Patricia Guijarro|es|BAR
+Barbora Votíková||PSG,TOT
 Pascal Schmidt|de|||||VFB
 Iván Márquez|es|||||ATM
 Martin Terrier|fr|LEV
+Thorsten Burkhardt|de|LEV
 Aitana Bonmatí|es|BAR
+Stefan Fengler|de|||||BVB
+Steven Skrzybski|de|S04
 Meinolf Koch|de|BVB
 Facundo Medina|ar|LEV
 Mateo Panadić|hr|||||S04
@@ -9434,21 +10105,31 @@ Patrick Cutrone|it|ACM
 Ba-Muaka Simakala|de|BMG
 Jarosław Biernat|pl|SGE
 Kaylen Hinds|gb-eng|WOB||||ARS
+Tin Plavotić|hr|||||S04
 David Roesler|de|||||SGE
+Érika Cristiano dos Santos|br|PSG
+Vesel Limaj|de|||||HSV
 Greg Allen|gb-eng|ARS
 Kurt Roder|de|SVW
+Gerhard Teupel|de|SVW
 Jonathan Schmude|de|||||SVW
 Henri Weigelt|de|||||BVB
 Abbie McManus|gb-eng|MCI,MUN,TOT
 Ajdin Hrustić||SGE||||S04
 Matheus Fernandes|br|BAR
+David Buchholz|de|||||S04
 Carlos Ruiter de Oliveira Santos|br|ASM
 Mario Kallnik|de|||||VFB
+Süleyman Çelikyurt|de,tr|||||WOB
 Niamh Charles|gb-eng|LIV,MCI
+Wout Faes|be|ASM
 Dirk Rehbein|de|LEV
 David Prats|es|||||BAR
 Carl Shutt|gb-eng|MCI
 Malcolm Badu|de|||||WOB
+Rosana|br|PSG
+Özgür Kart|tr|||||HSV
+Öztürk Karataş|tr|||||VFB
 Abdenour Amachaibou|de|||||BVB,LEV
 Franck Tanasi|fr|PSG
 Rafael Czichos|de|||||WOB
@@ -9460,6 +10141,7 @@ Malte Grashoff|de|||||SVW
 Florian Nagel|de|||||SVW
 Clemens Schoppenhauer|de|||||SVW
 Friedhelm Schwarze|de|BVB
+Fritz Stefens|de|SVW
 Günter Selke|de|HSV
 Jens Lellek|de|SVW
 Jörg Mielers|de|S04
@@ -9471,32 +10153,57 @@ Norbert Otto|de|SGE
 Oliver Lüttkenhaus||HSV,WOB
 Oliver Möller|de|HSV
 Peter Zerr|de|WOB
+Reinhard Löffler|de|HSV
+Reinhard Pfeiffer|de|S04
+Richard Sieburg|de|BMG
+Siegfried Zoppke|de|BMG
+Stefan Strerath|de|BVB
+Thomas Reubold|de|SGE
+Tibor Nadj|de|HSV
+Timo Reuter|de|SGE
+Ulrich Schröder|de|S04
+Uwe Michel|de|BVB
+Viktor Bopp|de|||||FCB
 Kleber Rogerio do Carmo Silva|br|||||S04
+Tobias Kempe|de|||||BMG,SVW
 Otto Gratzmüller|de|FCB
 Mehmet Boztepe|tr|||||BMG,BVB
+Sandro Stallbaum|de|||||SVW
+Marvin Schwäbe|de|||||SGE
+Viola Calligaris||ATM,JUV,PSG
 Franz Wagner|de|FCB
 Cédric Kipré|fr|||||PSG
+Stefano Pellizzari|it|JUV
 Mahamadou Dembélé|fr|||||PSG
 Furkan Zorba|de,tr|SGE
 Merveille Biankadi|de|||||FCB
 Dominik Ernst|de|||||S04
+Sören Reddemann|de|||||RBL
 Jannes Vollert|de|||||SVW
 Lars Bünning|de|||||BVB,HSV,SVW
 Florian Dietz|de|||||SVW
 Nico Brandenburger|de|||||BMG
 Benjamin Girth|de|||||RBL
 Marvin Kleihs|de|||||WOB
+Oliver Schnitzler|de|||||LEV
 Max Huiberts|nl|BMG
 Jota|es|||||RMA
 Daniel Brückner|de|||||SVW
 Lianne Sanderson|gb-eng|JUV
+Tim Rubink|de|BMG||||LEV
 Achim Feyl|de|VFB
+Achim Hollerieth|de|VFB
+Saša Kalajdžić||SGE,VFB
+Riechedly Bazoer|nl|WOB
 Patrick Glöckner|de|SGE
 Joy-Slayd Mickels|de|||||BMG
+Rodney Kongolo|nl|||||MCI
 Omar Richards|gb-eng|FCB
 Fridolin Wagner|de|||||RBL,SVW
 Admir Terzić|de|||||BVB
+Adnan Masić|de|||||VFB
 Anthony Barylla|de|||||RBL
+Sebastian Bösel|de|||||FCB
 Lotte Wubben-Moy|gb-eng|ARS
 Przemysław Płacheta|pl|||||RBL
 Florian Pick|de|||||S04
@@ -9504,13 +10211,18 @@ José Luis Cabrera Cava|es|||||RMA
 Carmine Gautieri|it|NAP,ROM
 Nelson Mandela Mbouhom||SGE||||BAR
 Damir Stojak||NAP,SGE
+Steffen Nkansah|de|||||BMG
 Moritz Fritz|de|||||BVB,S04
+Adrian Horn|de|||||HSV
 Ewerton|br|HSV
+Timo Mauer|de|||||RBL
 Gaetano Salvemini|it|INT||||ACM
 Giuseppe Carnevale|it|||||VFB
+Grzegorz Kasprzik|pl|||||HSV
 Christian Demirtas|de|||||SGE
 Helmut Lausen|de|BMG
 Matteo Gabbia|it|ACM
+Roger Tamba M’Pinda|fr|JUV
 Jairo|es|HSV
 Juan Alberto Acosta|uy|RMA
 Myron Boadu|nl|ASM
@@ -9521,24 +10233,39 @@ Caroline Møller||INT,RMA
 Melvin Krol|de|||||HSV,SVW
 Leon Fesser|de|||||FCB,SGE
 Aaron Nemane|gb-eng|MCI
+Tsiy William Ndenge|de|BMG||||LEV
+Scott Minto|gb-eng|CHE
 Matthias Stingl|de|||||FCB
 Janik Bachmann|de|S04||||SGE
+Sam Beukema|nl|NAP
 Giuseppe Leo|de,it|||||FCB
 Ella Toone|gb-eng|MCI||||MUN
 Esme Morgan|gb-eng|MCI
 Ajara Nchout||ATM,INT
 Luke Hemmerich|de|S04||||LEV
+Robin Hack|de|BMG
+Tim Handwerker|de|||||LEV
 Athanasios Noutsos|de|||||LEV
 Justin Steinkötter|de|||||BMG
+Pietro Terracciano|it|ACM
+Alexander Brunst|de|HSV||||WOB
+Signe Bruun||MUN,PSG,RMA
 Antonios Papadopoulos|de|BVB
 Lauren James|gb-eng|MUN
+Taylor Hinds||ARS,LIV
 Ahmet Canbaz|de,tr|||||SVW
 Michael Schuhmacher|de|BMG
 Linda Sembrant||FCB,JUV
+Loes Geurts|nl|PSG
 Alexandra Popp|de|BVB,WOB
 Nicolas Cozza|fr,it|WOB
 Boubakary Soumaré|fr|||||PSG
+Robert Herrmann|de|||||WOB
+Florian Stritzel|de|HSV
+Wilfried Sarr|de|||||BMG,LEV,S04
+Yann Aurel Bisseck|de|INT
 Pasquale Mazzocchi|it|NAP
+Viola Odebrecht|de|WOB
 Jeffrey Hoogervorst|nl|||||BAR,RMA
 Ramona Bachmann||CHE,PSG,WOB
 Camille Abily|fr|PSG
@@ -9549,26 +10276,33 @@ Antonia Göransson||HSV,LEV
 Nicola Sansone|it|FCB
 Marcel Benger|de|BMG
 Kosovare Asllani||ACM,MCI,PSG,RMA
+Ridle Baku|de|RBL,WOB
 Bartosz Bereszyński|pl|NAP
 Monchu|es|BAR
 Hasan Kuruçay|tr|S04
 Marco Antwerpen|de|||||S04
 Denis Epstein|de|||||LEV
+Alan Ogley|gb-eng|MCI
 Michael Olczyk|de,pl|||||S04
 Alessandro da Silva|br|SGE
 Mario Vrančić||||||BVB,SGE
 Claudia Pina|es|BAR
 Luis Milla Manzanares|es|||||ATM,RMA
 Oliver Steurer|de|||||BVB,S04
+Eike Bansen|de|||||BVB
 Björn Kopplin|de|||||FCB
 Hartmuth Hahn|de|||||VFB
 Henrik Ernst|de|RBL
+Sezer Badur|de,tr|||||BVB
+Asterios Karagiannis|de|||||BVB,S04
 Ana-Maria Crnogorčević||ATM,BAR,HSV
 Lauren Hemp|gb-eng|MCI
 Benjamin Kruse|de|HSV
 Bernhard Weis|de|||||BMG,FCB
 Marc Stein|de|||||VFB
+Billy Molyneux|gb-eng|LIV
 Björn Dreyer|de|||||SVW
+Charlotte Voll||LEV,PSG
 André Fliess|de|||||SGE
 Andrea Cupi|it|NAP,ROM
 Andreas Brandts|de|BMG
@@ -9579,15 +10313,19 @@ Andreas Lambertz|de|||||BMG
 Andreas Mayer|de|FCB
 Andreas Merkle|de|HSV,VFB
 Andreas Müller|de|||||BVB
+Andreas Sandt|de|S04
 Can Özkan|de|||||BVB
 Andreas Schön|de|||||SVW
 Andreas Spann|de|BMG
 Andreas Voglsammer|de|||||FCB
 Andreas Voss||LEV,WOB
 Andreas Winkler|de|FCB,WOB
+Rocío Gálvez|es|ATM,RMA
 Carsten Hennig|de|SGE
 Carsten Kober|de|HSV
 Alejandro Marqués||||||BAR,JUV
+Slađan Ašanin|hr|BMG
+Yunus Malli|tr|WOB||||BMG
 Nicolas Kühn|de|BMG||||FCB,RBL
 Maëlle Lakrar|fr|RMA
 Peter Haack|de|HSV
@@ -9595,6 +10333,7 @@ Maciej Zięba|pl|||||LEV
 Chris Jones|gb-eng|MCI
 Christian Ritter|de|WOB
 Mohammed Lartey|de|||||LEV
+Jeroen Gies|de,nl|||||SVW
 Claudia Zornoza|es|ATM,RMA
 Clive Wilson|gb-eng|CHE,MCI,TOT
 Cláudia Neto|pt|WOB
@@ -9607,6 +10346,7 @@ Gaël N’Lundulu|fr|||||PSG
 André Köhler|de|SGE
 André Luge|de|RBL||||SVW
 Danny Fütterer|de|SVW
+Wolfgang Rausch|de|FCB
 Dave Connor|gb-eng|MCI
 André Wiwerink|de|||||S04
 André Winkhold|de|BMG
@@ -9616,28 +10356,41 @@ Marco Kaffenberger|de|||||SVW
 David Lee|gb-eng|CHE
 Davor Krznarić|hr|BMG
 Jean Lucas Oliveira|br|ASM
+Timothy van der Meulen|nl|||||FCB
 Anduele Pryor|nl|||||FCB
 Dennis Dowidat|de|||||BMG
 Diego Bortolozzo|br,it|TOT
 Dietmar Wuttke|de|||||FCB
 Josephine Henning|de|PSG,WOB
+Tinja-Riikka Korpela||FCB,ROM,TOT
 Nadia Nadim||ACM,MCI,PSG
 Enrico Catuzzi|it|NAP
 Jucinara Thais Soares Paz|br|ATM
 Ersan Doğu|de|SVW
 Paul Jaeckel|de|WOB
+Yacine Qasmi|fr|||||PSG
 Dieter Schönberger|de|||||FCB
 Colin Pates|gb-eng|ARS,CHE
+Filippo Perucchini|it|ACM
 David Vržogić|de|||||BVB,FCB
+Timo Becker|de|||||FCB
+Michael Netolitzky|de|||||FCB
+Salva Sevilla|es|||||ATM
+Romée Leuchter|nl|PSG
 Frank Riethmann|de|BVB
 Frank Saul|gb-eng|TOT
 Fridolina Rolfö||BAR,FCB,MUN,WOB
 Ludmila da Silva|br|ATM
 Horst Hayer|de|||||VFB
+Werner Nickel|de|||||SVW
 Noah Okafor||ACM,NAP
+Roger Ibañez|br|ROM
 Patrick Kapp|de|||||VFB
+Ronny Minkwitz|de|||||VFB
 Gonzalo Villar|es|ROM
 Niclas Stierlin|de|RBL
+Sebastiaan Bornauw|be|HSV,WOB
+René Klingenburg|de|||||S04
 Korbinian Burger|de|||||FCB
 Marco Hingerl|de|||||FCB
 Michael Eberwein|de|||||BVB,FCB
@@ -9646,8 +10399,11 @@ Connor Krempicki|de|||||BVB,S04
 Anton Donkor|de|S04||||WOB
 Lasse Schlüter|de|||||HSV
 Marco Komenda|de,hr|||||BMG
+Misa Rodríguez|es|ARS,ATM,RMA
+Terrence Boyd||RBL||||BVB
 Graham Stuart|gb-eng|CHE
 Jonas Hildebrandt|de|||||RBL
+Tobias Mohr|de|S04
 Marius Bülter|de|S04
 Felix Brügmann|de|||||HSV
 Janik Mäder|de|||||RBL
@@ -9657,9 +10413,11 @@ Ante Palaversa|hr|MCI
 Malik Batmaz|de,tr|||||VFB
 Kristian Böhnlein|de|||||HSV
 Herbert Paul|de|||||FCB
-Nicolás Sessa|ar,de|||||VFB
+Nicolás Sessa|de,ar|||||VFB
+Illan Meslier|fr|ARS
 Jordan Beyer|de|BMG,HSV
 Jonas Hofmann|de|S04
+Tiago Dantas|pt|FCB
 Hakan Cengiz|tr|SGE
 Moritz Broschinski|de|||||BVB
 Lars Dietz|de|||||BVB
@@ -9668,6 +10426,7 @@ Javairô Dilrosun|nl|||||MCI
 Hans-Jürgen Kurrat|de|BVB
 Hans-Jürgen Salewski|de|S04
 Hans-Werner Hartl|de|BVB
+Markus Miller|de|||||VFB
 Enes Küç|de,tr|||||HSV
 Noah Awassi|de|||||S04
 Jack Clarke|gb-eng|TOT
@@ -9677,10 +10436,17 @@ Ceyhun Gülselam|tr|||||FCB
 Kevin Vogt|de|SVW
 Paul-Werner Hofmann|de|SGE
 Arnold Budimbu|de|||||S04
+Tobias Knost|de|HSV
 Philipp Sander|de|BMG
 Moritz Kwarteng|de|HSV||||RBL,VFB
+Dominik Draband|de|||||VFB
+Tobias Stirl|de|SGE||||WOB
 Paul Will|de|||||FCB
 Luis Coordes||||||HSV,VFB
+Finn Dahmen|de|||||SGE
+Tomasz Kucz|pl|LEV
+Samuel Abifade|de|||||WOB
+Yassin Ben Balla|fr|S04
 Patrick Koronkiewicz|de|RBL||||LEV
 Maximilian Hippe|de|||||BVB
 Kevin Holzweiler|de|||||BMG
@@ -9688,23 +10454,38 @@ Nils Winter|de|||||WOB
 Norbert Janzon|de|FCB,S04
 Egon Milder|de|BMG
 Ana Vitória Angélica Kliemaschewsk de Araújo|br|ATM,PSG
+Tobias Duffner|de|||||SVW
+Romuald Peiser|fr|||||LEV,PSG
+Riccardo Sottil|it|ACM
+Laura Sieger||HSV,LEV
 Hans Nicolussi Caviglia|it|JUV
 Cameron Puertas|es|SVW
+Gabriel Brazão|br|INT
 Lena Lattwein|de|WOB
+Gerald Hillringhaus|de|FCB,S04
+Xavier Mbuyamba|nl|CHE||||BAR
+Fabijan Buntić|de,hr|||||VFB
 Jordi Quintillà|es|||||BAR
 Cyril Ngonge|be|NAP
+Anton Schrobenhauser|de|FCB
 Michael Butrej|de|WOB
+Radomir Novaković|de|||||BMG,S04
 Benjamin Goller|de|S04,SVW
+Steffen Wohlfarth|de|||||FCB
 Alexander Dürr|de|||||FCB
 Ian Culverhouse|gb-eng|TOT
 Khalil Mohammad|de|||||BMG
+Sébastien Cibois|fr|PSG
 Ali Akman|tr|SGE
+Ömer Beyaz|tr|VFB
+Matthias Kleinsteiber|de|BVB
 Daiane Limeira|br|PSG,RMA
 Ki-Jana Hoever|nl|LIV
 Christian Hock|de|BMG
 Henning Grieneisen|de|||||SVW
 Joshua Holtby|de|||||BMG
 João Mário|pt|JUV
+Maarten Vandevoordt|be|RBL
 Bartol Franjić|hr|WOB
 Juan Manuel Sanabria|uy|ATM
 Nicolás Capaldo|ar|HSV
@@ -9716,11 +10497,14 @@ Mohamed Ihattaren|nl|JUV
 Mike Feigenspan|de|||||BMG
 Jaden Brown|gb-eng|||||TOT
 Jade Moore|gb-eng|ATM
+Sören Dieckmann|de|||||BVB
 Amos Pieper|de|SVW||||BVB
+Xavi Moro|fr,es|||||BAR
 Jan Boller|de|LEV
 Nils Rütten|de|BMG
 Kevin Koffi|it|NAP,ROM
 Jens Tschiedel|de|LEV
+Łukasz Poręba|pl|HSV
 Niklas-Wilson Sommer|de|||||VFB
 Herbert Bockhorn|de|||||BVB,SVW
 José María Relucio|es|||||ATM,BVB
@@ -9730,13 +10514,17 @@ John Polston|gb-eng|TOT
 Bert Hallows|gb-eng|MCI
 Jonas Nietfeld|de|||||S04
 Murat Sağlam|tr|||||WOB
+Sascha Herröder|de|||||SGE
 Marco Brescianini|it|ACM
 Metehan Güçlü|fr,tr|PSG
 Marta Cardona|es|ATM,RMA
 Jürgen Gredig|de|S04
 Anthony Musaba|nl|ASM
 Kathellen Sousa|br|INT,RMA
+Ken Mulhearn|gb-eng|MCI
+Richard Weil|de|||||SGE,VFB
 Kenti Robles||ATM,BAR,RMA
+Andy Firth|gb-eng|LIV
 Enzo Le Fée|fr|ROM
 Emre Demir|tr|||||BAR
 Jurica Puljiz|hr|SGE
@@ -9746,33 +10534,47 @@ Maik Nawrocki|de,pl|||||SVW
 Marcos Paulo|br,pt|ATM
 Hrvoje Smolčić|hr|SGE
 Nathan Ngoumou|fr|BMG
+Bernd Schipmann||||||S04,SGE
 Lee Briscoe|gb-eng|MCI
 Ludwig Schuster|de|FCB
+Luis García Conde|es|||||ATM
 Karl-Heinz Wirth|de|SGE
 Manuel Polster||||||VFB,WOB
+Till Schumacher|de|||||BVB
 Holger Stanislawski|de|||||HSV
+Simon Seferings|de|||||FCB
+Sofie Svava||RMA,WOB
 Kilian Senkbeil|de|FCB||||RBL
-Oliver Batista-Meier|br,de|FCB
+Oliver Batista-Meier|de,br|FCB
 Jannik Rochelt|de|||||FCB
 Angelo Mayer|de|||||FCB
+Leo Weinkauf|de|FCB||||SVW
 Jonas Behounek|de|HSV
 Eric Hottmann|de|||||VFB
 Aster Vranckx|be|ACM,WOB
+Iago Herrerín|es|ATM
 Flavius Daniliuc||||||FCB,RMA
 Junior Dina Ebimbe||PSG,S04,SGE
 Alexander Nollenberger|de|||||FCB
 Félix Correia|pt|JUV||||MCI
+Tim Treude|de|||||BVB
 Leroy Kwadwo|de|||||BVB,S04
 Jan-Pelle Hoppe|de|||||SVW
 Filip Bilbija|de|HSV
+Sven Köhler|de|||||BVB,S04
+Ted Tattermusch|de|||||BVB
 Maximilian Rohr|de|HSV
 Paul Grauschopf|de|||||RBL
+Valentino Vermeulen|nl|||||BVB
 Migel-Max Schmeling|de|||||BVB,S04
+Şahverdi Çetin|de,tr|SGE
 Marley Aké|fr|JUV
 Patrick Osterhage|de|||||BVB,SVW
+Florian Kastenmeier|de|||||VFB
 Frederik Jäkel|de|RBL
 Malik Talabidi|de|S04||||RBL
 Luca Kilian|de|||||BVB
+Simon Straudi|it|SVW
 David Philipp|de|||||SVW
 Luc Ihorst|de|SVW
 Niklas Tarnat|de|||||FCB
@@ -9783,40 +10585,58 @@ Lee Buchanan|gb-eng|SVW
 Daniel Jelisic|de|||||FCB
 Nikola Jelisić|hr|||||FCB
 DJ Buffonge|gb-eng|||||ARS,MUN
+Phillip Menzel|de|WOB
+Tim Siersleben|de|WOB
 Jannis Heuer|de|||||WOB
+Yannik Möker|de|||||WOB
 Anton Stach|de|||||SVW,WOB
 Luca Horn|de|WOB||||SVW
+Richmond Tachie|de|||||BVB,WOB
 Julian Justvan|de|||||WOB
 Phillip König|de|||||WOB
+Eduardo Dos Santos Haesler|de,br|SVW||||BMG
 Julian Rieckmann|de|SVW
 Niklas Wiemann|de|S04||||HSV,SVW
 Dominik Becker|de|SVW
 Henry Rorig|de|||||SVW,WOB
+Yannik Engelhardt|de|BMG||||SVW
 Kebba Badjie|de|SVW
 Kevin Schumacher|de|||||SVW
 Frank Ronstadt|de|HSV||||SVW
 Justin Plautz|de|||||SVW
 Norbert Dörmann|de|BVB,S04
+Umut Güneş|de,tr|||||VFB
+Willi Hoffmann|de|FCB
 Jan Paul van Hecke|nl|TOT
+Weronika Zawistowska|pl|FCB
 Maximilian Franzke|de|||||FCB
 Lucy Bronze|gb-eng|BAR,CHE,LIV,MCI
 Lucy Staniforth|gb-eng|LIV,MUN
+Rodrigo Riquelme|es|ATM
 Daniel Hanslik|de|||||WOB
+Rayan Philippe|fr|HSV
+Anneke Borbe||ARS,SVW,WOB
 Manfred Wuttich|de|WOB
 Ignace Van der Brempt|be|HSV
+Marco Sportiello|it|ACM
+Matthias Küfner|de|||||FCB
 Maximilian Welzmüller|de|||||FCB
 Daniel Rosin|de|RBL||||FCB
 Florian Flick|de|S04
+Stéphane Stassin|be|BMG
 Mike Sheron|gb-eng|MCI
 Armin Eck|de|FCB,HSV
 Kevin Pezzoni|de|||||SGE
 Moritz Göttel|de|||||BMG,WOB
+Thomas Gentner|de|||||SGE,VFB
 Murat Salar|de,tr|||||SVW
 Arno Schäfer|de|VFB
 Arnold Dybek|de|S04
 Andrea Cambiaso|it|JUV
 Noah Katterbach|de|HSV
+Leo Oppermann|de|HSV
 Niklas Tauer|de|S04
+Samuele Ricci|it|ACM
 Nico Neidhart|de|||||S04
 Niko Opper|de|||||LEV
 Noyan Öz|de,tr|||||SGE
@@ -9828,30 +10648,60 @@ Peter Sprung|de|||||SGE
 Philipp Kreuels|de|||||WOB
 Lino Tempelmann|de|S04||||FCB
 Bilal Aziz|tr|||||S04
+Tom Geißler|de|RBL
+Ruud ter Heide|nl|||||SVW
 Jakub Kamiński|pl|WOB
+Richard Jobson|gb-eng|MCI
+Rick Holden|gb-eng|MCI
 Chrislain Matsima|fr|ASM
 Brandon Soppy|fr|S04
 Naouirou Ahamada|fr|VFB||||JUV
 Damian Rączka|pl|||||BMG,S04
 Nicolò Rovella|it|JUV
+Sergio Suárez|es|||||RMA
+Steven van der Sloot|nl|S04
 Mohamed Sankoh|nl|VFB
 Florian Thorwart|de|BVB||||S04
+Yan Couto|br|BVB,MCI
 Nelson Amadin|nl|S04
+Spencer Prior|gb-eng|MCI
+Stan Horne|gb-eng|MCI
+Stefan Haben|de|||||SGE
 Nadine Keßler|de|WOB
+Steve Jones|gb-eng|MUN
+Steve Sedgley|gb-eng|TOT
 Jan Sandmann|de|HSV
 Manuel Duhnke|de|||||FCB
 Largie Ramazani|be|MUN
+Tessa Wullaert|be|INT,MCI,WOB
+Timo Becker|de|S04
 Jérémy Serwy|be|||||BVB
 Katharina Baunach|de|FCB,WOB
+Volker Nenne|de|||||SVW
 Maximilian Ahlschwede|de|||||WOB
+Tim Bauer|de|||||SVW
+Tim Knipping|de|||||BMG
+Tobias Hager|de|||||FCB
+Robert Scannewin||RBL||||LEV
+Tony Grant|gb-eng|MCI
+Tony Grimshaw|gb-eng|MUN
+Umut Kekilli|de,tr|||||LEV
 Ian Joy||||||HSV,MUN
+Vanessa Bernauer||ROM,WOB
 Axel Thoma|de|VFB
+Vladimir Maljković|hr|SGE
 Bartosz Białek|pl|WOB
+Walter Wagner|de|SGE
+Werner Kaiser|de|BMG
+Werner Protzel|de|||||FCB
 Hans-Peter Mentzel|de|S04
 Bahadir Incilli|de|||||S04
+Wojciech Pollok|de,pl|||||BVB
 Baldo Di Gregorio|de,it|SGE
+Zoran Tomčić|hr|WOB
 Bartosz Broniszewski|de|||||FCB
 Bastian Müller|de|||||FCB
+Yasmim Assis Ribeiro|br|RMA
 Benjamin Adrion|de|||||VFB
 Benjamin Baier|de|RBL
 Benjamin Barg|de|||||BMG
@@ -9870,21 +10720,25 @@ Gerrit Pressel|de|||||HSV
 Kai-Fabian Schulz|de|HSV
 Bernard Schuiteman|nl|LEV
 Ensar Baykan|tr|||||BVB
+Rico Benatelli|de|||||BVB
 Alexander Hahn|de|||||SVW
 Florian Hübner|de|||||BVB
 Paul Ehmann|de|||||BVB
 Kiyan Soltanpour|de|||||BVB
 Bernd Dierßen|de|S04
+Bernd Düker|de|||||SVW
 Bernd Frick|de|VFB
 Bernd Gerdes|de|||||SVW
 Bernd Gorski|de|HSV
 Peter Geyer|de|BVB
 Bernd Grabosch|de|S04
+Serkan Atak|de,tr|||||FCB
 Burhanettin Kaymak|de,tr
 Bernd Schmider|de|BMG,VFB
 Bernd Thiele|de|S04
 Oğuzhan Kefkir|de,tr|||||BVB
 Bernd Windhausen|de|SVW
+Tillmann Grove|de|||||HSV
 Fabian Bäcker|de|BMG
 Fabian Götze|de|||||BVB
 Michael Görlitz|de|||||FCB
@@ -9895,34 +10749,51 @@ Matthias Schwarz|de|||||FCB,VFB
 Bertul Kocabaş|de,tr|||||BVB,HSV
 Preston Zimmerman|de|||||HSV
 Alexander Rosen|de|SGE
+Thomas Hübener|de|||||LEV
+Tom Schütz|de|||||FCB
 Michael Kokocinski|de|||||FCB
 Jens Grembowietz|de|||||S04
+Uğur Albayrak|de,tr|||||SGE
 Kevin Maek|de|||||SVW,WOB
 Deniz Dogan|de,tr|||||HSV
 Durmuş Bayram|tr|||||S04
 Betsy Hassett||MCI,SVW
 Eduard Kirschner|de|FCB
 Rafael Kazior|de,pl|||||HSV,SVW
+Thomas Richter|de|||||BMG
 Kolja Afriyie|de|||||HSV
 Oliver Hampel|de|||||HSV
+Erik Domaschke|de|LEV,RBL
 Marc Hornschuh|de|BVB||||HSV
 Kenan Şahin|de,tr|LEV
 Berk Çetin|de,tr|||||BMG
+Álvaro Sanz|es|BAR
 Bernd Winter|de|WOB
 Marcel Langer|de|S04
 Luis Henrique|br|INT
+Wesley|br|||||JUV
+Vitória Yaya|br|PSG
+Youri Regeer|nl|SVW
 Charalambos Makridis|de|BMG
 Lucas Rosa|br|||||JUV
 Franz Michelberger|de|FCB
+Wolfgang Rieker|de|||||VFB
+Thomas Zampach|de|SGE
 Peter Közle|de|||||FCB
+Thomas Pfannkuch|de|BMG
 Ersin Demir|de,tr|LEV
 Fred Arbinger|de|FCB
 Christian Sackewitz|de|LEV
 Nicolas Feldhahn|de|FCB||||SVW
+Stefan Lorenz|de|WOB
+Robert Paul|de|||||SVW
 Johann Ettmayer||HSV,VFB
 Henrietta Csiszár||INT,LEV
+Timo Kunert|de|HSV,S04
+Volker Schmidt|de|HSV
 Franz-Josef Hönig|de|HSV
 Michael Kügler|de|||||BVB
+René Beuchel|de|SGE
 Martin Schneider|de|BMG||||FCB
 Dennis Weiland|de|||||BVB
 Felix Luz|de|||||VFB
@@ -9932,16 +10803,21 @@ Jochen Kientz|de|HSV,SGE
 Jens Truckenbrod|de|||||BMG
 Karl-Heinz Geils|de|SVW
 Oihane Hernández|es|RMA
+Uwe Kliemann|de|SGE
 Franz-Josef Tenhagen|de|BVB
 Marco Stier|de|SVW||||FCB
 Björn Kluft|de|||||LEV
 Björn Mehnert|de|BVB
 Björn Schierenbeck|de|SVW
+Stefan Schnoor|de|HSV,WOB
 Christian Lenze|de|SGE||||SVW
 Rainer Eisenhardt|de|||||VFB
+Uwe Wassmer|de|S04
 Blaise Mamoum||||||HSV,SVW
 Christof Babatz|de|HSV
 Hans-Joachim Abel|de|S04
+Bobby Mimms|gb-eng|MCI,TOT
+Bodo Jopp|de|VFB
 Mirko Casper|de|||||LEV
 Bogdan Müller|de|S04
 Boné Uaferro|de|||||S04
@@ -9949,15 +10825,22 @@ Boris Kolb|de|||||SGE
 Michael Kutzop|de|SVW
 Boy Deul|nl|||||FCB
 Bianca Rech|de|FCB
+Edin Pepic|de|||||BMG,BVB
 Görkem Can|de,tr|||||S04
 Brian Kettle|gb-eng|LIV
 Joseph Laumann|de|S04
 Klaus Ondera|de|BVB
+Simon Zoller|de|||||VFB
+Simone Giacchetta|it|NAP
+Tadeusz Krafft|pl|BVB
+Tomasz Kosztowniak|pl|||||BVB
+Vincent Rabiega|pl|||||RBL
 Kay Wenschlag|de|SVW
 Kevin Kratz|de|||||LEV
 Lindsay Johnson|gb-eng|LIV
 Jessic Ngankam|de|SGE
 Neil Pointon|gb-eng|MCI
+Stephan Schulz-Winge|de|BMG
 Dennis Brinkmann|de|||||BVB
 Iba May|de|WOB
 Mike Rietpietsch|de|LEV
@@ -9975,18 +10858,25 @@ Aaron Herzog|de|BMG
 Ayman Azhil|de|BVB,LEV
 Conor Noß|de|BMG
 Kaan Kurt|de|BMG||||S04
+Lino Kasten|de|WOB
 Luca Netz|de|BMG
 Marco Rente|de|||||BVB
 Dennis Borkowski|de|RBL
 Maximilian Großer|de|||||HSV
 Alexander Höck|de|||||LEV,SVW
+Tiago Tomás|pt|VFB,WOB
+Sébastien Corchia|fr|||||PSG
 Niels Nkounkou|fr|SGE
+Siegfried Grüninger|de|VFB
 Isak Hansen-Aarøen||SVW||||MUN
+Gerhard Heinze|de|VFB
 Fynn Otto|de|SGE
 Jabez Makanda|de|SGE
+Ron Schallenberg|de|S04
 Oscar Schönfelder|de|SVW
 Lucas Gourna-Douath|fr|ROM
 Klaus Bruckmann|de|LEV
+Amy Carr||CHE||||ARS
 Amira Arfaoui||LEV,SVW
 Lucía Rodríguez|es|ATM,RMA
 Nuria Rábano|es|BAR,WOB
@@ -9994,37 +10884,51 @@ Hanna Hamdi||BMG,S04
 Merle Kirschstein||ACM,HSV
 Camilla Küver|de|SGE,WOB
 Paulina Krumbiegel|de|JUV,SGE
+Livia Peng||CHE,SVW
+Sophie Nachtigall||HSV,SGE
 Julia Magerl||RBL,SVW
 Michela Croatto||HSV,RBL
 Justin Che|de|||||FCB
 Axel Jüptner|de|VFB
 Jarne Teulings|be|SGE
 Ariana Arias||BAR,RMA,WOB
+Sara Ezquerro||RMA||||ATM
 Luna Vanzeir|be|SVW
 Rainer Zietsch|de|VFB
+Hannah Etzold||SVW||||RBL
 Elena Mühlemann||SVW||||SGE
+Jan Olschowsky|de|BMG
+Yannick Brugger|de|SGE||||FCB
+Elias Bördner|de|SGE
 Louis Poznański|de,pl|||||FCB,SVW
 Eren Dinkçi|de,tr|SVW
 Markus Husterer|de|SGE,VFB||||FCB
+Rocco Reitz|de|BMG,RBL
 Mika Schroers|de|BMG
 Kurtulus Öztürk|de,tr|||||BVB
 Hans Eisele|de|VFB
+Denis Baum|de|||||VFB
 Marco Rapp|de|||||VFB
+Armin Jäger|de|VFB
 Klaus Bachlechner|it|INT
 Miguel Baeza|es|||||RMA
 Momo Cissé|fr|VFB
+Karl Hein||ARS,SVW
 Michael Zeyer|de|VFB
 Günter Thiele|de|BMG
 Michael Mayer|de|VFB
 Joseph Boyamba|de|||||BVB,S04
 Emanuel Emegha|nl|CHE
+Timo Kern|de|FCB
 Bright Arrey-Mbi|de|FCB||||CHE
 David Tomić|de|||||VFB
 Kilian Fischer|de|WOB
 Julian Schwermann|de|||||BVB
+Sergio Arribas|es|RMA
 Marvin Park|es|RMA
 Cem Türkmen|de,tr|LEV
 Maxen Kapo|fr|PSG
 Alexander Lungwitz|de|FCB
 Lenny Borges|de|ACM||||FCB,HSV
+Gerhard Welz|de|FCB,VFB
 Christian Gomis|fr|||||PSG`.split('\n').map((l,i)=>{const sp=x=>x?x.split(','):[],[n,na,cl,al,po,tr,ju]=l.split('|');return{id:1e5+i,n,nats:sp(na),cl:sp(cl),po:sp(po),tr:sp(tr),ju:sp(ju),al:[...nameAlts(n),...(al?al.split('/').flatMap(nameAlts):[])]}});

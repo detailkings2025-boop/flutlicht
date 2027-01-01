@@ -8,11 +8,14 @@ Alisson Becker|CL
 Ederson|CL
 David Raya|EM,WM
 Emiliano Martínez|WM
+Mike Maignan|||PSG
 Unai Simón|EM,WM
 Joan García|WM
-Péter Gulácsi|DFB
+Péter Gulácsi|DFB||LIV
+Noah Atubolu|||SGE
 Jonas Urbig|DFB
 Sven Ulreich|CL,DFB
+Finn Dahmen||||SGE
 Jonathan Tah|DFB
 Dayot Upamecano|DFB
 Antonio Rüdiger|CL|||BVB
@@ -38,6 +41,7 @@ Theo Hernández|CL
 Marc Cucurella|EM,WM
 Josko Gvardiol|DFB
 Andrew Robertson|CL
+Álvaro Carreras||||CHE
 Maximilian Arnold|DFB
 Miloš Veljković|||TOT
 Joshua Kimmich|CL,DFB|||VFB
@@ -51,7 +55,7 @@ Rasmus Kristensen|||ROM
 Kyle Walker|CL
 Josha Vagnoman|DFB
 Jeremie Frimpong|DFB|||MCI
-Rodri|CL,EM,WM
+Rodri|CL,EM,WM||BAR
 Pedri|EM,WM
 Vitinha|CL
 João Neves|CL
@@ -82,6 +86,7 @@ Kevin De Bruyne|CL,DFB
 Bernardo Silva|CL
 Fermín López|EM
 Dani Olmo|DFB,EM,WM
+Xavi Simons||||BAR
 Arda Güler|CL
 Julian Brandt|DFB|||WOB
 Kai Havertz|CL
@@ -97,7 +102,7 @@ Nico Williams|EM,WM
 Bradley Barcola|CL
 Désiré Doué|CL
 Leroy Sané||||LEV
-Serge Gnabry|CL,DFB
+Serge Gnabry|CL,DFB|||VFB
 Karim Adeyemi||||FCB
 Jamie Gittens||||MCI
 Jamie Leweling|DFB
@@ -132,12 +137,17 @@ Antoine Griezmann|WM
 Karim Benzema|CL
 Cristiano Ronaldo|CL,EM
 Timo Werner|CL,DFB
+Said El Mala||||BMG
 Ferran Torres|EM,WM
 Kenan Karaman||||VFB
+Loris Karius||||MCI,VFB
+Phil Harres||||BVB
 Hauke Wahl|||WOB
 Patrick Mainka||||BVB,SVW
 Marlon Ritter||||S04
 Branimir Hrgota|DFB
+Kevin Müller|||S04|VFB
+Boris Tomiak||||S04
 Mats Hummels|DFB,WM
 Philipp Lahm|CL,DFB,WM
 Bastian Schweinsteiger|CL,DFB,WM
@@ -150,7 +160,7 @@ Sami Khedira|CL,WM|RMA
 Jérôme Boateng|CL,DFB,WM
 Per Mertesacker|DFB,WM
 Benedikt Höwedes|DFB,WM
-İlkay Gündoğan|CL,DFB
+İlkay Gündoğan|CL,DFB|||S04
 André Schürrle|DFB,WM
 Julian Draxler|DFB,WM
 Oliver Kahn|CL,DFB,EM
@@ -238,6 +248,7 @@ Kevin-Prince Boateng|DFB
 Naby Keïta|CL
 Shinji Kagawa|DFB
 Makoto Hasebe|DFB
+Bum-kun Cha|DFB
 Park Ji-sung|CL
 Ivan Rakitić|CL,DFB
 Ivan Perišić|CL,DFB
@@ -258,7 +269,7 @@ Raphaël Guerreiro|DFB,EM
 Wayne Rooney|CL
 David Beckham|CL|||TOT
 Gareth Bale|CL
-Ryan Giggs|CL|MUN
+Ryan Giggs|CL|MUN||MCI
 Kevin Keegan|CL|MCI
 Owen Hargreaves|CL,DFB
 Alessandro Del Piero|CL,WM
@@ -270,7 +281,7 @@ Leonardo Bonucci|EM
 Ciro Immobile|EM
 Fernando Torres|CL,EM,WM
 David Villa|CL,EM,WM
-Raúl|CL,DFB|RMA
+Raúl|CL,DFB|RMA||ATM
 Javi Martínez|CL,DFB,EM,WM
 Thiago Alcántara|CL,DFB|BAR
 Isco|CL
@@ -310,7 +321,7 @@ Amine Adli|DFB
 Hakim Ziyech|CL
 Mehdi Benatia|DFB
 Emre Can|DFB|||SGE
-Shkodran Mustafi|WM
+Shkodran Mustafi|WM|||HSV
 Mario Gómez|CL,DFB
 Marcell Jansen|DFB
 Lewis Holtby||||BMG
@@ -323,10 +334,13 @@ Matthias Sammer|CL,EM|BVB,VFB
 Karl-Heinz Rummenigge|CL,DFB,EM
 Marko Marin||||SGE
 Lukas Klostermann|DFB
+Thilo Kehrer||||VFB
+Robin Gosens|||S04
 Mahmoud Dahoud|DFB
 Maximilian Philipp|||SVW
 Emil Forsberg|DFB
 Dejan Lovren|CL
+Sebastian Haller|DFB
 Luka Jović|CL,DFB
 Dejan Stanković|CL
 Nuri Şahin|DFB|BVB
@@ -394,6 +408,7 @@ Douglas Costa|DFB
 Ailton|DFB
 Ewerthon|||VFB
 Luizão|WM
+Gilberto|||INT
 Gilberto Silva|WM
 Kléberson|WM
 Anderson|CL
@@ -418,7 +433,8 @@ Gianfranco Zola||CHE
 Gianluca Vialli|CL|CHE
 Fabrizio Ravanelli|CL
 Matteo Darmian|||ACM
-Angelo Peruzzi|CL,WM
+Francesco Toldo|||ACM
+Angelo Peruzzi|CL,WM||ROM
 Andrea Belotti|EM
 Nicolò Zaniolo|||INT
 Thiago Motta|CL|JUV
@@ -427,6 +443,7 @@ Jari Litmanen|CL
 Sami Hyypiä|CL|LEV
 Eidur Gudjohnsen|CL
 Henrik Larsson|CL|BAR
+Fredrik Ljungberg||ARS
 Markus Rosenberg|DFB
 John Arne Riise|CL
 Ole Gunnar Solskjær|CL|MUN
@@ -448,8 +465,10 @@ Marten de Roon|||ROM
 Daniel Van Buyten|CL,DFB
 Divock Origi|CL
 Simon Mignolet|CL
+Youri Tielemans|||MUN
 Orel Mangala|||HSV|BVB
 Steve McManaman|CL
+Joe Hart|||TOT
 Daniel Sturridge|CL
 Danny Welbeck|||CHE
 Gary Cahill|CL
@@ -464,6 +483,7 @@ Mason Mount|CL
 Jack Grealish|CL
 John Stones|CL||INT
 Kalvin Phillips|CL
+Reece Oxford||||TOT
 Ian Rush|CL
 Mark Hughes||MCI
 Álvaro Arbeloa|CL,EM,WM|RMA
@@ -473,7 +493,7 @@ Luis Enrique|CL|BAR,PSG,ROM
 Fernando Morientes|CL
 Iván Helguera|CL
 Jesús Navas|EM,WM
-Álvaro Negredo|EM
+Álvaro Negredo|EM|||RMA
 Fernando Llorente|EM,WM
 Pepe Reina|EM,WM
 Víctor Valdés|CL,EM,WM
@@ -482,6 +502,7 @@ Pedro|CL,EM,WM
 Alberto Moreno|CL
 Bojan Krkić|CL
 Santi Cazorla|EM
+Saúl Ñíguez||||RMA
 Marcos Llorente|CL,WM
 Lucas Vázquez|CL
 Fabián Ruiz|CL,EM,WM
@@ -520,6 +541,7 @@ Jörg Heinrich|CL
 Dietmar Hamann|CL,DFB
 Markus Babbel|DFB,EM|VFB
 Moritz Volz||FCB,RBL||S04
+Thomas Hitzlsperger||||FCB
 Fredi Bobic|DFB,EM
 Fabian Ernst|DFB
 Tim Borowski|DFB
@@ -540,7 +562,7 @@ Lars Ricken|CL
 Holger Badstuber|CL,DFB
 Diego Contento|CL,DFB
 Sebastian Rode|DFB
-Simon Rolfes|DFB
+Simon Rolfes|DFB||SVW
 Gonzalo Castro|DFB
 Julian Weigl|DFB
 Serdar Tasci|DFB
@@ -559,6 +581,9 @@ Anatolij Tymoschtschuk|CL,DFB
 Sokratis|DFB
 Angelos Charisteas|DFB,EM
 Kyriakos Papadopoulos|DFB
+Vedad Ibišević|||PSG
+Asmir Begović|||ACM
+Sead Kolašinac||||VFB
 Hasan Salihamidžić|CL,DFB
 Zvjezdan Misimović|DFB
 Robert Kovač|DFB|ASM,BVB,FCB,SGE,WOB
@@ -576,11 +601,13 @@ Milan Baroš|CL
 Vladimír Šmicer|CL
 Marek Jankulovski|CL
 Jerzy Dudek|CL
+Ádám Szalai||||RMA,VFB
 Milos Kerkez|||ACM
 Halil Altıntop||FCB,VFB
 Cenk Tosun|||SGE
+Zeki Çelik|||JUV
 Tayfun Korkut||VFB
-Ümit Davala|DFB
+Ümit Davala|DFB||INT
 Michael Essien|CL
 Abédi Pelé|CL
 Samuel Kuffour|CL,DFB
@@ -590,6 +617,7 @@ John Obi Mikel|CL
 Ademola Lookman|||ATM
 Victor Boniface|DFB
 Joël Matip|CL,DFB
+André Onana||||BAR
 Édouard Mendy|CL
 Keita Baldé||||BAR
 Abdou Diallo|DFB
@@ -601,6 +629,7 @@ Omar Marmoush|||TOT
 Mohamed Zidan|DFB|||BAR
 Jermaine Jones|DFB
 Timothy Chandler|DFB
+Yunus Musah||||ARS
 Rafael Márquez|CL
 Marco Fabián|DFB
 Carlos Salcedo|DFB
@@ -616,7 +645,7 @@ Iván Campo|CL
 Djibril Cissé|CL
 Ricardo Rodríguez|DFB
 Roman Bürki|DFB
-Diego Benaglio|DFB
+Diego Benaglio|DFB||VFB
 Stéphane Chapuisat|CL
 Andreas Herzog|DFB
 Xaver Schlager|DFB

@@ -108,14 +108,14 @@ const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1
 G.wo={rot:g=>g.i,name:'Wo ist das?',tag:'Pin auf die Weltkarte setzen',
  rules:['Setze deinen Pin auf der Karte dorthin, wo der gesuchte Ort liegt.','Ihr tippt gleichzeitig und seht die anderen Pins erst am Ende.','Wer am nächsten dran ist, bekommt die meisten Punkte.'],
  opts:[['n','Orte',[[6,'6 kurz'],[10,'10'],[18,'18 lang']],1]],
- start(g,o){g.q=draw('w',range(WO.length),o.n);g.i=0;this.go(g)},
+ start(g,o){g.d=o.d;g.q=woSet(o.n,o.d);g.i=0;this.go(g)},
  go(g){g.in={};g.pins=null;g.t=mk(LOCAL?150000:40000);g.ph='q';secret.w={}},
  act(g,p,t,v){if(t!=='pin'||g.ph!=='q'||g.in[p]||!Array.isArray(v)||!isFinite(v[0]+v[1]))return false;secret.w[p]=[+(+v[0]).toFixed(2),+(+v[1]).toFixed(2)];g.in[p]=1;fx(g,'pop');if(Object.keys(g.in).length>=N())this.rev(g)},
- rev(g){const w=WO[g.q[g.i]],z=[w.lo,w.la];g.pins=PT().map((_,i)=>secret.w[i]||null);g.km=g.pins.map(p=>p?km(p,z):null);g.add=g.km.map(k=>k==null?0:N()-g.km.filter(x=>x!=null&&x<k).length);g.add.forEach((a,i)=>g.sc[i]+=a);g.ph='rev';g.r=mk(14000);fx(g,'ok')},
+ rev(g){const w=WOD(g.q[g.i]),z=[w.lo,w.la];g.pins=PT().map((_,i)=>secret.w[i]||null);g.km=g.pins.map(p=>p?km(p,z):null);g.add=g.km.map(k=>k==null?0:N()-g.km.filter(x=>x!=null&&x<k).length);g.add.forEach((a,i)=>g.sc[i]+=a);g.ph='rev';g.r=mk(14000);fx(g,'ok')},
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&(due(g.t)||PT().every((p,i)=>g.in[i]||!p.on))){this.rev(g);return true}},
- right:g=>`Ort ${g.i+1} / ${g.q.length}`,
- view(g){const w=WO[g.q[g.i]];markSeen('w',w.id);const rev=g.ph==='rev';const ph=w.b&&photo(w.b);
+ right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
+ view(g){const w=WOD(g.q[g.i]);markSeen('w',w.id);const rev=g.ph==='rev';const ph=w.b&&photo(w.b);
   const row=tiles(i=>({score:g.sc[i],hl:rev?g.add[i]===N():!!g.in[i],sub:rev?(g.km[i]==null?'kein Pin':`+${g.add[i]} · ${g.km[i].toLocaleString('de-DE')} km`):g.in[i]?'fertig':'überlegt …'}));
   const map=(i)=>`<div class="wo"><div class="wq">${ph?`<img src="${ph}" alt="">`:`<div class="noimg">${icon('wo')}</div>`}<div><h2>${esc(rev?w.o:w.f)}</h2>${rev?`<p>${esc(w.f)}</p>${ph?`<p class="credit">${esc(PHOTO[w.b].c)}</p>`:''}`:`<p>${secs(g.t)} Sekunden</p>${bar(g.t)}`}</div></div>
    <div class="map cut" data-k="map"><canvas id="map" data-keep data-k="mapc"></canvas><div class="zoom"><button data-u="zin" aria-label="Hineinzoomen">+</button><button data-u="zout" aria-label="Herauszoomen">−</button></div>
