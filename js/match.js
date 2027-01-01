@@ -364,4 +364,7 @@ const Sim={N:900,NV:600,MAX:170,
   if(rec){ev.fr=fr;ev.cu=cu.subarray(0,len);ev.M=M}
   return ev},
  // Spielminute für die Anzeige: [Minute, Nachspielzeit oder 0, Sekunden]
- mins(m,X){const h=hz(m,X.length);if(h>1){const z=(X[2]||this.NV)/this.NV,t=clamp((m-90)*z,0,45*z-.01)/1.5,a=Math.floor(t);return[90+Math.min(a,30),t>=30?a-29:0,Math.floor(t%1*60)]}const z=(X[h]||this.N)/this.N,t=clamp((m-h*45)*z,0,45*z-.01),a=Math.floor(t);return[h*45+Math.min(a,45),t>=45?a-44:0,Math.floor(t%1*60)]}};
+ // Vom Tor bis zum Anstoß steht die Uhr, dafür läuft sie im Rest des Abschnitts eine Spur schneller. ev = Tore mit Zeitpunkt
+ JUBEL:90,
+ mins(m,X,ev=[]){const h=hz(m,X.length);{const n=X[h]||(h>1?this.NV:this.N),G=ev.filter(e=>hz(e[0],X.length)===h).map(e=>(e[0]-h*45)/45*n),steh=s=>G.reduce((a,g)=>a+clamp(s-g,0,this.JUBEL),0),s=(m-h*45)/45*n;if(G.length)m=h*45+(s-steh(s))/Math.max(1,n-steh(n))*45}
+  if(h>1){const z=(X[2]||this.NV)/this.NV,t=clamp((m-90)*z,0,45*z-.01)/1.5,a=Math.floor(t);return[90+Math.min(a,30),t>=30?a-29:0,Math.floor(t%1*60)]}const z=(X[h]||this.N)/this.N,t=clamp((m-h*45)*z,0,45*z-.01),a=Math.floor(t);return[h*45+Math.min(a,45),t>=45?a-44:0,Math.floor(t%1*60)]}};

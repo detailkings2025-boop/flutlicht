@@ -12,10 +12,10 @@ var fcZeit=(d=new Date())=>{let y=d.getFullYear();if(d<new Date(y,8,20))y--;retu
 const kMin=(t=fcZeit())=>Math.random()<.5*(1-t)**1.4?65:75;
 function glueck(){const t=fcZeit(),w=Math.random(),top=()=>87+Math.abs(gau())*3.6;let l;
  if(w<.1)l=range(5).map(top);                                          // alles stark
- else if(w<.24)l=range(5).map(()=>71+5.5*t+gau()*3.2);                       // alles schwach
- else{const m=79.5+gau()*3.6,s=.8+Math.random()*4.2;l=range(5).map(()=>m+gau()*s);
-  if(Math.random()<.42){const n=[1,1,1,2,2,3][rnd(6)];for(let i=0;i<n;i++)l[i]=top()}}
- return shuffle(l.map(x=>clamp(Math.round(x),t<1?66:75,98)))}
+ else if(w<.24-.1*t)l=range(5).map(()=>71+8*t+gau()*2.8);                       // alles schwach
+ else{const m=79.5+2.7*t+gau()*3.4,s=.8+Math.random()*4.2;l=range(5).map(()=>m+gau()*s);
+  if(Math.random()<.42+.1*t){const n=[1,1,1,2,2,3][rnd(6)];for(let i=0;i<n;i++)l[i]=top()}}
+ return shuffle(l.map(x=>clamp(Math.round(x),t<1?66:76,98)))}
 // Aus den passenden Spielern die, die dem Zielwert am nächsten liegen
 const nahe=(l,z)=>{for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w);if(c.length>2||c.length&&w>3)return c}return l};
 const Live={key:'',n:[],
@@ -60,6 +60,12 @@ const Live={key:'',n:[],
  // Plätze aller Spieler und des Balls zur Spielminute m, zwischen zwei Schritten fließend
  pos(m,back=0){const h=hz(m,this.H.length),q=this.H[h],S=q.M*2+3,t=clamp((m-h*45)/45*q.n-.5-back,0,q.n-1),k=Math.min(Math.floor(t),q.n-2),f=t-k,a=k*S,F=q.fr,n=q.M/2,v=i=>F[a+i]+(F[a+S+i]-F[a+i])*f;
   return{P:[0,1].map(s=>range(n).map(i=>[v((s*n+i)*2),v((s*n+i)*2+1)])),b:[v(S-3),v(S-2),v(S-1)],j:q.cu[Math.round(t)]}},
+ // Einblendung nach einem Tor: Karte, Name und Minute, bis sich alle zum Anstoß aufstellen
+ jubel(g,m,L,ho){const e=$('#tor');if(!e)return;const M=g.mt[g.mi],X=M[4].map(l=>l.x),h=L?hz(L.m,X.length):0,st=L?(m-L.m)/45*(X[h]||Sim.N):1e9,an=st<Sim.JUBEL-14,k=an?g.mi+'.'+L.m.toFixed(2):'';
+  if(e.dataset.v===k)return;e.dataset.v=k;if(!an){e.className=e.innerHTML?'weg':'';return}
+  const c=pc(M[L.s]),p=PLAYERS[this.L(g,L.m).i[L.s][L.goal]],[q,x]=Sim.mins(L.m,X,M[2]),bis=M[2].filter(z=>z[0]<=L.m+.006);
+  e.style.setProperty('--c',c);e.style.height=ho+'px';e.innerHTML=`<i class="tb"></i><span class="tk">${karte(p||JUG,'s')}</span><div><b>${esc(p?short(p.n):'Jugend')}</b><p><em>Tor</em> ${x?q+'+'+x:q+1}. Min.</p></div><strong>${bis.filter(z=>!z[1]).length}:${bis.filter(z=>z[1]).length}</strong>`;
+  e.className='';void e.offsetWidth;e.className='an'},
  draw(g,m){const cv=$('#pf');if(!cv)return;this.ready(g);
   const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const P=11,X=x=>P+x*(w-2*P)/100,Y=y=>P+y*(h-2*P)/100;
@@ -80,8 +86,8 @@ const Live={key:'',n:[],
   // Jubel und Parade
   const big=(t,col,sub)=>{c.fillStyle='#0c0a08b8';c.fillRect(0,h/2-36,w,72);c.fillStyle=col;c.font='900 38px "Barlow Condensed",sans-serif';c.fillText(t,w/2,h/2-8);c.fillStyle='#fff';c.font='700 17px "Barlow Condensed",sans-serif';c.fillText(sub,w/2,h/2+21)};
   let L=null;for(const x of this.n){if(x.m>m)break;if(x.goal!=null||x.save||x.miss||x.t==='pen'||x.t==='abs')L=x}const d=L?m-L.m:99;
-  if(L?.goal!=null&&d<2.3){const t=L.s?b:a;big('TOR!',pc(t),this.nm(g,L.s,L.goal,m))}
-  else if(L?.t==='pen'&&d<1.6)big('Elfmeter!',pc(L.s?b:a),this.nm(g,L.s,L.q,m)+' wurde gefoult')
+  this.jubel(g,m,L?.goal!=null?L:null,h);
+  if(L?.t==='pen'&&d<1.6)big('Elfmeter!',pc(L.s?b:a),this.nm(g,L.s,L.q,m)+' wurde gefoult')
   // Abseitslinie im Moment des Abspiels
   else if(L?.t==='abs'&&d<1.5){const x=X(100-L.y);c.strokeStyle='#ffe14d';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(x,Y(0));c.lineTo(x,Y(100));c.stroke();c.setLineDash([]);c.font='800 17px "Barlow Condensed",sans-serif';const tx=clamp(x,48,w-48);c.fillStyle='#0c0a08d0';c.fillRect(tx-40,Y(0)+5,80,25);c.fillStyle='#ffe14d';c.fillText('Abseits',tx,Y(0)+18)}
   else if(g.hv&&!g.hf&&m>=45)big('Halbzeit','#f3df9a','Gleich könnt ihr wechseln')

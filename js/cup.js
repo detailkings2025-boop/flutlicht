@@ -4,7 +4,7 @@
 const BOTN=['FC Nordkurve','Ascheplatz United','SV Flankengott','Real Bolzplatz','Dynamo Kreisliga','Atlético Abseits','Eintracht Eckfahne','Inter Grätsche','Sporting Hackentrick','Borussia Latte','Lok Langholz','Juventus Jogabonito','Olympique Ohnepass','AC Außenrist','Racing Rückpass','FC Tunnelblick'];
 const RUNDE=['Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 // Wie stark sind die Gegner je Runde, im Vergleich zum eigenen Team
-const STUFE=[['Leicht',-6.5,-5,-3.5,-1.7],['Mittel',-3.6,-2.4,-1.2,0],['Schwer',-.8,0,.8,1.7],['Profi',.2,1.2,2.2,3.2]];
+const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-3.6,-2.4,-1.2,0],['Schwer',-.8,0,.8,1.7],['Profi',-.3,.7,1.7,2.7]];
 const MUELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9.500 6V3.500h5V6M6 6.500l1 14h10l1-14M10 10.500v6.500M14 10.500v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
  // m: 'd' Draft, 'l' Liga, 't' Aufstellung der Dream-Teams bearbeiten
@@ -22,9 +22,9 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  // Gegner im Draft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie. Erfundene Mannschaften bestehen nur aus Icons,
  // Heroes und Vereinslosen, damit keiner gleichzeitig bei Real und beim FC Nordkurve spielt. Gibt es davon in der
  // gesuchten Stärke zu wenige, kommt ein echter Verein mit seinen echten Spielern
- // Maßstab ist dein Team mit 25 Chemie: Wer mehr Chemie baut, hat es leichter, wer sie liegen lässt, schwerer
+ // Maßstab ist dein Team mit 28 Chemie: Wer mehr Chemie baut, hat es leichter, wer sie liegen lässt, schwerer
  frei:null,
- opp(g){const me=this.str(g,0),T=clamp(me.f+(25-me.ch)/11+STUFE[g.st][g.rd+1],66,97.5),K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),bn=g.bn||=[];let best=null;
+ opp(g){const me=this.str(g,0),T=clamp(me.f+(28-me.ch)/11+STUFE[g.st][g.rd+1],66,97.5),K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),bn=g.bn||=[];let best=null;
   const gut=(f,q,c)=>{g.fo[1]=f;g.sq[1]=q;const x=Math.abs(this.str(g,1).f-T);if(!best||x<best.x)best={x,f,q,c}};
   for(let v=0;v<16;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%6)-3.5;
    for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=A.filter(p=>!nm.has(p.n)&&(isMain(p,pos)||w>5&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-Math.min(95,T+sh+(k>10?5:0)))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}

@@ -34,8 +34,13 @@ const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.spl
 const gibPack=l=>{K.p.push(...l);saveK()};
 // Doppelte: fünf normale Doppelte gegen ein Premium-Pack
 const doppelt=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1&&!p.ev?Array(n-1).fill(p):[]}).sort((a,b)=>a.r-b.r);
-const DLOHN=[['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium'],['premium','spez','event']];
-function draftLohn(g){const w=g.wn,l=DLOHN[w].concat(g.st>=3?['premium']:g.st===2?['gold']:[]);
+// Belohnung im Draft je Stufe und Zahl der Siege (0 bis 4). Ein Sieg auf Profi ist so viel wert wie drei bis vier auf Leicht
+const DLOHN=[
+ [['silber'],['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium']],
+ [['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium'],['premium','event']],
+ [['gold'],['gold','gold'],['gold','premium'],['premium','premium','event'],['premium','spez','event','legende']],
+ [['gold','gold'],['gold','premium'],['premium','event'],['premium','premium','spez','event'],['premium','spez','event','legende','legende']]];
+function draftLohn(g){const w=g.wn,l=[...DLOHN[g.st][w]];
  const a=G.cup.str(g,0);K.s.d++;K.s.w+=w;if(w===4)K.s.k++;K.s.b=Math.max(K.s.b,a.all);K.dr.unshift({d:Date.now(),w,st:g.st,f:g.fo[0],avg:a.avg,ch:a.ch,q:g.sq[0].map(x=>x&&PLAYERS[x[0]]?.key||null)});K.dr=K.dr.slice(0,15);gibPack(l);return l}
 // --- Liga ---
 const LIGEN=['FCB','BVB','BAR','RMA','MCI','LIV','ARS','PSG','RBL','ACM','CHE','JUV'],LHC=[-9,-5,-1,2];
@@ -55,7 +60,7 @@ const plan=d=>{const r=range(7).map(i=>(i+d)%7+1),o=[[0,r[0]]];for(let i=1;i<4;i
 const pois=m=>{let L=Math.exp(-m),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return Math.min(6,k-1)};
 function ligaSpiel(er){const L=K.li;if(!L||L.d>6)return;const ta=(i,a,b)=>{const t=L.tb[i];t[1]++;t[2]+=a;t[3]+=b;t[0]+=a>b?3:a===b?1:0},e=[];
  plan(L.d).forEach(([a,b])=>{let x,y;if(!a){[x,y]=er}else{const d=(elfVon(L.c[a-1]).s-elfVon(L.c[b-1]).s)*.09;x=pois(1.5*Math.exp(d));y=pois(1.4*Math.exp(-d))}ta(a,x,y);ta(b,y,x);e.push([a,b,x,y])});L.r=e;L.d++;
- if(L.d===7){const pl=ligaTab().findIndex(x=>!x);const l=[['spez','premium'],['premium','gold'],['premium'],['gold','gold'],['gold','gold'],['gold'],['silber'],['silber']][pl].concat(L.lv>1&&pl<3?[L.lv===3?'legende':'spez']:[]);L.lo=l;L.pl=pl+1;K.s.l++;if(!pl)K.s.t++;gibPack(l)}saveK()}
+ if(L.d===7){const pl=ligaTab().findIndex(x=>!x);const l=[['spez','premium'],['premium','gold'],['premium'],['gold','gold'],['gold','gold'],['gold'],['silber'],['silber']][pl].concat(pl<4?[[],['gold'],['spez'],['legende','spez']][L.lv]:[[],[],['gold'],['premium']][L.lv]);L.lo=l;L.pl=pl+1;K.s.l++;if(!pl)K.s.t++;gibPack(l)}saveK()}
 // ===== Statistik: nur für Spiele mit dem eigenen Team =====
 // Je Karte: Spiele, Tore, Vorlagen, angekommene Pässe, Pässe, Summe der Noten, Summe der Quadrate (für die Konstanz)
 K.t.forEach(t=>t.st||={});if(K.li)K.li.st||={};K.sd||=rnd(1e9);K.stk||=[];
@@ -132,7 +137,7 @@ function vKHeim(){const r=store.get('krun',null),L=K.li,ev=evNow().slice().sort(
 const KSO=()=>KSORT??=[...KARTE].sort((a,b)=>b.r-a.r||a.id-b.id);
 function vKDraft(){const r=store.get('krun',null),lc=['#5fe07a','#4fb4ff','#ff9f2e','#ff4f5e'];
  return `<div class="kds"><h1>Vier Spiele bis zum Titel</h1><p>Für jeden Platz ziehst du fünf Karten und behältst eine. Wer verliert, ist raus.</p>${r?`<p class="dst"><b>${RUNDE[r.g.rd]}</b>${r.g.ph==='erg'?(r.g.win?'gewonnen':'gespielt'):r.g.ph==='build'||r.g.ph==='form'?'Team im Aufbau':r.g.ph==='sim'||r.g.ph==='brk'?'Spiel läuft':'steht an'}<span>${STUFE[r.g.st][0]}</span></p><button class="btn gold wide" data-u="kweiter">${r.g.ph==='build'||r.g.ph==='form'?'Weiterbauen':`Weiter im ${RUNDE[r.g.rd]}`}</button><button class="btn line wide" data-u="ask" data-v="${dAn(r)?'dend':'dweg'}">${dAn(r)?'Draft beenden':'Draft löschen'}</button>`:`<div class="lst">${STUFE.map((x,i)=>`<button data-u="klv" data-v="${i}" class="${K.lv===i?'on':''}" style="--lc:${lc[i]}"><i>${range(4).map(k=>`<u class="${k<=i?'v':''}"></u>`).join('')}</i>${x[0]}</button>`).join('')}</div><button class="btn gold wide" data-u="kneu">Draft starten</button>`}</div>
- <ol class="kwg">${['1 Sieg','2 Siege','3 Siege','Alle 4 Siege'].map((n,i)=>`<li><i>${i+1}</i><b>${n}</b><span class="pks">${DLOHN[i+1].map(t=>vPack(t)).join('')}</span></li>`).join('')}</ol>
+ <h3 class="zw kwh" style="--lc:${lc[r?r.g.st:K.lv??1]}">Belohnung auf <b>${STUFE[r?r.g.st:K.lv??1][0]}</b></h3><ol class="kwg">${['1 Sieg','2 Siege','3 Siege','Alle 4 Siege'].map((n,i)=>`<li><i>${i+1}</i><b>${n}</b><span class="pks">${DLOHN[r?r.g.st:K.lv??1][i+1].map(t=>vPack(t)).join('')}</span></li>`).join('')}</ol>
  <div>${K.dr.length?`<button class="kzl" data-u="kt" data-v="dr">Deine letzten Drafts<span>${K.dr.length}</span></button>`:''}<button class="kzl" data-u="kfr" aria-pressed="${K.fr!==0}">Frauen-Ligen dabei<i class="sw ${K.fr===0?'':'an'}"></i></button></div>`}
 function vKOnline(){return `<div class="kgd"><button class="kti wide" data-u="konl" data-v="traum" style="--a:#f0562c;--b:#5e1408"><span class="art ol">${jersey(tc(store_me),store_me.num,store_me.pat)}${jersey('#55a8ea',9,1)}</span><div><h2>Team-Duell</h2><p>Jeder bringt sein eigenes Team mit</p></div></button><button class="kti wide" data-u="konl" data-v="draft" style="--a:#1f8f4d;--b:#0b3b22"><span class="art dr"></span><div><h2>Live-Draft</h2><p>Alle bauen gleichzeitig, dann spielt ihr</p></div></button></div><p class="hint">Du öffnest einen Raum und schickst deinen Freunden den Link. Danach gibt es für jeden ein Pack.</p>`}
 function vKPacks(){const c={};K.p.forEach((t,i)=>(c[t]||=[]).push(i));const d=doppelt().length;

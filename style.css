@@ -311,3 +311,16 @@ main{overflow-x:clip}
 @media(max-width:600px){.gbb{grid-template-columns:1fr 1fr}.fka .face{width:76px;height:92px}}@media(prefers-reduced-motion:reduce){.bmb svg,.bmb .st{animation:none!important}}
 .face.nf>.fig{position:absolute;left:0;right:0;top:auto;bottom:0;width:100%;height:auto;aspect-ratio:1.02;filter:none}.face.xs.nf>.fig,.face.sm.nf>.fig{width:112%;left:-6%}
 .cdl{display:block;margin:2px auto 0;font-size:13px;opacity:.6}
+
+/* Einblendung nach einem Tor */
+.pfw{position:relative}
+#tor{position:absolute;left:0;right:0;top:0;pointer-events:none;overflow:hidden;border-radius:10px;display:flex;align-items:center;gap:14px;padding:0 16px;visibility:hidden;color:#fff;z-index:3}
+#tor.an{visibility:visible}#tor.weg{visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+#tor .tb{position:absolute;left:0;right:0;top:50%;height:112px;margin-top:-56px;background:linear-gradient(90deg,#08090df2 55%,#08090dcc);border-top:3px solid var(--c);border-bottom:3px solid var(--c)}
+#tor .tk{position:relative;flex:0 0 auto;width:82px}#tor .tk .ka{width:100%}
+#tor div{position:relative;flex:1;min-width:0}#tor b{display:block;font-size:34px;font-weight:900;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tor p{margin:5px 0 0;font-size:21px;font-weight:700;line-height:1}#tor em{font-style:normal;font-weight:900;color:var(--c)}
+#tor strong{position:relative;font-size:40px;font-weight:900;line-height:1}
+#tor.an .tb{animation:torb .28s cubic-bezier(.2,.9,.3,1) backwards}#tor.an .tk{animation:tork .5s .12s cubic-bezier(.2,1.5,.4,1) backwards}#tor.an div{animation:torn .35s .22s cubic-bezier(.2,.9,.3,1) backwards}#tor.an strong{animation:tors .4s .5s cubic-bezier(.2,1.7,.4,1) backwards}
+@keyframes torb{from{transform:scaleX(0)}}@keyframes tork{from{transform:translateY(70px) rotate(-14deg) scale(.6);opacity:0}}@keyframes torn{from{transform:translateX(50px);opacity:0}}@keyframes tors{from{transform:scale(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){#tor.an *{animation:none!important}}

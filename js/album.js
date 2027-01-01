@@ -13,7 +13,7 @@ const kaufbar=p=>p.ev!=='goat'&&!p.ev||evNow().some(e=>e.id===p.ev);
 const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
 const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
 // Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen
-function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?K.li?.lv??0:g.st??0,w=(100+(g.win?250:a===b?100:0)+Math.min(a,8)*25+(b?0:50))*(1+st*.3);return Math.round(w/10)*10}
+function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?K.li?.lv??0:g.st??0,w=(100+(g.win?250:a===b?100:0)+Math.min(a,8)*25+(b?0:50))*(1+st*.5);return Math.round(w/10)*10}
 // --- Album ---
 // Verzeichnis einmal anlegen: Liga → Verein → Karten, nach Stärke
 let ALB=null;
