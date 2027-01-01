@@ -1,12 +1,12 @@
-// Weitere Spieler und Trainer, nur zum Prüfen beim TicTacToe (Quellen: Wikidata, CC0; Titel- und Trainerlisten nach de.wikipedia.org)
-// Name|Länder|Vereine als Spieler|andere Schreibweisen|Titel|Vereine als Trainer
+// Weitere Spieler und Trainer, nur zum Prüfen beim TicTacToe (Quellen: Wikidata, CC0; Vereine, Jugend, Titel- und Trainerlisten nach de.wikipedia.org)
+// Name|Länder|Vereine als Spieler|andere Schreibweisen|Titel|Vereine als Trainer|Jugend und zweite Mannschaft
 const MORE=`Lionel Messi|ar|BAR,PSG||CL,WM
 Cristiano Ronaldo|pt|JUV,MUN,RMA||CL,EM
 Pelé|br|||WM
 Diego Maradona|ar|BAR,NAP||WM
 Neymar|br|BAR,PSG||CL
 Zinédine Zidane|fr|JUV,RMA|Zinedine Zidane|CL,EM,WM|RMA
-David Beckham|gb-eng|ACM,MUN,PSG,RMA||CL
+David Beckham|gb-eng|ACM,MUN,PSG,RMA||CL||TOT
 Kylian Mbappé|fr|ASM,PSG,RMA||WM
 Johan Cruyff|nl|BAR||CL|BAR
 Francesco Totti|it|ROM||WM
@@ -21,7831 +21,10010 @@ Luis Suárez|uy|ATM,BAR,LIV||CL
 José Mourinho|pt|||CL|CHE,INT,MUN,RMA,ROM,TOT
 Karim Benzema|fr|RMA||CL
 Mesut Özil|de|ARS,RMA,S04,SVW||DFB,WM
-Robert Lewandowski|pl|BAR,BVB,FCB||CL,DFB
 Mohamed Salah||CHE,LIV,ROM||CL
+Robert Lewandowski|pl|BAR,BVB,FCB||CL,DFB
 Andrés Iniesta|es|BAR||CL,EM,WM
-Thierry Henry|fr|ARS,ASM,BAR,JUV||CL,EM,WM|ASM
 Frank Lampard|gb-eng|CHE,MCI||CL|CHE
 Michel Platini|fr|JUV||CL,EM
+Thierry Henry|fr|ARS,ASM,BAR,JUV||CL,EM,WM|ASM
 Lamine Yamal|es|BAR||EM,WM
 Miroslav Klose|de|FCB,SVW||DFB,WM|FCB
-Antoine Griezmann|fr|ATM,BAR||WM
-Wayne Rooney|gb-eng|MUN||CL
 Iker Casillas|es|RMA||CL,EM,WM
+Wayne Rooney|gb-eng|MUN||CL
+Antoine Griezmann|fr|ATM,BAR||WM
 Kaká|br|ACM,RMA||CL,WM
+Manuel Neuer|de|FCB,S04||CL,DFB,WM
 Robin van Persie|nl|ARS,MUN
 Erling Haaland||BVB,MCI||CL,DFB
-Manuel Neuer|de|FCB,S04||CL,DFB,WM
-Harry Kane|gb-eng|FCB,TOT||DFB
-Steven Gerrard|gb-eng|LIV||CL
+Harry Kane|gb-eng|FCB,TOT||DFB||ARS
 Jason Statham|gb-eng|MUN
+Steven Gerrard|gb-eng|LIV||CL
 Pep Guardiola|es|BAR,ROM||CL,DFB|BAR,FCB,MCI
 Xavi|es|BAR||CL,EM,WM|BAR
 Thomas Müller|de|FCB||CL,DFB,WM
-George Weah||ACM,ASM,CHE,MCI,PSG
 Eusébio|pt|||CL
-Kevin De Bruyne|be|CHE,MCI,NAP,SVW,WOB||CL,DFB
+George Weah||ACM,ASM,CHE,MCI,PSG
 Gareth Bale||RMA,TOT||CL
+Kevin De Bruyne|be|CHE,MCI,NAP,SVW,WOB||CL,DFB
 Ferenc Puskás|es|RMA||CL
 Paul Pogba|fr|ASM,JUV,MUN||WM
-Eden Hazard|be|CHE,RMA||CL
-Didier Drogba||CHE||CL
-Arjen Robben|nl|CHE,FCB,RMA||CL,DFB
 Sadio Mané||FCB,LIV||CL
+Eden Hazard|be|CHE,RMA||CL
+Arjen Robben|nl|CHE,FCB,RMA||CL,DFB
 Arsène Wenger|fr||||ARS,ASM
+Didier Drogba||CHE||CL
 Mario Balotelli|it|ACM,INT,LIV,MCI
-Fernando Torres|es|ACM,ATM,CHE,LIV||CL,EM,WM
 James Rodríguez||ASM,FCB,RMA||CL
-Roberto Baggio|it|ACM,INT,JUV
-Carlo Ancelotti|it|ACM,ROM||CL|ACM,CHE,FCB,JUV,NAP,PSG,RMA
-Lukas Podolski|de|ARS,FCB,INT||DFB,WM
+Fernando Torres|es|ACM,ATM,CHE,LIV||CL,EM,WM
 Samuel Eto’o||BAR,CHE,INT,RMA|Samuel Eto'o|CL
+Lukas Podolski|de|ARS,FCB,INT||DFB,WM
+Alfredo Di Stéfano|ar,es|RMA||CL|RMA
+Carlo Ancelotti|it|ACM,ROM||CL|ACM,CHE,FCB,JUV,NAP,PSG,RMA
 Gerard Piqué|es|BAR,MUN||CL,EM,WM
 Gerd Müller|de|FCB||CL,DFB,EM,WM
-Alfredo Di Stéfano|ar,es|RMA||CL|RMA
+Roberto Baggio|it|ACM,INT,JUV
 Sergio Ramos|es|PSG,RMA||CL,EM,WM
-Jürgen Klopp|de|SGE||CL,DFB|BVB,LIV
-Marco van Basten|nl|ACM||CL,EM
+Jürgen Klopp|de|||CL,DFB|BVB,LIV|SGE
 Olivier Giroud|fr|ACM,ARS,CHE||CL,WM
-Gary Lineker|gb-eng|BAR,TOT
-Romelu Lukaku|be|CHE,INT,MUN,NAP,ROM
 Franck Ribéry|fr|FCB||CL,DFB
+Romelu Lukaku|be|CHE,INT,MUN,NAP,ROM
+Gary Lineker|gb-eng|BAR,TOT
+Marco van Basten|nl|ACM||CL,EM
+Ryan Giggs||MUN||CL|MUN
+George Best||MUN||CL
+Xabi Alonso|es|FCB,LIV,RMA||CL,DFB,EM,WM|CHE,LEV,RMA
+Marcus Rashford|gb-eng|BAR,MUN
 Andrij Schewtschenko||ACM,CHE|Andriy Shevchenko|CL
 Thibaut Courtois|be|ATM,CHE,RMA||CL
-Marcus Rashford|gb-eng|BAR,MUN
-Xabi Alonso|es|FCB,LIV,RMA||CL,DFB,EM,WM|CHE,LEV,RMA
-George Best||MUN||CL
-Ryan Giggs||MUN||CL|MUN
+Julio Iglesias|es|RMA
 Diego Forlán|uy|ATM,INT,MUN
 Philipp Lahm|de|FCB,VFB||CL,DFB,WM
 Alessandro Del Piero|it|JUV||CL,WM
-Julio Iglesias|es|RMA
-Andrea Pirlo|it|ACM,INT,JUV||CL,WM|JUV
-Cesc Fàbregas|es|ARS,ASM,BAR,CHE||EM,WM
-Ousmane Dembélé|fr|BAR,BVB,PSG||CL,DFB,WM
 Toni Kroos|de|FCB,LEV,RMA||CL,DFB,WM
 Edinson Cavani|uy|MUN,NAP,PSG
-David Villa|es|ATM,BAR||CL,EM,WM
+Cesc Fàbregas|es|ARS,ASM,BAR,CHE||EM,WM
+Ousmane Dembélé|fr|BAR,BVB,PSG||CL,DFB,WM
+Andrea Pirlo|it|ACM,INT,JUV||CL,WM|JUV
 Dani Alves|br|BAR,JUV,PSG|Daniel Alves|CL
-Lothar Matthäus|de|BMG,FCB,INT||DFB,EM,WM
 Ángel Di María|ar|JUV,MUN,PSG,RMA||CL,WM
+Lothar Matthäus|de|BMG,FCB,INT||DFB,EM,WM
+David Villa|es|ATM,BAR||CL,EM,WM
 Fabio Cannavaro|it|INT,JUV,NAP,RMA||WM
 Hugo Lloris|fr|TOT||WM
-Paolo Maldini|it|ACM||CL
+Raúl|es|RMA,S04||CL,DFB|RMA
 Michael Ballack|de|CHE,FCB,LEV||DFB
 Oliver Kahn|de|FCB||CL,DFB,EM
-Roberto Carlos|br|INT,RMA||CL,WM
 Bobby Charlton|gb-eng|MUN||CL,WM
-Raúl|es|RMA,S04||CL,DFB|RMA
 Vinícius Júnior|br|RMA||CL
+Roberto Carlos|br|INT,RMA||CL,WM
+Paolo Maldini|it|ACM||CL
 David de Gea|es|ATM,MUN
-Jude Bellingham|gb-eng|BVB,RMA||CL,DFB
 Joachim Löw|de|SGE,VFB||DFB,WM|VFB
+Jude Bellingham|gb-eng|BVB,RMA||CL,DFB
+Éric Cantona|fr|MUN|Eric Cantona
 Sergio Busquets|es|BAR||CL,EM,WM
 John Terry|gb-eng|CHE||CL
-Éric Cantona|fr|MUN|Eric Cantona
 Ivan Rakitić|hr|BAR,S04||CL,DFB
-Luís Figo|pt|BAR,INT,RMA||CL
-Romário|br|BAR||WM
-Son Heung-min||HSV,LEV,TOT
-Paulo Dybala|ar|JUV,ROM||WM
 Michael Owen|gb-eng|LIV,MUN,RMA
-Casemiro|br|MUN,RMA||CL
+Paulo Dybala|ar|JUV,ROM||WM
+Romário|br|BAR||WM
 Marcelo da Silva Júnior|br,es|RMA|Marcelo Vieira/Marcelo|CL
-Rivaldo|br|ACM,BAR||CL,WM
-Jordi Alba|es|BAR||EM
-Carles Puyol|es|BAR||CL,EM,WM
-Didier Deschamps|fr|CHE,JUV||CL,EM,WM|ASM,JUV
+Son Heung-min||HSV,LEV,TOT
+Luís Figo|pt|BAR,INT,RMA||CL
+Casemiro|br|MUN,RMA||CL
 Jérôme Boateng|de|FCB,HSV,MCI||CL,DFB,WM
-Riyad Mahrez||MCI||CL
+Carles Puyol|es|BAR||CL,EM,WM
 Garrincha|br|||WM
-Hernán Crespo|ar,it|ACM,CHE,INT
-Marco Reus|de|BMG,BVB||DFB
-Nemanja Vidić||INT,MUN||CL
+Jordi Alba|es|BAR||EM
+Rivaldo|br|ACM,BAR||CL,WM
+Didier Deschamps|fr|CHE,JUV||CL,EM,WM|ASM,JUV
+Riyad Mahrez||MCI||CL
 Wesley Sneijder|nl|INT,RMA||CL
+Marco Reus|de|BMG,BVB||DFB
+Hernán Crespo|ar,it|ACM,CHE,INT
+Nemanja Vidić||INT,MUN||CL
+Louis van Gaal|nl|||CL,DFB|BAR,FCB,MUN
 Edwin van der Sar|nl|JUV,MUN||CL
 Raphaël Varane|fr|MUN,RMA||CL,WM
-Louis van Gaal|nl|||CL,DFB|BAR,FCB,MUN
-Robinho|br|ACM,MCI,RMA
-Dennis Bergkamp|nl|ARS,INT
-Yaya Touré||ASM,BAR,MCI||CL
-Jürgen Klinsmann|de|ASM,FCB,INT,TOT,VFB||EM,WM|FCB
 Mario Götze|de|BVB,FCB,SGE||DFB,WM
-N’Golo Kanté|fr|CHE|N'Golo Kanté|CL,WM
-Jordan Henderson|gb-eng|CHE,LIV||CL
 David Silva|es|MCI||EM,WM
-Gonzalo Higuaín|ar|ACM,CHE,JUV,NAP,RMA
+N’Golo Kanté|fr|CHE|N'Golo Kanté|CL,WM
+Yaya Touré||ASM,BAR,MCI||CL
+Dennis Bergkamp|nl|ARS,INT
+Jordan Henderson|gb-eng|CHE,LIV||CL
+Jürgen Klinsmann|de|ASM,FCB,INT,TOT,VFB||EM,WM|FCB
+Robinho|br|ACM,MCI,RMA
 Mario Mandžukić|hr|ACM,ATM,FCB,JUV,WOB||CL,DFB
-Raheem Sterling|gb-eng|ARS,CHE,LIV,MCI
-Diego Godín|uy|ATM,INT
+Arturo Vidal||BAR,FCB,INT,JUV,LEV||DFB
 Rodri|es|ATM,BAR,MCI||CL,EM,WM
+Diego Godín|uy|ATM,INT
 Philippe Coutinho|br|BAR,FCB,INT,LIV||CL,DFB
-Arturo Vidal||BAR,FCB,INT,JUV||DFB
+Raheem Sterling|gb-eng|ARS,CHE,LIV,MCI
 Bastian Schweinsteiger|de|FCB,MUN||CL,DFB,WM
 Ruud van Nistelrooy|nl|HSV,MUN,RMA|||MUN
+Gonzalo Higuaín|ar|ACM,CHE,JUV,NAP,RMA
+Pepe|pt|RMA||CL,EM
 Carlos Tévez|ar|JUV,MCI,MUN|Carlos Tevez|CL
 Sami Khedira|de|JUV,RMA,VFB||CL,WM|RMA
-Pepe|pt|RMA||CL,EM
-Pepe Reina|es|ACM,BAR,FCB,LIV,NAP||EM,WM
-Ruud Gullit|nl|ACM,CHE||CL,EM
-Thiago Silva|br|ACM,CHE,PSG||CL
-Alexis Sánchez||ARS,BAR,INT,MUN
-Petr Čech||ARS,CHE||CL
 Mats Hummels|de|BVB,FCB,ROM||DFB,WM
-Juan Mata|es|CHE,MUN||CL,EM,WM
+Pepe Reina|es|ACM,BAR,FCB,LIV,NAP||EM,WM
+Juan Mata|es|CHE,MUN||CL,EM,WM||RMA
+Ruud Gullit|nl|ACM,CHE||CL,EM
+Alexis Sánchez||ARS,BAR,INT,MUN
+Thiago Silva|br|ACM,CHE,PSG||CL
+Petr Čech||ARS,CHE||CL
 Rio Ferdinand|gb-eng|MUN||CL
-Henrich Mchitarjan||ARS,BVB,INT,MUN,ROM|Henrikh Mkhitaryan
-Lilian Thuram|fr|ASM,BAR,JUV||EM,WM
-Arda Turan|tr|ATM,BAR
-Víctor Valdés|es|BAR,MUN||CL,EM,WM
-Achraf Hakimi|es|BVB,INT,PSG,RMA||CL
 Virgil van Dijk|nl|LIV||CL
+Lilian Thuram|fr|ASM,BAR,JUV||EM,WM
 Alisson|br|LIV,ROM|Alisson Becker|CL
+Henrich Mchitarjan||ARS,BVB,INT,MUN,ROM|Henrikh Mkhitaryan
+Achraf Hakimi|es|BVB,INT,PSG,RMA||CL
+Víctor Valdés|es|BAR,MUN||CL,EM,WM
 Nani|pt|MUN||CL,EM
-Pierre-Emerick Aubameyang||ACM,ARS,ASM,BAR,BVB,CHE||DFB
-Patrick Vieira|fr|ACM,ARS,INT,JUV,MCI||EM,WM
+Arda Turan|tr|ATM,BAR
 Ashley Cole|gb-eng|ARS,CHE,ROM||CL
-David Luiz|br|ARS,CHE,PSG||CL
-Diego Costa|br,es|ATM,CHE
-Diogo Jota|pt|ATM,LIV
-Javier Mascherano|ar|BAR,LIV||CL
 Kevin Keegan|gb-eng|HSV,LIV||CL|MCI
-Giorgio Chiellini|it|JUV,ROM||EM
+Javier Mascherano|ar|BAR,LIV||CL
+David Luiz|br|ARS,CHE,PSG||CL
+Diogo Jota|pt|ATM,LIV
+Pierre-Emerick Aubameyang||ACM,ARS,ASM,BAR,BVB,CHE||DFB
 Paul Scholes|gb-eng|MUN||CL
+Diego Costa|br,es|ATM,CHE
+Patrick Vieira|fr|ACM,ARS,INT,JUV,MCI||EM,WM
+Giorgio Chiellini|it|JUV||EM||ROM
 Keylor Navas||PSG,RMA||CL
-Aaron Ramsey||ARS,JUV
-Wojciech Szczęsny|pl|ARS,BAR,JUV,ROM
-Bukayo Saka|gb-eng|ARS
 Ivan Perišić|hr|BVB,FCB,INT,TOT,WOB||CL,DFB
-Mario Gómez|de|FCB,VFB,WOB|Mario Gomez|CL,DFB
+Wojciech Szczęsny|pl|ARS,BAR,JUV,ROM
+Aaron Ramsey||ARS,JUV
 Xherdan Shaqiri||FCB,INT,LIV||CL,DFB
+Mario Gómez|de|FCB,VFB,WOB|Mario Gomez|CL,DFB
 Javier Zanetti|ar|INT||CL
+Bukayo Saka|gb-eng|ARS
 Roberto Firmino|br|LIV||CL
+Joshua Kimmich|de|FCB,RBL||CL,DFB||VFB
 Paolo Rossi|it|ACM,JUV||CL,WM
-Leonardo Bonucci|it|ACM,INT,JUV||EM
-Álvaro Morata|es|ACM,ATM,CHE,JUV,RMA||CL,EM
-Mikel Arteta|es|ARS,BAR,PSG|||ARS,MCI
-Emmanuel Adebayor||ARS,ASM,MCI,RMA,TOT
+Mikel Arteta|es|ARS,PSG|||ARS,MCI|BAR
 Christo Stoitschkow||BAR|Hristo Stoichkov|CL
+Leonardo Bonucci|it|ACM,INT,JUV||EM
+Álvaro Arbeloa|es|LIV,RMA||CL,EM,WM|RMA
+Emmanuel Adebayor||ARS,ASM,MCI,RMA,TOT
+Álvaro Morata|es|ACM,ATM,CHE,JUV,RMA||CL,EM
+Bruno Miguel Borges Fenandes|pt|MUN|Bruno Fernandes
 Deco|pt|BAR,CHE||CL
 Pedri|es|BAR||EM,WM
-Joshua Kimmich|de|FCB,RBL||CL,DFB
-Álvaro Arbeloa|es|LIV,RMA||CL,EM,WM|RMA
-Bruno Miguel Borges Fenandes|pt|MUN|Bruno Fernandes
-Frank Rijkaard|nl|ACM||CL,EM|BAR
-Klaas-Jan Huntelaar|nl|ACM,RMA,S04||DFB
-Nicolas Anelka|fr|ARS,CHE,JUV,LIV,MCI,PSG,RMA||CL,EM
-David Trezeguet|fr|ASM,JUV||EM,WM
-Michael Laudrup||BAR,JUV,RMA||CL
-Ferran Torres|es|BAR,MCI,PSG||EM,WM
-André Schürrle|de|BVB,CHE,LEV,WOB||DFB,WM
-Christian Eriksen||INT,MUN,TOT,WOB
 Ashley Young|gb-eng|INT,MUN
 Dani Carvajal|es|LEV,RMA||CL,EM
-Michael Carrick|gb-eng|MUN,TOT||CL|MUN
+Frank Rijkaard|nl|ACM||CL,EM|BAR
 Mario Kempes|ar|||WM
-Éric Abidal|fr|ASM,BAR|Eric Abidal|CL
-Patrice Evra|fr|ASM,JUV,MUN||CL
-Memphis Depay|nl|ATM,BAR,MUN
-Marc-André ter Stegen|de|BAR,BMG||CL
-Ronald Koeman|nl|BAR||CL,EM|BAR
-Luis Enrique|es|BAR,RMA||CL|BAR,PSG,ROM
-Shinji Kagawa||BVB,MUN||DFB
-Vincent Kompany|be|HSV,MCI||DFB|FCB
+David Trezeguet|fr|ASM,JUV||EM,WM
+Michael Laudrup||BAR,JUV,RMA||CL
+Nicolas Anelka|fr|ARS,CHE,JUV,LIV,MCI,PSG,RMA||CL,EM
+Klaas-Jan Huntelaar|nl|ACM,RMA,S04||DFB
+Christian Eriksen||INT,MUN,TOT,WOB
+Michael Carrick|gb-eng|MUN,TOT||CL|MUN
+Ferran Torres|es|BAR,MCI,PSG||EM,WM
+André Schürrle|de|BVB,CHE,LEV,WOB||DFB,WM
 Edin Džeko||INT,MCI,ROM,S04,WOB
-Gabriel Batistuta|ar|INT,ROM
+Shinji Kagawa||BVB,MUN||DFB
+Marc-André ter Stegen|de|BAR,BMG||CL
 Chicharito||LEV,MUN,RMA|Javier Hernández
-Park Ji-sung||MUN|Park Ji-Sung|CL
+Gabriel Batistuta|ar|INT,ROM
+Memphis Depay|nl|ATM,BAR,MUN
+Patrice Evra|fr|ASM,JUV,MUN||CL||PSG
+Ronald Koeman|nl|BAR||CL,EM|BAR
+Éric Abidal|fr|ASM,BAR|Eric Abidal|CL
+Vincent Kompany|be|HSV,MCI||DFB|FCB
 Dunga|br|VFB||WM
-Kai Havertz|de|ARS,CHE,LEV||CL
-Diego Simeone|ar|ATM,INT|||ATM
+Luis Enrique|es|BAR,RMA||CL|BAR,PSG,ROM
+Park Ji-sung||MUN|Park Ji-Sung|CL
 Samuel Umtiti|fr|BAR||WM
-David Alaba||FCB,RMA||CL,DFB
-Salvatore Schillaci|it|INT,JUV
 Dino Zoff|it|JUV,NAP||EM,WM|JUV
+Diego Simeone|ar|ATM,INT|||ATM
+Kai Havertz|de|ARS,CHE,LEV||CL
+Salvatore Schillaci|it|INT,JUV
+David Alaba||FCB,RMA||CL,DFB
 Raúl Albiol|es|NAP,RMA||EM,WM
-Clarence Seedorf|nl|ACM,INT,RMA||CL|ACM
-Filippo Inzaghi|it|ACM,JUV||CL,WM|ACM
-Giuseppe Meazza|it|ACM,INT,JUV||WM|INT
-Jens Lehmann|de|ACM,ARS,BVB,S04,VFB|||ARS
-Per Mertesacker|de|ARS,SVW||DFB,WM
-Theo Walcott|gb-eng|ARS
-Falcao||ASM,ATM,CHE,MUN|Radamel Falcao
-Ansu Fati|es|ASM,BAR
-Takumi Minamino||ASM,LIV
-İlkay Gündoğan|de|BAR,BVB,MCI||CL,DFB
-Gheorghe Hagi||BAR,RMA
 Gavi|es|BAR||WM
-Rafael van der Vaart|nl|HSV,RMA,TOT
-Dejan Lovren|hr|LIV||CL
-Chwitscha Kwarazchelia||NAP,PSG|Khvicha Kvaratskhelia|CL
-Julian Draxler|de|PSG,S04,WOB||DFB,WM
-Federico Valverde|uy|RMA||CL
 Arda Güler|tr|RMA|Αrda Güler|CL
+Filippo Inzaghi|it|ACM,JUV||CL,WM|ACM
+Falcao||ASM,ATM,CHE,MUN|Radamel Falcao
+İlkay Gündoğan|de|BAR,BVB,MCI||CL,DFB
+Rafael van der Vaart|nl|HSV,RMA,TOT
 Makoto Hasebe||SGE,WOB||DFB
+Gheorghe Hagi||BAR,RMA
+Giuseppe Meazza|it|ACM,INT,JUV||WM|INT
+Federico Valverde|uy|RMA||CL
+Theo Walcott|gb-eng|ARS
+Julian Draxler|de|PSG,S04,WOB||DFB,WM
+Dejan Lovren|hr|LIV||CL
 Guus Hiddink|nl|||CL|CHE,RMA
-Michael Essien||ACM,CHE,RMA||CL
-Gianluigi Donnarumma|it|ACM,MCI,PSG||CL,EM
-Davor Šuker|hr|ARS,RMA||CL
-Samir Nasri|fr|ARS,MCI
-Shkodran Mustafi|de|ARS,S04||WM
-Declan Rice|gb-eng|ARS
-César Azpilicueta||ATM,CHE||CL
-Julián Álvarez|ar|ATM,MCI|Julián Alvarez|CL,WM
-John Obi Mikel||CHE|Mikel John Obi|CL
-Antonio Rüdiger|de|CHE,RMA,ROM,VFB||CL
-Lautaro Martínez|ar|INT||WM
+Clarence Seedorf|nl|ACM,INT,RMA||CL|ACM
+Jens Lehmann|de|ACM,ARS,BVB,S04,VFB|||ARS
+Chwitscha Kwarazchelia||NAP,PSG|Khvicha Kvaratskhelia|CL
+Ansu Fati|es|ASM,BAR
+Per Mertesacker|de|ARS,SVW||DFB,WM
+Takumi Minamino||ASM,LIV
 Wataru Endō||LIV,VFB
-Dirk Kuyt|nl|LIV
-Luke Shaw|gb-eng|MUN
+John Obi Mikel||CHE|Mikel John Obi|CL
+Davor Šuker|hr|ARS,RMA||CL
 Ole Gunnar Solskjær||MUN||CL|MUN
-Isco|es|RMA||CL
+Samir Nasri|fr|ARS,MCI
+Gianluigi Donnarumma|it|ACM,MCI,PSG||CL,EM
+Lautaro Martínez|ar|INT||WM
+Dirk Kuyt|nl|LIV
+César Azpilicueta|es|ATM,CHE||CL
+Declan Rice|gb-eng|ARS||||CHE
 Roberto Mancini|it|||EM|INT,MCI
-Gennaro Gattuso|it|ACM||CL,WM|ACM,NAP
-Alberto Gilardino|it|ACM||CL,WM
-Cafu|br|ACM,ROM||CL,WM
-Carlo Biotti|it|ACM
-Divock Origi|be|ACM,LIV,WOB||CL
-Emiliano Martínez|ar|ARS,CHE||WM
-Ricardo Quaresma|pt|BAR,CHE,INT||EM
-Thiago|es|BAR,FCB,LIV|Thiago Alcântara|CL,DFB|BAR
-Branislav Ivanović||CHE||CL
-Cole Palmer|gb-eng|CHE,MCI||CL
-Karl-Heinz Rummenigge|de|FCB,INT||CL,DFB,EM
-Mauro Icardi|ar,it|INT,PSG
-Robbie Keane||INT,LIV,TOT
-Antonio Conte|it|JUV||CL|CHE,INT,JUV,NAP,TOT
-Jamie Carragher|gb-eng|LIV||CL
-Peter Schmeichel||MCI,MUN||CL,EM
-Jesús Navas|es|MCI||EM,WM
-Phil Foden|gb-eng|MCI||CL
-Gary Neville|gb-eng|MUN||CL
+Julián Álvarez|ar|ATM,MCI|Julián Alvarez|CL,WM
+Shkodran Mustafi|de|ARS,S04||WM
+Isco|es|RMA||CL
+Luke Shaw|gb-eng|MUN
+Antonio Rüdiger|de|CHE,RMA,ROM,VFB||CL||BVB
+Michael Essien||ACM,CHE,RMA||CL
 Dele Alli|gb-eng|TOT
+Gennaro Gattuso|it|ACM||CL,WM|ACM,NAP
+Mauro Icardi|ar,it|INT,PSG||||BAR
+Karl-Heinz Rummenigge|de|FCB,INT||CL,DFB,EM
+Jamie Carragher|gb-eng|LIV||CL
+Carlo Biotti|it|ACM
+Thiago|es|BAR,FCB,LIV|Thiago Alcântara|CL,DFB|BAR
+Cafu|br|ACM,ROM||CL,WM
+Branislav Ivanović||CHE||CL
+Peter Schmeichel||MCI,MUN||CL,EM
+Alberto Gilardino|it|ACM||CL,WM
+Robbie Keane||INT,LIV,TOT
+Jesús Navas|es|MCI||EM,WM
+Ricardo Quaresma|pt|BAR,CHE,INT||EM
 Bebeto|br|||WM
-Willian|br|ARS,CHE
-Danny Welbeck|gb-eng|ARS,CHE,MUN
+Antonio Conte|it|JUV||CL|CHE,INT,JUV,NAP,TOT
+Phil Foden|gb-eng|MCI||CL
+Emiliano Martínez|ar|ARS,CHE||WM
+Gary Neville|gb-eng|MUN||CL
+Divock Origi|be|ACM,LIV,WOB||CL
+Cole Palmer|gb-eng|CHE,MCI||CL
+Jakub Błaszczykowski|pl|BVB,WOB||DFB
+Daniele De Rossi|it|ROM||WM|ROM
+Martin Ødegaard||ARS,RMA
+Julio Cesar Soares Espíndola|br|INT|Júlio César|CL
 Thomas Vermaelen|be|ARS,BAR,ROM||CL
 Santi Cazorla|es|ARS||EM
-Bacary Sagna|fr|ARS,MCI
-Martin Ødegaard||ARS,RMA
-Sergio Romero|ar|ASM,MUN
-Fábio Coentrão|pt|ASM,RMA||CL
-Ricardo Carvalho|pt|ASM,CHE,RMA||CL,EM
-Jakub Błaszczykowski|pl|BVB,WOB||DFB
-Julio Cesar Soares Espíndola|br|INT|Júlio César|CL
-Trent Alexander-Arnold|gb-eng|LIV,RMA||CL
 Joe Hart|gb-eng|MCI,TOT
-Mauricio Pochettino|ar|PSG|||CHE,MUN,PSG,TOT
-José Ignacio Fernández Iglesias|es|RMA|Nacho|CL,EM
-Daniele De Rossi|it|ROM||WM|ROM
-Claudio Ranieri|it|ROM|||ASM,ATM,CHE,INT,JUV,NAP,ROM
-Bruno Alves|pt|||EM
-Mário Zagallo|br|||WM
+Danny Welbeck|gb-eng|ARS,CHE,MUN
 Luiz Felipe Scolari|br|||WM|CHE
+Bruno Alves|pt|||EM
+Bacary Sagna|fr|ARS,MCI
+Sergio Romero|ar|ASM,MUN
+Claudio Ranieri|it|ROM|||ASM,ATM,CHE,INT,JUV,NAP,ROM
+Trent Alexander-Arnold|gb-eng|LIV,RMA||CL
+Mário Zagallo|br|||WM
+Mauricio Pochettino|ar|PSG|||CHE,MUN,PSG,TOT
+Fábio Coentrão|pt|ASM,RMA||CL
+José Ignacio Fernández Iglesias|es|RMA|Nacho|CL,EM
+Ricardo Carvalho|pt|ASM,CHE,RMA||CL,EM
+Willian|br|ARS,CHE
+Toby Alderweireld|be|ATM,TOT
 Kevin-Prince Boateng|de|ACM,BAR,BVB,S04,SGE,TOT||DFB
+Jupp Heynckes|de|BMG||CL,DFB,EM,WM|BMG,FCB,LEV,RMA,S04,SGE
+Bernardo Silva|pt|ASM,MCI,RMA||CL
+Leroy Sané|de|FCB,MCI,S04||||LEV
+Nicklas Bendtner||ARS,JUV,WOB||DFB
 Franco Baresi|it|ACM||CL,WM
+James Milner|gb-eng|LIV,MCI||CL
+Fabien Barthez|fr|ASM,MUN||CL,EM,WM
 Marcel Desailly|fr|ACM,CHE||CL,EM,WM
+Dani Olmo|es|BAR,RBL||DFB,EM,WM
+Phil Jones|gb-eng|MUN
+Denis Dmitrijewitsch Tscheryschew|es|RMA|Denis Cheryshev|CL
+Marouane Fellaini|be|MUN
+Koke Resurrección|es|ATM|Koke
+Raphinha|br|BAR
+Timo Werner|de|CHE,RBL,TOT,VFB||CL,DFB
+Marcello Lippi|it|||CL,WM|INT,JUV,NAP
+Paul Breitner|de|FCB,RMA||CL,DFB,EM,WM
+Ciro Immobile|it|BVB,JUV||EM
+Fernandinho|br|MCI
 Leonardo Nascimento de Araújo|br|ACM,PSG|Leonardo Araújo|WM|ACM,INT
 Kyle Walker|gb-eng|ACM,MCI,TOT||CL
-Nicklas Bendtner||ARS,JUV,WOB||DFB
-Fabien Barthez|fr|ASM,MUN||CL,EM,WM
-Bernardo Silva|pt|ASM,MCI,RMA||CL
-Toby Alderweireld|be|ATM,TOT
-Koke Resurrección|es|ATM|Koke
-Dani Olmo|es|BAR,RBL||DFB,EM,WM
-Raphinha|br|BAR
-Jupp Heynckes|de|BMG||CL,DFB,EM,WM|BMG,FCB,LEV,RMA,S04,SGE
-Ciro Immobile|it|BVB,JUV||EM
-Timo Werner|de|CHE,RBL,TOT,VFB||CL,DFB
-Mateo Kovačić|hr|CHE,INT,MCI,RMA||CL
-Paul Breitner|de|FCB,RMA||CL,DFB,EM,WM
-Michael Olise|fr|FCB||DFB
-Leroy Sané|de|FCB,MCI,S04
-Jamal Musiala|de|FCB||DFB
-James Milner|gb-eng|LIV,MCI||CL
-Fernandinho|br|MCI
-Phil Jones|gb-eng|MUN
-Marouane Fellaini|be|MUN
+Michael Olise|fr|FCB||DFB||CHE,MCI
 Vicente del Bosque|es|RMA||CL,EM,WM|RMA
-Denis Dmitrijewitsch Tscheryschew|es|RMA|Denis Cheryshev|CL
-Marcello Lippi|it|||CL,WM|INT,JUV,NAP
-Patrick Kluivert|nl|ACM,BAR||CL
-Alessandro Nesta|it|ACM||CL,WM
-João Félix|pt|ACM,ATM,BAR,CHE
-Granit Xhaka||ARS,BMG,LEV||DFB
-Kepa|es|ARS,CHE,RMA|Kepa Arrizabalaga|CL
-Jack Wilshere|gb-eng|ARS
-Tomáš Rosický||ARS,BVB
-Dimitar Berbatow||ASM,LEV,MUN,TOT|Dimitar Berbatov
-Maxi Rodríguez|ar|ATM,LIV|Maxi Rodriguez
+Mateo Kovačić|hr|CHE,INT,MCI,RMA||CL
+Jamal Musiala|de|FCB||DFB||CHE
+Rafael Benítez|es|||CL|CHE,INT,LIV,NAP,RMA|RMA
 Axel Witsel|be|ATM,BVB||DFB
+Jack Wilshere|gb-eng|ARS
+Dimitar Berbatow||ASM,LEV,MUN,TOT|Dimitar Berbatov
+Nicolás Otamendi|ar|MCI||WM
+Bobby Robson|gb-eng||||BAR
+Patrick Kluivert|nl|ACM,BAR||CL
+Maxi Rodríguez|ar|ATM,LIV|Maxi Rodriguez
 Thiago Motta|it|ATM,BAR,INT,PSG||CL|JUV
-Claudio Bravo||BAR,MCI
-Emre Can|de|BVB,FCB,JUV,LEV,LIV||DFB
 Oscar|br|CHE
 Benjamin Pavard|fr|FCB,INT,VFB||CL,DFB,WM
-Diego Milito|ar|INT||CL
-Rudi Völler|de|LEV,ROM,SVW||CL,WM|LEV,ROM
-Lucas Vázquez|es|LEV,RMA||CL
+Alessandro Nesta|it|ACM||CL,WM
+João Félix|pt|ACM,ATM,BAR,CHE
+Emre Can|de|BVB,FCB,JUV,LEV,LIV||DFB||SGE
 Cody Gakpo|nl|LIV
-Nicolás Otamendi|ar|MCI||WM
-Rodrygo|br|RMA||CL
-Eduardo Camavinga|fr|RMA||CL
+Tomáš Rosický||ARS,BVB
 Atsuto Uchida||S04||DFB
+Claudio Bravo||BAR,MCI
 Jan Vertonghen|be|TOT
-Bobby Robson|gb-eng||||BAR
-Rafael Benítez|es|||CL|CHE,INT,LIV,NAP,RMA
+Kepa|es|ARS,CHE,RMA|Kepa Arrizabalaga|CL
+Rodrygo|br|RMA||CL
+Rudi Völler|de|LEV,ROM,SVW||CL,WM|LEV,ROM
+Granit Xhaka||ARS,BMG,LEV||DFB
+Lucas Vázquez|es|LEV,RMA||CL
+Eduardo Camavinga|fr|RMA||CL
+Diego Milito|ar|INT||CL
 Alexandre Pato|br|ACM,CHE
-Bojan Krkić|es|ACM,BAR,ROM||CL
-Fabio Capello|it|ACM,JUV,ROM||CL|ACM,JUV,RMA,ROM
-Rafael Leão|pt|ACM
-Adrien Rabiot|fr|ACM,JUV,PSG
 Kolo Touré||ARS,LIV,MCI
-Gabriel Jesus|br|ARS,BAR,MCI
-Juan Román Riquelme|ar|BAR
-João Cancelo|pt|BAR,FCB,INT,JUV,MCI
-Frenkie de Jong|nl|BAR
-Jadon Sancho|gb-eng|BVB,CHE,MUN||DFB
-Alexander Isak||BVB,LIV||DFB
-Hakim Ziyech||CHE||CL
-Enzo Fernández|ar|CHE,MCI||WM
 Andreas Brehme|de|FCB,INT||DFB,WM|VFB
-Gōtoku Sakai||HSV,VFB
-John Stones|gb-eng|INT,MCI||CL
+Bojan Krkić|es|ACM,BAR,ROM||CL
 Claudio Marchisio|it|JUV
-Fernando Llorente|es|JUV,NAP,TOT||EM,WM
-Blaise Matuidi|fr|JUV,PSG||WM
+Fabio Capello|it|ACM,JUV,ROM||CL|ACM,JUV,RMA,ROM
 Kenny Dalglish||LIV||CL|LIV
-Chris Smalling|gb-eng|MUN,ROM
-Victor Osimhen||NAP,WOB
-Marco Verratti|it|PSG||EM
-Richarlison|br|TOT
-Cacau|de|VFB
-Roberto Rivelino|br||Rivellino|WM
+Fernando Llorente|es|JUV,NAP,TOT||EM,WM
+Adrien Rabiot|fr|ACM,JUV,PSG||||MCI
+Blaise Matuidi|fr|JUV,PSG||WM
 Just Fontaine|fr||||PSG
-Mark van Bommel|nl|ACM,BAR,FCB||CL,DFB|WOB
-Sulley Muntari||ACM,INT
-Adil Rami|fr|ACM||WM
-Giovanni van Bronckhorst|nl|ARS,BAR||CL|LIV
+Juan Román Riquelme|ar|BAR
+Gabriel Jesus|br|ARS,BAR,MCI
+Frenkie de Jong|nl|BAR
+John Stones|gb-eng|INT,MCI||CL
+Richarlison|br|TOT
+Roberto Rivelino|br||Rivellino|WM
+Alexander Isak||BVB,LIV||DFB
+Victor Osimhen||NAP,WOB
+Chris Smalling|gb-eng|MUN,ROM
+Rafael Leão|pt|ACM
+Jadon Sancho|gb-eng|BVB,CHE,MUN||DFB||MCI
+Hakim Ziyech||CHE||CL
+Marco Verratti|it|PSG||EM
+Gōtoku Sakai||HSV,VFB
+Cacau|de|VFB
+João Cancelo|pt|BAR,FCB,INT,JUV,MCI
+Enzo Fernández|ar|CHE,MCI||WM
+Andrea Barzagli|it|JUV,WOB||WM
 Takuma Asano||ARS,VFB
-Rafael Márquez||ASM,BAR||CL
-Luis Aragonés|es|ATM,RMA|||ATM,BAR
+Daley Blind|nl|FCB,MUN
+Mark van Bommel|nl|ACM,BAR,FCB||CL,DFB|WOB
+Benedikt Höwedes|de|JUV,S04||DFB,WM
+Marco Asensio|es|PSG,RMA||CL
 Ibrahim Afellay|nl|BAR,S04||CL
+Giovanni van Bronckhorst|nl|ARS,BAR||CL|LIV
+Lorenzo Insigne|it|NAP||EM
 Pedro|es|BAR,CHE,ROM||CL,EM,WM
 Claude Makelélé|fr|CHE,PSG,RMA|Claude Makélélé|CL
-Gary Cahill|gb-eng|CHE||CL
-Daley Blind|nl|FCB,MUN
-Luis Díaz||FCB,LIV||DFB
-Kingsley Coman|fr|FCB,JUV,PSG||CL,DFB
 Marco Materazzi|it|INT||CL,WM
-Andrea Barzagli|it|JUV,WOB||WM
-Benedikt Höwedes|de|JUV,S04||DFB,WM
-Federico Chiesa|it|JUV,LIV||EM
-Marcos Rojo|ar|MUN
-Lorenzo Insigne|it|NAP||EM
-Marco Asensio|es|PSG,RMA||CL
-Rui Patrício|pt|ROM||EM
+Rafael Márquez||ASM,BAR||CL
+Adil Rami|fr|ACM||WM
+Sulley Muntari||ACM,INT
 Gordon Banks|gb-eng|||WM
-Antonio Cassano|it|ACM,INT,RMA,ROM
-Rui Costa|pt|ACM||CL
-Hakan Çalhanoğlu|tr|ACM,HSV,INT,LEV
-Christian Pulisic||ACM,BVB,CHE||CL,DFB
-Stephan El Shaarawy|it|ACM,ASM,ROM
+Gary Cahill|gb-eng|CHE||CL
+Federico Chiesa|it|JUV,LIV||EM
+Luis Díaz||FCB,LIV||DFB
+Rui Patrício|pt|ROM||EM
+Marcos Rojo|ar|MUN
+Luis Aragonés|es|ATM,RMA|||ATM,BAR
+Kingsley Coman|fr|FCB,JUV,PSG||CL,DFB
+Nico Williams|es|||EM,WM
 Robert Pires|fr|ARS||EM,WM
-Maicon|br|ASM,INT,MCI,ROM||CL
-João Moutinho|pt|ASM||EM
-Anthony Martial|fr|ASM,MUN|Felipe Hernández del Ángel
-Henrik Larsson||BAR,MUN||CL|BAR
-Sergi Roberto|es|BAR||CL
-Tito Vilanova|es|BAR|||BAR
-Marc Cucurella|es|BAR,CHE,RMA|Marc Hagit Cucurella|EM,WM
-Laurent Blanc|fr|BAR,INT,MUN,NAP||EM,WM|PSG
-Raúl Meireles|pt|CHE,LIV|Raul Meireles
-Florent Malouda|fr|CHE||CL
-Daniel Sturridge|gb-eng|CHE,LIV,MCI||CL
-Bixente Lizarazu|fr|FCB,PSG||CL,DFB,EM,WM
-Landon Donovan||FCB,LEV
-Hansi Flick|de|FCB||CL,DFB|BAR,FCB
-Hakan Şükür|tr|INT
-Vedran Ćorluka|hr|LEV,MCI,TOT
-Milan Baroš||LIV||CL
-Jack Grealish|gb-eng|MCI||CL
+Stephan El Shaarawy|it|ACM,ASM,ROM
 Paul Gascoigne|gb-eng|TOT
+Jack Grealish|gb-eng|MCI||CL
+Raúl Meireles|pt|CHE,LIV|Raul Meireles
+Maicon|br|ASM,INT,MCI,ROM||CL
+Henrik Larsson||BAR,MUN||CL|BAR
+Milan Baroš||LIV||CL
+Antonio Cassano|it|ACM,INT,RMA,ROM
+Laurent Blanc|fr|BAR,INT,MUN,NAP||EM,WM|PSG
+Rui Costa|pt|ACM||CL
+Florent Malouda|fr|CHE||CL
+Hakan Şükür|tr|INT
+Landon Donovan||FCB,LEV
+Vedran Ćorluka|hr|LEV,MCI,TOT
+Anthony Martial|fr|ASM,MUN|Felipe Hernández del Ángel
 Sven-Göran Eriksson|||||MCI,ROM
+Marc Cucurella|es|BAR,CHE,RMA|Marc Hagit Cucurella|EM,WM
+João Moutinho|pt|ASM||EM
+Daniel Sturridge|gb-eng|CHE,LIV,MCI||CL
+Christian Pulisic||ACM,BVB,CHE||CL,DFB
+Tito Vilanova|es|BAR|||BAR
 Luigi Riva|it||Gigi Riva|EM
 Unai Emery|es||||ARS,PSG
-Nico Williams|es|||EM,WM
+Bixente Lizarazu|fr|FCB||CL,DFB,EM,WM||PSG
+Hansi Flick|de|FCB||CL,DFB|BAR,FCB
 Thomas Tuchel|de|||CL,DFB|BVB,CHE,FCB,PSG
-Edgar Davids|nl|ACM,BAR,INT,JUV,TOT||CL
-David Ospina Ramírez||ARS,NAP|David Ospina
-William Gallas|fr|ARS,CHE,TOT
-Serge Gnabry|de|ARS,FCB,SVW||CL,DFB
-Eric Dier|gb-eng|ASM,FCB,TOT
-Aurélien Tchouaméni|fr|ASM,RMA||CL
-Martín Demichelis|ar|ATM,FCB,MCI||DFB|FCB,RBL
-Lucas Hernández|fr|ATM,FCB,PSG|Lucas Hernandez|CL,DFB,WM
-Miralem Pjanić||BAR,JUV,ROM
-Jari Litmanen||BAR,LIV||CL
-Jules Koundé|fr|BAR
-Nuri Şahin|tr|BVB,LIV,RMA,SVW||DFB|BVB
-Ivica Olić|hr|FCB,HSV,WOB||DFB
-Douglas Costa de Souza|br|FCB,JUV|Douglas Costa|DFB
-Matthijs de Ligt|nl|FCB,JUV,MUN
-Adriano Leite Ribeiro|br|INT,ROM|Adriano
-Zbigniew Boniek|pl|JUV,ROM||CL
-Florian Wirtz|de|LEV,LIV||DFB
-Ryan Babel|nl|LIV
-Alexis Mac Allister|ar|LIV||WM
-Gareth Barry|gb-eng|MCI
-John O’Shea||MUN|John O'Shea|CL
-Massimiliano Allegri|it|NAP|||ACM,JUV,NAP
+Sergi Roberto|es|BAR||CL
+Hakan Çalhanoğlu|tr|ACM,HSV,INT,LEV
 Désiré Doué|fr|PSG||CL
+Eric Dier|gb-eng|ASM,FCB,TOT
+Miralem Pjanić||BAR,JUV,ROM
+Ivica Olić|hr|FCB,HSV,WOB||DFB
+Martín Demichelis|ar|ATM,FCB,MCI||DFB|FCB,RBL
+Adriano Leite Ribeiro|br|INT,ROM|Adriano
+Ryan Babel|nl|LIV
+Edgar Davids|nl|ACM,BAR,INT,JUV,TOT||CL
 Fernando Gago|ar|RMA,ROM
 Jermain Defoe|gb-eng|TOT
-Fritz Walter|de|||WM
+Lucas Hernández|fr|ATM,FCB,PSG|Lucas Hernandez|CL,DFB,WM
+Gareth Barry|gb-eng|MCI
+William Gallas|fr|ARS,CHE,TOT
+Jari Litmanen||BAR,LIV||CL
 Mikel Oyarzabal|es|||EM,WM
+Fritz Walter|de|||WM
+Matthijs de Ligt|nl|FCB,JUV,MUN
+John O’Shea||MUN|John O'Shea|CL
+Alexis Mac Allister|ar|LIV||WM
+Massimiliano Allegri|it|NAP|||ACM,JUV,NAP
+Douglas Costa de Souza|br|FCB,JUV|Douglas Costa|DFB
+David Ospina Ramírez||ARS,NAP|David Ospina
+Aurélien Tchouaméni|fr|ASM,RMA||CL
+Jules Koundé|fr|BAR
+Serge Gnabry|de|ARS,FCB,SVW||CL,DFB
+Zbigniew Boniek|pl|JUV,ROM||CL
+Nuri Şahin|tr|BVB,LIV,RMA,SVW||DFB|BVB
+Florian Wirtz|de|LEV,LIV||DFB
+Dries Mertens|be|NAP
+Raymond Kopa|fr|RMA||CL
+Simon Mignolet|be|LIV||CL
 Jean-Pierre Papin|fr|ACM,FCB||CL
-Nacho Monreal|es|ARS
-Alex Oxlade-Chamberlain|gb-eng|ARS,LIV||CL
-Junichi Inamoto||ARS,SGE
+Daniel Passarella|ar|INT||WM
+Andreas Christensen||BAR,BMG,CHE||CL
+Jorginho|br|FCB,LEV||WM
 Mikel Merino|es|ARS,BVB||DFB,EM,WM
+Salomon Kalou||CHE||CL
+Peter Crouch|gb-eng|LIV,TOT
+Renato Sanches|pt|FCB,PSG,ROM||EM
 Javier Saviola|ar|ASM,BAR,RMA
+Luca Toni|it|FCB,JUV,ROM||DFB,WM
 John Arne Riise||ASM,LIV,ROM||CL
+Bobby Moore|gb-eng|||WM
+Esteban Cambiasso|ar|INT,RMA||CL
+Steve Mandanda|fr|||WM
+Alex Oxlade-Chamberlain|gb-eng|ARS,LIV||CL
+Omar Sívori|ar,it|JUV,NAP
+Ibrahima Konaté|fr|LIV,RBL,RMA
+Junichi Inamoto||ARS,SGE|Jun’ichi Inamoto
+Lionel Scaloni|ar|||WM
+Marko Arnautović||INT,SVW
+Nacho Monreal|es|ARS
+Careca|br|NAP
 Ramón Díaz|ar|ASM,INT,NAP
-Filipe Luís|br|ATM,CHE|||ASM
+Filipe Luís|br|ATM,CHE|||ASM|RMA
+Georginio Wijnaldum|nl|LIV,PSG,ROM||CL
+Mason Mount|gb-eng|CHE,MUN||CL
+Giovanni Trapattoni|it|ACM||CL,DFB|ACM,FCB,INT,JUV,VFB|JUV
+Fabio Quagliarella|it|JUV,NAP
+Leon Goretzka|de|FCB,S04||CL,DFB
+Jesse Lingard|gb-eng|MUN
 Lucas Digne|fr|BAR,PSG,ROM
 Paulinho|br|BAR,TOT
-Andreas Christensen||BAR,BMG,CHE||CL
 Berti Vogts|de|BMG||DFB,EM,WM|LEV
-Salomon Kalou||CHE||CL
-Mason Mount|gb-eng|CHE,MUN||CL
-Jorginho|br|FCB,LEV||WM
-Renato Sanches|pt|FCB,PSG,ROM||EM
-Luca Toni|it|FCB,JUV,ROM||DFB,WM
-Leon Goretzka|de|FCB,S04||CL,DFB
-Esteban Cambiasso|ar|INT,RMA||CL
-Marko Arnautović||INT,SVW
-Daniel Passarella|ar|INT||WM
-Omar Sívori|ar,it|JUV,NAP
-Giovanni Trapattoni|it|JUV||CL,DFB|ACM,FCB,INT,JUV,VFB
-Fabio Quagliarella|it|JUV,NAP
-Simon Mignolet|be|LIV||CL
-Peter Crouch|gb-eng|LIV,TOT
-Georginio Wijnaldum|nl|LIV,PSG,ROM||CL
-Ibrahima Konaté|fr|LIV,RBL,RMA
-Jesse Lingard|gb-eng|MUN
-Dries Mertens|be|NAP
-Careca|br|NAP
-Raymond Kopa|fr|RMA||CL
-Steve Mandanda|fr|||WM
-Bobby Moore|gb-eng|||WM
-Lionel Scaloni|ar|||WM
-Gianluca Zambrotta|it|ACM,BAR,JUV||WM
-Simon Kjær||ACM,ROM,WOB
-Gervinho||ARS,ROM
-Héctor Bellerín|es|ARS,BAR
-Łukasz Fabiański|pl|ARS
-Maarten Stekelenburg|nl|ASM,ROM
-Youri Djorkaeff|fr|ASM,INT,PSG||EM,WM
-Youri Tielemans|be|ASM,MUN
+Peter Bosz|nl||||BVB,LEV
 Jasper Cillessen|nl|BAR
-Rüştü Reçber|tr|BAR
-Frank de Boer|nl|BAR||CL|INT
-Marko Marin|de|BMG,CHE,SVW
-Yann Sommer||BMG,FCB,INT
-Roman Weidenfeller|de|BVB||DFB,WM
-Juan Cuadrado||CHE,INT,JUV
-Glen Johnson|gb-eng|CHE,LIV
-Reece James|gb-eng|CHE||CL
-Juan Sebastián Verón|ar|CHE,INT,MUN
-Nemanja Matić||CHE,MUN,ROM
+Arkadiusz Milik|pl|JUV,LEV,NAP
+Youri Tielemans|be|ASM,MUN
+Héctor Bellerín|es|ARS,BAR
+Marko Marin|de|BMG,CHE,SVW||||SGE
 Holger Badstuber|de|FCB,S04,VFB||CL,DFB
-Javi Martínez|es|FCB||CL,DFB,EM,WM
-Alphonso Davies||FCB||CL,DFB
+Roman Weidenfeller|de|BVB||DFB,WM
+Darren Fletcher||MUN||CL|MUN
+Maarten Stekelenburg|nl|ASM,ROM
+Gianluca Zambrotta|it|ACM,BAR,JUV||WM
+Glen Johnson|gb-eng|CHE,LIV
 Dejan Stanković||INT||CL
 Wálter Samuel|ar|INT,RMA,ROM|Walter Samuel|CL
+Javi Martínez|es|FCB||CL,DFB,EM,WM
+Rüştü Reçber|tr|BAR
+Gervinho||ARS,ROM
+Simon Kjær||ACM,ROM,WOB
 Aleksandar Kolarov||INT,MCI,ROM
-Arkadiusz Milik|pl|JUV,LEV,NAP
-Danilo Luiz da Silva|br|JUV,MCI,RMA|Danilo|CL
-Denis Law||MCI,MUN
-Darren Fletcher||MUN||CL|MUN
-Marcos Aoas Correa|br|PSG,ROM|Marquinhos|CL
-Santiago Bernabéu|es|RMA
-Ezequiel Garay|ar|RMA
-Pierre Littbarski|de|||DFB,WM|WOB
 Julian Nagelsmann|de||||FCB,RBL
-Peter Bosz|nl||||BVB,LEV
-Christian Vieri|it|ACM,ASM,ATM,INT,JUV
-Sokratis||ACM,ARS,BVB,SVW|Sokratis Papastathopoulos|DFB
-Daniele Massaro|it|ACM,ROM||CL,WM
-Dida|br|ACM||CL,WM
-Mattia De Sciglio|it|ACM,JUV
-Gianni Rivera|it|ACM||CL,EM
-Ignazio Abate|it|ACM,NAP
-Luka Jović||ACM,RMA,SGE||CL,DFB
-Brahim Abdelkader Díaz||ACM,MCI,RMA|Brahim Díaz|CL
-Philippe Mexès|fr|ACM,ROM
-Stephan Lichtsteiner||ARS,JUV
-Laurent Koscielny|fr|ARS
-José Antonio Reyes|es|ARS,ATM,RMA
-Alexandre Lacazette|fr|ARS
-Yannick Carrasco|be|ASM,ATM
-Fabinho|br|ASM,LIV,RMA||CL
-Joan Capdevila|es|ATM||EM,WM
+Youri Djorkaeff|fr|ASM,INT,PSG||EM,WM
+Frank de Boer|nl|BAR||CL|INT
+Santiago Bernabéu|es|RMA
+Denis Law||MCI,MUN
+Alphonso Davies||FCB||CL,DFB
+Ezequiel Garay|ar|RMA
+Nemanja Matić||CHE,MUN,ROM
+Reece James|gb-eng|CHE||CL
+Marcos Aoas Correa|br|PSG,ROM|Marquinhos|CL
+Łukasz Fabiański|pl|ARS
+Danilo Luiz da Silva|br|JUV,MCI,RMA|Danilo|CL
+Juan Sebastián Verón|ar|CHE,INT,MUN
+Pierre Littbarski|de|||DFB,WM|WOB
+Juan Cuadrado||CHE,INT,JUV
+Yann Sommer||BMG,FCB,INT
 Kieran Trippier|gb-eng|ATM,MCI,TOT
-John Heitinga|nl|ATM|||LIV
-Éver Banega|ar|ATM,INT
+Claudio Pizarro||CHE,FCB,SVW||CL,DFB
 Julen Lopetegui|es|BAR,RMA|||RMA
-Giovani dos Santos||BAR,TOT
-Anthony Gordon|gb-eng|BAR
 Pau Cubarsí|es|BAR||WM
 Matthias Ginter|de|BMG,BVB||DFB,WM
-Thomas Meunier|be|BVB,PSG||DFB
-Claudio Pizarro||CHE,FCB,SVW||CL,DFB
-Ross Barkley|gb-eng|CHE
+Alexandre Lacazette|fr|ARS
+Lúcio|br|FCB,INT,JUV,LEV||CL,DFB,WM
+Andy Robertson||LIV,TOT||CL
+Ander Herrera|es|MUN,PSG
+Luka Jović||ACM,RMA,SGE||CL,DFB
+Aaron Lennon|gb-eng|TOT
+Presnel Kimpembe|fr|PSG||CL,WM
 Paulo Ferreira|pt|CHE||CL
 Joe Cole|gb-eng|CHE,LIV
-Eric Maxim Choupo-Moting||FCB,HSV,PSG,S04|Éric Maxim Choupo-Moting
-Lúcio|br|FCB,INT,JUV,LEV||CL,DFB,WM
-Owen Hargreaves|gb-eng|FCB,MCI,MUN||CL,DFB
-Giorgos Karagounis||INT||EM
-Stefan de Vrij|nl|INT
-Marcelo Brozović|hr|INT
-Leandro Paredes|ar|JUV,PSG,ROM||WM
-Domagoj Vida|hr|LEV
-Hajime Hosogai||LEV,VFB
-Emile Heskey|gb-eng|LIV
-Djibril Cissé|fr|LIV||CL
-Andy Robertson||LIV,TOT||CL
-Dominik Szoboszlai||LIV,RBL||DFB
-Iago Aspas|es|LIV
-Aymeric Laporte|es,fr|MCI||CL,EM,WM
-Ander Herrera|es|MUN,PSG
 Fabián Ruiz|es|NAP,PSG|Fabián|CL,EM,WM
+Dida|br|ACM||CL,WM
+Christian Vieri|it|ACM,ASM,ATM,INT,JUV
+Joan Capdevila|es|ATM||EM,WM
+Giorgos Karagounis||INT||EM
+Emile Heskey|gb-eng|LIV
+Laurent Koscielny|fr|ARS
+Philippe Mexès|fr|ACM,ROM
 Hatem Ben Arfa|fr|PSG
-Presnel Kimpembe|fr|PSG||CL,WM
-Osvaldo Ardiles|ar|PSG,TOT||WM|TOT
-Éder Gabriel Militão|br|RMA|Éder Militão|CL
-Danny Rose|gb-eng|TOT
-Aaron Lennon|gb-eng|TOT
-Moussa Sissoko|fr|TOT
-Peter Shilton|gb-eng|||CL
+Sokratis||ACM,ARS,BVB,SVW|Sokratis Papastathopoulos|DFB
+Djibril Cissé|fr|LIV||CL
+Éver Banega|ar|ATM,INT
+Stefan de Vrij|nl|INT
+Thomas Meunier|be|BVB,PSG||DFB
+Stephan Lichtsteiner||ARS,JUV
+Ignazio Abate|it|ACM,NAP
+Gianni Rivera|it|ACM||CL,EM
 Unai Simón|es|||EM,WM
-Riccardo Montolivo|it|ACM
-Nigel de Jong|nl|ACM,HSV,MCI
-Paulo Futre|pt|ACM,ATM||CL
+Peter Shilton|gb-eng|||CL
+Iago Aspas|es|LIV
+Brahim Abdelkader Díaz|es|ACM,MCI,RMA|Brahim Díaz|CL
+José Antonio Reyes|es|ARS,ATM,RMA
+Hajime Hosogai||LEV,VFB
+Éder Gabriel Militão|br|RMA|Éder Militão|CL
+Dominik Szoboszlai||LIV,RBL||DFB
+Eric Maxim Choupo-Moting||FCB,HSV,PSG,S04|Éric Maxim Choupo-Moting
+Osvaldo Ardiles|ar|PSG,TOT||WM|TOT
+Domagoj Vida|hr|LEV
+Ross Barkley|gb-eng|CHE
+Daniele Massaro|it|ACM,ROM||CL,WM
+Mattia De Sciglio|it|ACM,JUV
+Marcelo Brozović|hr|INT
+Aymeric Laporte|es,fr|MCI||CL,EM,WM
+Yannick Carrasco|be|ASM,ATM
+Owen Hargreaves|gb-eng|FCB,MCI,MUN||CL,DFB
+Anthony Gordon|gb-eng|BAR
+Giovani dos Santos||BAR,TOT
+Moussa Sissoko|fr|TOT
+Leandro Paredes|ar|JUV,PSG,ROM||WM
+Fabinho|br|ASM,LIV,RMA||CL
+Danny Rose|gb-eng|TOT
+John Heitinga|nl|ATM|||LIV
+Robert Enke|de|BAR,BMG
+Dick Advocaat|nl||||BMG
 Alessandro Florenzi|it|ACM,PSG,ROM||EM
-Manuel Locatelli|it|ACM,JUV||EM
-Matteo Darmian|it|ACM,INT,MUN
+Jonathan Tah|de|FCB,HSV,LEV||DFB
+Riccardo Montolivo|it|ACM
+Niko Kovač|hr|FCB,HSV,LEV||DFB|ASM,BVB,FCB,SGE,WOB
+Mark Schwarzer||CHE||DFB
+Breel Embolo||ASM,BMG,S04
+Ederson|br|MCI||CL
+Nigel de Jong|nl|ACM,HSV,MCI
+Eiður Guðjohnsen||ASM,BAR,CHE,TOT||CL
+Rafael|br|MUN|Rafael Pereira da Silva
 Gilberto Silva|br|ARS||WM
+André Onana||INT,MUN
+Martín Cáceres|uy|BAR,JUV||CL
+Jérémy Toulalan|fr|ASM
+Fernando Hierro|es|RMA||CL|RMA
+Álvaro Negredo|es|MCI,RMA||EM
+Marcos Llorente|es|ATM,RMA||CL,WM
 Sol Campbell|gb-eng|ARS,TOT
+Giacinto Facchetti|it|INT||CL,EM
+Johan Neeskens|nl|BAR||CL
+Teddy Sheringham|gb-eng|MUN,TOT||CL
+Manuel Locatelli|it|ACM,JUV||EM
+Gianluca Vialli|it|CHE,JUV||CL|CHE
+Pablo Zabaleta|ar|MCI
 Emmanuel Petit|fr|ARS,ASM,BAR,CHE||EM,WM
+Javier Pastore|ar|PSG,ROM
+Jonny Evans||MUN||CL
+Carlos Alberto Torres|br||Carlos Alberto|WM
+Victor Moses||CHE,INT,LIV
+Scott McTominay||MUN,NAP
+Jorge Valdano|ar|RMA||WM|RMA
+Lisandro Martínez|ar|MUN||WM
 Bernd Leno|de|ARS,LEV,VFB
+Carlos Queiroz|pt||||RMA
+Hernanes|br|INT,JUV
+Txiki Begiristain|es|BAR
+Kalidou Koulibaly|fr|CHE,NAP
+Danijel Subašić|hr|ASM
+Paulo Futre|pt|ACM,ATM||CL
 Jorge Luiz Frello Filho|it|ARS,CHE,NAP|Jorginho|CL,EM
+Hamit Altıntop|tr|FCB,RMA,S04||DFB
+Sepp Maier|de|FCB||CL,DFB,EM,WM
+Daniel Van Buyten|be|FCB,HSV,MCI||CL,DFB
+Matteo Darmian|it|ACM,INT,MUN
+Gerald Vanenburg|nl|||CL,EM
+Medhi Benatia||FCB,JUV,ROM||DFB
+Radja Nainggolan|be|INT,ROM
+Adam Lallana|gb-eng|LIV||CL
+Rodrigo de Paul|ar|ATM|Rodrigo De Paul|WM
 Gabriel Martinelli|br|ARS
 Neto|br|ARS,BAR,JUV
-Eiður Guðjohnsen||ASM,BAR,CHE,TOT||CL
-Jérémy Toulalan|fr|ASM
-Breel Embolo||ASM,BMG,S04
-Danijel Subašić|hr|ASM
-Rodrigo de Paul|ar|ATM|Rodrigo De Paul|WM
-Marcos Llorente|es|ATM,RMA||CL,WM
-Robert Enke|de|BAR,BMG
-Txiki Begiristain|es|BAR
-Martín Cáceres|uy|BAR,JUV||CL
-Johan Neeskens|nl|BAR||CL
-Mark Schwarzer||CHE||DFB
-Kalidou Koulibaly|fr|CHE,NAP
-Gianluca Vialli|it|CHE,JUV||CL|CHE
-Victor Moses||CHE,INT,LIV
-Sepp Maier|de|FCB||CL,DFB,EM,WM
-Hamit Altıntop|tr|FCB,RMA,S04||DFB
-Niko Kovač|hr|FCB,HSV,LEV||DFB|ASM,BVB,FCB,SGE,WOB
-Daniel Van Buyten|be|FCB,HSV,MCI||CL,DFB
-Medhi Benatia||FCB,JUV,ROM||DFB
-Jonathan Tah|de|FCB,HSV,LEV||DFB
-Hernanes|br|INT,JUV
-Giacinto Facchetti|it|INT||CL,EM
-Radja Nainggolan|be|INT,ROM
-André Onana||INT,MUN
-Bradley Barcola|fr|LIV,PSG||CL
-Adam Lallana|gb-eng|LIV||CL
-Álvaro Negredo|es|MCI,RMA||EM
-Ederson|br|MCI||CL
-Pablo Zabaleta|ar|MCI
-Rafael|br|MUN|Rafael Pereira da Silva
-Teddy Sheringham|gb-eng|MUN,TOT||CL
-Scott McTominay||MUN,NAP
-Lisandro Martínez|ar|MUN||WM
-Jonny Evans||MUN||CL
-Javier Pastore|ar|PSG,ROM
 Nuno Mendes|pt|PSG||CL
-Fernando Hierro|es|RMA||CL|RMA
-Jorge Valdano|ar|RMA||WM|RMA
-Gerald Vanenburg|nl|||CL,EM
-Carlos Queiroz|pt||||RMA
-Dick Advocaat|nl||||BMG
-Carlos Alberto Torres|br||Carlos Alberto|WM
+Bradley Barcola|fr|LIV,PSG||CL
 Gunnar Nordahl||ACM,ROM
 Yoann Gourcuff|fr|ACM
-Roberto Ayala|ar|ACM,NAP
-Ricardo Rodríguez||ACM,WOB|Ricardo Rodriguez|DFB
-Lucas Biglia|ar|ACM
-Theo Hernández|fr|ACM,ATM,RMA|Théo Hernandez/Théo Hernández|CL
-Franck Kessié||ACM,BAR
-Jérémy Ménez|fr|ACM,ASM,PSG,ROM
+Kevin Trapp|de|PSG,SGE
 Sead Kolašinac||ARS,S04
-Gaël Clichy|fr|ARS,MCI
-Nwankwo Kanu||ARS,INT||CL
-David Raya|es|ARS||EM,WM
-Kieran Gibbs|gb-eng|ARS
-William Saliba|fr|ARS
-Olexandr Sintschenko||ARS,MCI|Oleksandr Zinchenko
-Denis Zakaria||ASM,BMG,CHE,JUV
-Julio Salinas|es|ATM,BAR||CL
-Emre Belözoğlu|tr|ATM,INT
 José María Giménez|uy|ATM
-Luuk de Jong|nl|BAR,BMG
-Ernesto Valverde|es|BAR|||BAR
-Nélson Semedo|pt|BAR
-Matthias Sammer|de|BVB,INT,VFB||CL,EM|BVB,VFB
-Raphaël Guerreiro|pt|BVB,FCB||DFB,EM
-Manuel Akanji||BVB,INT,MCI||CL,DFB
-Adrian Mutu||CHE,INT,JUV
-Uli Hoeneß|de|FCB||CL,DFB,EM,WM
-Álvaro Odriozola|es|FCB,RMA||CL,DFB
-Naohiro Takahara||HSV,SGE
-Uwe Seeler|de|HSV||DFB
-Obafemi Martins||INT,WOB
-Giuseppe Bergomi|it|INT||WM
-Nicolò Barella|it|INT||EM
-Denzel Dumfries|nl|INT,RMA
-Ian Rush||JUV,LIV||CL
-Rodrigo Bentancur|uy|JUV,TOT
+Julio Salinas|es|ATM,BAR||CL
 Andy Carroll|gb-eng|LIV
-Darwin Núñez|uy|LIV
+Nélson Semedo|pt|BAR
+Franck Kessié||ACM,BAR
+Carlos Marchena|es|||EM,WM
+Rodrigo Bentancur|uy|JUV,TOT
+Roberto Ayala|ar|ACM,NAP
+Jérémy Ménez|fr|ACM,ASM,PSG,ROM
+Gaël Clichy|fr|ARS,MCI
+Olexandr Sintschenko||ARS,MCI|Oleksandr Zinchenko/Oleksandr Sintschenko
+David Raya|es|ARS||EM,WM
+Denzel Dumfries|nl|INT,RMA
+Manuel Akanji||BVB,INT,MCI||CL,DFB
+Álvaro Odriozola|es|FCB,RMA||CL,DFB
+Daichi Kamada||SGE||DFB
+Nicolò Barella|it|INT||EM
+Emre Belözoğlu|tr|ATM,INT
+Adrian Mutu||CHE,INT,JUV
+Obafemi Martins||INT,WOB
+Denis Zakaria||ASM,BMG,CHE,JUV
+Hélder Postiga|pt|TOT
 Rúben Dias|pt|MCI||CL
-Rayan Cherki|fr|MCI
-Wes Brown|gb-eng|MUN||CL
+Ian Rush||JUV,LIV||CL
+Giuseppe Bergomi|it|INT||WM
+Theo Hernández|fr|ACM,ATM,RMA|Théo Hernandez/Théo Hernández|CL
+Ezequiel Lavezzi|ar|NAP,PSG
+Djalma Santos|br||Neymar Mbappé|WM
+Salvatore Sirigu|it|NAP,PSG||EM
+Paulo Roberto Falcão|br|ROM
+Luuk de Jong|nl|BAR,BMG
+Naohiro Takahara||HSV,SGE
+Erik Lamela|ar|ROM,TOT
+Ernesto Valverde|es|BAR|||BAR
+Kieran Gibbs|gb-eng|ARS
+Raphaël Guerreiro|pt|BVB,FCB||DFB,EM
+Lucas Biglia|ar|ACM
+Uli Hoeneß|de|FCB||CL,DFB,EM,WM
+Uwe Seeler|de|HSV||DFB
+Ottmar Hitzfeld|de|VFB||CL,DFB|BVB,FCB
+Darwin Núñez|uy|LIV
 Tomasz Kuszczak|pl|MUN||CL
 Anderson Luís de Abreu Oliveira|br|MUN|Anderson|CL
-Ezequiel Lavezzi|ar|NAP,PSG
-Salvatore Sirigu|it|NAP,PSG||EM
-Kevin Trapp|de|PSG,SGE
-Paulo Roberto Falcão|br|ROM
-Erik Lamela|ar|ROM,TOT
-Daichi Kamada||SGE||DFB
-Hélder Postiga|pt|TOT
-Guido Buchwald|de|VFB||WM
-Ottmar Hitzfeld|de|VFB||CL,DFB|BVB,FCB
+William Saliba|fr|ARS
+Matthias Sammer|de|BVB,INT,VFB||CL,EM|BVB,VFB
+Nwankwo Kanu||ARS,INT||CL
 Arne Friedrich|de|WOB
-Carlos Marchena|es|||EM,WM
-Djalma Santos|br||Neymar Mbappé|WM
-Nikola Kalinić|hr|ACM,ATM,ROM
-Christian Panucci|it|ACM,ASM,CHE,INT,RMA,ROM||CL
-Philippe Senderos||ACM,ARS
-Niclas Füllkrug|de|ACM,BVB,SVW
-Alberto Aquilani|it|ACM,JUV,LIV,ROM
-Mario Pašalić|hr|ACM,ASM,CHE
-Aljaksandr Hleb||ARS,BAR,VFB,WOB|Aliaksandr Hleb
-Eduardo Alves da Silva|hr|ARS|Eduardo da Silva
-Andrew Cole|gb-eng|ARS,MCI,MUN|Andy Cole|CL
-Alex Song||ARS,BAR
-David Seaman|gb-eng|ARS,MCI
-Mathieu Debuchy|fr|ARS
-Dani Ceballos|es|ARS,RMA||CL
-Noni Madueke|gb-eng|ARS,CHE
-Manuel Almunia|es|ARS
-Kamil Glik|pl|ASM
-Nacer Chadli|be|ASM,TOT
-Šime Vrsaljko|hr|ATM,INT
-Alexander Sørloth||ATM,RBL
-Ademola Lookman||ATM,RBL
-Marc Bartra|es|BAR,BVB||CL,DFB
-Paco Alcácer|es|BAR,BVB
-Seydou Keita||BAR,ROM||CL
-Ronald Araújo|uy|BAR,LIV
-Phillip Cocu|nl|BAR
-Dante|br|BMG,FCB,WOB||CL,DFB|FCB
-Michy Batshuayi|be|BVB,CHE,SGE
-Niklas Süle|de|BVB,FCB||CL,DFB
-Ben Chilwell|gb-eng|CHE||CL
-Gianfranco Zola|it|CHE,NAP|||CHE
-Kurt Zouma|fr|CHE||CL
-Anatolij Tymoschtschuk||FCB|Anatolii Tymoshchuk|CL,DFB
-Dayot Upamecano|fr|FCB,RBL||DFB
-Ryan Gravenberch|nl|FCB,LIV
-Uwe Bein|de|HSV,SGE||WM
-Felix Magath|de|HSV||CL,DFB,EM|FCB,HSV,S04,SGE,SVW,VFB,WOB
-Siniša Mihajlović||INT,ROM||CL|ACM
-Rodrigo Palacio|ar|INT
-Mauro Camoranesi|it|JUV,VFB||WM
-Federico Bernardeschi|it|JUV||EM
-Sami Hyypiä||LEV,LIV||CL|LEV
-Sardar Azmoun||LEV,ROM
-Jerzy Dudek|pl|LIV,RMA||CL
-Joey Barton|gb-eng|MCI
-Jô|br|MCI
-Wout Weghorst|nl|MUN,WOB
+Rayan Cherki|fr|MCI
+Ricardo Rodríguez||ACM,WOB|Ricardo Rodriguez|DFB
+Guido Buchwald|de|VFB||WM
+Wes Brown|gb-eng|MUN||CL
 Ben Foster|gb-eng|MUN
+Manuel Almunia|es|ARS
 Kobbie Mainoo|gb-eng|MUN
-Pablo Sarabia|es|PSG,RMA
-Lucas Moura|br|PSG,TOT
-Vitinha|pt|PSG||CL
-Guti|es|RMA||CL
-Didi|br|RMA||WM
-Ferland Mendy|fr|RMA||CL
-Gerardo Martino|ar||||BAR
-César Luis Menotti|ar|||WM|ATM,BAR
-Fatih Terim|tr||||ACM
-Maurizio Sarri|it||||CHE,JUV,NAP
-Luciano Spalletti|it||||INT,JUV,NAP,ROM
+Phillip Cocu|nl|BAR
+Niklas Süle|de|BVB,FCB||CL,DFB||SGE
+Alexander Sørloth||ATM,RBL
+Mario Pašalić|hr|ACM,ASM,CHE
 Nabil Fekir|fr|||WM
-Erik ten Hag|nl||||FCB,LEV,MUN
-Jairzinho|br|||WM
-Nílton Santos|br|||WM
+Federico Bernardeschi|it|JUV||EM
+Felix Magath|de|HSV||CL,DFB,EM|FCB,HSV,S04,SGE,SVW,VFB,WOB
+Christian Panucci|it|ACM,ASM,CHE,INT,RMA,ROM||CL
+Dani Ceballos|es|ARS,RMA||CL
+Eduardo Alves da Silva|hr|ARS|Eduardo da Silva
+Philippe Senderos||ACM,ARS
+Aljaksandr Hleb||ARS,BAR,VFB,WOB|Aliaksandr Hleb
+Alex Song||ARS,BAR
+Mauro Camoranesi|it|JUV,VFB||WM
+Jerzy Dudek|pl|LIV,RMA||CL
+Mathieu Debuchy|fr|ARS
+Seydou Keita||BAR,ROM||CL
+Alberto Aquilani|it|ACM,JUV,LIV,ROM
+Sami Hyypiä||LEV,LIV||CL|LEV
+Guti|es|RMA||CL
+Joey Barton|gb-eng|MCI
 Zinho|br|||WM
-Ivan Strinić|hr|ACM,NAP
-Oliver Bierhoff|de|ACM,ASM,BMG,HSV||EM
-Alcides Ghiggia|it,uy|ACM,ROM||WM
-Massimo Ambrosini|it|ACM,ROM||CL
-Alessandro Costacurta|it|ACM||CL
-Demetrio Albertini|it|ACM,ATM,BAR||CL
-Mike Maignan|fr|ACM
-Davide Astori|it|ACM,ROM
-André Silva|pt|ACM,RBL,SGE,SVW||DFB
-Christian Abbiati|it|ACM,ATM,JUV
-Leandro Trossard|be|ARS
-Marc Overmars|nl|ARS,BAR||CL
-Tony Adams|gb-eng|ARS
-Lucas Torreira|uy|ARS,ATM
-Thomas Lemar|fr|ASM,ATM||WM
-Stevan Jovetić||ASM,INT,MCI
-Saúl|es|ATM,CHE|Saúl Ñíguez
-Hugo Sánchez||ATM,RMA
-Juan Francisco Torres|es|ATM,RMA|Juanfran Torres/Juanfran|EM
-Matheus Cunha|br|ATM,MUN,RBL
-André Gomes|pt|BAR||EM
-Jon Andoni Goikoetxea|es|BAR||CL
-Manu Trigueros|es|BAR
-Arthur Melo|br|BAR,JUV,LIV
-Eric García|es|BAR,MCI||WM
-Daniel Güiza|es|BAR|Daniel González Güiza|EM
-Marcell Jansen|de|BMG,FCB,HSV||DFB
-Marcus Thuram|fr|BMG,INT
-Thorgan Hazard|be|BMG,BVB,CHE||DFB
+Dayot Upamecano|fr|FCB,RBL||DFB
+Jairzinho|br|||WM
+Kurt Zouma|fr|CHE||CL
+David Seaman|gb-eng|ARS,MCI
+Ademola Lookman||ATM,RBL
+Ben Chilwell|gb-eng|CHE||CL
+Andrew Cole|gb-eng|ARS,MCI,MUN|Andy Cole|CL
+Wout Weghorst|nl|MUN,WOB
+Michy Batshuayi|be|BVB,CHE,SGE
+Ferland Mendy|fr|RMA||CL||PSG
+Fatih Terim|tr||||ACM
+Erik ten Hag|nl||||FCB,LEV,MUN
+Siniša Mihajlović||INT,ROM||CL|ACM
+Marc Bartra|es|BAR,BVB||CL,DFB
+Rodrigo Palacio|ar|INT
+Luciano Spalletti|it||||INT,JUV,NAP,ROM
+Nikola Kalinić|hr|ACM,ATM,ROM
+Didi|br|RMA||WM
+Lucas Moura|br|PSG,TOT
+César Luis Menotti|ar|||WM|ATM,BAR
+Jô|br|MCI
+Niclas Füllkrug|de|ACM,BVB,SVW
+Gerardo Martino|ar||||BAR
+Maurizio Sarri|it||||CHE,JUV,NAP
+Šime Vrsaljko|hr|ATM,INT
+Anatolij Tymoschtschuk||FCB|Anatolii Tymoshchuk|CL,DFB
+Uwe Bein|de|HSV,SGE||WM
+Paco Alcácer|es|BAR,BVB
+Pablo Sarabia|es|PSG||||RMA
+Sardar Azmoun||LEV,ROM
+Ryan Gravenberch|nl|FCB,LIV
+Ronald Araújo|uy|BAR,LIV
+Kamil Glik|pl|ASM||||RMA
+Noni Madueke|gb-eng|ARS,CHE||||TOT
+Vitinha|pt|PSG||CL
+Nacer Chadli|be|ASM,TOT
+Dante|br|BMG,FCB,WOB||CL,DFB|FCB
+Nílton Santos|br|||WM
+Gianfranco Zola|it|CHE,NAP|||CHE
 Torsten Frings|de|BVB,FCB,SVW||DFB
-Jürgen Kohler|de|BVB,FCB,JUV||CL,EM,WM
-Robert Green|gb-eng|CHE
-Khalid Boulahrouz|nl|CHE,HSV,VFB
-Luiz Gustavo|br|FCB,WOB||CL,DFB
-Corentin Tolisso|fr|FCB||CL,DFB,WM
-Fabio Grosso|it|INT,JUV||WM
-Piotr Zieliński|pl|INT,NAP
-Vincenzo Iaquinta|it|JUV||WM
-Leonardo Spinazzola|it|JUV,NAP,ROM||EM
 Angelos Charisteas||LEV,S04,SVW|Aggelos Charisteas|DFB,EM
-Patrik Schick||LEV,RBL,ROM||DFB
-Alberto Moreno|es|LIV||CL
-Loris Karius|de|LIV,S04
-Louis Saha|fr|MUN,TOT||CL
-Gabriel Heinze|ar|MUN,PSG,RMA,ROM
-José Callejón|es|NAP,RMA
-Guillermo Stábile|ar|NAP
-Yohan Cabaye|fr|PSG
+Thomas Lemar|fr|ASM,ATM||WM
+André Silva|pt|ACM,RBL,SGE,SVW||DFB
+Oliver Bierhoff|de|ACM,ASM,BMG,HSV||EM
+Marcell Jansen|de|BMG,FCB,HSV||DFB
+Corentin Tolisso|fr|FCB||CL,DFB,WM
 Vedad Ibišević||PSG,S04,VFB
-Jay-Jay Okocha||PSG,SGE
-Francisco Gento|es|RMA|Paco Gento|CL
-Claudio Caniggia|ar|ROM
-Yasuhiko Okudera||SVW||DFB
-Rinus Michels|nl|||CL,EM|BAR,LEV
-Fernando Santos|pt|||EM
-André Villas-Boas|pt||||CHE,INT,TOT
-Müller|br|||WM
+Lucas Torreira|uy|ARS,ATM
+Patrik Schick||LEV,RBL,ROM||DFB
+Mike Maignan|fr|ACM
+Massimo Ambrosini|it|ACM||CL||ROM
+Daniel Güiza|es||Daniel González Güiza|EM||BAR
 Carlos Alberto Parreira|br|||WM
-Ante Rebić|hr|ACM,RBL,SGE||DFB
-Kacha Kaladse||ACM|Kakha Kaladze|CL
-Emerson|br|ACM,JUV,LEV,RMA,ROM
-Zvonimir Boban|hr|ACM||CL
-Roberto Donadoni|it|ACM||CL|NAP
-Charles De Ketelaere|be|ACM
-Diogo Dalot|pt|ACM,MUN
-Sylvain Wiltord|fr|ARS||EM
-Thomas Partey||ARS,ATM
-Eberechi Eze|gb-eng|ARS
-Abou Diaby|fr|ARS
-Benjamin Mendy|fr|ASM,MCI||WM
-Jan Koller||ASM,BVB
-Vavá|br|ATM||WM
-Cristian Romero|ar|ATM,JUV,TOT||WM
-Robert Prosinečki|hr|BAR,RMA||CL
-Richard Witschge|nl|BAR
-Mark Hughes||BAR,CHE,FCB,MUN|||MCI
-Luis Suárez|es|BAR,INT||CL,EM|INT
-Marcos Alonso|es|BAR,CHE,RMA|Marcos Alonso Mendoza|CL
-Adama Traoré|es|BAR||CL
-Karim Adeyemi|de|BAR,BVB
+Yohan Cabaye|fr|PSG
+Khalid Boulahrouz|nl|CHE,HSV,VFB
+Vincenzo Iaquinta|it|JUV||WM
+Marcus Thuram|fr|BMG,INT
+Robert Green|gb-eng|CHE
+Juan Francisco Torres|es|ATM,RMA|Juanfran Torres/Juanfran|EM
+André Villas-Boas|pt||||CHE,INT,TOT
+Alessandro Costacurta|it|ACM||CL
+Rinus Michels|nl|||CL,EM|BAR,LEV
+Marc Overmars|nl|ARS,BAR||CL
+Fabio Grosso|it|INT,JUV||WM
+Demetrio Albertini|it|ACM,ATM,BAR||CL
+Claudio Caniggia|ar|ROM
+Stevan Jovetić||ASM,INT,MCI
+Tony Adams|gb-eng|ARS
+Jürgen Kohler|de|BVB,FCB,JUV||CL,EM,WM
+Guillermo Stábile|ar|NAP
+Ivan Strinić|hr|ACM,NAP
+Luiz Gustavo|br|FCB,WOB||CL,DFB
+Loris Karius|de|LIV,S04
+Alcides Ghiggia|it,uy|ACM,ROM||WM
+Jon Andoni Goikoetxea|es|BAR||CL
+Matheus Cunha|br|ATM,MUN,RBL
+Fernando Santos|pt|||EM
+Müller|br|||WM
+Arthur Melo|br|BAR,JUV,LIV|Arthur
+Davide Astori|it|ACM,ROM
+Alberto Moreno|es|LIV||CL
+Louis Saha|fr|MUN,TOT||CL
+Hugo Sánchez||ATM,RMA
+Francisco Gento|es|RMA|Paco Gento|CL
+André Gomes|pt|BAR||EM
+José Callejón|es|NAP,RMA
+Yasuhiko Okudera||SVW||DFB
+Eric García|es|BAR,MCI||WM
+Jay-Jay Okocha||PSG,SGE
+Christian Abbiati|it|ACM,ATM,JUV
+Gabriel Heinze|ar|MUN,PSG,RMA,ROM
+Leandro Trossard|be|ARS
+Leonardo Spinazzola|it|JUV,NAP,ROM||EM
+Manu Trigueros|es|BAR
+Thorgan Hazard|be|BMG,BVB,CHE||DFB
+Piotr Zieliński|pl|INT,NAP
+Saúl|es|ATM,CHE|Saúl Ñíguez
+João Neves|pt|PSG||CL
 Fermín López|es|BAR||EM
-Michael Bradley||BMG,ROM
+Wynton Rufer||SVW||DFB
+Giovanni Di Lorenzo|it|NAP||EM
+Adama Traoré|es|BAR||CL
+Jan Koller||ASM,BVB
+Roque Santa Cruz|es|FCB,MCI||DFB
+Lars Bender|de|LEV
+Kevin Kurányi|de|S04,VFB
 Łukasz Piszczek|pl|BVB||DFB|BVB
 Marcel Schmelzer|de|BVB||DFB
-Julian Brandt|de|BVB,LEV||DFB
-Steven Pienaar||BVB,TOT
-Nathan Aké|nl|CHE,MCI||CL
-Ramires|br|CHE||CL
-Wayne Bridge|gb-eng|CHE,MCI
-Thomas Hitzlsperger|de|FCB,VFB,WOB
-Roque Santa Cruz|es|FCB,MCI||DFB
-Paolo Guerrero||FCB,HSV
-Franz Josef Strauß|de|FCB
-Sandro Mazzola|it|INT||CL,EM
-Iván Zamorano||INT,RMA
-Nicolás Burdisso|ar|INT,ROM
-Goran Pandev||INT,NAP||CL
 Robin Gosens|de|INT,S04
-Antonio Candreva|it|INT,JUV
-Silvio Piola|it|JUV||WM
-Alex Sandro|br|JUV
-Mirko Vučinić||JUV,ROM
-Lars Bender|de|LEV
-Harry Kewell||LIV||CL
-Joe Gomez|gb-eng|LIV||CL
-Joel Matip||LIV,S04|Joël Matip|CL,DFB
-Joško Gvardiol|hr|MCI,RBL||DFB
-Jérémy Doku|be|MCI
-Dwight Yorke||MUN||CL
-Edmundo|br|NAP
-Giovanni Di Lorenzo|it|NAP||EM
-João Neves|pt|PSG||CL
-Alphonse Aréola|fr|PSG,RMA|Alphonse Areola|WM
-Diego Lugano|uy|PSG
-Roberto Soldado|es|RMA,TOT
-Christian Karembeu|fr|RMA||CL,EM,WM
-Emilio Butragueño|es|RMA
-Andrea Belotti|it|ROM||EM
-Vincenzo Montella|it|ROM|||ACM,ROM
-Kevin Kurányi|de|S04,VFB
-Wynton Rufer||SVW||DFB
-Niko Kranjčar|hr|TOT
-Stipe Pletikosa|hr|TOT
-Simone Inzaghi|it||||INT
+Paolo Guerrero||FCB,HSV
 Ernst Happel||||CL,DFB|HSV
+Thomas Partey||ARS,ATM
+Joe Gomez|gb-eng|LIV||CL
+Nathan Aké|nl|CHE,MCI||CL
 José Pedro Cea|uy||Pedro Cea|WM
+Kacha Kaladse||ACM|Kakha Kaladze|CL
+Iván Zamorano||INT,RMA
+Dwight Yorke||MUN||CL
+Mirko Vučinić||JUV,ROM
+Steven Pienaar||BVB,TOT
+Abou Diaby|fr|ARS||||PSG
+Ramires|br|CHE||CL
+Harry Kewell||LIV||CL
+Nicolás Burdisso|ar|INT,ROM
+Wayne Bridge|gb-eng|CHE,MCI
+Michael Bradley||BMG,ROM
+Stipe Pletikosa|hr|TOT
 Geoff Hurst|gb-eng|||WM|CHE
+Mark Hughes||BAR,CHE,FCB,MUN|||MCI
+Emerson|br|ACM,JUV,LEV,RMA,ROM
+Sylvain Wiltord|fr|ARS||EM
+Roberto Soldado|es|RMA,TOT
+Zvonimir Boban|hr|ACM||CL
+Goran Pandev||INT,NAP||CL
+Diogo Dalot|pt|ACM,MUN
+Noussair Mazraoui||FCB,MUN
+Luis Suárez|es|BAR,INT||CL,EM|INT
+Cristian Romero|ar|ATM,JUV,TOT||WM
+Alphonse Aréola|fr|PSG,RMA|Alphonse Areola|WM
+Eberechi Eze|gb-eng|ARS
+Christian Karembeu|fr|RMA||CL,EM,WM
+Benjamin Mendy|fr|ASM,MCI||WM
+Roberto Donadoni|it|ACM||CL|NAP
+Silvio Piola|it|JUV||WM
+Vincenzo Montella|it|ROM|||ACM,ROM
+Robert Prosinečki|hr|BAR,RMA||CL
+Vavá|br|ATM||WM
+Simone Inzaghi|it||||INT
+Sandro Mazzola|it|INT||CL,EM
+Julian Brandt|de|BVB,LEV||DFB||WOB
+Ante Rebić|hr|ACM,RBL,SGE||DFB
+Antonio Candreva|it|INT,JUV
 Luizão|br|||WM
-Cesare Maldini|it|ACM||CL|ACM
-Juan Schiaffino|it,uy|ACM,ROM|Juan Alberto Schiaffino|WM
-Francesco Toldo|it|ACM,INT
-Jon Dahl Tomasson||ACM,VFB||CL
-Asmir Begović||ACM,CHE
-Lucas Paquetá|br|ACM
-Christopher Nkunku|fr|ACM,CHE,PSG,RBL||DFB
-Marco Borriello|it|ACM,JUV,ROM
-Sergiño Dest||ACM,BAR
-Denis Suárez|es|ARS,BAR,MCI|Denís Suárez
-Lassana Diarra|fr|ARS,CHE,PSG,RMA
-Bruno Guimarães|br|ARS
-Diego Benaglio||ASM,VFB,WOB||DFB
-Wissam Ben Yedder|fr|ASM
-Basile Boli|fr|ASM||CL
-Morgan De Sanctis|it|ASM,JUV,NAP,ROM
-Tiago|pt|ATM,CHE,JUV|Tiago Mendes
-Nahuel Molina|ar|ATM,ROM||WM
-Bernd Schuster|de|ATM,BAR,LEV,RMA||EM|RMA
-Gaizka Mendieta|es|BAR
-Allan Simonsen||BAR,BMG
-Aleix Vidal|es|BAR,RMA
-Ko Itakura||BMG,MCI,S04|Kō Itakura
-Andreas Möller|de|BVB,JUV,S04,SGE||CL,DFB,EM,WM
-Kevin Großkreutz|de|BVB,VFB||DFB,WM
-Scott Parker|gb-eng|CHE,TOT
-Mehmet Scholl|de|FCB||CL,DFB,EM|FCB
-Rafinha|br|FCB,S04||CL,DFB
-Valon Behrami||HSV,NAP
-Álvaro Recoba|uy|INT
-Cristian Chivu||INT,ROM||CL|INT
-Igor Tudor|hr|JUV|||JUV,TOT
-Gaetano Scirea|it|JUV||CL,WM
-Enzo Maresca|it|JUV|||CHE,MCI
-Simone Pepe|it|JUV,ROM
-Moise Kean|it|JUV,PSG
-Randal Kolo|fr|JUV,PSG,SGE,TOT|Randal Kolo Muani
-Renato Augusto|br|LEV
-Mamadou Sakho|fr|LIV,PSG
-Craig Bellamy||LIV,MCI
-Stewart Downing|gb-eng|LIV
-Christian Benteke|be|LIV
-Fabian Delph|gb-eng|MCI
-Gerónimo Rulli|ar|MCI||WM
-Mason Greenwood|gb-eng|MUN
-Raymond Domenech|fr|PSG
-Xavi Simons|nl|PSG,RBL,TOT
-Grzegorz Krychowiak|pl|PSG
-Justin Kluivert|fr|RBL
-Esteban Granero|es|RMA
+Diego Lugano|uy|PSG
+Emilio Butragueño|es|RMA
+Marcos Alonso|es|BAR,CHE,RMA|Marcos Alonso Mendoza|CL
+Edmundo|br|NAP
+Franz Josef Strauß|de|FCB
+Andrea Belotti|it|ROM||EM
+Richard Witschge|nl|BAR
+Alex Sandro|br|JUV
+Karim Adeyemi|de|BAR,BVB||||FCB
+Thomas Hitzlsperger|de|FCB,VFB,WOB
+Joel Matip||LIV,S04|Joël Matip|CL,DFB
+Jérémy Doku|be|MCI
+Charles De Ketelaere|be|ACM
+Joško Gvardiol|hr|MCI,RBL||DFB
+Niko Kranjčar|hr|TOT
+Hugo Almeida|pt|SVW||DFB
 Endrick|br|RMA
 Nico Paz|ar|RMA||CL
-Hugo Almeida|pt|SVW||DFB
-Deniz Undav|de|VFB||DFB
-Wolfgang Overath|de|||DFB,WM
+Diego Benaglio||ASM,VFB,WOB||DFB
+Grzegorz Krychowiak|pl|PSG
+Wissam Ben Yedder|fr|ASM
+Allan Simonsen||BAR,BMG
+Mehmet Scholl|de|FCB||CL,DFB,EM|FCB
+Andreas Möller|de|BVB,JUV,S04,SGE||CL,DFB,EM,WM
+Kevin Großkreutz|de|BVB,VFB||DFB,WM
+Fabian Delph|gb-eng|MCI
+Rafinha|br|FCB,S04||CL,DFB
+Craig Bellamy||LIV,MCI
+Raymond Domenech|fr|PSG
+Ko Itakura||BMG,MCI,S04|Kō Itakura
+Stewart Downing|gb-eng|LIV
+Jon Dahl Tomasson||ACM,VFB||CL
+Simone Pepe|it|JUV,ROM
 Roy Hodgson|gb-eng||||INT,LIV
+Álvaro Recoba|uy|INT
+Denis Suárez|es|ARS,BAR,MCI|Denís Suárez
+Cristian Chivu||INT,ROM||CL|INT
+Tiago|pt|ATM,CHE,JUV|Tiago Mendes
+Scott Parker|gb-eng|CHE,TOT
+Christopher Nkunku|fr|ACM,CHE,PSG,RBL||DFB
+Valon Behrami||HSV,NAP
+Morgan De Sanctis|it|ASM,JUV,NAP,ROM
+Nahuel Molina|ar|ATM,ROM||WM
 Harry Redknapp|gb-eng||||TOT
+Francesco Toldo|it|ACM,INT
+Justin Kluivert|fr,nl|RBL,ROM
+Igor Tudor|hr|JUV|||JUV,TOT
+Moise Kean|it|JUV,PSG
+Esteban Granero|es|RMA
+Gaizka Mendieta|es|BAR
 Cláudio Taffarel|br|||WM|LIV
-Nicolás Tagliafico|ar|||WM
+Cesare Maldini|it|ACM||CL|ACM
+Gaetano Scirea|it|JUV||CL,WM
+Lucas Paquetá|br|ACM
+Mamadou Sakho|fr|LIV,PSG
 Andoni Iraola|es||||LIV
-Dejan Savićević||ACM||CL
-Massimo Oddo|it|ACM,FCB,NAP||CL,WM|ACM
-Jaap Stam|nl|ACM,MUN||CL
-Marco Amelia|it|ACM,CHE,ROM||WM
-Mathieu Flamini|fr|ACM,ARS
-Giampaolo Pazzini|it|ACM,INT
-Brian Laudrup||ACM,CHE,FCB||CL,EM
-Yossi Benayoun||ARS,CHE,LIV
-Cédric Soares|pt|ARS,INT||EM
-Martín Zubimendi|es|ARS||EM,WM
+Enzo Maresca|it|JUV|||CHE,MCI|ACM
+Juan Schiaffino|it,uy|ACM,ROM|Juan Alberto Schiaffino|WM
+Renato Augusto|br|LEV
+Nicolás Tagliafico|ar|||WM
+Asmir Begović||ACM,CHE
+Marco Borriello|it|ACM,JUV,ROM
+Bernd Schuster|de|ATM,BAR,LEV,RMA||EM|RMA
+Wolfgang Overath|de|||DFB,WM
+Lassana Diarra|fr|ARS,CHE,PSG,RMA
+Basile Boli|fr|ASM||CL
+Deniz Undav|de|VFB||DFB||SVW
+Sergiño Dest||ACM,BAR
+Bruno Guimarães|br|ARS
+Gerónimo Rulli|ar|MCI||WM
+Randal Kolo|fr|JUV,PSG,SGE,TOT|Randal Kolo Muani
+Christian Benteke|be|LIV
+Mason Greenwood|gb-eng|MUN
+Aleix Vidal|es|BAR||||RMA
+Xavi Simons|nl|PSG,RBL,TOT
 Folarin Balogun||ARS,ASM
-Fernando Morientes|es|ASM,LIV,RMA||CL
-Djibril Sidibé|fr|ASM||WM
-Simão Sabrosa|pt|ATM,BAR
-Jimmy Floyd Hasselbaink|nl|ATM,CHE
-Mateja Kežman||ATM,CHE,PSG
-Clément Lenglet|fr|ATM,BAR,TOT
-Edmílson|br|BAR||CL,WM
-Gabriel Milito|ar|BAR
-Andoni Zubizarreta|es|BAR||CL
-Rafael Alcántara|br,es|BAR,INT,PSG|Rafinha|CL
 Alejandro Baldé|es|BAR|Alejandro Balde
-José Manuel Pinto|es|BAR
-Christoph Kramer|de|BMG,LEV||WM
-Sebastian Kehl|de|BVB||DFB
-Marcel Sabitzer||BVB,FCB,MUN,RBL
-Christoph Metzelder|de|BVB,RMA,S04||DFB
-Sébastien Haller||BVB,SGE||DFB
-Eduardo dos Reis Carvalho|pt|CHE|Eduardo Carvalho|EM
-Shaun Wright-Phillips|gb-eng|CHE,MCI
-Roberto Di Matteo|it|CHE||CL|CHE,S04
-Marc Guéhi|gb-eng|CHE,MCI
-Malo Gusto|fr|CHE
-Giampiero Boniperti|it|JUV
-Simone Perrotta|it|JUV,ROM||WM
-Theofanis Gekas||LEV,SGE
-Exequiel Palacios|ar|LEV||DFB,WM
-Lucas Leiva|br|LIV
 David James|gb-eng|LIV,MCI
-Naby Keïta||LIV,RBL,SVW||CL
-Phil Neville|gb-eng|MUN|||MUN
-Antony|br|MUN|Antony dos Santos
-Gregory van der Wiel|nl|PSG
-Pauleta|pt|PSG
-Lorik Cana|fr|PSG
-Valdo|br|PSG
-Emil Forsberg||RBL||DFB
-Joselu|es|RMA,SGE||CL,EM
-Santiago Cañizares|es|RMA
-Mousa Dembélé|be|TOT
-Florian Thauvin|fr|||WM
-Luis de la Fuente|es|||EM,WM
-Brian Clough|gb-eng|||CL
+Christoph Kramer|de|BMG,LEV||WM
 Rogério Ceni|br|||WM
+Massimo Oddo|it|ACM,FCB,NAP||CL,WM|ACM
+Joselu|es|RMA,SGE||CL,EM
+Dejan Savićević||ACM||CL
+Sebastian Kehl|de|BVB||DFB
+Christoph Metzelder|de|BVB,RMA,S04||DFB
+Clément Lenglet|fr|ATM,BAR,TOT
+Naby Keïta||LIV,RBL,SVW||CL
+José Manuel Pinto|es|BAR
+Yossi Benayoun||ARS,CHE,LIV
+Shaun Wright-Phillips|gb-eng|CHE,MCI
+Gabriel Milito|ar|BAR
+Roberto Di Matteo|it|CHE||CL|CHE,S04
+Exequiel Palacios|ar|LEV||DFB,WM
+Gregory van der Wiel|nl|PSG
+Theofanis Gekas||LEV,SGE
+Simão Sabrosa|pt|ATM,BAR
+Mateja Kežman||ATM,CHE,PSG
+Mathieu Flamini|fr|ACM,ARS
+Brian Clough|gb-eng|||CL
+Brian Laudrup||ACM,CHE,FCB||CL,EM
+Andoni Zubizarreta|es|BAR||CL
+Jaap Stam|nl|ACM,MUN||CL
+Phil Neville|gb-eng|MUN|||MUN
+Pauleta|pt|PSG
+Giampaolo Pazzini|it|ACM,INT
+Lucas Leiva|br|LIV
+Jimmy Floyd Hasselbaink|nl|ATM,CHE
+Simone Perrotta|it|JUV,ROM||WM
+Marco Amelia|it|ACM,CHE,ROM||WM
+Santiago Cañizares|es|RMA
+Florian Thauvin|fr|||WM
+Edmílson|br|BAR||CL,WM
+Eduardo dos Reis Carvalho|pt|CHE|Eduardo Carvalho|EM
+Lorik Cana|fr|PSG
+Luis de la Fuente|es|||EM,WM
+Marc Guéhi|gb-eng|CHE,MCI
+Rafael Alcántara|br,es|BAR,INT,PSG|Rafinha|CL
+Fernando Morientes|es|ASM,LIV,RMA||CL
+Marcel Sabitzer||BVB,FCB,MUN,RBL
+Cédric Soares|pt|ARS,INT||EM
 Edílson|br||Edílson Capetinha|WM
-Diego López|es|ACM,RMA||CL
-Marek Jankulovski||ACM,NAP||CL
-Alessio Romagnoli|it|ACM,ROM
-Alex Rodrigo Dias da Costa|br|ACM,CHE,PSG
-Suso|es|ACM,LIV
-José Altafini|br,it|ACM,JUV,NAP||CL,WM
-Gonçalo Ramos|pt|ACM,PSG||CL
-Matthew Upson|gb-eng|ARS
-Mattéo Guendouzi|fr|ARS
-Willy Sagnol|fr|ASM,FCB||CL,DFB|FCB
-João Miranda|br|ATM,INT|Miranda
+Emil Forsberg||RBL||DFB
+Mousa Dembélé|be|TOT
+Antony|br|MUN|Antony dos Santos
+Martín Zubimendi|es|ARS||EM,WM
+Djibril Sidibé|fr|ASM||WM
+Giampiero Boniperti|it|JUV
+Sébastien Haller||BVB,SGE||DFB
+Malo Gusto|fr|CHE
+Valdo|br|PSG
+Arne Slot|nl||||LIV
+Stefan Kießling|de|LEV
 Ángel Correa|ar|ATM||WM
-Adriano Correia Claro|br|BAR|Adriano Correia|CL
-Vítor Baía|pt|BAR||CL
-Manuel Agudo Durán|es|BAR,MCI|Nolito
-Carles Rexach|es|BAR|||BAR
-Dominik Livaković|hr|BAR
+Kenan Yıldız|tr|JUV||||FCB
 Tomislav Marić|de|BMG,WOB|||VFB
 Loïc Rémy|fr|CHE
-Wilfredo Caballero|ar|CHE,MCI|Willy Caballero|CL
-Édouard Mendy||CHE||CL
-Mychajlo Mudryk||CHE,TOT|Mykhailo Mudryk
-Hasan Salihamidžić||FCB,HSV,JUV,WOB||CL,DFB
-Roy Makaay|nl|FCB||DFB
-Thiago Neves|br|HSV
-Yussuf Poulsen||HSV,RBL||DFB
-Kwadwo Asamoah||INT,JUV
-Paul Ince|gb-eng|INT,LIV,MUN
-Gilmar Rinaldi|br|INT||WM
-João Mário|pt|INT||EM
-Federico Balzaretti|it|JUV,ROM
-Claudio Gentile|it|JUV||WM
-Cesare Prandelli|it|JUV||CL|ROM
 Marko Pjaca|hr|JUV,S04
-Simone Zaza|it|JUV
-Kenan Yıldız|tr|JUV
-Stefan Kießling|de|LEV
-Nathaniel Clyne|gb-eng|LIV
-Matt Busby||LIV,MCI||CL|MUN
-Ron-Robert Zieler|de|MUN,VFB||WM
-Giovani Lo Celso|ar,it|PSG,TOT
-Carlos Soler|es|PSG
-Rodrigo|es|RMA
-Míchel Salgado|es|RMA||CL
-Andrij Lunin||RMA|Andriy Lunin|CL
-Sergio Canales|es|RMA|Sergio Canales Madrazo
-Antônio Carlos Zago|br|ROM
-Fábio Simplício|br|ROM
-Andreas Köpke|de|SGE||EM,WM
+Roy Makaay|nl|FCB||DFB
 Ivan Klasnić|hr|SVW||DFB
-Alf Ramsey|gb-eng|TOT||WM
-Helmut Rahn|de|||DFB,WM
-Ruben Amorim|pt||Rúben Amorim||ACM,MUN
+Hasan Salihamidžić||FCB,HSV,JUV,WOB||CL,DFB
+Andreas Köpke|de|SGE||EM,WM
+Ron-Robert Zieler|de|MUN,VFB||WM
 Leo Beenhakker|nl||||RMA
-José Nasazzi|uy|||WM
+Dominik Livaković|hr|BAR
+Sergio Canales|es|RMA|Sergio Canales Madrazo
+Marek Jankulovski||ACM,NAP||CL
+Gilmar Rinaldi|br|INT||WM
+Matthew Upson|gb-eng|ARS
+Matt Busby||LIV,MCI||CL|MUN
+Antônio Carlos Zago|br|ROM
+Giovani Lo Celso|ar,it|PSG,TOT
+Alex Rodrigo Dias da Costa|br|ACM,CHE,PSG|Alex
+Míchel Salgado|es|RMA||CL
+Cesare Prandelli|it|JUV||CL|ROM
+Suso|es|ACM,LIV
+Carlos Soler|es|PSG
+Andrij Lunin||RMA|Andriy Lunin|CL
 Émerson Leão|br|||WM
+Mattéo Guendouzi|fr|ARS||||PSG
+Édouard Mendy||CHE||CL
+Federico Balzaretti|it|JUV,ROM
+Vítor Baía|pt|BAR||CL
+Kwadwo Asamoah||INT,JUV
+Alf Ramsey|gb-eng|TOT||WM
+Paul Ince|gb-eng|INT,LIV,MUN
+José Nasazzi|uy|||WM
 Jorge Burruchaga|ar|||WM
-Arne Slot|nl||||LIV
-Márcio Amoroso|br|ACM,BVB
-Mario Yepes||ACM,PSG
-Alberto Zaccheroni|it|ACM|||ACM,INT,JUV
-Fabricio Coloccini|ar|ACM,ATM
-Fernando Redondo|ar|ACM,RMA||CL
-Jay Bothroyd|gb-eng|ARS
-Johan Djourou||ARS,HSV
-Ian Wright|gb-eng|ARS
-Gabriel|br|ARS|Gabriel Magalhães
-Aaron Ramsdale|gb-eng|ARS
-Sébastien Squillaci|fr|ARS,ASM
-Ludovic Giuly|fr|ASM,BAR,PSG,ROM||CL
-Fábio Santos Romeu|br,pt|ASM|Fábio Santos
-Baltazar Maria de Moráis Junior|br|ATM|Baltazar
+Diego López|es|ACM,RMA||CL
+Claudio Gentile|it|JUV||WM
+João Miranda|br|ATM,INT|Miranda
+Carles Rexach|es|BAR|||BAR
+Ruben Amorim|pt||Rúben Amorim||ACM,MUN
+Thiago Neves|br|HSV
+Rodrigo|es|RMA
+Simone Zaza|it|JUV
+Wilfredo Caballero|ar|CHE,MCI|Willy Caballero|CL
+Willy Sagnol|fr|ASM,FCB||CL,DFB|FCB
+Manuel Agudo Durán|es|BAR,MCI|Nolito
+Fábio Simplício|br|ROM
+Mychajlo Mudryk||CHE,TOT|Mykhailo Mudryk
+Gonçalo Ramos|pt|ACM,PSG||CL
+Helmut Rahn|de|||DFB,WM
+José Altafini|br,it|ACM,JUV,NAP||CL,WM
+João Mário|pt|INT||EM
+Nathaniel Clyne|gb-eng|LIV
+Yussuf Poulsen||HSV,RBL||DFB
+Alessio Romagnoli|it|ACM,ROM
+Adriano Correia Claro|br|BAR|Adriano Correia|CL
 Moacir Rodrigues dos Santos|br|ATM|Moacir Rodrigues Santos
-Stefan Savić||ATM,MCI
-Cristian Rodríguez|uy|ATM,PSG
-Robin Le Normand|es|ATM||EM
-Paulino Alcántara|es|BAR
-Gerard Deulofeu|es|BAR
-Juliano Belletti|br|BAR,CHE||CL,WM
+Tim Wiese|de|SVW||DFB
+Pierre Emile Højbjerg||FCB,S04,TOT|Pierre-Emile Højbjerg|DFB
+Warren Zaïre-Emery|fr|PSG||CL
+Alejandro Garnacho|ar|CHE,MUN||||ATM
+Asier Illarramendi|es|RMA||CL
+Davy Klaassen|nl|INT,SVW
+Morgan Schneiderlin|fr|MUN
+Adnan Januzaj|be|BVB,MUN
+Oliver Neuville|de|BMG,LEV
+Thomas Häßler|de|BVB,JUV,ROM||EM,WM
 Munir El Haddadi|es|BAR||CL
 Malcom|br|BAR
-Günter Netzer|de|BMG,RMA||DFB,EM,WM
-Stefan Effenberg|de|BMG,FCB,WOB||CL,DFB
-Uwe Rahn|de|BMG,SGE
-Oliver Neuville|de|BMG,LEV
-Erik Durm|de|BVB,SGE||DFB,WM
-Thomas Häßler|de|BVB,JUV,ROM||EM,WM
-Sigfried Held|de|BVB||EM|S04
-Tinga|br|BVB
-Adnan Januzaj|be|BVB,MUN
-Donyell Malen|nl|BVB,ROM
-José Bosingwa|pt|CHE||CL
-Alejandro Garnacho|ar|CHE,MUN
 Juan Bernat|es|FCB,PSG||DFB
-Pierre Emile Højbjerg||FCB,S04,TOT|Pierre-Emile Højbjerg|DFB
-Milan Badelj|hr|HSV
-Marco Tardelli|it|INT,JUV||CL,WM|INT
-Davy Klaassen|nl|INT,SVW
-Enzo Bearzot|it|INT||WM
-Milan Škriniar||INT,PSG
-Alessandro Altobelli|it|INT,JUV||WM
-Hugo Campagnaro|ar|INT,NAP
-Walter Gargano|uy|INT,NAP
-Antonio Cabrini|it|JUV||CL,WM
-Domenico Berardi|it|JUV||EM
+Daniel Parejo|es|RMA|Dani Parejo
+Sébastien Squillaci|fr|ARS,ASM
+Marcos Senna|es|||EM
+Juan|br|LEV,ROM
 Christian Poulsen||JUV,LIV,S04
 Andreas Isaksson||JUV,MCI
-Sebastian Giovinco|it|JUV
-Timothy Weah||JUV,PSG
-Francisco Conceição|pt|JUV
-Juan|br|LEV,ROM
-Sebastián Coates|uy|LIV
-Bob Paisley|gb-eng|LIV||CL|LIV
 Kalvin Phillips|gb-eng|MCI||CL
-Omar Marmoush||MCI,SGE,TOT,VFB,WOB
-Tom Heaton|gb-eng|MUN
-Fred|br|MUN
-Morgan Schneiderlin|fr|MUN
+Walter Gargano|uy|INT,NAP
+José Bosingwa|pt|CHE||CL
+Sebastian Giovinco|it|JUV
 Fábio|br|MUN|Fabio
-Duncan Edwards|gb-eng|MUN
-Jesé Rodríguez|es|PSG,RMA|Jesé|CL
-Warren Zaïre-Emery|fr|PSG||CL
-Asier Illarramendi|es|RMA||CL
-Daniel Parejo|es|RMA|Dani Parejo
-Toninho Cerezo|br|ROM
-Fábio Júnior Pereira|br|ROM|Fábio Júnior
-Aldair|br|ROM||WM
-Vincent Candela|fr|ROM||EM,WM
-Cenk Tosun|de,tr|SGE
-Tim Wiese|de|SVW||DFB
 Darren Bent|gb-eng|TOT
-Michael Dawson|gb-eng|TOT
-Otto Rehhagel|de|||DFB,EM|BVB,FCB,SVW
-Arrigo Sacchi|it|||CL|ACM,ATM
-Wim Jansen|nl|||CL
-Bert van Marwijk|nl||||BVB,HSV
-José Leandro Andrade|uy|||WM
-Jack Charlton|gb-eng|||WM
-Marcos Senna|es|||EM
+Johan Djourou||ARS,HSV
+Fabricio Coloccini|ar|ACM,ATM
+Ludovic Giuly|fr|ASM,BAR,PSG,ROM||CL
+Stefan Savić||ATM,MCI
+Fábio Santos Romeu|br,pt|ASM|Fábio Santos
+Juliano Belletti|br|BAR,CHE||CL,WM
+Donyell Malen|nl|BVB,ROM||||ARS
+Gabriel|br|ARS|Gabriel Magalhães
 Gilmar|br|||WM
+Robin Le Normand|es|ATM||EM
+Duncan Edwards|gb-eng|MUN
+Paulino Alcántara|es|BAR
+Aaron Ramsdale|gb-eng|ARS
+Omar Marmoush||MCI,SGE,TOT,VFB,WOB
+Arrigo Sacchi|it|||CL|ACM,ATM
+Fernando Redondo|ar|ACM,RMA||CL
+Aldair|br|ROM||WM
+Bert van Marwijk|nl||||BVB,HSV
+Vincent Candela|fr|ROM||EM,WM
+Márcio Amoroso|br|ACM,BVB
+Mario Yepes||ACM,PSG
 Tostão|br|||WM
+Sebastián Coates|uy|LIV
+Ian Wright|gb-eng|ARS
+Marco Tardelli|it|INT,JUV||CL,WM|INT
+Enzo Bearzot|it|INT||WM
+Jack Charlton|gb-eng|||WM
+Cristian Rodríguez|uy|ATM,PSG
+Bob Paisley|gb-eng|LIV||CL|LIV
+José Leandro Andrade|uy|||WM
+Alberto Zaccheroni|it|ACM|||ACM,INT,JUV
+Timothy Weah||JUV,PSG
+Alessandro Altobelli|it|INT,JUV||WM
+Domenico Berardi|it|JUV||EM
+Gerard Deulofeu|es|ACM,BAR
+Tom Heaton|gb-eng|MUN
+Cenk Tosun|de,tr|SGE
+Milan Badelj|hr|HSV
+Günter Netzer|de|BMG,RMA||DFB,EM,WM
+Stefan Effenberg|de|BMG,FCB,WOB||CL,DFB
+Baltazar Maria de Moráis Junior|br|ATM|Baltazar
+Jay Bothroyd|gb-eng|ARS
+Uwe Rahn|de|BMG,SGE
+Wim Jansen|nl|||CL
+Hugo Campagnaro|ar|INT,NAP
+Sigfried Held|de|BVB||EM|S04
+Jesé Rodríguez|es|PSG,RMA|Jesé|CL
+Otto Rehhagel|de|||DFB,EM|BVB,FCB,SVW
+Tinga|br|BVB
+Toninho Cerezo|br|ROM
+Michael Dawson|gb-eng|TOT
+Antonio Cabrini|it|JUV||CL,WM
+Fábio Júnior Pereira|br|ROM|Fábio Júnior
+Erik Durm|de|BVB,SGE||DFB,WM
+Milan Škriniar||INT,PSG
 Ronaldão|br||Ronaldo Rodrigues de Jesus|WM
-Jimmy Greaves|gb-eng|ACM,BVB,CHE,TOT||WM
-Nils Liedholm||ACM|||ACM,ROM
-Mikaël Silvestre|fr|ARS,INT,MUN,SVW||CL
-Mathew Ryan||ARS,ROM
+Fred|br|MUN
+Francisco Conceição|pt|JUV
+Nicolas Jackson||CHE,FCB||DFB
 Piero Hincapié||ARS,LEV||DFB
-Jurriën Timber|nl|ARS
-Riccardo Calafiori|it|ARS,ROM
+Mariano||RMA|Mariano Díaz|CL
+Gerald Asamoah|de|S04||DFB|S04
+Joan García|es|BAR|Joan Garcia|WM
+Joris Mathijsen|nl|HSV
+Yan Diomandi||RBL,RMA
+Hans Gillhaus|nl|||CL
+Óscar Tabárez|uy||||ACM
+Hans Jörg Butt|de|FCB,HSV,LEV|Hans-Jörg Butt|DFB
+Ricardo Costa|pt|WOB
+Zvjezdan Misimović||FCB,WOB||DFB
+Mathew Ryan||ARS,ROM
+Neven Subotić||BVB||DFB
+Sven Bender|de|BVB,LEV||DFB|BVB
+Mikaël Silvestre|fr|ARS,INT,MUN,SVW||CL
+Emanuele Giaccherini|it|JUV,NAP
+Álvaro Pereira|uy|INT
+Filip Kostić||HSV,JUV,SGE,VFB
+Oriol Romeu|es|BAR,CHE,VFB
+Alessandro Bastoni|it|INT||EM
+Merih Demiral|tr|JUV
+Frank Lebœuf|fr|CHE|Frank Leboeuf|EM,WM
+Walter Zenga|it|INT
+Jefferson Farfán||S04||DFB
+Manuel Pellegrini|||||MCI,RMA
+Ricardo Zamora|es|BAR,RMA|||ATM
+Jimmy Greaves|gb-eng|ACM,CHE,TOT||WM||BVB
+Pedro Neto|pt|CHE
+William Carvalho|pt|||EM
+John Charles||JUV,ROM
+Nils Liedholm||ACM|||ACM,ROM
+Angelo Ogbonna|it|JUV
+Jack Butland|gb-eng|MUN
+Adem Ljajić||INT,ROM
+Raúl García|es|ATM
+Sérgio Conceição|pt|INT||CL|ACM
+Vittorio Pozzo|it|||WM|ACM
+Federico Fazio|ar|ROM,TOT
+Péter Gulácsi||LIV,RBL||DFB
 Gabi|es|ATM|Gabriel Fernández Arena
-Alejandro Grimaldo|es|ATM,LEV|Álex Grimaldo|DFB,EM,WM
+Admir Mehmedi||LEV,WOB
+Leopoldo Luque|ar|||WM
+Callum Hudson-Odoi|gb-eng|CHE,LEV||CL
+Pedro Porro|es|MCI,TOT||WM||BAR
+Steven Nzonzi|fr|ROM||WM
 Antonio Adán|es|ATM,RMA
 Rade Bogdanović||ATM,SVW||DFB
-Raúl García|es|ATM
-Álex Baena|es|ATM||EM,WM
-Ricardo Zamora|es|BAR,RMA|||ATM
-Oriol Romeu|es|BAR,CHE,VFB
-Pedro Porro|es|BAR,MCI,TOT||WM
-Joan García|es|BAR|Joan Garcia|WM
-Nico Schlotterbeck|de|BVB
-Neven Subotić||BVB||DFB
-Roman Bürki||BVB||DFB
-Sven Bender|de|BVB,LEV||DFB|BVB
-Ned Zelic||BVB,SGE
-Emerson|it|CHE,ROM|Emerson Palmieri|CL,EM
-Callum Hudson-Odoi|gb-eng|CHE,LEV||CL
-Pedro Neto|pt|CHE
-Nicolas Jackson||CHE,FCB||DFB
-Frank Lebœuf|fr|CHE|Frank Leboeuf|EM,WM
-Hans Jörg Butt|de|FCB,HSV,LEV|Hans-Jörg Butt|DFB
-Waldemar Aureliano de Oliveira Filho|br|FCB|Mazinho Oliveira
-Zvjezdan Misimović||FCB,WOB||DFB
-Joris Mathijsen|nl|HSV
-Filip Kostić||HSV,JUV,SGE,VFB
 Andrej Panadić|hr|HSV
-Walter Zenga|it|INT
-Adem Ljajić||INT,ROM
-Sérgio Conceição|pt|INT||CL|ACM
-Álvaro Pereira|uy|INT
-Alessandro Bastoni|it|INT||EM
-Angelo Ogbonna|it|JUV
-John Charles||JUV,ROM
-Emanuele Giaccherini|it|JUV,NAP
-Merih Demiral|tr|JUV
-Admir Mehmedi||LEV,WOB
-Tin Jedvaj|hr|LEV,ROM
-Péter Gulácsi||LIV,RBL||DFB
-Michael Keane|gb-eng|MUN
-Jack Butland|gb-eng|MUN
-Rasmus Højlund||MUN,NAP
-Yan Diomandi||RBL,RMA
-Bodo Illgner|de|RMA||CL,WM
-Mariano||RMA|Mariano Díaz|CL
-Federico Fazio|ar|ROM,TOT
-Steven Nzonzi|fr|ROM||WM
-Gerald Asamoah|de|S04||DFB|S04
-Jefferson Farfán||S04||DFB
-Ricardo Costa|pt|WOB
-Manuel Pellegrini|||||MCI,RMA
-William Carvalho|pt|||EM
-Vittorio Pozzo|it|||WM|ACM
-Óscar Tabárez|uy||||ACM
-Hans Gillhaus|nl|||CL
-Leopoldo Luque|ar|||WM
+Roman Bürki||BVB||DFB
+Emerson|it|CHE,ROM|Emerson Palmieri|CL,EM
+Jurriën Timber|nl|ARS
 Franco Armani|ar|||WM
-Luiz Adriano|br|ACM
-Cristian Zaccardo|it|ACM,WOB||WM
-Giacomo Bonaventura|it|ACM
-Antonio Nocerino|it|ACM,JUV
-Fabio Borini|it|ACM,CHE,LIV,ROM
-Bryan Cristante|it|ACM,ROM||EM
-Tammy Abraham|gb-eng|ACM,CHE,ROM||CL
-Fikayo Tomori|gb-eng|ACM,CHE
-Paolo Di Canio|it|ACM,JUV,NAP
-Júlio Baptista|br|ARS,RMA,ROM
-Ezri Konsa|gb-eng|ARS
-Vágner Love|br|ASM
-Diego Ribas da Cunha|br|ATM,JUV,SVW,WOB|Diego|DFB
-Martin Petrow||ATM,MCI,WOB|Martin Petrov
-Nicolás González|ar|ATM,JUV,VFB
-Conor Gallagher|gb-eng|ATM,CHE,TOT
-László Kubala|es|BAR|||BAR
+Nico Schlotterbeck|de|BVB
+Rasmus Højlund||MUN,NAP
+Ned Zelic||BVB,SGE
+Waldemar Aureliano de Oliveira Filho|br|FCB|Mazinho Oliveira/Mazinho
+Tin Jedvaj|hr|LEV,ROM
+Michael Keane|gb-eng|MUN
+Bodo Illgner|de|RMA||CL,WM
+Alejandro Grimaldo|es|ATM,LEV|Álex Grimaldo|DFB,EM,WM||BAR
+Álex Baena|es|ATM||EM,WM
+Riccardo Calafiori|it|ARS,ROM
 Iñigo Martínez|es|BAR
-Antonio de la Cruz|es|BAR|||BAR
-Maxwell|br|BAR,INT,PSG||CL
-Boudewijn Zenden|nl|BAR,CHE,LIV
-Ronald de Boer|nl|BAR||CL
-Martín Montoya|es|BAR,INT
-Isaac Cuenca|es|BAR
-Thomas Delaney||BVB,SVW||DFB
-Nelson Valdez||BVB,SGE,SVW||DFB
-Toni Schumacher|de|BVB,FCB,S04||DFB,EM
-Robert Kovač|hr|BVB,FCB,JUV,LEV||DFB|ASM,BVB,FCB,SGE,WOB
-Michael Rummenigge|de|BVB,FCB||DFB
-Emre Mor|tr|BVB||DFB
-Ryan Bertrand|gb-eng|CHE||CL
-Morgan Rogers|gb-eng|CHE,MCI
-Tim Borowski|de|FCB,SVW||DFB
-Sven Ulreich|de|FCB,HSV,VFB||CL,DFB
-Sebastian Rudy|de|FCB,S04,VFB
+John Barnes|gb-eng|LIV
+Diego Ribas da Cunha|br|ATM,JUV,SVW,WOB|Diego|DFB
+Dean Huijsen|es|JUV,RMA,ROM
+Hakan Yakin||PSG,VFB|Hakan Yakın
+Helmut Schön|de|||DFB,EM,WM
+Alex Telles|br|INT,MUN
+Ayoze Pérez|es|||EM
+Cristian Zaccardo|it|ACM,WOB||WM
 Danijel Pranjić|hr|FCB||DFB
 Jean-Marie Pfaff|be|FCB||DFB
+Nelson Valdez||BVB,SGE,SVW||DFB
+Toni Schumacher|de|BVB,FCB,S04||DFB,EM
 Klaus Augenthaler|de|FCB||DFB,WM|FCB,LEV,WOB
-Frank Ordenewitz|de|HSV,SVW
-Martin Harnik|de|HSV,SVW,VFB
-Emir Spahić||HSV,LEV
-Eljero Elia|nl|HSV,JUV,SVW
-Petr Jiráček||HSV,WOB
-Hwang Hee-chan||HSV,RBL,S04||DFB
-Juan Jesus|br|INT,NAP,ROM
-Gianluca Pagliuca|it|INT
-Angelo Peruzzi|it|INT,JUV,ROM||CL,WM
-Felipe Melo|br|INT,JUV
-Matías Vecino|uy|INT
-Alex Telles|br|INT,MUN
-Luis Monti|ar,it|JUV||WM|JUV
-Mattia Perin|it|JUV
-Weston McKennie||JUV,S04
-Teun Koopmeiners|nl|JUV
-Dean Huijsen|es|JUV,RMA,ROM
-Ramon Menezes Hubner|br|LEV|Ramon Menezes
 Simon Rolfes|de|LEV,SVW||DFB
-Jeremie Frimpong|nl|LEV,LIV||DFB
-Tranquillo Barnetta||LEV,S04,SGE
-Robbie Fowler|gb-eng|LIV,MCI
-Albert Riera|es|LIV,MCI|||SGE
-Brad Friedel||LIV,TOT
-John Barnes|gb-eng|LIV
-Kazimierz Deyna|pl|MCI
-Elano|br|MCI
-Joleon Lescott|gb-eng|MCI
-Eliaquim Mangala|fr|MCI
-Francisco Javier García|es|MCI,RMA|Javi García
-Giuseppe Rossi|it|MUN
-Martin Dúbravka||MUN,TOT
-Dean Henderson|gb-eng|MUN
-Bryan Robson|gb-eng|MUN
-Anthony Réveillère|fr|NAP
-Joubert Araújo Martins|br|NAP
-Alex Meret|it|NAP||EM
-Eljif Elmas||NAP,RBL
-Hakan Yakin||PSG,VFB|Hakan Yakın
-Christian Corrêa Dionisio|br|PSG
 Gonçalo Guedes|pt|PSG
-Danilo Luís Hélio Pereira|pt|PSG|Danilo Pereira|EM
-Míchel|es|RMA|||RMA
-Predrag Mijatović||RMA||CL
-José Antonio Camacho|es|RMA|||RMA
 Jesús Vallejo|es|RMA,SGE||CL
-Kevin Strootman|nl|ROM
-Jürgen Grabowski|de|SGE||DFB,EM,WM|SGE
-Steven Zuber||SGE,VFB
+Joubert Araújo Martins|br|NAP|Beto
+Ramon Menezes Hubner|br|LEV|Ramon Menezes
+Hwang Hee-chan||HSV,RBL,S04||DFB
+Anthony Réveillère|fr|NAP
+Eljero Elia|nl|HSV,JUV,SVW
+Felipe Melo|br|INT,JUV
+Júlio Baptista|br|ARS,RMA,ROM
+Matías Vecino|uy|INT
+Robbie Fowler|gb-eng|LIV,MCI
+Martin Petrow||ATM,MCI,WOB|Martin Petrov
+Elano|br|MCI
+Tranquillo Barnetta||LEV,S04,SGE
 Michel Vorm|nl|TOT
-Éderzito António Macedo Lopes|pt||Éder|EM
-Helmut Schön|de|||DFB,EM,WM
-Héctor Castro|uy|||WM
-Jean Tigana|fr|||EM|ASM
-Ayoze Pérez|es|||EM
-Papu Gómez|ar|||WM
+Christian Corrêa Dionisio|br|PSG|Christian Corrêa Dionísio
+Antonio Nocerino|it|ACM,JUV
+Maxwell|br|BAR,INT,PSG||CL
+Albert Riera|es|LIV,MCI|||SGE
+Joleon Lescott|gb-eng|MCI
+Petr Jiráček||HSV,WOB
+Alex Meret|it|NAP||EM
+Emre Mor|tr|BVB||DFB
+Giuseppe Rossi|it|MUN
+Predrag Mijatović||RMA||CL
+Tammy Abraham|gb-eng|ACM,CHE,ROM||CL
+Fikayo Tomori|gb-eng|ACM,CHE
+Brad Friedel||LIV,TOT
+Fabio Borini|it|ACM,CHE,LIV,ROM
+Martín Montoya|es|BAR,INT
+Emir Spahić||HSV,LEV
+Eljif Elmas||NAP,RBL
 Gonzalo Montiel|ar|||WM
+Ronald de Boer|nl|BAR||CL
+Ezri Konsa|gb-eng|ARS
+Boudewijn Zenden|nl|BAR,CHE,LIV
+Robert Kovač|hr|BVB,FCB,JUV,LEV||DFB|ASM,BVB,FCB,SGE,WOB
+Éderzito António Macedo Lopes|pt||Éder|EM
+Dean Henderson|gb-eng|MUN
+Angelo Peruzzi|it|INT,JUV,ROM||CL,WM
+Jean Tigana|fr|||EM|ASM
+László Kubala|es|BAR|||BAR
+Vágner Love|br|ASM
+Ryan Bertrand|gb-eng|CHE||CL
+Bryan Robson|gb-eng|MUN
+Weston McKennie||JUV,S04
+Francisco Javier García|es|MCI,RMA|Javi García
+Kevin Strootman|nl|ROM
+José Antonio Camacho|es|RMA|||RMA
+Gianluca Pagliuca|it|INT
+Luis Monti|ar,it|JUV||WM|JUV
+Héctor Castro|uy|||WM
+Kazimierz Deyna|pl|MCI
+Teun Koopmeiners|nl|JUV
+Bryan Cristante|it|ACM,ROM||EM
+Nicolás González|ar|ATM,JUV,VFB
+Paolo Di Canio|it|ACM,JUV,NAP
+Conor Gallagher|gb-eng|ATM,CHE,TOT
+Jürgen Grabowski|de|SGE||DFB,EM,WM|SGE
+Juan Jesus|br|INT,NAP,ROM
+Frank Ordenewitz|de|HSV,SVW
+Martin Dúbravka||MUN,TOT
+Isaac Cuenca|es|BAR
+Míchel|es|RMA|||RMA
+Eliaquim Mangala|fr|MCI
+Sebastian Rudy|de|FCB,S04,VFB
+Sven Ulreich|de|FCB,HSV,VFB||CL,DFB
+Martin Harnik|de|HSV,SVW,VFB
+Antonio de la Cruz|es|BAR|||BAR
+Morgan Rogers|gb-eng|CHE||||MCI
+Jeremie Frimpong|nl|LEV,LIV||DFB||MCI
+Steven Zuber||SGE,VFB
+Michael Rummenigge|de|BVB,FCB||DFB
+Giacomo Bonaventura|it|ACM
+Luiz Adriano|br|ACM
+Danilo Luís Hélio Pereira|pt|PSG|Danilo Pereira|EM
+Tim Borowski|de|FCB,SVW||DFB
+Mattia Perin|it|JUV
+Thomas Delaney||BVB,SVW||DFB
+Papu Gómez|ar|||WM
+Elliott Anderson|gb-eng|MCI|Elliot Anderson
 Alen Halilović|hr|ACM,BAR,HSV
-Daniele Bonera|it|ACM||CL|ACM
-Ruben Loftus-Cheek|gb-eng|ACM,CHE
+Keita Baldé||ASM,INT|Keita Balde|||BAR
 Tiemoué Bakayoko|fr|ACM,ASM,CHE,NAP
-Krzysztof Piątek|pl|ACM
-Matteo Pessina|it|ACM||EM
-Sandro Tonali|it|ACM,TOT
+Piotr Trochowski|de|FCB,HSV
+Lucas Barrios||BVB||DFB
+René Adler|de|HSV,LEV
+Robert Huth|de|CHE
+Clemens Fritz|de|LEV,SVW||DFB
+Marcos Acuña|ar|||WM
+James Maddison|gb-eng|TOT
+Ruben Loftus-Cheek|gb-eng|ACM,CHE
+Borja Iglesias|es|LEV||DFB,WM
 Alexander Manninger||ARS,JUV,LIV
+Lorenzo Pellegrini|it|ROM
+Robert Andrich|de|LEV||DFB
+Federico Dimarco|it|INT
+Geremi Njitap||CHE,RMA|Geremi
+Ledley King|gb-eng|TOT
+Federico Macheda|it|MUN,VFB
+Micah Richards|gb-eng|MCI
+Edson Braafheid|nl|FCB||DFB
 Park Chu-young||ARS,ASM
+Christian Maggio|it|NAP
+Krzysztof Piątek|pl|ACM
+Andrij Woronin||BMG,LEV,LIV|Andriy Voronin
+Paul Robinson|gb-eng|TOT
+Matteo Pessina|it|ACM||EM
+Alan Smith|gb-eng|MUN
+Tomáš Ujfaluši||ATM,HSV
+Daniele Bonera|it|ACM||CL|ACM
+Steve Finnan||LIV||CL
+Ebi Smolarek|pl|BVB
+José Enrique|es|LIV
+José Fonte|pt|||EM
+Martin Kelly|gb-eng|LIV
+Gérson de Oliveira Nunes|br||Gérson|WM
+Kim Min-jae||FCB,NAP
+Maniche|pt|ATM,CHE,INT||CL
+Steve McManaman|gb-eng|LIV,MCI,RMA||CL
+Jordi Cruyff|nl|BAR,MUN
+Scott Carson|gb-eng|LIV,MCI||CL
+Juan Foyth|ar|TOT||WM
+Gaël Kakuta|fr|CHE
+Martin O’Neill||MCI|Martin O'Neill|CL
+Joan Laporta|es|BAR
 Pat Jennings||ARS,TOT
 Sylvinho|br|ARS,BAR,MCI||CL
-Keita Baldé||ASM,INT|Keita Balde
-Gérald Passi|fr|ASM
-Juan Musso|ar|ATM
-Tomáš Ujfaluši||ATM,HSV
-Maniche|pt|ATM,CHE,INT||CL
-Jonathan David||ATM,JUV
-Joan Laporta|es|BAR
-Jordi Cruyff|nl|BAR,MUN
-Jérémy Mathieu|fr|BAR||CL
-Héctor Scarone|uy|BAR,INT||WM|RMA
-Jannik Vestergaard||BMG,SVW
-Andrij Woronin||BMG,LEV,LIV|Andriy Voronin
-Lars Stindl|de|BMG
-Gio Reyna||BMG,BVB|Giovanni Reyna|DFB
-Lucas Barrios||BVB||DFB
-Sebastian Rode|de|BVB,FCB,SGE||DFB
-Ebi Smolarek|pl|BVB
-Mitchell Langerak||BVB,VFB||DFB
-Abdul Rahman Baba||CHE,S04|Baba Rahman
-Robert Huth|de|CHE
-Geremi Njitap||CHE,RMA|Geremi
-Robert Sánchez|es|CHE
-Gaël Kakuta|fr|CHE
-Zé Roberto|br|FCB,HSV,LEV,RMA||DFB
-Piotr Trochowski|de|FCB,HSV
-Edson Braafheid|nl|FCB||DFB
-Kim Min-jae||FCB,NAP
-Albin Ekdal||HSV,JUV
-René Adler|de|HSV,LEV
-Luigi Di Biagio|it|INT,ROM
-Federico Dimarco|it|INT
-Dejan Kulusevski||JUV,TOT
-Clemens Fritz|de|LEV,SVW||DFB
-Borja Iglesias|es|LEV||DFB,WM
-Robert Andrich|de|LEV||DFB
-França|br|LEV|Françoaldo Sena de Souza
-Ray Clemence|gb-eng|LIV,TOT||CL|TOT
-José Enrique|es|LIV
-Martin Kelly|gb-eng|LIV
-Rickie Lambert|gb-eng|LIV
-Steve Finnan||LIV||CL
-Scott Carson|gb-eng|LIV,MCI||CL
-Steve McManaman|gb-eng|LIV,MCI,RMA||CL
-Harvey Elliott|gb-eng|LIV
-Dedryck Boyata|be|MCI
-Micah Richards|gb-eng|MCI
-Martin O’Neill||MCI|Martin O'Neill|CL
-Elliott Anderson|gb-eng|MCI|Elliot Anderson
-Alan Smith|gb-eng|MUN
-Federico Macheda|it|MUN,VFB
-Altay Bayındır|tr|MUN
-Senne Lammens|be|MUN
-Christian Maggio|it|NAP
-Jonathan de Guzmán|nl|NAP,SGE||DFB
-Lorenzo Pellegrini|it|ROM
-Paul Robinson|gb-eng|TOT
-James Maddison|gb-eng|TOT
-Ledley King|gb-eng|TOT
-Juan Foyth|ar|TOT||WM
-José Fonte|pt|||EM
 Alain Giresse|fr|||EM|PSG
+Jérémy Mathieu|fr|BAR||CL
+Luigi Di Biagio|it|INT,ROM
+Abdul Rahman Baba||CHE,S04|Baba Rahman
+Héctor Scarone|uy|BAR,INT||WM|RMA
+Dedryck Boyata|be|MCI
+Ray Clemence|gb-eng|LIV,TOT||CL|TOT
+Albin Ekdal||HSV,JUV
 José Ely de Miranda|br||Zito|WM
-Gérson de Oliveira Nunes|br||Gérson|WM
-Marcos Acuña|ar|||WM
-Urby Emanuelson|nl|ACM,ROM
-Christian Ziege|de|ACM,BMG,FCB,LIV,TOT||DFB,EM|BMG
-Christophe Dugarry|fr|ACM,BAR||EM,WM
-Pablo Armero||ACM,NAP
-Dario Šimić|hr|ACM,ASM,INT||CL
-Alessio Cerci|it|ACM,ATM,ROM
-Diego Laxalt|it,uy|ACM,INT
-Alessandro Matri|it|ACM,JUV
-Tijjani Reijnders|nl|ACM,MCI
-Alexis Saelemaekers|be|ACM,ROM
-Hal Robson-Kanu|gb-eng|ARS
-Denílson Pereira Neves|br|ARS
-Kevin Volland|de|ASM,LEV
-Adrien Silva|pt|ASM||EM
-Quique Setién|es|ATM|||BAR
-Santiago Arias||ATM,LEV
-Luis García|es|ATM,BAR,LIV||CL
-Lee Kang-in||ATM,PSG||CL
-Sergio Reguilón|es|ATM,MUN,RMA,TOT
-Quini|es|BAR
-Juan Pablo Sorín|ar|BAR,HSV,JUV,PSG||CL
-Francisco Trincão|pt|BAR
-Cristian Tello|es|BAR
-Gonzalo Castro|de|BVB,LEV,VFB||DFB
-Gregor Kobel||BVB,VFB
-Pascal Groß|de|BVB
-Dominic Solanke|gb-eng|CHE,LIV,TOT
-Georg Schwarzenbeck|de|FCB||CL,DFB,EM,WM
-Joshua Zirkzee|nl|FCB,MUN||CL,DFB
+Jonathan de Guzmán|nl|NAP,SGE||DFB
+Sandro Tonali|it|ACM,TOT
+Rickie Lambert|gb-eng|LIV
+Robert Sánchez|es|CHE
+Jonathan David||ATM,JUV
+Harvey Elliott|gb-eng|LIV
+Zé Roberto|br|FCB,HSV,LEV,RMA||DFB
+Altay Bayındır|tr|MUN
+Juan Musso|ar|ATM
+Dejan Kulusevski||JUV,TOT
+Sebastian Rode|de|BVB,FCB,SGE||DFB
+Jannik Vestergaard||BMG,SVW
+Lars Stindl|de|BMG
+Mitchell Langerak||BVB,VFB||DFB
+França|br|LEV|Françoaldo Sena de Souza
+Gio Reyna||BMG,BVB|Giovanni Reyna|DFB
+Gérald Passi|fr|ASM
+Senne Lammens|be|MUN
+Hugo Ekitiké|fr|LIV,PSG,SGE|Hugo Ekitike
 Heiko Westermann|de|HSV,S04|||BAR
+Nico O'Reilly|gb-eng|MCI|Nico O’Reilly
+Kevin Volland|de|ASM,LEV
+Diego Llorente|es|RMA,ROM
 Dennis Aogo|de|HSV,S04,VFB
-Dino Baggio|it|INT,JUV
-Franco Causio|it|INT,JUV||WM
-Marko Livaja|hr|INT
-Raimundo Orsi|ar,it|JUV||WM
-Roberto Pereyra|ar|JUV
-Giampiero Combi|it|JUV|Gianpiero Combi|WM
+Christian Ziege|de|ACM,BMG,FCB,LIV,TOT||DFB,EM|BMG
+Lee Kang-in||ATM,PSG||CL
+Christophe Dugarry|fr|ACM,BAR||EM,WM
+Heurelho Gomes|br|TOT
+Dominic Solanke|gb-eng|CHE,LIV,TOT
+Harry Winks|gb-eng|TOT
+Andrés Palop|es|LEV||EM
+Denílson Pereira Neves|br|ARS
 Domenico Criscito|it|JUV
 Mohamed Sissoko||JUV,LIV,PSG
-Douglas Luiz|br|JUV,MCI
-Andrés Palop|es|LEV||EM
-Hugo Ekitiké|fr|LIV,PSG,SGE|Hugo Ekitike
-Nico O'Reilly|gb-eng|MCI
-Denis Irwin||MUN||CL
-Steve Bruce|gb-eng|MUN
-Nicky Butt|gb-eng|MUN||CL
-David Neres|br|NAP
-Giovanni Simeone|ar|NAP
-David Ginola|fr|PSG,TOT
-Serge Aurier||PSG,TOT
-Ørjan Nyland||RBL||DFB
-Oscar Ruggeri|ar|RMA||WM
-Kiko Casilla|es|RMA||CL
-Ádám Szalai||RMA,S04,VFB
-Diego Llorente|es|RMA,ROM
-Bruno Conti|it|ROM||WM|ROM
-Diego Perotti|ar|ROM
-Marc Wilmots|be|S04||DFB|S04
-Mario Gavranović||S04||DFB
-Sebastian Prödl||SVW||DFB
-Heurelho Gomes|br|TOT
-Steve Perryman|gb-eng|TOT
 Frédéric Kanouté|fr|TOT
-Fraser Forster|gb-eng|TOT
-Harry Winks|gb-eng|TOT
-Ralf Rangnick|de|VFB||DFB|MUN,RBL,S04,VFB
-Hiroki Itō||VFB||DFB
-Helenio Herrera|ar,fr|||CL|ATM,BAR,INT,ROM
-Nuno Espírito Santo|pt|||CL|TOT
+Juan Pablo Sorín|ar|BAR,HSV,JUV,PSG||CL
+Francisco Trincão|pt|BAR
+Dario Šimić|hr|ACM,ASM,INT||CL
+Sergio Reguilón|es|ATM,MUN,RMA,TOT
+Quique Setién|es|ATM|||BAR
+Ádám Szalai||RMA,S04,VFB
+Santiago Arias||ATM,LEV
+Jeison Murillo||BAR,INT
+Hal Robson-Kanu|gb-eng|ARS
+Raimundo Orsi|ar,it|JUV||WM
+Adrien Silva|pt|ASM||EM
+David Neres|br|NAP
+Gonzalo Castro|de|BVB,LEV,VFB||DFB
+Douglas Luiz|br|JUV,MCI
+Luis García|es|ATM,BAR,LIV||CL
+Nicky Butt|gb-eng|MUN||CL
 Javier Clemente|es||||ATM
+Hiroki Itō||FCB,VFB||DFB
+Helenio Herrera|ar,fr|||CL|ATM,BAR,INT,ROM
+Urby Emanuelson|nl|ACM,ROM
 Denílson|br||Denílson de Oliveira|WM
+Sebastian Prödl||SVW||DFB
+Denis Irwin||MUN||CL
+Dino Baggio|it|INT,JUV
+Steve Bruce|gb-eng|MUN
+Marc Wilmots|be|S04||DFB|S04
+Oscar Ruggeri|ar|RMA||WM
+Fraser Forster|gb-eng|TOT
+Giampiero Combi|it|JUV|Gianpiero Combi|WM
+Franco Causio|it|INT,JUV||WM
+Bruno Conti|it|ROM||WM|ROM
 Carlos Bilardo|ar|||WM
+Gregor Kobel||BVB,VFB
+Alessandro Matri|it|ACM,JUV
+Pablo Armero||ACM,NAP
+Nuno Espírito Santo|pt|||CL|TOT
+Steve Perryman|gb-eng|TOT
+Quini|es|BAR
+Tijjani Reijnders|nl|ACM,MCI
+David Ginola|fr|PSG,TOT
+Diego Perotti|ar|ROM
+Georg Schwarzenbeck|de|FCB||CL,DFB,EM,WM
+Alessio Cerci|it|ACM,ATM,ROM
+Mario Gavranović||S04||DFB
+Alexis Saelemaekers|be|ACM,ROM
+Pascal Groß|de|BVB
+Cristian Tello|es|BAR
 Graham Potter|gb-eng||||CHE
-José Ernesto Sosa|ar|ACM,ATM,FCB,NAP|José Sosa|DFB
-Gianluca Pessotto|it|ACM,JUV||CL
-Francesco Acerbi|it|ACM,INT||EM
-Youssouf Fofana|fr|ACM,ASM
-Francis Coquelin|fr|ARS
-Vito Mannone|it|ARS,ASM
-Alan Ball|gb-eng|ARS|Alan Ball Jr.|WM|MCI
-Rob Holding|gb-eng|ARS
-Calum Chambers|gb-eng|ARS
-Glenn Hoddle|gb-eng|ASM,CHE,TOT|||CHE,TOT
-Benjamin Henrichs|de|ASM,LEV,RBL||DFB
-Thilo Kehrer|de|ASM,PSG,S04
-Geoffrey Kondogbia||ASM,ATM,INT
-Eduardo Salvio|ar|ATM
-Ubaldo Fillol|ar|ATM||WM
-Georgios Seitaridis||ATM|Giourkas Seitaridis|EM
-Rubén Baraja|es|ATM
-Kévin Gameiro|fr|ATM,PSG|Kevin Gameiro
-Giuliano Simeone|ar|ATM
-Antoni Ramallets|es|BAR
-Carles Aleñá|es|BAR
-Riqui Puig|es|BAR
-Jean-Clair Todibo|fr|BAR,S04
-Horst Köppel|de|BMG,VFB||EM|BMG,BVB,SGE
-Youssoufa Moukoko|de|BVB
-David Odonkor|de|BVB
-Davide Zappacosta|it|CHE,ROM
-João Pedro|br|CHE
+Ralf Rangnick|de|||DFB|MUN,RBL,S04,VFB|VFB
+Marko Livaja|hr|INT
+Serge Aurier||PSG,TOT
+Giovanni Simeone|ar|NAP
+Joshua Zirkzee|nl|FCB,MUN||CL,DFB
+Diego Laxalt|it,uy|ACM,INT
+Kiko Casilla|es|RMA||CL
+Ørjan Nyland||RBL||DFB
+Roberto Pereyra|ar|JUV
+Yéremi Pino|es||Yéremy Pino/Yeremi Pino|WM
 Álvaro Fernández Carreras|es|CHE,MUN,RMA|Álvaro Fernández
-Markus Babbel|de|FCB,HSV,LIV,VFB||DFB,EM|VFB
-Alou Diarra|fr|FCB,LIV
-Tom Starke|de|FCB,HSV,LEV||CL,DFB
-Serdar Taşçı|de|FCB,VFB||DFB
-Dietmar Hamann|de|FCB,LIV,MCI||CL,DFB
-Konrad Laimer||FCB,RBL||DFB
-Bernardo Fernandes da Silva|br|FCB
-Éder|it|INT
-Ricardo Álvarez|ar|INT|Ricky Álvarez
-Gabriel Barbosa|br|INT
-Matteo Politano|it|INT,NAP,ROM
-Curtis Jones|gb-eng|INT,LIV
-Daniele Rugani|it|JUV
+Giuliano Simeone|ar|ATM
+Guillermo Varela|uy|MUN,SGE||||RMA
 Tita|br|LEV
-Graeme Souness||LIV,TOT||CL|LIV
-Vladimír Šmicer||LIV||CL
-Mikel San José|es|LIV
-Jonjo Shelvey|gb-eng|LIV
-John Toshack||LIV|||RMA
+Gabriel Barbosa|br|INT
+Anthony Lopes|pt|||EM
+Ubaldo Fillol|ar|ATM||WM
+Dietmar Hamann|de|FCB,LIV,MCI||CL,DFB
+Daniele Rugani|it|JUV
+David Odonkor|de|BVB
+Éder|it|INT
+Francis Coquelin|fr|ARS
+Bernardo Fernandes da Silva|br|FCB|Bernardo
+Vlad Chiricheș||NAP,TOT
+Konrad Laimer||FCB,RBL||DFB
+Donny van de Beek|nl|MUN,SGE
+Alou Diarra|fr|FCB,LIV
+Thilo Kehrer|de|ASM,PSG,S04
+Benjamin Henrichs|de|ASM,LEV,RBL||DFB
+Rob Holding|gb-eng|ARS
+Gelson Fernandes||MCI,SGE|Gélson Fernandes|DFB
+Carles Aleñá|es|BAR
 Fábio Aurélio|br|LIV
 Kostas Tsimikas||LIV,ROM
-Gelson Fernandes||MCI,SGE|Gélson Fernandes|DFB
-Felix Kalu Nmecha|de|MCI|Felix Nmecha
-Donny van de Beek|nl|MUN,SGE
-Guillermo Varela|uy|MUN,RMA
-Mariano Andújar|ar|NAP
-Vlad Chiricheș||NAP,TOT
-Raí|br|PSG||WM
-Lutsharel Geertruida|nl|RBL
-Amancio Amaro Varela|es|RMA|Amancio Amaro|CL,EM|RMA
-Rafael Tolói|br,it|ROM||EM
-Jordan Veretout|fr|ROM
-Bas Dost|nl|SGE,WOB||DFB
-Bernd Hölzenbein|de|SGE||DFB,WM
-Gordon Schildenfeld|hr|SGE
-Adelino André Vieira de Freitas|pt|WOB|Vieirinha|DFB,EM
-Radomir Antić|||||ATM,BAR,RMA
-Juande Ramos|es||||BAR,RMA,TOT
-Max Morlock|de|||WM
-Anthony Lopes|pt|||EM
-Hans-Peter Briegel|de|||EM
-Angelo Schiavio|it|||WM
-Obdulio Jacinto Varela|uy||Obdulio Varela|WM
-Yéremi Pino|es||Yéremy Pino/Yeremi Pino|WM
 Hideraldo Luiz Bellini|br||Hilderaldo Bellini|WM
-Germán Pezzella|ar|||WM
+Juande Ramos|es||||BAR,RMA,TOT
+Vito Mannone|it|ARS,ASM
 Gérard Houllier|fr||||LIV,PSG
-Maxi López|ar,it|ACM,BAR||CL
-Gabriel Paletta|it|ACM,LIV
-Lucas Ocampos|ar|ACM,ASM
-Davide Calabria|it|ACM
-Cosmin Contra||ACM,ATM
-Ismaël Bennacer|fr|ACM,ARS
-Taribo West||ACM,INT
-Ainsley Maitland-Niles|gb-eng|ARS,ROM
-Emile Smith Rowe|gb-eng|ARS,RBL
-Axel Disasi|fr|ASM,CHE
-Layvin Kurzawa|fr|ASM,PSG
-Enzo Scifo|be|ASM,INT
-Lukáš Hrádecký||ASM,LEV,SGE|Lukas Hradecky|DFB
-Gelson Martins|pt|ASM,ATM
-Alexander Nübel|de|ASM,FCB,S04,VFB||DFB
-Juan Carlos Valerón|es|ATM
-Adrián López Álvarez|es|ATM
-Carlos Gamarra||ATM,INT
-Luciano Vietto|ar|ATM
+Glenn Hoddle|gb-eng|ASM,CHE,TOT|||CHE,TOT
+Georgios Seitaridis||ATM|Giourkas Seitaridis|EM
+Rubén Baraja|es|ATM
+Alan Ball|gb-eng|ARS|Alan Ball Jr.|WM|MCI
+Graeme Souness||LIV,TOT||CL|LIV
+Vladimír Šmicer||LIV||CL
+Tom Starke|de|FCB,HSV,LEV||CL,DFB
+Mikel San José|es|||||LIV
+Raí|br|PSG||WM
+Kévin Gameiro|fr|ATM,PSG|Kevin Gameiro
+Gordon Schildenfeld|hr|SGE
+José Ernesto Sosa|ar|ACM,ATM,FCB,NAP|José Sosa|DFB
+Jonjo Shelvey|gb-eng|LIV
+Angelo Schiavio|it|||WM
+Gianluca Pessotto|it|JUV||CL||ACM
+Mariano Andújar|ar|NAP
+Ricardo Álvarez|ar|INT|Ricky Álvarez
+John Toshack||LIV|||RMA
+Radomir Antić|||||ATM,BAR,RMA
+Adelino André Vieira de Freitas|pt|WOB|Vieirinha|DFB,EM
+Max Morlock|de|||WM
+Eduardo Salvio|ar|ATM
+Germán Pezzella|ar|||WM
+Bas Dost|nl|SGE,WOB||DFB
+Rafael Tolói|br,it|ROM||EM
+Youssoufa Moukoko|de|BVB
+Lutsharel Geertruida|nl|RBL
+Hans-Peter Briegel|de|||EM
+Bernd Hölzenbein|de|SGE||DFB,WM
+Amancio Amaro Varela|es|RMA|Amancio Amaro|CL,EM|RMA
+Calum Chambers|gb-eng|ARS
+Obdulio Jacinto Varela|uy||Obdulio Varela|WM
+Riqui Puig|es|BAR
+Davide Zappacosta|it|CHE,ROM
+Francesco Acerbi|it|ACM,INT||EM
+Antoni Ramallets|es|BAR
+Jean-Clair Todibo|fr|BAR,S04
+Youssouf Fofana|fr|ACM,ASM
+Curtis Jones|gb-eng|INT,LIV
+Felix Kalu Nmecha|de|BVB,MCI,WOB|Felix Nmecha
+Markus Babbel|de|FCB,HSV,LIV,VFB||DFB,EM|VFB
+Horst Köppel|de|BMG,VFB||EM|BMG,BVB,SGE
+Serdar Taşçı|de|FCB,VFB||DFB
+João Pedro|br|CHE
+Matteo Politano|it|INT,NAP,ROM
+Jordan Veretout|fr|ROM
+Geoffrey Kondogbia|fr|ASM,ATM,INT
 Grégory Coupet|fr|ATM,PSG
-Cristian Ansaldi|ar|ATM,INT
-Thiago Almada|ar|ATM||WM
-Udo Lattek|de|BAR,BMG,BVB,FCB,LEV||CL,DFB|BAR,BMG,BVB,FCB,S04
-Jordi Masip|es|BAR
-Rainer Bonhof|de|BMG||DFB,EM,WM|BMG
-Jonas Hofmann|de|BMG,BVB,LEV||DFB
-Josip Drmić||BMG,HSV,LEV
-Julian Weigl|de|BMG,BVB||DFB
-Mahmoud Dahoud|de|BMG,BVB,SGE,VFB||DFB
-Stefan Reuter|de|BVB,FCB,JUV||CL,EM,WM
-Horst Hrubesch|de|BVB,HSV||CL,EM|HSV,WOB
-Adrián Ramos||BVB||DFB
-Serhou Guirassy||BVB,VFB
-Ethan Ampadu||CHE,RBL
-Jack Cork|gb-eng|CHE
-Danny Drinkwater|gb-eng|CHE,MUN
-Trevoh Chalobah|gb-eng|CHE
-Wesley Fofana|fr|CHE
-Thomas Berthold|de|FCB,ROM,SGE,VFB||DFB,WM
-Diego Contento|de|FCB||CL,DFB
-Julian Green||FCB,HSV,VFB||DFB
-Ali Karimi||FCB,S04||DFB
-Michael Gregoritsch||HSV,S04
-Josip Šimunić|hr|HSV
-Rolando Jorge Pires da Fonseca|pt|INT,NAP|Rolando
-Pablo Daniel Osvaldo|ar,it|INT,JUV,ROM|Dani Osvaldo
-Roberto Bettega|it|JUV
-Alfredo Foni|it|JUV||WM|INT,ROM
-Jean-Alain Boumsong|fr|JUV
-Ciro Ferrara|it|JUV,NAP||CL|JUV
-Pietro Rava|it|JUV||WM
-Stefano Pioli|it|JUV|||ACM,INT
-Amauri|br|JUV,NAP
-Mehmet Zeki Çelik|tr|JUV,ROM|Zeki Çelik
-Jens Nowotny|de|LEV
-Nadiem Amiri|de|LEV
-Ulf Kirsten|de|LEV||DFB|LEV
-Roger Hunt|gb-eng|LIV||WM
-Sam Johnstone|gb-eng|MUN
-Andreas Pereira|br|MUN
-Manuel Ugarte|uy|MUN,PSG
-Federico Fernández|ar|NAP
 Leander Dendoncker|be|NAP
-Allan|br|NAP
 Mickaël Landreau|fr|PSG
-Luis Fernández|fr|PSG|Luis Fernandez|EM|PSG
-Matwei Jewgenjewitsch Safonow||PSG|Matvey Safonov|CL
-Tyler Adams||RBL||DFB
-Cicinho|br|RMA,ROM
-Iván Helguera|es|RMA,ROM||CL
-Cengiz Ünder|tr|ROM
+Julian Green||FCB,HSV,VFB||DFB
 Nabil Bentaleb||S04,TOT
-Bernard Lacombe|fr|VFB||EM
+Diego Contento|de,it|FCB||CL,DFB
+Julian Weigl|de|BMG,BVB||DFB
+Jens Nowotny|de|LEV
 Grafite|br|WOB
-Héctor Cúper|ar||||INT
-Johnny Rep|nl|||CL
-Stefan Kuntz|de|||DFB,EM
-Giancarlo Antognoni|it|||WM
-Pedro Petrone|uy|||WM
-Enrique Ballestrero|uy|||WM
+Gelson Martins|pt|ASM,ATM
+Andreas Pereira|br|MUN
+Mahmoud Dahoud|de|BMG,BVB,SGE,VFB||DFB
+Layvin Kurzawa|fr|ASM,PSG
 Guido Rodríguez|ar|||WM
-Gunnar Gren||ACM|||ACM,JUV
-Fulvio Collovati|it|ACM,INT,ROM||WM
-Kurt Hamrin||ACM,JUV,NAP||CL
-Strahinja Pavlović||ACM,ASM
-Lucas Pérez Martínez|es|ARS|Lucas Pérez
-Armand Traoré|fr|ARS,JUV
-Gabriel Armando de Abreu|br|ARS,ATM|Gabriel Paulista
-Konstantinos Mavropanos||ARS,VFB
-Jermaine Pennant|gb-eng|ARS,LIV
-Reiss Nelson|gb-eng|ARS
-Jakub Piotr Kiwior|pl|ARS|Jakub Kiwior
-Mahamadou Diarra||ASM,RMA
-Costinha|pt|ASM,ATM||CL
-Çağlar Söyüncü|tr|ATM
-Marc Pubill|es|ATM||WM
-Juan Esnáider|ar|ATM,JUV,RMA
-Sergio García de la Fuente|es|BAR|Sergio García|EM
-Zoltán Czibor||BAR,ROM
-Jeffrén|es|BAR|Jeffrén Suárez
-Nico González|es|BAR,MCI|Nicolás González Iglesias
+Ainsley Maitland-Niles|gb-eng|ARS,ROM
+Danny Drinkwater|gb-eng|CHE,MUN
+Serhou Guirassy||BVB,VFB
+Nadiem Amiri|de|LEV
+Lucas Ocampos|ar|ACM,ASM
+Cengiz Ünder|tr|ROM
+Tyler Adams||RBL||DFB
+Davide Calabria|it|ACM
+Alexander Nübel|de|ASM,FCB,S04,VFB||DFB
+Ismaël Bennacer|fr|ACM,ARS
+Ali Karimi||FCB,S04||DFB
+Enzo Scifo|be|ASM,INT
+Cicinho|br|RMA,ROM
+Axel Disasi|fr|ASM,CHE
+Josip Drmić||BMG,HSV,LEV
+Allan|br|NAP
+Ethan Ampadu||CHE,RBL
+Manuel Ugarte|uy|MUN,PSG
+Jean-Alain Boumsong|fr|JUV
+Udo Lattek|de|BAR,BMG,BVB,FCB,LEV||CL,DFB|BAR,BMG,BVB,FCB,S04
+Josip Šimunić|hr|HSV
+Carlos Gamarra||ATM,INT
+Cosmin Contra||ACM,ATM
+Iván Helguera|es|RMA,ROM||CL
+Rolando Jorge Pires da Fonseca|pt|INT,NAP|Rolando
+Ulf Kirsten|de|LEV||DFB|LEV
+Juan Carlos Valerón|es|ATM
+Maxi López|ar,it|ACM,BAR||CL
+Johnny Rep|nl|||CL
+Pablo Daniel Osvaldo|ar,it|INT,JUV,ROM|Dani Osvaldo
+Ciro Ferrara|it|JUV,NAP||CL|JUV
+Adrián López Álvarez|es|ATM|Adrián López
+Héctor Cúper|ar||||INT
+Luis Fernández|fr|PSG|Luis Fernandez|EM|PSG
+Jordi Masip|es|BAR
+Sam Johnstone|gb-eng|MUN
+Stefan Reuter|de|BVB,FCB,JUV||CL,EM,WM
+Luciano Vietto|ar|ATM
+Gabriel Paletta|it|ACM,LIV
+Pedro Petrone|uy|||WM
+Matwei Jewgenjewitsch Safonow||PSG|Matvey Safonov|CL
+Roger Hunt|gb-eng|LIV||WM
+Horst Hrubesch|de|BVB,HSV||CL,EM|HSV,WOB
+Trevoh Chalobah|gb-eng|CHE
+Adrián Ramos||BVB||DFB
+Enrique Ballestrero|uy|||WM
+Pietro Rava|it|JUV||WM
+Giancarlo Antognoni|it|||WM
+Bernard Lacombe|fr|VFB||EM
+Stefan Kuntz|de|||DFB,EM
+Jack Cork|gb-eng|CHE
+Taribo West||ACM,INT
+Rainer Bonhof|de|BMG||DFB,EM,WM|BMG
+Alfredo Foni|it|JUV||WM|INT,ROM
+Mehmet Zeki Çelik|tr|JUV,ROM|Zeki Çelik
+Emile Smith Rowe|gb-eng|ARS,RBL
+Thiago Almada|ar|ATM||WM
+Thomas Berthold|de|FCB,ROM,SGE,VFB||DFB,WM
+Amauri|br,it|JUV,NAP
+Wesley Fofana|fr|CHE
+Roberto Bettega|it|JUV
+Michael Gregoritsch||HSV,S04
+Federico Fernández|ar|NAP
+Lukáš Hrádecký||ASM,LEV,SGE|Lukas Hradecky|DFB
+Cristian Ansaldi|ar|ATM,INT
+Jonas Hofmann|de|BMG,BVB,LEV||DFB
+Stefano Pioli|it|JUV|||ACM,INT
 Óscar Mingueza|es|BAR
-Uli Stielike|de|BMG,RMA||DFB,EM
-Herbert Wimmer|de|BMG||DFB,EM,WM
-Fredi Bobic|de|BVB,VFB||DFB,EM
-Karl-Heinz Riedle|de|BVB,LIV,SVW||CL,WM
-Mladen Petrić|hr|BVB,HSV
-Salih Özcan|tr|BVB,WOB
+Nico González|es|BAR,MCI|Nicolás González Iglesias/Nico
+Marc Pubill|es|ATM||WM
+Aleksandar Pavlović|de|FCB||DFB
+Fraizer Campbell|gb-eng|MUN,TOT
+Gordon Milne|gb-eng|LIV
+Gabriel Armando de Abreu|br|ARS,ATM|Gabriel Paulista
 Michael Rensing|de|FCB,LEV||DFB
+Bernd Schneider|de|LEV,SGE
+Sebastian Boenisch|de|LEV,S04,SVW||DFB
+Karl-Heinz Riedle|de|BVB,LIV,SVW||CL,WM
+Lukas Klostermann|de|RBL||DFB
+Alessandro Schöpf||FCB,S04
+Klaus Allofs|de|SVW||DFB,EM
+Joaquín Correa|ar|INT
+Vanja Milinković-Savić||MUN,NAP
+Çağlar Söyüncü|tr|ATM
+Angeliño|es|MCI,RBL,ROM||DFB
+Sotirios Kyrgiakos||LIV,SGE,WOB|Sotiris Kyrgiakos
+Zoltán Czibor||BAR,ROM
+Mahamadou Diarra||ASM,RMA
+Armand Traoré|fr|ARS,JUV||||ASM
+Doniéber Alexander Marangon|br|LIV,ROM|Doni
+Billy Wright|gb-eng||||ARS
+Waldemar Anton|de|VFB
+Stephen Warnock|gb-eng|LIV
+Lucas Pérez Martínez|es|ARS|Lucas Pérez|||ATM
+Ryan Sessegnon|gb-eng|TOT
+Salih Özcan|tr|BVB,WOB
+Jeffrén|es|BAR|Jeffrén Suárez
+Tom Huddlestone|gb-eng|TOT
+David Raum|de|RBL||DFB
+Marten de Roon|nl|ROM
+Royston Drenthe|nl|RMA
+Mladen Petrić|hr|BVB,HSV
+Jermaine Pennant|gb-eng|ARS,LIV
+Jack Rodwell|gb-eng|MCI
+Julio Cruz|ar|INT|Julio Ricardo Cruz
+Aimé Jacquet|fr|||WM
+Aron Winter|nl|INT||EM
+Costinha|pt|ASM,ATM||CL
+Les Ferdinand|gb-eng|TOT
+Andrei Antanassowitsch Kantschelskis||MCI,MUN|Andrei Kanchelskis
+Uli Stielike|de|BMG,RMA||DFB,EM
+Sergio García de la Fuente|es|BAR|Sergio García|EM
+Alen Bokšić|hr|JUV||CL
+Gunnar Gren||ACM|||ACM,JUV
+Ottmar Walter|de|||WM
+Ron Atkinson|gb-eng||||ATM,MUN
+Trevor Francis|gb-eng|MCI||CL
+Reiss Nelson|gb-eng|ARS
+Mazinho|br|||WM
+Miguel Pérez Cuesta|es|NAP|Michu
+Gabriele Oriali|it|INT||WM
+Adrián|es|LIV
+Francesco Graziani|it|ROM||WM
+Kurt Hamrin||ACM,JUV,NAP||CL
+Fulvio Collovati|it|ACM,INT,ROM||WM
 Mario Basler|de|FCB,SVW||DFB,EM
 Olaf Thon|de|FCB,S04||DFB,WM
-Samuel Kuffour||FCB,ROM||CL,DFB
-Alessandro Schöpf||FCB,S04
-Aleksandar Pavlović|de|FCB||DFB
 Manfred Kaltz|de|HSV||CL,DFB,EM
-Aron Winter|nl|INT||EM
-Julio Cruz|ar|INT|Julio Ricardo Cruz
-Tarcisio Burgnich|it|INT,JUV,NAP||CL,EM
-Gabriele Oriali|it|INT||WM
-Joaquín Correa|ar|INT
-Alen Bokšić|hr|JUV||CL
-Nick Woltemade|de|JUV,SVW,VFB||DFB
-Bremer|br|JUV
-Sebastian Boenisch|de|LEV,S04,SVW||DFB
-Bernd Schneider|de|LEV,SGE
-Danny Ings|gb-eng|LIV
-Gordon Milne|gb-eng|LIV
-Sotirios Kyrgiakos||LIV,SGE,WOB|Sotiris Kyrgiakos
-Stephen Warnock|gb-eng|LIV
-Adrián|es|LIV
-Doniéber Alexander Marangon|br|LIV,ROM|Doni
-Adam Johnson|gb-eng|MCI
-Trevor Francis|gb-eng|MCI||CL
-Matija Nastasić||MCI,S04
-Jack Rodwell|gb-eng|MCI
-Andrei Antanassowitsch Kantschelskis||MCI,MUN|Andrei Kanchelskis
-Angeliño|es|MCI,RBL,ROM||DFB
-Matheus Nunes|pt|MCI
-Fraizer Campbell|gb-eng|MUN,TOT
-Vanja Milinković-Savić||MUN,NAP
-Miguel Pérez Cuesta|es|NAP
-Mário Rui|pt|NAP,ROM
-Daniel Bertoni|ar|NAP||WM
-Sergio Rico|es|PSG
-Willian Pacho||PSG,SGE||CL
-David Raum|de|RBL||DFB
-Lukas Klostermann|de|RBL||DFB
-Royston Drenthe|nl|RMA
-Francesco Graziani|it|ROM||WM
-Marten de Roon|nl|ROM
-Timo Hildebrand|de|S04,SGE,VFB
-Klaus Allofs|de|SVW||DFB,EM
-Tom Huddlestone|gb-eng|TOT
-Andros Townsend|gb-eng|TOT
-Ryan Sessegnon|gb-eng|TOT
-Martin Peters|gb-eng|TOT||WM
-Micky van de Ven|nl|TOT,WOB
-Les Ferdinand|gb-eng|TOT
-Waldemar Anton|de|VFB
-Ashkan Dejagah|de|WOB
-Ottmar Walter|de|||WM
-Hans Schäfer|de|||WM
 Piet Keizer|nl|||CL
-Billy Wright|gb-eng||||ARS
-Ron Atkinson|gb-eng||||ATM,MUN
+Herbert Wimmer|de|BMG||DFB,EM,WM
+Mário Rui|pt|NAP,ROM
+Bremer|br|JUV
+Ashkan Dejagah|de|WOB
 Santos Iriarte|uy|||WM
-Mazinho|br|||WM
-Aimé Jacquet|fr|||WM
-Vikash Dhorasoo|fr|ACM,PSG
-Roberto De Zerbi|it|ACM,NAP|||TOT
-Mauro Tassotti|it|ACM||CL|ACM
-Roque Júnior|br|ACM,LEV||CL,WM
-Pietro Vierchowod|it|ACM,JUV,ROM||CL,WM
-Carlo Cudicini|it|ACM,CHE,TOT
-Giuseppe Favalli|it|ACM,INT||CL
-Giovane Élber|br|ACM,BMG,FCB,VFB||CL,DFB
-Milos Kerkez||ACM,LIV
-Viv Anderson|gb-eng|ARS,MUN||CL
-Steve Sidwell||ARS,CHE
-Ethan Nwaneri|gb-eng|ARS,BVB
-Carl Jenkinson|gb-eng|ARS
-Marco Di Vaio|it|ASM,JUV
-Terence Kongolo|nl|ASM
-Victor Ikpeba||ASM,BVB
-Nicolás Gaitán|ar|ATM
-Augusto Fernández|ar|ATM
-Juanito|es|ATM||EM
-Santiago Solari|ar|ATM,INT,RMA||CL|RMA
-Renan Lodi|br|ATM
-Mohamed Zidan||BAR,BVB,HSV,SVW||DFB
-Gheorghe Popescu||BAR,TOT
-Fernando Couto|pt|BAR
-Mauricio Pellegrino|ar|BAR,LIV
-Andreu Fontàs|es|BAR
-Sandro Ramírez|es|BAR||CL
-Iñaki Peña|es|BAR
+Daniel Bertoni|ar|NAP||WM
+Matija Nastasić||MCI,S04
+Hans Schäfer|de|||WM
+Konstantinos Mavropanos||ARS,VFB
+Tarcisio Burgnich|it|INT,JUV,NAP||CL,EM
+Martin Peters|gb-eng|TOT||WM
+Danny Ings|gb-eng|LIV
+Timo Hildebrand|de|S04,SGE,VFB
+Andros Townsend|gb-eng|TOT
+Fredi Bobic|de|BVB,VFB||DFB,EM
+Sergio Rico|es|PSG
+Jakub Piotr Kiwior|pl|ARS|Jakub Kiwior
+Strahinja Pavlović||ACM,ASM
+Juan Esnáider|ar|ATM,JUV,RMA
+Micky van de Ven|nl|TOT,WOB
+Adam Johnson|gb-eng|MCI
+Nick Woltemade|de|JUV,SVW,VFB||DFB
+Armando Broja||CHE||||TOT
+Willian Pacho||PSG,SGE||CL
+Samuel Kuffour||FCB,ROM||CL,DFB
+Matheus Nunes|pt|MCI
 Mike Hanke|de|BMG,S04,WOB
-Tomáš Galásek||BMG||DFB
-Ramy Bensebaini||BMG,BVB
-Sergio Gómez|es|BVB,MCI||CL
-Patrik Berger||BVB,LIV
-Ömer Toprak|tr|BVB,LEV,SVW
-Paulo Sousa|pt|BVB,INT,JUV||CL
-Patrick Bamford|gb-eng|CHE
-Henrique Hilário|pt|CHE||CL
-Joel Pohjanpalo||HSV,LEV
-Tomás Rincón||HSV,JUV
-Lewis Holtby|de|HSV,S04,TOT
-Mauro Zárate|ar|INT
-Giovanni Ferrari|it|INT,JUV||WM|INT,JUV
-Angelo Palombo|it|INT
-Darko Pančev||INT||CL
-Andrea Ranocchia|it|INT
-Roberto Gagliardini|it|INT
-Pietro Anastasi|it|INT,JUV||EM
-Stefano Sensi|it|INT
-Nicolò Zaniolo|it|INT
-Felice Borel|it|JUV,NAP||WM|JUV,NAP
-Robert Jarni|hr|JUV,RMA
-Gian Piero Gasperini|it|JUV|||INT,ROM
-Helmut Haller|de|JUV
-Jarell Quansah|gb-eng|LEV,LIV
-Karim Bellarabi|de|LEV
-Adam Hložek||LEV||DFB
-Conor Coady|gb-eng|LIV
-Alan Hansen||LIV||CL
-Víctor Muñoz|es|LIV,RMA||WM
-Jason Denayer|be|MCI
 James Trafford|gb-eng|MCI
-Ayyoub Bouaddi|fr|MCI
-Nobby Stiles|gb-eng|MUN||CL,WM
-Tyrell Malacia|nl|MUN
-Axel Tuanzebe||MUN,NAP
-Ruud Krol|nl|NAP
-Giacomo Raspadori|it|NAP||EM
-Kostas Manolas||NAP,ROM
-Christophe Jallet|fr|PSG
-Bernard Lama|fr|PSG||EM,WM
-Illja Sabarnyj||PSG|Illya Zabarnyi|CL
-Brian Brobbey|nl|RBL||DFB
-Miguel Muñoz|es|RMA||CL|RMA
-Rubén de la Red|es|RMA|Rubén|EM
-Jonathan Woodgate|gb-eng|RMA,TOT
-Borja Mayoral|es|RMA,ROM,WOB||CL
-Manolo Sanchís|es|RMA||CL
-Franco Mastantuono|ar|RMA
-Traianos Dellas||ROM||EM
-Houssem Aouar|fr|ROM
-Gianluca Mancini|it|ROM
-Ciprian Marica||S04,VFB
-Philipp Max|de|S04,SGE
-Jetro Willems|nl|SGE||DFB
-Włodzimierz Smolarek|pl|SGE||DFB
+Milos Kerkez||ACM,LIV
+Jarell Quansah|gb-eng|LEV,LIV
+Ethan Nwaneri|gb-eng|ARS,BVB
+Víctor Muñoz|es|LIV,RMA||WM
 Ludovic Magnin||SVW,VFB
-Koen Casteels|be|SVW,WOB
-Marcos Senesi|ar|TOT
-Maximilian Mittelstädt|de|VFB||DFB
-Krassimir Balakow||VFB|Krasimir Balakov|DFB|VFB
-Lovro Majer|hr|WOB
-Rafael Ferreira Silva|pt||Rafa Silva|EM
-Béla Guttmann||||CL|ACM
-Steve McClaren|gb-eng||||MUN,WOB
-George Cohen|gb-eng|||WM
-Clodoaldo|br|||WM
-Marcos Roberto Silveira Reis|br||Marcos|WM
-Mauro Silva|br|||WM
+Ayyoub Bouaddi|fr|MCI
+Franco Mastantuono|ar|RMA
+Joel Pohjanpalo||HSV,LEV
+Kerim Alajbegović||JUV,LEV
+Marco Di Vaio|it|ASM,JUV
+Patrik Berger||BVB,LIV
 Sepp Herberger|de|||WM|SGE
-Enrico Albertosi|it|ACM||EM
-Serginho|br|ACM||CL
-Marco van Ginkel|nl|ACM,CHE
-Marco Storari|it|ACM,JUV,NAP,ROM||CL
-Malick Thiaw|de|ACM,S04
-Pierre Kalulu|fr|ACM,JUV
-Michael Reiziger|nl|ACM,BAR||CL
-Karl-Heinz Schnellinger|de|ACM,ROM||CL
-Fabrice Muamba|gb-eng|ARS
-Emmanuel Frimpong|gb-eng|ARS
-Eddie Nketiah|gb-eng|ARS
-Dado Pršo|hr|ASM
-Diego Pérez|uy|ASM
-Naldo|br|ASM,S04,SVW,WOB||DFB|S04
-Manuel Amoros|fr|ASM||CL,EM
-Matt Doherty||ATM,TOT
-Miguel Ángel Moyà|es|ATM|Miguel Ángel Moyá
-Jesper Grønkjær||ATM,CHE,VFB
-Joel Robles|es|ATM
-Moussa Dembélé|fr|ATM
-Fernando Navarro|es|BAR||EM
-Miguel Ángel Nadal|es|BAR
-Henrique Adriano Buss|br|BAR,LEV,NAP|Henrique
-Albert Ferrer|es|BAR,CHE||CL
-Luis Alberto|es|BAR,LIV
-Sergi Samper|es|BAR||CL
-Marc Casadó|es|BAR
-Eugen Polanski|de|BMG|||BMG
-Sebastian Deisler|de|BMG,FCB||DFB
-Manu Koné|fr|BMG,ROM
-Sunday Oliseh||BVB,JUV
-Maximilian Beier|de|BVB
+Rafael Ferreira Silva|pt||Rafa Silva|EM
+Roberto Gagliardini|it|INT
+Philipp Max|de|S04,SGE||||FCB
+Ramy Bensebaini||BMG,BVB
+Jason Denayer|be|MCI
+Koen Casteels|be|SVW,WOB
+Sandro Ramírez|es|BAR||CL
+Borja Mayoral|es|RMA,ROM,WOB||CL
+Roberto De Zerbi|it|ACM,NAP|||TOT
+Carlo Cudicini|it|ACM,CHE,TOT
+Tomás Rincón||HSV,JUV
+Stefano Sensi|it|INT
+Rubén de la Red|es|RMA|Rubén|EM
+Henrique Hilário|pt|CHE||CL
+Juanito|es|ATM||EM
+Terence Kongolo|nl|ASM
+Andreu Fontàs|es|BAR
+Maximilian Mittelstädt|de|VFB||DFB
+Marcos Senesi|ar|TOT
+Jens Petter Hauge||ACM,SGE
+Axel Tuanzebe||MUN,NAP
+Giuseppe Favalli|it|ACM,INT||CL
+Steve Sidwell||ARS,CHE
+Houssem Aouar|fr|ROM
+Ömer Toprak|tr|BVB,LEV,SVW
+Lovro Majer|hr|WOB
+Gianluca Mancini|it|ROM
+Nicolò Zaniolo|it|INT,ROM
+Carl Jenkinson|gb-eng|ARS
+Jetro Willems|nl|SGE||DFB
+Jonathan Woodgate|gb-eng|RMA,TOT
+Vikash Dhorasoo|fr|ACM,PSG
+Ciprian Marica||S04,VFB
+Sergio Gómez|es|BVB,MCI||CL
+Angelo Palombo|it|INT
+Tomáš Galásek||BMG||DFB
+Steve McClaren|gb-eng||||MUN,WOB
+Lewis Holtby|de|HSV,S04,TOT||||BMG
+Darko Pančev||INT||CL
+Robert Jarni|hr|JUV,RMA
+Mauro Tassotti|it|ACM||CL|ACM
+Mauricio Pellegrino|ar|BAR,LIV
+Ruud Krol|nl|NAP
+Gheorghe Popescu||BAR,TOT
+Krassimir Balakow||VFB|Krasimir Balakov|DFB|VFB
+Fernando Couto|pt|BAR
+Traianos Dellas||ROM||EM
+Andrea Ranocchia|it|INT
+Bernard Lama|fr|PSG||EM,WM
+Paulo Sousa|pt|BVB,INT,JUV||CL
+Santiago Solari|ar|ATM,INT,RMA||CL|RMA
+Roque Júnior|br|ACM,LEV||CL,WM
+Manolo Sanchís|es|RMA||CL
+Patrick Bamford|gb-eng|CHE
+Włodzimierz Smolarek|pl|SGE||DFB
+Mauro Silva|br|||WM
+Marcos Roberto Silveira Reis|br||Marcos|WM
+Nobby Stiles|gb-eng|MUN||CL,WM
+Pietro Vierchowod|it|ACM,JUV,ROM||CL,WM
+Viv Anderson|gb-eng|ARS,MUN||CL
+Béla Guttmann||||CL|ACM
+Miguel Muñoz|es|RMA||CL|RMA
+Victor Ikpeba||ASM,BVB
+Gian Piero Gasperini|it|INT,JUV,ROM|||INT,ROM
+Nicolás Gaitán|ar|ATM
+Alan Hansen||LIV||CL
+Giovanni Ferrari|it|INT,JUV,NAP||WM|INT,JUV
+Christophe Jallet|fr|PSG
+George Cohen|gb-eng|||WM
+Giovane Élber|br|ACM,BMG,FCB,VFB||CL,DFB
+Tyrell Malacia|nl|MUN
+Clodoaldo|br|||WM
+Augusto Fernández|ar|ATM
+Renan Lodi|br|ATM
+Helmut Haller|de|JUV
+Brian Brobbey|nl|RBL||DFB
+Adam Hložek||LEV||DFB
+Giacomo Raspadori|it|ATM,NAP||EM
+Pietro Anastasi|it|INT,JUV||EM
+Kostas Manolas||NAP,ROM
+Felice Borel|it|JUV,NAP||WM|JUV,NAP
+Karim Bellarabi|de|LEV||||SVW
+Conor Coady|gb-eng|LIV
+Mohamed Zidan||BVB,HSV,SVW||DFB||BAR
+Iñaki Peña|es|BAR
+Mauro Zárate|ar|INT
+Illja Sabarnyj||PSG|Illya Zabarnyi|CL
+Maximilian Arnold|de|WOB||DFB
 Jobe Bellingham|gb-eng|BVB
-Kevin Kampl|de|BVB,LEV,RBL||DFB
-Lucas Piazón|br|CHE,SGE|Lucas Piazon
-Kenedy|br|CHE
-Terry Venables|gb-eng|CHE,TOT|||BAR,TOT
-Pierluigi Casiraghi|it|CHE,JUV
-Liam Delap|gb-eng|CHE,MCI
-Maxence Lacroix|fr|CHE,WOB
-João Palhinha|pt|FCB,TOT
-Josip Stanišić|hr|FCB||DFB
-Tanguy Nianzou|fr|FCB,PSG
-Sébastien Frey|fr|INT
-Roberto Boninsegna|it|INT,JUV
-Giuseppe Signori|it|INT
-Felipe Caicedo||INT,MCI
-Marco Delvecchio|it|INT,ROM
-Fabrizio Ravanelli|it|JUV||CL
-Paolo Montero|uy|JUV|||JUV
-Mark Iuliano|it|JUV
-Radu Drăgușin||JUV,TOT
-Loïs Openda|be|JUV,RBL
-Cha Bum-kun||LEV,SGE||DFB
+Murat Yakin|tr|VFB
+Marc Casadó|es|BAR
+Raúl Asencio|es|RMA
+Lucas Piazón|br,it|CHE,SGE|Lucas Piazon
+Ibrahim Mbaye|fr|PSG||CL
 Robbie Kruse||LEV,VFB
-Odilon Kossounou||LEV||DFB
-Jacek Krzynówek|pl|LEV,WOB
+Sergi Samper|es|BAR||CL
+Kenedy|br|CHE
+Moussa Dembélé|fr|ATM||||PSG
+Sebastian Deisler|de|BMG,FCB||DFB
+João Palhinha|pt|FCB,TOT
+Miloš Veljković||SVW,TOT
+Mladen Krstajić||S04,SVW||DFB
+Kevin Kampl|de|BVB,LEV,RBL||DFB
+Steven Bergwijn|nl|TOT
+Xaver Schlager||RBL,WOB||DFB
 Leon Bailey||LEV,ROM
-Stuart Pearce|gb-eng|MCI|||MCI
-Kléberson|br|MUN|José Kléberson|WM
+Marco Storari|it|ACM,JUV,NAP,ROM||CL
+Óscar Míguez|uy||Óscar Omar Míguez|WM
+Luis Alberto|es|LIV||||BAR
 Tahith Chong|nl|MUN,SVW
+Jacek Krzynówek|pl|LEV,WOB
+Marco Delvecchio|it|INT,ROM
+Robin Koch|de|SGE
 Tanguy Ndombele|fr|NAP,TOT
 Noa Lang|nl|NAP
-Ibrahim Mbaye|fr|PSG||CL
-Xaver Schlager||RBL,WOB||DFB
-Quique Sánchez Flores|es|RMA|||ATM
-Carlos Alonso González|es|RMA|Santillana
-Raúl Asencio|es|RMA
-Mladen Krstajić||S04,SVW||DFB
-Max Meyer|de|S04
-Kaan Ayhan|de,tr|S04,SGE
-Robin Koch|de|SGE
-Miloš Veljković||SVW,TOT
-Duško Tošić||SVW||DFB
-Étienne Capoue|fr|TOT
-Steven Bergwijn|nl|TOT
+Jesper Grønkjær||ATM,CHE,VFB
+Dado Pršo|hr|ASM
 Jermaine Jenas|gb-eng|TOT
-Herbert Chapman|gb-eng|TOT|||ARS
-Murat Yakin|tr|VFB
-Christian Träsch|de|VFB,WOB||DFB
+Fabrizio Ravanelli|it|JUV||CL
 Przemysław Tytoń|pl|VFB
-Maximilian Arnold|de|WOB||DFB
-Hans van Breukelen|nl|||CL,EM
-Erwin Koeman|nl|||EM
-Horst Eckel|de|||WM
-Ralph Hasenhüttl|||||RBL,WOB
-Danny Blind|nl|||CL
-Vujadin Boškov|||||NAP,RMA,ROM
-Óscar Míguez|uy||Óscar Omar Míguez|WM
-Pablo Dorado|uy|||WM
-Rudi Garcia|fr||||NAP,ROM
-Dani Vivian|es||Daniel Vivian|EM
-Cláudio Ibrahim Vaz Leal|br||Branco|WM
-Mauro Ramos|br|||WM
-Pepe|br|||WM
-Alberto Suppici|uy|||WM
-Américo Gallego|ar|||WM
-Luis Galván|ar|||WM
+Diego Pérez|uy|ASM
+Fernando Navarro|es|BAR||EM
+Emmanuel Frimpong|gb-eng|ARS
+Kléberson|br|MUN|José Kléberson|WM
+Sébastien Frey|fr|INT
+Miguel Ángel Nadal|es|BAR
+Serginho|br|ACM||CL
+Naldo|br|ASM,S04,SVW,WOB||DFB|S04
+Henrique Adriano Buss|br|BAR,LEV,NAP|Henrique
+Fabrice Muamba|gb-eng|ARS
+Herbert Chapman|gb-eng|TOT|||ARS
+Terry Venables|gb-eng|CHE,TOT|||BAR,TOT
+Albert Ferrer|es|BAR,CHE||CL
 Sergio Batista|ar|||WM
-Zeljko Kalac||ACM||CL
-Eric Gerets|be|ACM||CL|WOB
-Lorenzo Buffon|it|ACM,INT
-Samu Castillejo|es|ACM
-Joe Willock|gb-eng|ARS
-Stéphane Ruffier|fr|ASM
-Gaël Givet|fr|ASM
-Benoît Badiashile|fr|ASM,CHE,NAP
-Allan Saint-Maximin|fr|ASM
-Abdou Diallo|fr|ASM,BVB,PSG,RBL||DFB
-Alexandros Tziolis||ASM,SVW||DFB
-Daniel Aranzubia|es|ATM|Dani Aranzubia
-Emiliano Insúa|ar|ATM,LIV,VFB
-Mario Hermoso Canseco|es|ATM,LEV,RMA,ROM
-Leo Franco|ar|ATM
-Juan Antonio Pizzi|es|BAR
-Douglas|br|BAR
-Patrik Andersson||BAR,BMG,FCB||CL,DFB
-Vitor Roque|br|BAR
-Max Kruse|de|BMG,SVW,WOB
-Martin Dahlin||BMG,HSV,ROM||DFB
-Florian Neuhaus|de|BMG
-Joshua King||BMG,MUN
-Sergej Barbarez||BVB,HSV,LEV
-Ian Maatsen|nl|BVB,CHE
-Carney Chukwuemeka|gb-eng|BVB,CHE
-Tosin Adarabioyo|gb-eng|CHE,MCI,TOT
-Jeffrey Bruma|nl|CHE,HSV
-Levi Colwill|gb-eng|CHE
-Billy Gilmour||CHE,NAP||CL
-Roméo Lavia|be|CHE,MCI
-Jorrel Hato|nl|CHE
-Martin Jol|nl|FCB|||HSV,TOT
-David Jarolím||FCB,HSV
-Gianluca Gaudino|de|FCB
-Sandro Wagner|de|FCB,SVW
-Marco Friedl||FCB,SVW
-Reto Ziegler||HSV,JUV,TOT
-Aaron Hunt|de|HSV,SVW,WOB||DFB
-Kyriakos Papadopoulos||HSV,LEV,RBL,S04|mi tía papadopoulus|DFB
-Luka Vušković|hr|HSV,TOT
-Amadou Onana|be|HSV
-Borja Valero|es|INT,RMA
-Zdravko Kuzmanović||INT,VFB
-Davide Santon|it|INT,ROM
-Luigi Allemandi|it|INT,JUV,ROM||WM
-Kily González|ar|INT
-Hansi Müller|de|INT,VFB||EM
-Davide Frattesi|it|INT
-Djed Spence|gb-eng|INT,TOT
-Waleri Boschinow||JUV,MCI|Valeri Bojinov
-Stefano Sturaro|it|JUV
+Erwin Koeman|nl|||EM
+Kaan Ayhan|de,tr|S04,SGE
+Hans van Breukelen|nl|||CL,EM
+Carlos Alonso González|es|RMA|Santillana
+Giuseppe Signori|it|INT
+Paolo Montero|uy|JUV|||JUV
+Michael Reiziger|nl|ACM,BAR||CL
+Cha Bum-kun||LEV,SGE||DFB
+Duško Tošić||SVW||DFB
+Felipe Caicedo||INT,MCI
+Cláudio Ibrahim Vaz Leal|br||Branco|WM
+Quique Sánchez Flores|es|RMA|||ATM
+Mark Iuliano|it|JUV
+Stuart Pearce|gb-eng|MCI|||MCI
+Pablo Dorado|uy|||WM
+Manuel Amoros|fr|ASM||CL,EM
+Vujadin Boškov|||||NAP,RMA,ROM
+Pierluigi Casiraghi|it|CHE,JUV
+Eddie Nketiah|gb-eng|ARS||||CHE
+Matt Doherty||ATM,TOT
+Danny Blind|nl|||CL
+Sunday Oliseh||BVB,JUV
+Roberto Boninsegna|it|INT,JUV
+Enrico Albertosi|it|ACM||EM
+Mauro Ramos|br|||WM
+Américo Gallego|ar|||WM
+Pepe|br|||WM
+Eugen Polanski|de,pl|BMG|||BMG
+Horst Eckel|de|||WM
+Miguel Ángel Moyà|es|ATM|Miguel Ángel Moyá
+Joel Robles|es|ATM
+Alberto Suppici|uy|||WM
+Luis Galván|ar|||WM
+Loïs Openda|be|JUV,RBL
+Christian Träsch|de|VFB,WOB||DFB
+Maxence Lacroix|fr|CHE,WOB
+Karl-Heinz Schnellinger|de|ACM,ROM||CL
+Étienne Capoue|fr|TOT
+Dani Vivian|es||Daniel Vivian|EM
+Odilon Kossounou||LEV||DFB
+Manu Koné|fr|BMG,ROM
+Max Meyer|de|S04
+Marco van Ginkel|nl|ACM,CHE
+Josip Stanišić|hr|FCB,LEV||DFB
+Tanguy Nianzou|fr|FCB,PSG
+Maximilian Beier|de|BVB
+Radu Drăgușin||JUV,TOT
+Malick Thiaw|de|ACM,S04||||BMG,LEV
+Ralph Hasenhüttl|||||RBL,WOB|FCB
+Rudi Garcia|fr||||NAP,ROM
+Pierre Kalulu|fr|ACM,JUV
+Liam Delap|gb-eng|CHE,MCI
 Pape Sarr||JUV,TOT|Pape Matar Sarr
-Kamil Grabara|pl|JUV,WOB
-Emiliano Buendía|ar|LEV
-Moussa Diaby|fr|LEV,PSG
-Edmond Tapsoba||LEV||DFB
-Victor Boniface||LEV,SVW||DFB
-Jan Kromkamp|nl|LIV
-Antonio Barragán|es|LIV
-Peter Beardsley|gb-eng|LIV,MCI,MUN
-Emlyn Hughes|gb-eng|LIV||CL
-Abel Xavier|pt|LIV,ROM
-Caoimhin Kelleher||LIV|Caoimhín Kelleher|CL
-Ozan Kabak|tr|LIV,S04,VFB
-Dong Fangzhuo||MUN||CL
-Alexander Büttner|nl|MUN
-Ben Amos|gb-eng|MUN
-Chris Eagles|gb-eng|MUN||CL
-Ritchie De Laet|be|MUN
-Facundo Pellistri|uy|MUN
-Cristiano Lucarelli|it|NAP
-Nereo Rocco|it|NAP||CL|ACM
-Mathías Olivera|uy|NAP
-Guillaume Hoarau|fr|PSG
-Marcel Halstenberg|de|RBL||DFB
-Willi Orbán||RBL|Willi Orban|DFB
-Iván Campo|es|RMA||CL
-Clément Grenier|fr|ROM
-Ahmed Hossam||ROM,TOT|Mido
-Nicola Zalewski|pl|ROM
-Michel Bastos|br|ROM,S04
+Carney Chukwuemeka|gb-eng|BVB,CHE
+Levi Colwill|gb-eng|CHE
+Roméo Lavia|be|CHE,MCI
+Vitor Roque|br|BAR
+Jorrel Hato|nl|CHE
+Luka Vušković|hr|HSV,TOT
+Zdravko Kuzmanović||INT,VFB
+Max Kruse|de|BMG,SVW,WOB
+Christophe Galtier|fr||||PSG
+Allan Saint-Maximin|fr|ASM
+David Jarolím||FCB,HSV
 Halil Altıntop|tr|S04,SGE|||FCB,VFB
-Ralf Fährmann|de|S04,SGE
+Stefano Sturaro|it|JUV
+Aaron Hunt|de|HSV,SVW,WOB||DFB
+Gianluca Gaudino|de|FCB
+Samu Castillejo|es|ACM
+Benito Floro|es||||RMA
+Emiliano Buendía|ar|LEV||||RMA
+Abdou Diallo|fr|ASM,BVB,PSG,RBL||DFB
+Zeljko Kalac||ACM||CL
+Clément Grenier|fr|ROM
+Jeffrey Bruma|nl|CHE,HSV,S04,WOB
+Douglas|br|BAR
+Álex Remiro|es||Alejandro Remiro|EM
 Ellyes Skhiri|fr|SGE
-Chris Waddle|gb-eng|TOT
-Alan Pardew|gb-eng|TOT
+Mario Hermoso Canseco|es|ATM,LEV,ROM|Mario Hermoso|||RMA
+Tosin Adarabioyo|gb-eng|CHE,MCI,TOT
 Arnaut Groeneveld|nl|TOT|Arnaut Danjuma
 Josip Brekalo|hr|VFB,WOB
-Fernando Meira|pt|VFB
-Tuncay Şanlı|tr|WOB
-Walter Mazzarri|it||||INT,NAP
-Arie Haan|nl|||CL|VFB
-Nuno Valente|pt|||CL
+Mathías Olivera|uy|NAP
+Willi Orbán||RBL|Willi Orban|DFB
+Gaël Givet|fr|ASM
+Ralf Fährmann|de|S04,SGE
+Florian Neuhaus|de|BMG
+Borja Valero|es|INT||||RMA
+Marco Friedl||FCB,SVW
+Ahmed Hossam||ROM,TOT|Mido
+Davide Santon|it|INT,ROM
+Chris Eagles|gb-eng|MUN||CL
 Simone Barone|it|||WM
-Benito Floro|es||||RMA
+Ritchie De Laet|be|MUN
+Cristiano Lucarelli|it|NAP
+Martin Jol|nl|FCB|||HSV,TOT
+Tuncay Şanlı|tr|WOB
+Fernando Meira|pt|VFB
+Kyriakos Papadopoulos||HSV,LEV,RBL,S04|mi tía papadopoulus|DFB
+Michel Bastos|br|ROM,S04
+Waleri Boschinow||JUV,MCI|Valeri Bojinov
+Daniel Aranzubia|es|ATM|Dani Aranzubia
+Nuno Valente|pt|||CL
+Patrik Andersson||BAR,BMG,FCB||CL,DFB
+Ben Amos|gb-eng|MUN
+Jan Kromkamp|nl|LIV
+Antonio Barragán|es|LIV
+Guillaume Hoarau|fr|PSG
+Alexandros Tziolis||ASM,SVW||DFB
 Vanderlei Luxemburgo|br||||RMA
-Lorenzo Fernández|uy|||WM
-Álvaro Gestido|uy|||WM
+Kily González|ar|INT
+Dong Fangzhuo||MUN||CL
+Reto Ziegler||HSV,JUV,TOT
+Iván Campo|es|RMA||CL
+Arie Haan|nl|||CL|VFB
+Ricardo Bochini|ar|||WM
+Martin Dahlin||BMG,HSV,ROM||DFB
+Peter Beardsley|gb-eng|LIV,MCI,MUN
+Emiliano Insúa|ar|ATM,LIV,VFB
+Chris Waddle|gb-eng|TOT
+Nereo Rocco|it|NAP||CL|ACM
+Alan Pardew|gb-eng|TOT
+Eric Gerets|be|ACM||CL|WOB
+Walter Mazzarri|it||||INT,NAP
+Alexander Büttner|nl|MUN
+Joe Willock|gb-eng|ARS
+Billy Gilmour||CHE,NAP||CL
+Sergej Barbarez||BVB,HSV,LEV
+Joshua King||BMG,MUN
 Peregrino Anselmo|uy|||WM
-Álex Remiro|es||Alejandro Remiro|EM
+Stéphane Ruffier|fr|ASM
+Lorenzo Fernández|uy|||WM
+Lorenzo Buffon|it|ACM,INT
+Emlyn Hughes|gb-eng|LIV||CL
 Nery Pumpido|ar|||WM
 René Houseman|ar|||WM
-Ricardo Bochini|ar|||WM
+Álvaro Gestido|uy|||WM
+Luigi Allemandi|it|INT,JUV,ROM||WM
+Leo Franco|ar|ATM
+Abel Xavier|pt|LIV,ROM
+Juan Antonio Pizzi|es|BAR
+Christian Nørgaard||ARS,HSV
+Moussa Diaby|fr|LEV,PSG
+Sandro Wagner|de|FCB,SVW
+Ozan Kabak|tr|LIV,S04,VFB
+Davide Frattesi|it|INT,ROM
+Djed Spence|gb-eng|INT,TOT
+Edmond Tapsoba||LEV||DFB
+Kamil Grabara|pl|JUV,WOB
+Benoît Badiashile|fr|ASM,CHE,NAP
+Victor Boniface||LEV,SVW||DFB
+Hansi Müller|de|INT,VFB||EM
+Nicola Zalewski|pl|INT,ROM
+Caoimhin Kelleher||LIV|Caoimhín Kelleher|CL
+Ian Maatsen|nl|BVB,CHE
+Facundo Pellistri|uy|MUN
 José Luis Brown|ar|||WM
-Christophe Galtier|fr||||PSG
+Marcel Halstenberg|de|BVB,RBL||DFB
+Amadou Onana|be|HSV
+Douglas Santos|br|HSV
+Fábio Carvalho|pt|LIV,RBL
+Markus Rosenberg||SVW||DFB
+Antonio Sanabria||ROM||||BAR
+Maghnes Akliouche|fr|ASM,PSG
+Rico Lewis|gb-eng|MCI||CL
 Alberto Paloschi|it|ACM
-Salvatore Bocchetti|it|ACM
-Adel Taarabt|fr|ACM,TOT
-Ray Wilkins|gb-eng|ACM,CHE,MUN,PSG
+Marc Guiu|es|BAR,CHE,RBL|Marc Guiu Paz
+Angelo Di Livio|it|JUV,ROM||CL
+Stéphane Guivarc’h|fr||Stéphane Guivarc'h|WM
+Daniel Caligiuri|de,it|S04,WOB||DFB
+Manolo Gabbiadini|it|NAP||||JUV
+Fernando Pacheco|es|RMA|Fernando Pacheco Flores
+Vincent Janssen|nl|TOT
+Thomas Schaaf|de|SVW||DFB|SGE,SVW
+Carlton Cole|gb-eng|CHE
+Andreas Beck|de|VFB
+Klaus Fischer|de|S04||DFB|S04
+Rick Karsdorp|nl|ROM
+Aly Cissokho|fr|LIV
+Aleix García Serrano|es|LEV,MCI|Aleix García
+Borna Sosa|hr|VFB
+Nordi Mukiele|fr|LEV,PSG,RBL||DFB
 Andrea Poli|it|ACM,INT
+Freddy Rincón||NAP,RMA
+Ross Turnbull|gb-eng|CHE
+Ludovic Obraniak|pl|SVW
+Amine Harit||S04||||PSG
+Roman Petrowitsch Neustädter||BMG,S04|Roman Neustädter
+Malang Sarr|fr|ASM,CHE
+Marcelo Gallardo|ar|ASM,PSG
+Ignacio Zoco|es|RMA||CL,EM
+Pascal Chimbonda|fr|TOT
+Ben White|gb-eng|ARS
+Jermaine Jones|de|LEV,S04,SGE||DFB
+Domenico Tedesco|de,it|||DFB|RBL,S04
+Evan Ndicka||ROM,SGE|Evan N’Dicka
+Rodrigo Taddei|br|ROM
+David Rozehnal||HSV,PSG
+Charles Itandje|fr|LIV
+Tiago Manuel Dias Correia|pt|MUN|Bebé
 Emerson Royal|br|ACM,BAR,TOT
 David Bentley|gb-eng|ARS,TOT
-Håvard Nordtveit||ARS,BMG
-Martin Keown|gb-eng|ARS
-David Platt|gb-eng|ARS,JUV,MUN
-Ben White|gb-eng|ARS
-Marcelo Gallardo|ar|ASM,PSG
-Malang Sarr|fr|ASM,CHE
-Khéphren Thuram-Ulien|fr|ASM,JUV|Khéphren Thuram
-Maghnes Akliouche|fr|ASM,PSG
-Shabani Nonda||ASM,ROM
-Sonny Anderson|br|ASM,BAR
-Giorgos Tzavelas||ASM,SGE|Georgios Tzavellas
-Mario Suárez|es|ATM
-Jonny Otto|es|ATM|Jonathan Castro Otto
-Quinton Fortune||ATM,MUN,TOT
-Sergio Asenjo|es|ATM
-Albert Luque|es|BAR
-Roberto Dinamite|br|BAR
-Alfonso Pérez Muñoz|es|BAR,RMA|Alfonso Pérez
-Abelardo Fernández|es|BAR
-Marc Guiu|es|BAR,CHE,RBL|Marc Guiu Paz
-Roman Petrowitsch Neustädter||BMG,S04|Roman Neustädter
-Amin Younes|de|BMG,NAP
-Martin Hinteregger||BMG,SGE
-Julian Schieber|de|BVB,VFB
-Thomas Helmer|de|BVB,FCB||DFB,EM
-Carlton Cole|gb-eng|CHE
-Franco Di Santo|ar|CHE,S04,SVW
-Peter Bonetti|gb-eng|CHE||WM
-Mario Stanić|hr|CHE
-Ross Turnbull|gb-eng|CHE
-Malik Tillman|de|FCB,LEV||CL
-Douglas Santos|br|HSV
-Kerem Demirbay|de,tr|HSV,LEV
-Mehdi Mahdavikia||HSV,SGE
+Emanuel Pogatetz||LEV,WOB
+Cha Du-ri||LEV,SGE
 Thomas Gravesen||HSV,RMA
-David Rozehnal||HSV,PSG
-Okan Buruk|tr|INT
-Damiano Tommasi|it|INT,ROM
+Albert Luque|es|BAR
+David Platt|gb-eng|ARS,JUV||||MUN
+Giorgos Tzavelas||ASM,SGE|Georgios Tzavellas
+Mehdi Mahdavikia||HSV,SGE
+Sonny Anderson|br|ASM,BAR
+Håvard Nordtveit||ARS,BMG
+Sergio Asenjo|es|ATM
+Martin Keown|gb-eng|ARS
+Salvatore Bocchetti|it|ACM
+Danny Simpson|gb-eng|MUN||CL
+Franco Di Santo|ar|CHE,S04,SVW
+Alfonso Pérez Muñoz|es|BAR,RMA|Alfonso Pérez
+Jamie Redknapp|gb-eng|LIV,TOT
+Jonny Otto|es|ATM|Jonathan Castro Otto
+Abelardo Fernández|es|BAR
+Quinton Fortune||ATM,MUN||||TOT
+Shabani Nonda||ASM,ROM
+Henning Berg||MUN||CL
+Peter Bonetti|gb-eng|CHE||WM
+Damiano Tommasi|it|ROM||||INT
+Mario Stanić|hr|CHE
+Adel Taarabt|fr|ACM,TOT
+Wim Kieft|nl|||CL,EM
+Ray Wilkins|gb-eng|ACM,CHE,MUN,PSG
 Giuseppe Baresi|it|INT
 Matías Almeyda|ar|INT
-Angelo Di Livio|it|JUV,ROM||CL
-Manolo Gabbiadini|it|JUV,NAP
-Mark Flekken|nl|LEV
-Cha Du-ri||LEV,SGE
-Jermaine Jones||LEV,S04,SGE||DFB
-Aleix García Serrano|es|LEV,MCI|Aleix García
-Nordi Mukiele|fr|LEV,PSG,RBL||DFB
-Charles Itandje|fr|LIV
-Jamie Redknapp|gb-eng|LIV,TOT
-Aly Cissokho|fr|LIV
-Fábio Carvalho|pt|LIV,RBL
-Fernando Francisco Reges|br|MCI|Fernando Reges
-Bert Trautmann|de|MCI
-Rico Lewis|gb-eng|MCI||CL
-Danny Simpson|gb-eng|MUN||CL
-Henning Berg||MUN||CL
-Tiago Manuel Dias Correia|pt|MUN|Bebé
-Freddy Rincón||NAP,RMA
-Aljoša Asanović|hr|NAP
+Mario Suárez|es|ATM
 Aitor Karanka|es|RMA||CL
-Ignacio Zoco|es|RMA||CL,EM
-José Santamaría|es,uy|RMA||CL
-Fernando Pacheco|es|RMA|Fernando Pacheco Flores
-Jesús Fernández|es|RMA|Jesús Fernández Collado|CL
+Bert Trautmann|de|MCI
 Maxime Gonalons|fr|ROM
-Łukasz Skorupski|pl|ROM
-Rick Karsdorp|nl|ROM
-Rodrigo Taddei|br|ROM
-Daniel Caligiuri|de|S04,WOB||DFB
-Klaus Fischer|de|S04||DFB|S04
-Frederik Rønnow||S04,SGE
-Arthur Theate|be|SGE
-Markus Rosenberg||SVW||DFB
-Thomas Schaaf|de|SVW||DFB|SGE,SVW
-Ludovic Obraniak|pl|SVW
-Paulo Gazzaniga|ar|TOT
-Vincent Janssen|nl|TOT
-Pascal Chimbonda|fr|TOT
-Andreas Beck|de|VFB
-Ernst Willimowski|de,pl|VFB|Ernst Wilimowski|DFB
-Karlheinz Förster|de|VFB||EM
-Borna Sosa|hr|VFB
-Wim Kieft|nl|||CL,EM
-Heinz Flohe|de|||DFB,WM
-Bernhard Cullmann|de||Bernd Cullmann|DFB,EM,WM
-György Sárosi|||||JUV,ROM
-Stéphane Guivarc’h|fr||Stéphane Guivarc'h|WM
-Domenico Tedesco|de,it|||DFB|RBL,S04
-Roque Máspoli|uy|||WM
-José Ángel Iribar|es|||EM
 Henri Michel|fr||||PSG
-Luca Antonini|it|ACM
-Aldo Serena|it|ACM,INT,JUV
-Francesco Coco|it|ACM,BAR,INT
-Giovanni Galli|it|ACM,NAP||CL,WM
-Mattia Destro|it|ACM,INT,ROM
-Roberto Rosato|it|ACM||CL,EM
+Aljoša Asanović|hr|NAP
+Bernhard Cullmann|de||Bernd Cullmann|DFB,EM,WM
+Okan Buruk|tr|INT
+Heinz Flohe|de|||DFB,WM
+Amin Younes|de|BMG,NAP,S04,SGE
+György Sárosi|||||JUV,ROM
+José Santamaría|es,uy|RMA||CL
+Thomas Helmer|de|BVB,FCB||DFB,EM
+José Ángel Iribar|es|||EM
+Roque Máspoli|uy|||WM
+Frederik Rønnow||S04,SGE
+Roberto Dinamite|br|BAR
+Ernst Willimowski|de,pl|VFB|Ernst Wilimowski|DFB
+Mark Flekken|nl|LEV
+Khéphren Thuram-Ulien|fr|ASM,JUV|Khéphren Thuram|||BAR
+Jesús Fernández|es|RMA|Jesús Fernández Collado|CL
+Julian Schieber|de|BVB,VFB
+Karlheinz Förster|de|VFB||EM
+Martin Hinteregger||BMG,SGE
+Łukasz Skorupski|pl|ROM
+Kerem Demirbay|de,tr|HSV,LEV||||BVB,S04
+Paulo Gazzaniga|ar|TOT
+Malik Tillman|de|FCB,LEV||CL
+Fernando Francisco Reges|br,pt|MCI|Fernando Reges/Fernando
+Arthur Theate|be|SGE
+Nathaniel Chalobah|gb-eng|CHE,NAP
 Diego Moreira|be,pt|ACM,CHE
-Yaya Sanogo|fr|ARS
-Chuba Akpom|gb-eng|ARS
-Fran Mérida|es|ARS,ATM,BAR
-Krystian Bielik|pl|ARS
-Luís Boa Morte|pt|ARS
-Sabri Lamouchi|fr|ASM,INT
-Frédéric Bulot|fr|ASM
-Víctor Machín Pérez|es|ATM|Vitolo
-Dani Pacheco|es|ATM,BAR,LIV
-Sergi Barjuán|es|ATM,BAR|Sergi Barjuan||BAR
-João Pinto|pt|ATM|João Vieira Pinto
-Juninho Paulista|br|ATM||WM
+goro yro|fr|MUN|Leny Yoro
 Pablo Barrios|es|ATM
 Samuel Omorodion|es|ATM|Samu Aghehowa
-Marc Muniesa|es|BAR
-Ilaix Moriba||BAR,RBL
-Horst-Dieter Höttges|de|BMG,SVW||EM,WM
-Alassane Pléa|fr|BMG
-Djibril Sow||BMG,SGE
-Toni Turek|de|BMG,SGE||WM
-Wesley Sonck|be|BMG
-Dan-Axel Zagadou|fr|BVB||DFB
-Otto Addo|de|BVB,HSV
-Hans Tilkowski|de|BVB,SGE||DFB|SVW
-Park Joo-ho||BVB||DFB
-Lee Young-pyo||BVB,TOT
-Marius Wolf|de|BVB,SGE||DFB
-Paul Lambert||BVB||CL
-Steve Clarke||CHE|||CHE,LIV
-Nathaniel Chalobah|gb-eng|CHE,NAP
-Mitchell Weiser|de|FCB,LEV,SVW||DFB
-Wolfgang Dremmler|de|FCB||DFB
-Jens Jeremies|de|FCB||DFB
-Andreas Herzog||FCB,SVW||DFB
-Jan Wouters|nl|FCB||EM
-Emile Mpenza|be|HSV,MCI,S04|Émile Mpenza|DFB
-Thomas Doll|de|HSV,SGE|||BVB,HSV
-Mergim Mavraj|de|HSV|Mërgim Mavraj
+Zózimo|br|||WM
+Jimmy Armfield|gb-eng|||WM
+Chuba Akpom|gb-eng|ARS
+Bobby Zamora|gb-eng|TOT
+Frank Baumann|de|SVW||DFB
 Aílton|br|HSV,S04,SVW|Aílton Gonçalves da Silva|DFB
-Ermedin Demirović||HSV,VFB||DFB
-Amedeo Amadei|it|INT,NAP,ROM|||NAP
-Matteo Ferrari|it|INT,ROM
-Danilo D’Ambrosio|it|INT|Danilo D'Ambrosio
-Jorge Andrade|pt|JUV
-Paolo De Ceglie|it|JUV
-Yıldıray Baştürk|de|LEV,VFB
-Diego Cavalieri|br|LIV
-Jay Spearing|gb-eng|LIV
-Ian Callaghan|gb-eng|LIV||CL,WM
-Stefan Ortega Moreno|de|MCI|Stefan Ortega|CL
-Colin Bell|gb-eng|MCI
-Nick Powell|gb-eng|MUN
-Roger Byrne|gb-eng|MUN
-Ronny Johnsen||MUN||CL
-Bill Foulkes|gb-eng|MUN||CL
-Kieran Richardson|gb-eng|MUN
-goro yro|fr|MUN|Leny Yoro
-Alain Boghossian|fr|NAP||WM
-Marko Rog|hr|NAP
-Carlos Bianchi|ar|PSG|||ATM,PSG,ROM
-Abdelaziz Barrada|fr|PSG
-Benjamin Stambouli|fr|PSG,S04,TOT
-Mevlüt Erdinç|fr,tr|PSG
-Rani Khedira|de|RBL,VFB
-Rafael Martín Vázquez|es|RMA
-José Martínez Sánchez|es|RMA|Pirri|CL
-Philipp Lienhart||RMA||CL
-Fran García|es|RMA||CL
-Abel Balbo|ar|ROM
-Eraldo Monzeglio|it|ROM||WM|JUV,NAP
-Enrique Guaita|it|ROM||WM
+Andreas Herzog||FCB,SVW||DFB
+Jens Jeremies|de|FCB||DFB
+Zdeněk Zeman|||||NAP,ROM
 Pau López|es|ROM
-Mapou Yanga-Mbiwa|fr|ROM
+Krystian Bielik|pl|ARS
+Marko Rog|hr|NAP
+Marius Wolf|de|BVB,SGE||DFB
+Sabri Lamouchi|fr|ASM,INT
+Philipp Lienhart||RMA||CL
+Park Joo-ho||BVB||DFB
+Yaya Sanogo|fr|ARS
+Zvonimir Soldo|hr|VFB||DFB
+Benjamin Stambouli|fr|PSG,S04,TOT
+Paul Lambert||BVB||CL
+Frédéric Bulot|fr|ASM
+Jan Wouters|nl|FCB||EM
+Djibril Sow||BMG,SGE
 Matías Viña|uy|ROM
+Luke Young|gb-eng|TOT
+Jay Spearing|gb-eng|LIV
+Aad de Mos|nl||||SVW
+Dan-Axel Zagadou|fr|BVB,VFB||DFB||PSG
+Kieran Richardson|gb-eng|MUN
+Luca Antonini|it|ACM
+Diego Cavalieri|br|LIV
+Jorge Andrade|pt|JUV
+Dani Pacheco|es|LIV||||ATM,BAR
+Lee Young-pyo||BVB,TOT
+Marc Muniesa|es|BAR
+Fran Mérida|es|ARS,ATM||||BAR
 Ebbe Sand||S04||DFB
 Anthony Annan||S04||DFB
-Marco Bode|de|SVW||DFB,EM
-Frank Baumann|de|SVW||DFB
-Bobby Zamora|gb-eng|TOT
-Luke Young|gb-eng|TOT
-Ryan Mason|gb-eng|TOT|||TOT
-Andreas Hinkel|de|VFB|||VFB
-Zvonimir Soldo|hr|VFB||DFB
-Paul Verhaegh|nl|WOB
-Fagner|br|WOB
-Aad de Mos|nl||||SVW
+Luís Boa Morte|pt|ARS
+Paolo De Ceglie|it|JUV
 Andrea Stramaccioni|it||||INT
+Juninho Paulista|br|ATM||WM
+Abel Balbo|ar|ROM
+Nick Powell|gb-eng|MUN
+Francesco Coco|it|ACM,BAR,INT
+Sergi Barjuán|es|ATM,BAR|Sergi Barjuan||BAR
+Roger Byrne|gb-eng|MUN
+Emile Mpenza|be|HSV,MCI,S04|Émile Mpenza|DFB
+Matteo Ferrari|it|INT,ROM
+Alain Boghossian|fr|NAP||WM
+João Pinto|pt|ATM|João Vieira Pinto
 Willem van Hanegem|nl|||CL
 László Bölöni||||CL|ASM
-Oliver Glasner|||||SGE,WOB
-Santos Urdinarán|uy|||WM
-Zdeněk Zeman|||||NAP,ROM
-Jimmy Armfield|gb-eng|||WM
-Norman Hunter|gb-eng|||WM
-Zózimo|br|||WM
+Wesley Sonck|be|BMG
+Rafael Martín Vázquez|es|RMA
+Thomas Doll|de|HSV,SGE|||BVB,HSV
+Danilo D’Ambrosio|it|INT|Danilo D'Ambrosio
 Félix Miéli Venerando|br||Félix|WM
-Hércules Brito Ruas|br||Brito|WM
+Giovanni Galli|it|ACM,NAP||CL,WM
+Toni Turek|de|BMG,SGE||WM
+Steve Clarke||CHE|||CHE,LIV
+Mattia Destro|it|ACM,INT,ROM
+Ronny Johnsen||MUN||CL
+Norman Hunter|gb-eng|||WM
+Marco Bode|de|SVW||DFB,EM
+Santos Urdinarán|uy|||WM
+Mapou Yanga-Mbiwa|fr|ROM
+Mevlüt Erdinç|fr,tr|PSG
+José Martínez Sánchez|es|RMA|Pirri|CL
+Ryan Mason|gb-eng|TOT|||TOT
+Carlos Bianchi|ar|PSG|||ATM,PSG,ROM
+Roberto Rosato|it|ACM||CL,EM
+Colin Bell|gb-eng|MCI
 Alberto Tarantini|ar|||WM
+Amedeo Amadei|it|INT,NAP,ROM|||NAP
+Aldo Serena|it|ACM,INT,JUV
+Bill Foulkes|gb-eng|MUN||CL
+Ermedin Demirović||VFB||DFB||HSV,RBL
+Alassane Pléa|fr|BMG
+Otto Addo|de|BVB,HSV
+Hans Tilkowski|de|BVB,SGE||DFB|SVW
+Horst-Dieter Höttges|de|BMG,SVW||EM,WM
+Eraldo Monzeglio|it|ROM||WM|JUV,NAP
+Ian Callaghan|gb-eng|LIV||CL,WM
 José Luis Cuciuffo|ar|||WM
+Andreas Hinkel|de|VFB|||VFB
 Edin Terzić|de,hr|||DFB|BVB
-Cristian Brocchi|it|ACM,INT||CL|ACM
-Pierino Prati|it|ACM,ROM||CL,EM
-Ricardo Oliveira|br|ACM||CL
-Bartosz Salamon|pl|ACM
-Mateo Musacchio|ar|ACM
-Florin Răducioiu||ACM,ASM,VFB||CL
-Luca Antonelli|it|ACM
-Amarildo|br|ACM,ROM|Amarildo Tavares da Silveira|WM
-Daniel Maldini|it|ACM
-Max Dowman|gb-eng|ARS
-Patrick Battiston|fr|ASM||EM
-Nampalys Mendy|fr|ASM
-Aymen Abdennour||ASM,SVW
-Michel Hidalgo|fr|ASM||EM
-Eusebio Sacristán|es|ATM,BAR||CL|BAR
-Dirceu|br|ATM,NAP
-Javier Manquillo|es|ATM,LIV
-Germán Burgos|ar|ATM
-Ignacio Camacho|es|ATM,WOB
-Iván de la Peña|es|BAR
-Jesús María Pereda|es|BAR,RMA||EM
-Oier Olazábal|es|BAR
-Jonathan Soriano|es|BAR
-Gabri|es|BAR|Gabri García
-Valentino Lazaro||BMG,INT
-Marek Heinz||BMG,HSV
-Ibrahima Traoré|fr|BMG,VFB
-Manuel Friedrich|de|BVB,LEV,SVW
-Philipp Degen||BVB,LIV,VFB
-Eike Immel|de|BVB,MCI,VFB||EM
-Joey Veerman|nl|BVB
-Jamie Gittens|gb-eng|BVB,CHE
-Stéphane Chapuisat||BVB||CL
-Marwin Hitz||BVB,WOB||DFB
-Jacob Bruun Larsen||BVB,VFB||DFB
-Scott Sinclair|gb-eng|CHE,MCI
-Sam Hutchinson|gb-eng|CHE
-Tal Ben Haim||CHE,MCI
-Estevão|br|CHE
-Thomas Strunz|de|FCB,VFB||DFB,EM
-Andreas Ottl|de|FCB||DFB
-Carsten Jancker|de|FCB||CL,DFB
-Marin Pongračić|de,hr|FCB
-Thorsten Fink|de|FCB||DFB|HSV
-Stéphane Henchoz||HSV,LIV
-Jaroslav Drobný||HSV,SVW
-Gilberto da Silva Melo|br|INT,TOT
-Cristiano Zanetti|it|INT,JUV,ROM
-Nicola Berti|it|INT,TOT
-Jocelyn Angloma|fr|INT,PSG||CL
-Juan Pablo Carrizo|ar|INT
-Mauro Bellugi|it|INT,NAP
-Herbert Prohaska||INT,ROM
-Yann M’Vila|fr|INT|Yann M'Vila
-Luigi Bertolini|it|JUV||WM|JUV
-Daniel Fonseca|uy|JUV,NAP,ROM
-Umberto Caligaris|it|JUV||WM|JUV
-Luis del Sol|es|JUV,RMA,ROM||CL,EM
-Marcelo Zalayeta|uy|JUV,NAP
-Simone Padoin|it|JUV
-Emil Audero|it|JUV|Emil Audero Mulyadi
-Guglielmo Vicario|it|JUV,TOT
+Ilaix Moriba||BAR,RBL
+Mergim Mavraj|de|HSV|Mërgim Mavraj
+Abdelaziz Barrada|fr|||||PSG
+Mitchell Weiser|de|FCB,LEV,SVW||DFB
+Hércules Brito Ruas|br||Brito|WM
+Wolfgang Dremmler|de|FCB||DFB
+Enrique Guaita|ar,it|ROM||WM
+Yıldıray Baştürk|de|LEV,VFB
+Víctor Machín Pérez|es|ATM|Vitolo
+Stefan Ortega Moreno|de|MCI|Stefan Ortega|CL
+Rani Khedira|de|RBL,VFB
+Oliver Glasner|||||SGE,WOB
+Paul Verhaegh|nl|WOB
+Fagner|br|WOB
+Hannibal Mejbri||MUN||||ASM
+Fran García|es|RMA||CL
+Bilal El Khannouss|be|VFB
 Federico Gatti|it|JUV
-Pirmin Schwegler||LEV,SGE
-Claudio Reyna||LEV,MCI,WOB
-Hans Sarpei||LEV,S04,WOB||DFB
-Timothy Fosu-Mensah|nl|LEV,MUN||DFB
-Ronnie Whelan||LIV||CL
-Jordon Ibe|gb-eng|LIV
-Phil Neal|gb-eng|LIV||CL|MCI
-Danny Murphy|gb-eng|LIV,TOT
-Steven Caulker|gb-eng|LIV,TOT
-Sylvain Distin|fr|MCI,PSG
-Enes Ünal|tr|MCI
-Patrick Roberts|gb-eng|MCI
-Steve Coppell|gb-eng|MUN|||MCI
-Tyler Blackett|gb-eng|MUN
-Gabriel Obertan|fr|MUN
-Paolo Cannavaro|it|NAP
-Faouzi Ghoulam|fr|NAP
-Yuri Berchiche|es|PSG,TOT
-Jonathan Ikoné|fr|PSG
-Dominique Rocheteau|fr|PSG||EM
-Arnau Tenas|es|PSG|Arnau Francisco Tenas Bazan
-Bruma|pt|RBL
-Alexander Schlager||RBL,SVW
-Amadou Haidara||RBL||DFB
-Jordi Codina|es|RMA
-Sávio|br|RMA||CL
-Julien Faubert|fr|RMA
-César Sánchez|es|RMA,TOT||CL
-Gerson|br|ROM|Gerson Santos Putin
-Attilio Ferraris|it|ROM||WM
-Carlos Zambrano||S04,SGE
-Gonçalo Paciência|pt|S04,SGE
-Daniel Jensen||SVW||DFB
-Mounir El Hamdaoui|nl|TOT
-Younès Kaboul|fr|TOT|Younes Kaboul
-Oliver Skipp|gb-eng|TOT
-Christian Gentner|de|VFB,WOB
-Angelo Stiller|de|VFB||DFB
-Andrés D’Alessandro|ar|WOB|Andrés D'Alessandro
-Adri van Tiggelen|nl|||EM
-Eliseu|pt|||EM
-Jupp Derwall|de|||EM
-Roger Lemerre|fr|||EM
-Christoph Daum|de||||LEV,SGE,VFB
-Marcelino Martínez|es||Marcelino Martínez Cao|EM
-Everaldo Marques da Silva|br||Everaldo|WM
-Norberto Alonso|ar|||WM
+Manuel Friedrich|de|BVB,LEV,SVW
+Jamie Gittens|gb-eng|BVB,CHE||||MCI
+Estevão|br|CHE|Estêvão
+Mateo Musacchio|ar|ACM
+Philipp Degen||BVB,LIV,VFB
+Bruma|pt|RBL|Armindo Bruma
+Max Dowman|gb-eng|ARS
 Liam Rosenior|gb-eng||||CHE
-Jamie Leweling|de|||DFB
-Alberico Evani|it|ACM||CL
-Mancini|br|ACM,INT,ROM
-Fabrizio Miccoli|it|ACM,JUV
-Ümit Davala|de|ACM,INT,SVW||DFB
-Nicola Legrottaglie|it|ACM,JUV
-Sandro Salvadore|it|ACM,JUV||EM
-Angelo Anquilletti|it|ACM||CL,EM
-Riccardo Saponara|it|ACM
-José Chamot|ar|ACM,ATM
-Mattia Caldara|it|ACM,JUV
-Andrea Conti|it|ACM
-Fodé Ballo-Touré||ACM,ASM
-Guy Demel||ARS,BVB,HSV
-Stefan Schwarz||ARS,LEV
-Emiliano Viviano|it|ARS,INT
-Benik Afobe|gb-eng|ARS
-André Clarindo dos Santos|br|ARS|André Santos
-Eduardo César Gaspar|br,pt|ARS|Edu
-Myles Lewis-Skelly|gb-eng|ARS
-Cristhian Mosquera|es|ARS
-Rabiu Afolabi||ASM,NAP
-Vladimir Jugović||ASM,ATM,INT,JUV||CL
-Bernard Genghini|fr|ASM||EM
-Søren Lerby||ASM,FCB||CL,DFB|FCB
-Leandro Cufré|ar|ASM,ROM
-Igor Iwanowitsch Dobrowolski||ATM|Igor Dobrovolski|CL
-Óliver Torres|es|ATM
-Matías Kranevitter|ar|ATM
-Pedro Obiang|es|ATM
-Santiago Ezquerro|es|ATM,BAR
-Florent Sinama-Pongolle|fr|ATM,LIV|Florent Sinama Pongolle
-Alberto Botía|es|BAR
-Luis Milla|es|BAR,RMA
-Oleguer|es|BAR|Oleguer Presas|CL
-Efraín Juárez||BAR,RMA
-Josep Samitier|es|BAR,RMA|||ATM,BAR
-Víctor Muñoz|es|BAR
-Rafa Mir|es|BAR
-Roberto Trashorras|es|BAR
-Raúl Vicente Amarilla|es|BAR|Raúl Amarilla
-Fabian Johnson|de|BMG,WOB
-Patrick Herrmann|de|BMG
-Nico Schulz|de|BMG,BVB||DFB
-Maximilian Wöber||BMG,S04,SVW
-Michael Lang||BMG,SVW
-Christian Wörns|de|BVB,LEV,PSG||DFB
-Moritz Leitner|de|BVB,VFB||DFB
-Maximilian Philipp|de|BVB,SVW,WOB
-Slobodan Rajković||CHE,HSV
-Gustavo Poyet|uy|CHE,TOT|Gus Poyet
-Mbark Boussoufa|nl|CHE
-Tariq Lamptey|gb-eng|CHE
-Paulo Sérgio Silvestre do Nascimento|br|FCB,LEV,ROM|Paulo Sérgio|CL,DFB,WM
-Dieter Hoeneß|de|FCB,VFB||DFB
-Bernd Förster|de|FCB,VFB||EM
-Nils Petersen|de|FCB,SVW
-Jan Kirchhoff|de|FCB,S04|||VFB
-Fiete Arp|de|FCB,HSV
+Valentino Lazaro||BMG,INT
+Enes Ünal|tr|MCI
+Tyler Blackett|gb-eng|MUN
+Patrick Roberts|gb-eng|MCI
+Carlos Salcedo||SGE||DFB
+Gonçalo Paciência|pt|S04,SGE
+Luis del Sol|es|JUV,RMA,ROM||CL,EM
+Carsten Jancker|de|FCB||CL,DFB
+Emil Audero|it|JUV|Emil Audero Mulyadi
+Gerson|br|ROM|Gerson Santos Putin
+Yann M’Vila|fr|INT|Yann M'Vila
+Michel Hidalgo|fr|ASM||EM
+Jonathan Ikoné|fr|PSG
+Alexander Schlager||RBL,SVW
+Timothy Fosu-Mensah|nl|LEV,MUN||DFB
+Marco Fabián||SGE||DFB
+Faouzi Ghoulam|fr|NAP
+Roger Lemerre|fr|||EM
+Marcelino Martínez|es||Marcelino Martínez Cao|EM
+Herbert Prohaska||INT,ROM
+Steven Caulker|gb-eng|LIV,TOT
+Amadou Haidara||RBL||DFB
+Jacob Bruun Larsen||BVB,VFB||DFB
+Bartosz Salamon|pl|ACM
+Joey Veerman|nl|BVB
+Tal Ben Haim||CHE,MCI
+Adri van Tiggelen|nl|||EM
+Marin Pongračić|de,hr|BVB,WOB||||FCB
+Danny Murphy|gb-eng|LIV,TOT
+Gabriel Obertan|fr|MUN||||PSG
+Scott Sinclair|gb-eng|CHE,MCI
+Younès Kaboul|fr|TOT|Younes Kaboul
+Gilberto da Silva Melo|br|INT,TOT
+Cristian Brocchi|it|ACM,INT||CL|ACM
+Paolo Cannavaro|it|NAP
+Marek Heinz||BMG,HSV
+Sam Hutchinson|gb-eng|CHE
+Stéphane Henchoz||HSV,LIV
+Cristiano Zanetti|it|INT,JUV,ROM
+Stéphane Chapuisat||BVB||CL
+Daniel Jensen||SVW||DFB
+Andrés D’Alessandro|ar|WOB|Andrés D'Alessandro
+Jaroslav Drobný||HSV,SVW
+César Sánchez|es|RMA,TOT||CL
+Ricardo Oliveira|br|ACM||CL
+Julien Faubert|fr|RMA
+Javier Manquillo|es|ATM,LIV|Javi Manquillo|||RMA
+Hans Sarpei||LEV,S04,WOB||DFB
+Marcelo Zalayeta|uy|JUV,NAP
+Sylvain Distin|fr|MCI,PSG
+Iván de la Peña|es|BAR
+Jordi Codina|es|RMA
+Nampalys Mendy|fr|ASM
+Juan Pablo Carrizo|ar|INT
+Germán Burgos|ar|ATM
+Simone Padoin|it|JUV
+Gabri|es|BAR|Gabri García
+Florin Răducioiu||ACM,ASM,VFB||CL
+Claudio Reyna||LEV,MCI,WOB
+Eusebio Sacristán|es|ATM,BAR||CL|BAR
+Oier Olazábal|es|BAR
+Jonathan Soriano|es|BAR|Jonatan Soriano
+Sávio|br|RMA||CL
+Yuri Berchiche|es|PSG,TOT
+Dominique Rocheteau|fr|PSG||EM
+Patrick Battiston|fr|ASM||EM
+Steve Coppell|gb-eng|MUN|||MCI
+Luca Antonelli|it|ACM
+Everaldo Marques da Silva|br||Everaldo|WM
+Carlos Zambrano||S04,SGE
+Guglielmo Vicario|it|JUV,TOT
+Andreas Ottl|de|FCB||DFB
+Amarildo|br|ACM,ROM|Amarildo Tavares da Silveira|WM
+Dirceu|br|ATM,NAP
+Jocelyn Angloma|fr|INT,PSG||CL
+Nicola Berti|it|INT,TOT
+Daniel Fonseca|uy|JUV,NAP,ROM
+Attilio Ferraris|it|ROM||WM
+Phil Neal|gb-eng|LIV||CL|MCI
+Ignacio Camacho|es|ATM,WOB
+Mauro Bellugi|it|INT,NAP
+Pierino Prati|it|ACM,ROM||CL,EM
+Jupp Derwall|de|||EM
+Ronnie Whelan||LIV||CL
+Thorsten Fink|de|FCB||DFB|HSV
+Oliver Skipp|gb-eng|TOT
+Thomas Strunz|de|FCB,VFB||DFB,EM
+Aymen Abdennour||ASM,SVW
+Christian Gentner|de|VFB,WOB
+Eike Immel|de|BVB,MCI,VFB||EM
+Jordon Ibe|gb-eng|LIV
+Mounir El Hamdaoui|nl|TOT
+Jesús María Pereda|es|BAR,RMA||EM
+Jamie Leweling|de|VFB||DFB
+Luigi Bertolini|it|JUV||WM|JUV
+Umberto Caligaris|it|JUV||WM|JUV
+Angelo Stiller|de|FCB,VFB||DFB
+Marwin Hitz||BVB,WOB||DFB
+Ibrahima Traoré|fr|BMG,VFB
+Eliseu|pt|||EM
+Arnau Tenas|es|PSG|Arnau Francisco Tenas Bazan
+Christoph Daum|de||||LEV,SGE,VFB
+Pirmin Schwegler||LEV,SGE
+Daniel Maldini|it|ACM
+Norberto Alonso|ar|||WM
 Mathys Tel|fr|FCB,TOT
-Anthony Yeboah||HSV,SGE|Tony Yeboah
-Levin Öztunali|de|HSV,LEV,SVW|Levin Öztunalı
-Mario Corso|it|INT||CL|INT
-Saphir Taïder|fr|INT
-Kerlon|br|INT|Kerlon Moura Souza
-Vampeta|br|INT,PSG||WM
-Wim Jonk|nl|INT
-Angelo Domenghini|it|INT,ROM||EM
-Virginio Rosetta|it|JUV||WM|JUV
-Gino Colaussi|it|JUV||WM
-Marco Motta|it|JUV,ROM
-Moreno Torricelli|it|JUV||CL
-Alessio Tacchinardi|it|JUV||CL
-Rolando Mandragora|it|JUV
-Carsten Ramelow|de|LEV
-Cristiano Marques Gomes|br|LEV|Cris
-Amine Adli||LEV||DFB
-Jon Flanagan|gb-eng|LIV
-Nick Barmby|gb-eng|LIV,TOT
-Don Revie|gb-eng|MCI
-Nedum Onuoha|gb-eng|MCI
-Sávio|br|MCI,TOT|Savinho
-Ryan Shawcross|gb-eng|MUN
-James Wilson|gb-eng|MUN
-Cameron Borthwick-Jackson|gb-eng|MUN
-Diego Demme|de|NAP,RBL
-Alessandro Gamberini|it|NAP
-Alessandro Buongiorno|it|NAP
-Rafael Cabral|br|NAP
-Jesper Lindstrøm||NAP,SGE
-Giuseppe Giannini|it|NAP,ROM
-Paul Le Guen|fr|PSG|||PSG
+Cristhian Mosquera|es|ARS
 Lucas Beraldo|br|PSG||CL
-Joël Bats|fr|PSG||EM|PSG
-Stefan Ilsanker||RBL,SGE
-Francisco Buyo|es|RMA
-Rafael Gordillo|es|RMA
-Pedro León Sánchez Gil|es|RMA|Pedro León
-Lucas Silva Borges|br|RMA|Lucas Silva
-Leandro Castán|br|ROM
-Ante Ćorić|hr|ROM
-Mile Svilar|be|ROM
+Myles Lewis-Skelly|gb-eng|ARS
 Erik Jendrišek||S04||DFB
-Bernard Dietz|de|S04||EM
-Nikola Katić|hr|S04
-Sergio Escudero|es|S04|Sergio Escudero Palomo|DFB
-Timothy Chandler||SGE||DFB
-Johan Micoud|fr|SVW||DFB,EM
-Jake Livermore|gb-eng|TOT
-Adam Smith|gb-eng|TOT
-Danny Blanchflower||TOT|||CHE
-Kyle Walker-Peters|gb-eng|TOT
-Bryan Gil|es|TOT
-Chris Führich|de|VFB||DFB
-Robin Knoche|de|WOB||DFB
-Josué|br|WOB|Josué Anunciado de Oliveira
-Marcel Schäfer|de|WOB||DFB
-Jan Polák||WOB||DFB
-Werner Liebrich|de|||WM
-Werner Kohlmeyer|de|||WM
-Gaetano Castrovilli|it|||EM
-Raymond Goethals|be|||CL
-Huub Stevens|nl|||DFB|HSV,S04,VFB
-Branko Zebec|||||BVB,FCB,HSV,SGE,VFB
-Gyula Lóránt|||||FCB,S04,SGE
-Lucien Favre|||||BMG,BVB
-Zlatko Čajkovski|hr||||FCB
-Ricardo Luís Pozzi Rodrigues|br||Ricardinho|WM
+Nico Schulz|de|BMG,BVB||DFB
+Fabrizio Miccoli|it|JUV||||ACM
+Levin Öztunali|de|HSV,LEV,SVW|Levin Öztunalı
+Vladimir Jugović||ASM,ATM,INT,JUV||CL
+Rabiu Afolabi||ASM,NAP
 Márcio Roberto dos Santos|br||Márcio Santos|WM
-Jorge Olguín|ar|||WM
-Ricardo Giusti|ar|||WM
+Leandro Castán|br|ROM
+Nils Petersen|de|FCB,SVW
+Josué|br|WOB|Josué Anunciado de Oliveira
+Sandro Salvadore|it|ACM,JUV||EM
+Maximilian Philipp|de|BVB,SVW,WOB
+Christian Wörns|de|BVB,LEV,PSG||DFB
+James Wilson|gb-eng|MUN
+Ante Ćorić|hr|ROM
+Johan Micoud|fr|SVW||DFB,EM
+Mattia Caldara|it|ACM,JUV
+Rolando Mandragora|it|JUV
+Roberto Trashorras|es|BAR
+Vampeta|br|INT,PSG||WM
+Pedro Obiang|es|||||ATM
+Zlatko Čajkovski|hr||||FCB
+Andrea Conti|it|ACM
+Cameron Borthwick-Jackson|gb-eng|MUN
+Rafa Mir|es|BAR
+Moritz Leitner|de|BVB,VFB||DFB
+Maximilian Wöber||BMG,S04,SVW
+Stefan Ilsanker||RBL,SGE
+Paul Le Guen|fr|PSG|||PSG
+Emiliano Viviano|it|ARS,INT
+Ryan Shawcross|gb-eng|MUN
+Marcel Schäfer|de|WOB||DFB
+Gino Colaussi|it|JUV||WM
 Edmund Conen|de||||LEV
-Romeo Benetti|it|ACM,INT,JUV,ROM
-Winston Bogarde|nl|ACM,BAR,CHE||CL
-Claudio Borghi|ar|ACM||WM
-Marco Donadel|it|ACM,NAP
-Antonio Mirante|it|ACM,JUV,ROM
-Andrea Bertolacci|it|ACM,ROM
-Hachim Mastour|it|ACM
-Pablo García|uy|ACM,ATM,RMA|Pablo Gabriel García
-José Mauri|it|ACM
-Yunus Musah|gb-eng|ACM
-Raoul Bellanova|it|ACM,INT
-Richard Wright|gb-eng|ARS,MCI
-Tony Woodcock|gb-eng|ARS||CL
-Liam Brady||ARS,INT,JUV
-Jérémie Aliadière|fr|ARS
-Yvon Le Roux|fr|ASM,PSG||EM
-Jérôme Rothen|fr|ASM,PSG
-Bruno Bellone|fr|ASM||EM
-Dieumerci Mbokani||ASM,WOB
-Ismail Jakobs|de|ASM
-Jerko Leko|hr|ASM
-Salif Diao||ASM,LIV
-Anderson Luiz de Carvalho|br|ASM,PSG|Nenê
-Marcos Lopes|pt|ASM,MCI
-Andoni Goikoetxea Olaskoaga|es|ATM|Andoni Goikoetxea
-Álvaro Domínguez|es|ATM,BMG,RMA
-Antonio López|es|ATM
-Cléber Santana|br|ATM
-Felipe|br|ATM|Felipe Augusto de Almeida Monteiro
-Mariano Pernía|es|ATM
-Pablo Ibáñez|es|ATM
-Albert Jorquera|es|BAR
-Luis Cubilla|uy|BAR
-Diego Capel|es|BAR
-José Mari Bakero|es|BAR||CL
-Guillermo Amor|es|BAR
-Estanislao Basora|es|BAR|Estanislau Basora
-Joan Verdú|es|BAR
-Iago Falque|es|BAR,JUV,ROM,TOT
-Jordi Gómez|es|BAR
-Frank Mill|de|BMG,BVB||DFB,WM
-Michaël Cuisance|fr|BMG,FCB||DFB
-Steve Gohouri||BMG,PSG
-Reinier|br|BVB,RMA||DFB
-Felipe Santana|br|BVB,S04||DFB
-Jeremy Toljan|de|BVB
-Felix Passlack|de|BVB||DFB
-Leonardo Bittencourt|de|BVB,SVW
-Josh McEachran|gb-eng|CHE
-Carlos Luciano da Silva|br|CHE,S04|Mineiro
-Lewis Baker|gb-eng|CHE
-Dennis Wise|gb-eng|CHE
-Mike Penders|be|CHE
-Thomas Linke|de|FCB,S04||CL,DFB
-Paul Wanner|de|FCB
-Lennart Karl|de|FCB||DFB
-Sidney Sam|de|HSV,LEV,S04
-Tommaso Rocchi|it|INT,JUV
-Andy van der Meyde|nl|INT
-Marco Benassi|it|INT
-Jair da Costa|br|INT,ROM||CL,WM
-Ernesto Mascheroni|it,uy|INT||WM
-Cristiano Biraghi|it|INT
-Olivier Dacourt|fr|INT,ROM
-Riccardo Ferri|it|INT
-Raffaele Palladino|it|JUV
-Riccardo Orsolini|it|JUV
-Diego Placente|ar|LEV
-Jurica Vranješ|hr|LEV,SVW,VFB||DFB
-Wendell Nascimento Borges|br|LEV
-Thomas Brdarić|de|LEV,VFB,WOB|||WOB
-Lucas Alario|ar|LEV,SGE
-Mitchel Bakker|nl|LEV,PSG
-Andrea Dossena|it|LIV,NAP
-Daniel Sánchez Ayala|es|LIV|Daniel Ayala
-Tiago Ilori|pt|LIV
-Rio Ngumoha|gb-eng|LIV
-Stefan Bajčetić|es|LIV|Stefan Bajcetic
-Ben Mee|gb-eng|MCI
-Billy Meredith||MCI,MUN
-Gary Pallister|gb-eng|MUN
-Angel Gomes|gb-eng|MUN
-James Garner|gb-eng|MUN
+Danny Blanchflower||TOT|||CHE
+Benik Afobe|gb-eng|ARS
+Nikola Katić|hr|S04
+Óliver Torres|es|ATM
+Riccardo Saponara|it|ACM
+Nick Barmby|gb-eng|LIV,TOT
+Mancini|br|ACM,INT,ROM
+Cristiano Marques Gomes|br|LEV|Cris
+Jan Polák||WOB||DFB
+Kyle Walker-Peters|gb-eng|TOT
+Pedro León Sánchez Gil|es|RMA|Pedro León
+Nedum Onuoha|gb-eng|MCI
+André Clarindo dos Santos|br|ARS|André Santos
+Nicola Legrottaglie|it|ACM,JUV
+Santiago Ezquerro|es|ATM,BAR
+Alessandro Gamberini|it|NAP
+Ümit Davala|de|ACM,INT,SVW||DFB
+Kerlon|br|INT|Kerlon Moura Souza
+Oleguer|es|BAR|Oleguer Presas|CL
+Jon Flanagan|gb-eng|LIV
+Eduardo César Gaspar|br,pt|ARS|Edu
+Leandro Cufré|ar|ASM,ROM
+Efraín Juárez||BAR||||RMA
+Paulo Sérgio Silvestre do Nascimento|br|FCB,LEV,ROM|Paulo Sérgio|CL,DFB,WM
+Marco Motta|it|JUV,ROM
+Gustavo Poyet|uy|CHE,TOT|Gus Poyet
+Jake Livermore|gb-eng|TOT
+Josep Samitier|es|BAR,RMA|||ATM,BAR
+Florent Sinama-Pongolle|fr|ATM,LIV|Florent Sinama Pongolle
+José Chamot|ar|ACM,ATM
+Slobodan Rajković||CHE,HSV
+Don Revie|gb-eng|MCI
+Fodé Ballo-Touré||ACM,ASM||||PSG
+Wim Jonk|nl|INT
+Igor Iwanowitsch Dobrowolski||ATM|Igor Dobrovolski|CL
+Guy Demel||ARS,BVB,HSV
+Matías Kranevitter|ar|ATM
+Gaetano Castrovilli|it|||EM
+Moreno Torricelli|it|JUV||CL
+Anthony Yeboah||HSV,SGE|Tony Yeboah
+Víctor Muñoz|es|BAR
+Alessio Tacchinardi|it|JUV||CL
+Mile Svilar|be|ROM
+Mario Corso|it|INT||CL|INT
+Fiete Arp|de|FCB,HSV
+Bernard Genghini|fr|ASM||EM
+Stefan Schwarz||ARS,LEV
+Carsten Ramelow|de|LEV
+Søren Lerby||ASM,FCB||CL,DFB|FCB
+Huub Stevens|nl|||DFB|HSV,S04,VFB
+Francisco Buyo|es|RMA
+Giuseppe Giannini|it|NAP,ROM
+Raymond Goethals|be|||CL
+Chris Führich|de|BVB,VFB||DFB||S04
+Alberico Evani|it|ACM||CL
+Rafael Gordillo|es|RMA
+Alberto Botía|es|BAR
+Virginio Rosetta|it|JUV||WM|JUV
+Raúl Vicente Amarilla|es|BAR|Raúl Amarilla
+Miro Muheim||HSV||||CHE
+Angelo Anquilletti|it|ACM||CL,EM
+Luis Milla|es|BAR,RMA
+Alessandro Buongiorno|it|NAP
+Jorge Olguín|ar|||WM
+Fabian Johnson|de|BMG,WOB
+Branko Zebec|||||BVB,FCB,HSV,SGE,VFB
+Angelo Domenghini|it|INT,ROM||EM
+Lucien Favre|||||BMG,BVB
+Gyula Lóránt|||||FCB,S04,SGE
+Werner Liebrich|de|||WM
+Patrick Herrmann|de|BMG
+Mbark Boussoufa|nl|CHE
+Jan Kirchhoff|de|FCB,S04|||VFB|SGE
+Diego Demme|de|NAP,RBL
+Adam Smith|gb-eng|TOT
+Dieter Hoeneß|de|FCB,VFB||DFB
+Bryan Gil|es|TOT
+Werner Kohlmeyer|de|||WM
+Rafael Cabral|br|NAP
+Bernd Förster|de|FCB,VFB||EM
+Timothy Chandler||SGE||DFB
+Jesper Lindstrøm||NAP,SGE,WOB
+Amine Adli||LEV||DFB
+Lucas Silva Borges|br|RMA|Lucas Silva
+Michael Lang||BMG,SVW
+Bernard Dietz|de|S04||EM
+Sergio Escudero|es|S04|Sergio Escudero Palomo|DFB
+Ricardo Giusti|ar|||WM
+Joël Bats|fr|PSG||EM|PSG
+Ricardo Luís Pozzi Rodrigues|br||Ricardinho|WM
+Tariq Lamptey|gb-eng|CHE
+Robin Knoche|de|WOB||DFB
+Saphir Taïder|fr|INT
+Sávio|br|MCI,TOT|Savinho
+Paulo Fonseca|pt||||ACM,ROM
 Neil El Aynaoui||RBL,ROM
+Paul Wanner|de|FCB
+Stefan Bajčetić|es|LIV|Stefan Bajcetic
+Mike Penders|be|CHE
+Orlando Engelaar|nl|S04
+Hachim Mastour|it|ACM
 Rafael Alkorta|es|RMA
+Winston Bogarde|nl|ACM,BAR,CHE||CL
+Marco Benassi|it|INT
+Steed Malbranque|fr|TOT
+Lennart Karl|de|FCB||DFB||SGE
+Rio Ngumoha|gb-eng|LIV
+Andrea Bertolacci|it|ACM||||ROM
 Pedro Mosquera|es|RMA
-Raúl de Tomás|es|RMA
+Wendell Nascimento Borges|br|LEV
+Lewis Baker|gb-eng|CHE
+José Mauri|ar,it|ACM
+Thomas Linke|de|FCB,S04||CL,DFB
+Tony Woodcock|gb-eng|ARS||CL
+Álvaro Domínguez|es|ATM,BMG,RMA
+Felipe|br|ATM|Felipe Augusto de Almeida Monteiro
+Felix Passlack|de|BVB||DFB
+Riccardo Ferri|it|INT
 Willian José|br|RMA
-Chendo|es|RMA
+Ray Wilson|gb-eng|||WM
+Jérôme Rothen|fr|ASM,PSG
+Riccardo Orsolini|it|JUV
+Pablo García|uy|ACM,ATM,RMA|Pablo Gabriel García
+Marcos Lopes|pt|ASM,MCI
+Raffaele Palladino|it|JUV
+Antonio López|es|ATM
+Angel Gomes|gb-eng|MUN
+Josh McEachran|gb-eng|CHE
+Andy van der Meyde|nl|INT
+Andrea Dossena|it|LIV,NAP
+Carlos Luciano da Silva|br|CHE,S04|Mineiro
+Albert Jorquera|es|BAR
+Pablo Ibáñez|es|ATM
+Diego Capel|es|BAR
 Raúl Bravo|es|RMA
+Jerko Leko|hr|ASM
+Olivier Dacourt|fr|INT,ROM
+Marco Donadel|it|ACM,NAP
+Anderson Luiz de Carvalho|br,es|ASM,PSG|Nenê
+Mariano Pernía|es|ATM
+Jeremy Toljan|de|BVB||||VFB
+Jérémie Aliadière|fr|ARS
+José Mari Bakero|es|BAR||CL
+Dennis Wise|gb-eng|CHE
+Guillermo Amor|es|BAR
+Diego Placente|ar|LEV
+Daniel Sánchez Ayala|es|LIV|Daniel Ayala
+Salif Diao||ASM,LIV
+Liam Brady||ARS,INT,JUV
+Andoni Goikoetxea Olaskoaga|es|ATM|Andoni Goikoetxea
+Joan Verdú|es|BAR|Joan Verdú Fernández
+Jurica Vranješ|hr|LEV,SVW,VFB||DFB
+Tomislav Ivić|hr||||ATM,PSG
+Steve Gohouri||BMG,PSG
+Darren Anderton|gb-eng|TOT
+Ben Mee|gb-eng|MCI
 Cesare Bovo|it|ROM
+Richard Wright|gb-eng|ARS,MCI
+Gary Pallister|gb-eng|MUN
+Sidney Sam|de|HSV,LEV,S04
+Michaël Cuisance|fr|BMG,FCB||DFB
+Orlando Peçanha de Carvalho|br||Orlando Peçanha|WM
+Alfred Pfaff|de|SGE||WM
+Iago Falque|es|JUV,ROM,TOT||||BAR
+Fred Rutten|nl||||S04
+Jordi Gómez|es|||||BAR
+Didier Six|fr|VFB||EM
+Billy Meredith||MCI,MUN
+Eduardo Gonçalves de Oliveira|br|S04|Edu|DFB
+Rune Bratseth||SVW||DFB
+Estanislao Basora|es|BAR|Estanislau Basora
 Amedeo Biavati|it|ROM||WM
 Amedeo Carboni|it|ROM
-Roberto Pruzzo|it|ROM
-Dmitri Anatoljewitsch Alenitschew||ROM|Dmitri Alenichev|CL
-Orlando Engelaar|nl|S04
-Eduardo Gonçalves de Oliveira|br|S04|Edu|DFB
-Alfred Pfaff|de|SGE||WM
-Rune Bratseth||SVW||DFB
-Josef Piontek|de|SVW|Sepp Piontek|DFB|SVW
-Darren Anderton|gb-eng|TOT
-Steed Malbranque|fr|TOT
-Bill Nicholson|gb-eng|TOT|||TOT
-Tom Carroll|gb-eng|TOT
-Didier Six|fr|VFB||EM
-Wolfgang Weber|de|||DFB|SVW
-Paulo Fonseca|pt||||ACM,ROM
-Marco Rose|de|||DFB|BMG,BVB,RBL
+Chendo|es|RMA
+Bruno Bellone|fr|ASM||EM
 Jorge Costa|pt|||CL
-Fred Rutten|nl||||S04
-Tomislav Ivić|hr||||ATM,PSG
-Ray Wilson|gb-eng|||WM
+Mitchel Bakker|nl|LEV,PSG
+Josef Piontek|de|SVW|Sepp Piontek|DFB|SVW
 Maxime Bossis|fr|||EM
-Dettmar Cramer|de|||CL|FCB,LEV,SGE
-Orlando Peçanha de Carvalho|br||Orlando Peçanha|WM
 Ricardo La Volpe|ar|||WM
+Dettmar Cramer|de|||CL|FCB,LEV,SGE
+Wolfgang Weber|de|||DFB|SVW
+Cléber Santana|br|ATM
+Roberto Pruzzo|it|ROM
+Claudio Borghi|ar|ACM||WM
 Julio Olarticoechea|ar|||WM
+Felipe Santana|br|BVB,S04||DFB
+Dmitri Anatoljewitsch Alenitschew||ROM|Dmitri Alenichev|CL
+Marco Rose|de|||DFB|BMG,BVB,RBL
+Frank Mill|de|BMG,BVB||DFB,WM
+Dieumerci Mbokani||ASM,WOB
+Luis Cubilla|uy|BAR
+Lucas Alario|ar|LEV,SGE
+Raoul Bellanova|it|INT||||ACM
+Tom Carroll|gb-eng|TOT
+Antonio Mirante|it|ACM,JUV,ROM
+James Garner|gb-eng|MUN
+Thomas Brdarić|de|LEV,VFB,WOB|||WOB
+Raúl de Tomás|es|RMA
+Reinier|br|BVB,RMA||DFB
+Romeo Benetti|it|ACM,INT,JUV,ROM
+Leonardo Bittencourt|br,de|BVB,SVW
 Omar Larrosa|ar|||WM
+Bill Nicholson|gb-eng|TOT|||TOT
+Jair da Costa|br|INT,ROM||CL,WM
+Ernesto Mascheroni|it,uy|INT||WM
+Ismail Jakobs|de|ASM
+Tommaso Rocchi|it|INT,JUV
+Tiago Ilori|pt|LIV
+Cristiano Biraghi|it|INT
 Rubén Galván|ar|||WM
-Digão|br|ACM
-Dídac Vilà|es|ACM
-Alexander Merkel|de|ACM,VFB
-Jesper Blomqvist||ACM,MUN||CL
-Joe Jordan||ACM,MUN
-Marco Simone|it|ACM,ASM,PSG||CL|ASM
-Kévin Constant|fr|ACM
-Gabriel Vasconcelos Ferreira|br|ACM,NAP|Gabriel
-Luka Romero|ar|ACM
+Yvon Le Roux|fr|ASM,PSG||EM
+Yunus Musah|gb-eng|ACM
+Fabian Rieder||VFB||DFB
 Koni De Winter|be|ACM,JUV
-Niall Quinn||ARS,MCI
-Henri Lansbury|gb-eng|ARS
-Lee Dixon|gb-eng|ARS
-Pablo Marí Villar|es|ARS,MCI|Pablo Marí
-Paul Mariner|gb-eng|ARS
-Ignasi Miquel|es|ARS,BAR
-Oğuzhan Özyakup|nl,tr|ARS
-George Graham||ARS,CHE,MUN|||ARS,TOT
-Nacer Barazite|nl|ARS,ASM
-Fábio Vieira|pt|ARS,HSV
-Claude Puel|fr|ASM|||ASM
-Carl Medjani|fr|ASM,LIV
-Gerard López|es|ASM,BAR|||BAR
-John Sivebæk||ASM,MUN||EM
-Jemerson|br|ASM
-Ignacio María González|uy|ASM
-Philippe Christanval|fr|ASM,BAR
-José Manuel Jurado|es|ATM,RMA,S04||DFB
-Jesús Gámez|es|ATM
-Raphael Wicky||ATM,HSV,SVW|Raphaël Wicky|DFB
-Rúben Micael|pt|ATM
-Larbi Ben Barek|fr|ATM|Larbi Benbarek
-Pizzi|pt|ATM
-Javier Arizmendi|es|ATM|Ángel Javier Arizmendi
-Sergi Gómez|es|BAR
-Thomas Christiansen|es|BAR
-Ferran Olivella|es|BAR||EM
-Albert Celades|es|BAR,RMA
-Francisco Carrasco|es|BAR|Lobo Carrasco
-Carles Pérez|es|BAR,ROM
+Ethan Mbappé|fr|PSG
+Claudio Echeverri|ar|LEV,MCI
 Marc Bernal|es|BAR
+Sergi Gómez|es|BAR
+Claude Puel|fr|ASM|||ASM
+Philippe Clement|be||||ASM
+Willi Schulz|de|HSV,S04
+Mijat Gaćinović||SGE||DFB
+Karim Rekik|nl|MCI
+José Rodolfo Pires Ribeiro|br|INT,ROM|Dodô
+Jemerson|br|ASM
+Patrick Helmes|de|LEV,WOB
+Frank Rost|de|HSV,S04,SVW||DFB|HSV
+Fabian Ernst|de|HSV,S04,SVW||DFB
+Reinaldo da Cruz Oliveira|br|PSG|Reinaldo
+Oliver Burke||RBL,SVW
+Vivian Woodward|gb-eng|CHE,TOT
+Pierluigi Gollini|it|NAP,ROM,TOT
+Ivano Bordon|it|INT||WM
+Maximilian Eggestein|de|SVW
+Amadou Diawara||NAP,ROM
+Leonardo Jardim|pt||||ASM
+Carles Pérez|es|BAR,ROM
+Ulrich Ramé|fr|||EM
+Dieter Eilts|de|SVW||DFB,EM
+Coke|es|S04|Jorge Andújar Moreno
+Gian Piero Ventura|it||||NAP
+Orel Mangala|be|HSV,VFB||||BVB
+Alex Meier|de|HSV,SGE|Alexander Meier|DFB|SGE
+Daniel Farke|de||||BMG,BVB
 Paul Stalteri||BMG,SVW,TOT||DFB
+Asier del Horno|es|CHE
 Karim Matmour||BMG,SGE
+Javier Garrido|es|MCI
+George Graham||ARS,CHE,MUN|||ARS,TOT
+Miguel Torres|es|RMA|Miguel Torres Gómez
+Nacer Barazite|nl|ARS,ASM
+Michael Mancienne|gb-eng|CHE,HSV
+Ignacio María González|uy|ASM
+Dídac Vilà|es|ACM
+Digão|br|ACM
+Pedro Mendes|pt|TOT||CL
+Ioannis Amanatidis||SGE,VFB|Giannis Amanatidis
+Marcin Kamiński|pl|S04,VFB
+Alexander Merkel|de|ACM||||VFB
+Rúben Micael|pt|ATM
+Matthew Etherington|gb-eng|TOT
+Niall Quinn||ARS,MCI
+Javier Arizmendi|es|ATM|Ángel Javier Arizmendi
+Henri Lansbury|gb-eng|ARS
+Jesper Blomqvist||ACM,MUN||CL
 Mikael Forssell||BMG,CHE
-Jörg Böhme|de|BMG,S04,SGE||DFB
+Philippe Christanval|fr|ASM,BAR
+Kyle Naughton|gb-eng|TOT
+David López Silva|es|NAP|David López
+Lee Dixon|gb-eng|ARS
+Joe Jordan||ACM,MUN
+Jacques Santini|fr||||TOT
 Kasey Keller||BMG,TOT
+Marek Saganowski|pl|HSV
+Ismael Urzaiz|es|||||RMA
+José Manuel Jurado|es|ATM,RMA,S04||DFB
+Luc Castaignos|nl|INT,SGE
+Carl Medjani|fr|ASM,LIV
+Bernard Diomède|fr|LIV||WM
+Stefano Tacconi|it|INT,JUV||CL
+Raimond Aumann|de|FCB||DFB,WM
+Marco Andreolli|it|INT,ROM
+Francisco Carrasco|es|BAR|Lobo Carrasco
+Ștefan Kovács||||CL|ASM
+Timm Klose||WOB||DFB
+Danijel Ljuboja||HSV,PSG,VFB,WOB
+Marco Simone|it|ACM,ASM,PSG||CL|ASM
+Júnior Baiano|br|SVW
+Kévin Constant|fr|ACM
+Gerard López|es|ASM,BAR|||BAR
+Bruce Grobbelaar||LIV||CL
+Jan Heintze||LEV||CL
+Héctor Rial|ar,es|RMA||CL
+Thomas Kraft|de|FCB||DFB
+Raphael Wicky||ATM,HSV,SVW|Raphaël Wicky|DFB
+Vicente Feola|br|||WM
+José Emilio Amavisca|es|RMA||CL
+Albert Celades|es|BAR,RMA
+Alfio Basile|ar||||ATM
 Rubén Sosa Ardáiz|uy|BVB,INT|Rubén Sosa
 Lothar Emmerich|de|BVB||DFB
-Fábio Silva|pt|BVB
-Asier del Horno|es|CHE
-Michael Mancienne|gb-eng|CHE,HSV
-Vivian Woodward|gb-eng|CHE,TOT
-Thomas Kraft|de|FCB||DFB
-Raimond Aumann|de|FCB||DFB,WM
-Marek Saganowski|pl|HSV
-Willi Schulz|de|HSV,S04
-Danijel Ljuboja||HSV,PSG,VFB,WOB
-Fabian Ernst|de|HSV,S04,SVW||DFB
-Frank Rost|de|HSV,S04,SVW||DFB|HSV
-Alex Meier|de|HSV,SGE|Alexander Meier|DFB|SGE
-Marco Andreolli|it|INT,ROM
-Pietro Ferraris|it|INT,NAP||WM
-Ivano Bordon|it|INT||WM
-Alejandro Scopelli|ar|INT,ROM
-Pietro Serantoni|it|INT,JUV,ROM||WM|ROM
-José Rodolfo Pires Ribeiro|br|INT,ROM
-Luc Castaignos|nl|INT,SGE
-Stefano Tacconi|it|INT,JUV||CL
-Massimo Bonini||JUV||CL
-Nicolò Fagioli|it|JUV
-Jan Heintze||LEV||CL
-Patrick Helmes|de|LEV,WOB
-Roberto Hilbert|de|LEV,VFB
-Claudio Echeverri|ar|LEV,MCI
-Robson Ponte|de|LEV,WOB
-Bruce Grobbelaar||LIV||CL
-Bernard Diomède|fr|LIV||WM
-Alex Teixeira Santos|br|LIV|Alex Teixeira
 Sepp van den Berg|nl|LIV
-Nathaniel Phillips|gb-eng|LIV,VFB|Nat Phillips
-Karim Rekik|nl|MCI
-Javier Garrido|es|MCI
-Walter Winterbottom|gb-eng|MUN
-Brandon Williams|gb-eng|MUN
-David López Silva|es|NAP
-Antonio Juliano|it|NAP||EM
-Amadou Diawara||NAP,ROM
-Pierluigi Gollini|it|NAP,ROM,TOT
-Reinaldo da Cruz Oliveira|br|PSG|Reinaldo
-Ethan Mbappé|fr|PSG
-Jean-Christophe Bahebeck|fr|PSG
-Mohamed Simakan|fr|RBL||DFB
-Ismael Urzaiz|es|RMA
-Héctor Rial|ar,es|RMA||CL
-José Emilio Amavisca|es|RMA||CL
-Miguel Torres|es|RMA|Miguel Torres Gómez
+Thomas Christiansen|es|BAR
+John Sivebæk||ASM,MUN||EM
+Alex Teixeira Santos|br|LIV|Alex Teixeira
 Jacinto Quincoces|es|RMA|||ATM,RMA
-Giancarlo De Sisti|it|ROM||EM
-Coke|es|S04|Jorge Andújar Moreno
-Marcin Kamiński|pl|S04,VFB
-Sebastian Jung|de|SGE,WOB||DFB
-Ioannis Amanatidis||SGE,VFB|Giannis Amanatidis
-Mijat Gaćinović||SGE||DFB
-Júnior Baiano|br|SVW
-Dieter Eilts|de|SVW||DFB,EM
-Maximilian Eggestein|de|SVW
-Kyle Naughton|gb-eng|TOT
-Pedro Mendes|pt|TOT||CL
-Orel Mangala|be|VFB
-Timm Klose||WOB||DFB
+Oğuzhan Özyakup|nl,tr|ARS
 John van ’t Schip|nl||John van 't Schip|EM
-Jacques Santini|fr||||TOT
+Walter Winterbottom|gb-eng|MUN
+Paul Mariner|gb-eng|ARS
+Ignasi Miquel|es|ARS||||BAR
+Nicolò Fagioli|it|JUV
+Mohamed Simakan|fr|RBL||DFB
+Roberto Hilbert|de|LEV,VFB
+Antonio Juliano|it|NAP||EM
+Jean-Christophe Bahebeck|fr|PSG
+Larbi Ben Barek|fr|ATM|Larbi Benbarek
+Pizzi|pt|ATM
+Fábio Vieira|pt|ARS,HSV
+Giancarlo De Sisti|it|ROM||EM
+Nathaniel Phillips|gb-eng|LIV,VFB|Nat Phillips
+Fábio Silva|pt|BVB
+Massimo Bonini||JUV||CL
+Brandon Williams|gb-eng|MUN
+Otto Barić|hr||||VFB
+Alejandro Scopelli|ar,it|INT,ROM
+Jörg Böhme|de|BMG,S04,SGE||DFB
+Pablo Marí Villar|es|ARS,MCI|Pablo Marí
+Ferran Olivella|es|BAR||EM
+Jesús Gámez|es|ATM
 Sergio Bertoni|it|||WM
 Schubert Gambetta|uy|||WM
-Alfio Basile|ar||||ATM
-Gian Piero Ventura|it||||NAP
-Daniel Farke|de||||BMG,BVB
-Ulrich Ramé|fr|||EM
-Philippe Clement|be||||ASM
-Leonardo Jardim|pt||||ASM
-Ștefan Kovács||||CL|ASM
-Vicente Feola|br|||WM
-Otto Barić|hr||||VFB
-Nevio Scala|it|ACM,INT,ROM|||BVB
-Jonathan Biabiany|fr|ACM,INT
-Ferruccio Valcareggi|it|ACM||EM|ROM
-Andrea Petagna|it|ACM
-Rodrigo Ely|br,it|ACM
-Jim Leighton||ARS,MUN
-Ray Kennedy|gb-eng|ARS,LIV||CL
-Leon Britton|gb-eng|ARS
-Ayden Heaven|gb-eng|ARS,MUN
-Albert Sambi Lokonga|be|ARS,HSV
-Rémi Garde|fr|ARS
-Nikola Pokrivač|hr|ASM
-Rachid Ghezzal|fr|ASM
-Valère Germain|fr|ASM
-Georges-Kévin Nkoudou|fr|ASM,TOT
-Olivier Kapo|fr|ASM,JUV
-Adelardo Rodríguez|es|ATM||EM
-Isacio Calleja|es|ATM||EM
-Enrique Collar|es|ATM
-Demis Nikolaidis|de|ATM||EM
-Roberto Jiménez Gago|es|ATM
-Kiko|es|ATM
-Javier Irureta|es|ATM
-Santiago Denia Sánchez|es|ATM|Santi Denia
-Daniel Alberto Díaz|ar|ATM|Cata Díaz
-José Luis Pérez Caminero|es|ATM,RMA|José Luis Caminero
-Sergio Camello|es|ATM
-Arthur Vermeeren|be|ATM,RBL
-Víctor Sánchez Mata|es|BAR
-César Rodríguez Álvarez|es|BAR|||BAR
-Jérôme Fernandez|fr|BAR
-Marc Crosas|es|BAR
-Josep Maria Fusté|es|BAR||EM
-Rubén Iván Martínez Andrade|es|BAR|Rubén Iván Martínez
-Santiago Bueno|uy|BAR
-Abel Ruiz|es|BAR
-Juan Miranda|es|BAR
-Gerard Martín|es|BAR
-Dieter Hecking|de|BMG,WOB||DFB|BMG,HSV,WOB
-Marvin Compper|de,fr|BMG,RBL,VFB
-Branimir Hrgota||BMG,SGE||DFB
-Vincenzo Grifo|de|BMG
-Marvin Ducksch|de|BVB,SVW
-Leonardo Balerdi|ar|BVB,ROM
-Patrick Owomoyela|de|BVB,HSV,SVW||DFB
-Marcus Bettinelli|gb-eng|CHE
-Chris Sutton|gb-eng|CHE
-Ed de Goey|nl|CHE
-Papy Mison Djilobodji||CHE,SVW|Papy Djilobodji
-Graeme Le Saux|gb-eng|CHE
-Mario Melchiot|nl|CHE
-Alex Stepney|gb-eng|CHE,MUN||CL
-Kiernan Dewsbury-Hall|gb-eng|CHE
-Ciriaco Sforza||FCB,INT
-Marc Roca|es|FCB|Marc Roca Junqué
-Wolfgang Rolff|de|HSV,LEV||CL|SVW,VFB
-Romeo Castelen|nl|HSV
-Davie Selke|de|HSV,RBL,SVW
-Émerson|de|HSV|Émerson Luiz Firmino
-Faas Wilkes|nl|INT
-Daniele Padelli|it|INT,LIV
-Ugo Locatelli|it|INT,JUV||WM
-Ivica Ivušić|hr|INT
-Alessandro Birindelli|it|JUV
-Emiliano Moretti|it|JUV
-Jonathan Zebina|fr|JUV,ROM
-Fabio Pecchia|it|JUV,NAP|||JUV
-Cristian Molinaro|it|JUV,VFB
-Marco Marchionni|it|JUV
-Mattia Cassani|it|JUV
-Stefan Reinartz|de|LEV,SGE
-Constant Djakpa||LEV,SGE
-Marko Babić|hr|LEV
-Dieter Herzog|de|LEV||WM
-Paul Konchesky|gb-eng|LIV,TOT
-David Ngog|fr|LIV,PSG
-Terry McDermott|gb-eng|LIV||CL
-Sander Westerveld|nl|LIV
-Danny Guthrie|gb-eng|LIV,MUN
-Jack Robinson|gb-eng|LIV
-Peter Reid|gb-eng|MCI|||MCI
-Joe Fagan|gb-eng|MCI||CL|LIV
-Justin Fashanu|gb-eng|MCI
-Pablo Maffeo|es|MCI,VFB
-Darius Vassell|gb-eng|MCI
-Lukas Nmecha|de|MCI
-Tommy Taylor|gb-eng|MUN
-Laurie Cunningham|gb-eng|MUN,RMA
-Giuseppe Cavanna|it|NAP||WM
-Miguel Andreolo|it|NAP|Michele Andreolo|WM
-Ricardo Gomes|br|PSG|||ASM,PSG
-Senny Mayulu|fr|PSG||CL
-Péguy Luyindula|fr|PSG|Peguy Luyindula
-Gregorio Benito|es|RMA|Goyo Benito
-José Manuel Ochotorena|es|RMA
-Miguel Pardeza|es|RMA
-Igor Jovićević|hr|RMA
-Iván Piris|it|ROM
-Sérgio Oliveira|pt|ROM
-José Ángel Valdés Díaz|es|ROM|José Ángel Valdés
-Luca Pellegrini|it|ROM
-Anass Salah-Eddine|nl|ROM
-Holger Osieck|de|S04
-Johannes Geis|de|S04
-Assan Ouédraogo|de|S04
-Bruno Pezzey||SGE,SVW||DFB
+Pietro Ferraris|it|INT,NAP||WM
+Pietro Serantoni|it|INT,JUV,ROM||WM|ROM
+Sebastian Jung|de|SGE,WOB||DFB
+Robson Ponte|de|LEV,WOB
+Gabriel Vasconcelos Ferreira|br|ACM,NAP|Gabriel
+Luka Romero|ar,es|ACM
 Igor Matanović|hr|SGE
+Igor Jovićević|hr|RMA
+José Ángel Valdés Díaz|es|ROM|José Ángel Valdés/José Ángel
+Fabio Pecchia|it|JUV,NAP|||JUV
+Máximo Perrone|ar|MCI||CL
+Arthur Vermeeren|be|ATM,RBL
+Assan Ouédraogo|de|RBL,S04
+Rémi Garde|fr|ARS
+Gerard Martín|es|BAR
+Senny Mayulu|fr|PSG||CL
+Marvin Compper|de,fr|BMG,RBL||||VFB
+Ayden Heaven|gb-eng|MUN||||ARS
+Enrique Collar|es|ATM
+Leon Britton|gb-eng|ARS
+Ferruccio Valcareggi|it|ACM||EM|ROM
+Georges-Kévin Nkoudou|fr|ASM,TOT|Georges-Kévin N’Koudou|||PSG
+Davie Selke|de|HSV,RBL,SVW||||VFB
+Gregorio Benito|es|RMA|Goyo Benito
+Marcus Bettinelli|gb-eng|CHE
+Patrick Owomoyela|de|BVB,SVW||DFB||HSV
+Marco Marchionni|it|JUV
+Vincenzo Grifo|de|BMG
+Justin Fashanu|gb-eng|MCI
+Ivica Ivušić|hr|INT
+Júnior|br||Jenílson Ângelo de Souza|WM
+Sérgio Oliveira|pt|ROM
+Johannes Geis|de|S04
+Santiago Denia Sánchez|es|ATM|Santi Denia
+Tommy Taylor|gb-eng|MUN
+Mattia Cassani|it|JUV
+Pablo Maffeo|es|MCI,VFB
+Santiago Bueno|uy|BAR
+Isacio Calleja|es|ATM||EM
+Kiko|es|ATM
+Marc Roca|es|FCB|Marc Roca Junqué
+Émerson|de|HSV|Émerson Luiz Firmino
+David Ngog|fr|LIV,PSG|David N’Gog
+Jonathan Zebina|fr|JUV,ROM
+Paul Konchesky|gb-eng|LIV,TOT
+Emiliano Moretti|it|JUV
+Cristian Molinaro|it|JUV,VFB
+Darius Vassell|gb-eng|MCI
+Víctor Sánchez Mata|es|BAR
+Danny Guthrie|gb-eng|LIV||||MUN
+Marko Babić|hr|LEV
+Rachid Ghezzal|fr|ASM
+Olivier Kapo|fr|ASM,JUV
+Luigi Delneri|it||||JUV,ROM
 Niklas Stark|de|SVW
+Marc Crosas|es|BAR
+Papy Mison Djilobodji||CHE,SVW|Papy Djilobodji
+Ed de Goey|nl|CHE
+Sander Westerveld|nl|LIV
+Péguy Luyindula|fr|PSG|Peguy Luyindula
+José Luis Pérez Caminero|es|ATM|José Luis Caminero|||RMA
+Joe Fagan|gb-eng|MCI||CL|LIV
+César Rodríguez Álvarez|es|BAR|||BAR
+Daniel Alberto Díaz|ar|ATM|Cata Díaz
+Jérôme Fernandez|fr|BAR
+Jim Leighton||ARS,MUN
+Adelardo Rodríguez|es|ATM||EM
+Mario Melchiot|nl|CHE
+Valère Germain|fr|ASM
+Romeo Castelen|nl|HSV
+Peter Reid|gb-eng|MCI|||MCI
+Graeme Le Saux|gb-eng|CHE
+Chris Sutton|gb-eng|CHE
+Adolfo Baloncieri|it||||ACM,NAP,ROM
+Jonathan Biabiany|fr|INT||||ACM
 Wayne Routledge|gb-eng|TOT
+Nikola Pokrivač|hr|ASM
+Jack Robinson|gb-eng|LIV
+Ciriaco Sforza||FCB,INT
+Stefan Reinartz|de|LEV,SGE
+Alex Stepney|gb-eng|CHE,MUN||CL
+Faas Wilkes|nl|INT
+Abel Ruiz|es|BAR
+Rubén Iván Martínez Andrade|es|BAR|Rubén Iván Martínez
+Juan Miranda|es|BAR,S04
+Lukas Nmecha|de|MCI,WOB
+Andrea Petagna|it|ACM,NAP
+Ricardo Gomes|br|PSG|||ASM,PSG
+Bruno Pezzey||SGE,SVW||DFB
+Roberto Jiménez Gago|es|ATM
+Miguel Pardeza|es|RMA
+Demis Nikolaidis|de|ATM||EM
+Albert Sambi Lokonga|be|ARS,HSV
+Leonardo Balerdi|ar|BVB,ROM
+Javier Irureta|es|ATM
+Nevio Scala|it|ACM,INT,ROM|||BVB
+Holger Osieck|de|S04
+Héctor Enrique|ar|||WM
+Constant Djakpa||LEV,SGE
+Laurie Cunningham|gb-eng|MUN,RMA
+Ray Kennedy|gb-eng|ARS,LIV||CL
+Ugo Locatelli|it|INT,JUV||WM
+Wilson da Silva Piazza|br|||WM
+Terry McDermott|gb-eng|LIV||CL
+Ivan Jurić|hr||||ROM
+Oscar Ortiz|ar|||WM
+Luca Pellegrini|it|JUV,ROM,SGE
 Sandro Raniere|br|TOT
 Dieter Müller|de|VFB||DFB
-Matthias Jaissle|de|VFB
-Hans-Jürgen Dörner|de||||SVW
-Adolfo Baloncieri|it||||ACM,NAP,ROM
-Luigi Delneri|it||||JUV,ROM
-Aldo Olivieri|it|||WM|INT,JUV
-Mário Coluna|pt|||CL
-Velibor Vasović||||CL|PSG
-Máximo Perrone|ar|||CL
-Ivan Jurić|hr||||ROM
-Wilson da Silva Piazza|br|||WM
 Antônio Wilson Vieira Honório|br||Coutinho|WM
-Júnior|br||Jenílson Ângelo de Souza|WM
-Héctor Enrique|ar|||WM
-Oscar Ortiz|ar|||WM
+Sergio Camello|es|ATM
+Giuseppe Cavanna|it|NAP||WM
+Anass Salah-Eddine|nl|ROM
+Alessandro Birindelli|it|JUV
+Wolfgang Rolff|de|HSV,LEV||CL|SVW,VFB
+Matthias Jaissle|de|VFB
+Dieter Herzog|de|LEV||WM
+Hans-Jürgen Dörner|de||||SVW
 Hannes Löhr|de|||DFB
-Fernando De Napoli|it|ACM,NAP||CL
-Roberto Mussi|it|ACM
-Felipe Mattioni|br|ACM
-Franco Tancredi|it|ACM,ROM
-Thomas Helveg||ACM,BMG,INT
-Matías Silvestre|ar|ACM,INT
+José Manuel Ochotorena|es|RMA
+Mário Coluna|pt|||CL
+Josep Maria Fusté|es|BAR||EM
+Dieter Hecking|de|BMG||DFB|BMG,HSV,WOB|WOB
+Rodrigo Ely|br,it|ACM
+Marvin Ducksch|de|BVB,SVW
+Iván Piris|it|ROM
+Kiernan Dewsbury-Hall|gb-eng|CHE
+Branimir Hrgota||BMG,SGE||DFB
+Daniele Padelli|it|INT,LIV
+Miguel Andreolo|it,uy|NAP|Michele Andreolo|WM
+Aldo Olivieri|it|||WM|INT,JUV
+Velibor Vasović||||CL|PSG
+Yann Aurel Bisseck|de|INT|Yann Bisseck
+Leonardo Pavoletti|it|NAP
+Lesley Ugochukwu|fr|CHE
+Mateusz Klich|pl|WOB
+Pablo Torre|es|BAR
+Archie Gray|gb-eng|TOT
+Gustavo Puerta||LEV||DFB
 Frank Stapleton||ARS,MUN
-Tommy Docherty||ARS,CHE|||CHE,MUN
-John Jensen||ARS,HSV||EM
+Jérémy Jacquet|fr|LIV
+Mario Varglien|it|JUV||WM|ROM
+Renato Gaúcho|br|ROM
+Klaus Fichtel|de|S04,SVW||DFB
 Gedion Zelalem|de|ARS
-Brian Kidd|gb-eng|ARS,MCI,MUN||CL|MCI
-Stuart Taylor|gb-eng|ARS,MCI
-Nuno Tavares|pt|ARS
+Jørn Andersen|de|HSV,SGE
+Christian Lell|de|FCB||DFB
+Rubén Yáñez|es|RMA||CL
+Christian Pander|de|S04||DFB
+Joey Jones||CHE,LIV||CL
+Jordan Larsson||S04||||BAR
+Ervin Zukanović||ROM||||NAP
+Peter Osgood|gb-eng|CHE
+Mista|es|ATM||||RMA
+Grischa Prömel|de|VFB
 Jeff Reine-Adélaïde|fr|ARS
-Mohamed Kallon||ASM,INT
-Emmanuel Rivière|fr|ASM
-Ivan Cavaleiro|pt|ASM
-Daniel Bravo|fr|ASM,PSG||EM
-Pietro Pellegri|it|ASM
-Pascal Feindouno|fr|ASM
-Manuel del Moral Fernández|es|ATM|Manuel del Moral
-Luis Islas|ar|ATM||WM
-José Francisco Molina|es|ATM
-Josuha Guilavogui|fr|ATM,WOB||DFB
-Juan Gómez González|es|ATM,RMA|Juanito
-Joaquín Peiró|es|ATM,INT,ROM||CL|ATM
-Mista|es|ATM
-Léo Baptistão|br|ATM
+Pedro Chirivella|es|LIV
+Emerson Thome|br|CHE
 Diego Alonso|it,uy|ATM
-Ariel Ibagaza|ar,es|ATM
-Samuel Lino|br|ATM
+Lionel Charbonnier|fr|||WM
+Ânderson Polga|br|||WM
+Karl Mai|de|FCB||WM
+Josuha Guilavogui|fr|ATM,WOB||DFB
+Tony Dunne||MUN||CL
+Vahid Haschemian||FCB,HSV|Vahid Hashemian|DFB
+Ben Woodburn||LIV||CL
+Felix Kroos|de|SVW
+Pietro Pellegri|it|ACM,ASM
+Iván Marcano|es|ROM
+Severino Reija|es|||EM
 Óscar García Junyent|es|BAR
-Juan Manuel Asensi|es|BAR
-Miguel Bernardo Bianquetti|es|BAR|Migueli
+Abdoulay Konko|fr|||||JUV
+Stuart Taylor|gb-eng|ARS,MCI
+Chris Kirkland|gb-eng|LIV
+Ariel Ibagaza|ar,es|ATM
+David Mateos|es|RMA
+Danny Mills|gb-eng|MCI
+Luca Castellazzi|it|INT
+Nicolas Douchez|fr|PSG
+Djamel Abdoun|fr|MCI||||PSG
+Léo Baptistão|br|ATM
+Gert Engels|de|BMG
+Øyvind Leonhardsen||LIV,TOT
+Tolgay Arslan|de,tr|HSV
+Felipe Mattioni|br|ACM
+Pierre Womé||INT,ROM,SVW
+Pascal Feindouno|fr|ASM
+Flávio Conceição|br|BVB,RMA||CL
+Adhemar|br|VFB|Adhemar Ferreira de Camargo Neto
+Stephen Darby|gb-eng|LIV
+Carlos Diogo|uy|RMA
+Lloyd Kelly|gb-eng|JUV
+Manuel del Moral Fernández|es|ATM|Manuel del Moral/Manu del Moral
+Timothée Atouba||HSV,TOT
+Karim Haggui||LEV,VFB
+Víctor Ruiz|es|NAP
+Francisco Pavón|es|RMA
+Pedro Munitis|es|RMA
+Branko Oblak||FCB,S04
+Fabio Liverani|it|NAP
+Salvador Sadurní|es|BAR
+Oliver Kirch|de|BMG,BVB|||BMG,HSV
+Eusebio Di Francesco|it|ROM|||ROM
+Rhian Brewster|gb-eng|LIV
+Ricardo Roberto Barreto da Rocha|br|RMA|Ricardo Rocha|WM
+Igor Bišćan|hr|LIV
+Matías Silvestre|ar|ACM,INT
 Javier Urruticoechea|es|BAR
 José Ramón Alexanko|es|BAR||CL
-Salvador Sadurní|es|BAR
-Jordan Larsson||BAR,S04
-Pablo Torre|es|BAR
-Raffael Caetano de Araújo|br|BMG,S04|Raffael
-Mohamadou Idrissou||BMG,SGE|Mohammadou Idrissou
-Martin Stranzl||BMG,VFB
-Oliver Kirch|de|BMG,BVB|||BMG,HSV
-Gert Engels|de|BMG
-Rüdiger Abramczik|de|BVB,S04
-Flávio Conceição|br|BVB,RMA||CL
-Lars Ricken|de|BVB||CL
-Flemming Povlsen||BVB||EM
-Serey Dié||CHE,VFB
-Peter Osgood|gb-eng|CHE
-Joey Jones||CHE,LIV||CL
-Emerson Thome|br|CHE
-Lesley Ugochukwu|fr|CHE
-Vahid Haschemian||FCB,HSV|Vahid Hashemian|DFB
-Christian Lell|de|FCB||DFB
-Breno Vinícius Rodrigues Borges|br|FCB|Breno Borges/Breno|DFB
-Karl Mai|de|FCB||WM
-Branko Oblak||FCB,S04
-Tolgay Arslan|de,tr|HSV
-Timothée Atouba||HSV,TOT
-Jørn Andersen|de|HSV,SGE
-Giampiero Marini|it|INT|Gianpiero Marini|WM|INT
-Luca Castellazzi|it|INT
-Harald Nielsen||INT,NAP
-Mario Bertini|it|INT
-Bernardo Corradi|it|INT,MCI
-Attilio Demaría|ar|INT||WM
-Franco Selvaggi|it|INT,ROM||WM
-Pierre Womé||INT,ROM,SVW
-Aristide Guarneri|it|INT,NAP||CL,EM
-Armando Castellazzi|it|INT||WM|INT
-Abdoulay Konko|fr|JUV
-Luca Marrone|it|JUV
-Mario Varglien|it|JUV||WM|ROM
-Federico Peluso|it|JUV
-Gianluca Lapadula|it|JUV,NAP
-Lloyd Kelly|gb-eng|JUV
-Karim Haggui||LEV,VFB
-Miguel Gutiérrez|es|LEV,NAP,RMA||CL
-Samed Yeşil|de|LEV,LIV
-Thomas Dooley||LEV,S04||DFB
-Gustavo Puerta||LEV||DFB
-Chris Kirkland|gb-eng|LIV
-Øyvind Leonhardsen||LIV,TOT
-Stephen Darby|gb-eng|LIV
-Igor Bišćan|hr|LIV
-David Nugent|gb-eng|LIV
-Ben Woodburn||LIV||CL
-Jérémy Jacquet|fr|LIV
-Rhian Brewster|gb-eng|LIV
-Pedro Chirivella|es|LIV
-Danny Mills|gb-eng|MCI
-Djamel Abdoun|fr|MCI
-Francis Lee|gb-eng|MCI
-Issa Kaboré||MCI,SVW
-Oliver Norwood|gb-eng|MUN
-Tony Dunne||MUN||CL
-Dennis Viollet|gb-eng|MUN
-Ezekiel Fryers|gb-eng|MUN,TOT|Zeki Fryers
-Bruno Uvini Bortolança|br|NAP,TOT|Bruno Uvini
-Jonas Thern||NAP,ROM
-Miguel Britos|uy|NAP
-Víctor Ruiz|es|NAP
-Fabio Liverani|it|NAP
-Leonardo Pavoletti|it|NAP
-Ervin Zukanović||NAP,ROM
-Youssouf Mulumbu|fr|PSG
-Nicolas Douchez|fr|PSG
-Lucas Chevalier|fr|PSG||CL
-Carlos Diogo|uy|RMA
-Pedro Munitis|es|RMA
-Ricardo Roberto Barreto da Rocha|br|RMA|Ricardo Rocha|WM
-Francisco Pavón|es|RMA
-Ricardo Gallego|es|RMA
-David Mateos|es|RMA
-Rubén Yáñez|es|RMA||CL
-Renato Gaúcho|br|ROM
-Eusebio Di Francesco|it|ROM|||ROM
-Iván Marcano|es|ROM
-Klaus Fichtel|de|S04,SVW||DFB
-Christian Pander|de|S04||DFB
-Christian Schulz|de|SVW||DFB
-Felix Kroos|de|SVW
-Archie Gray|gb-eng|TOT
 Pavel Kuka||VFB||DFB
-Grischa Prömel|de|VFB
-Adhemar|br|VFB|Adhemar Ferreira de Camargo Neto
-Mateusz Klich|pl|WOB
-John Bosman|nl|||EM
-Giacomo Bulgarelli|it|||EM
-Lionel Charbonnier|fr|||WM
-José Villalonga|es|||CL,EM|ATM,RMA
+Breno Vinícius Rodrigues Borges|br|FCB|Breno Borges/Breno|DFB
+José Francisco Molina|es|ATM
+Christian Schulz|de|SVW||DFB
+Mohamadou Idrissou||BMG,SGE|Mohammadou Idrissou
+Miguel Bernardo Bianquetti|es|BAR|Migueli
+David Nugent|gb-eng|LIV
+Ricardo Gallego|es|RMA
+Dennis Viollet|gb-eng|MUN
+Juan Gómez González|es|RMA|Juanito|||ATM
+Mohamed Kallon||ASM,INT
 Peter Withe|gb-eng|||CL
-Víctor Rodríguez Andrade|uy|||WM
-Ron Flowers|gb-eng|||WM
-Severino Reija|es|||EM
-Ânderson Polga|br|||WM
-Carlos José Castilho|br||Castilho|WM
-Paulo César Lima|br||Paulo César Caju|WM
+Raffael Caetano de Araújo|br|BMG,S04|Raffael
+Bernardo Corradi|it|INT,MCI
+Flemming Povlsen||BVB||EM
+John Jensen||ARS,HSV||EM
+Lars Ricken|de|BVB||CL
+Bruno Uvini Bortolança|br|NAP,TOT|Bruno Uvini
 Paulo Sérgio Rosa|br||Viola|WM
+Ezekiel Fryers|gb-eng|MUN,TOT|Zeki Fryers
+Samed Yeşil|de|LEV,LIV
+Juan Manuel Asensi|es|BAR
+Attilio Demaría|ar,it|INT||WM
+Serey Dié||CHE,VFB
+Franco Selvaggi|it|INT,ROM||WM
+Jonas Thern||NAP,ROM
+Paulo César Lima|br||Paulo César Caju|WM
+Roberto Mussi|it|ACM
 Héctor Baley|ar|||WM
+Fernando De Napoli|it|ACM,NAP||CL
+Gianluca Lapadula|it|ACM||||JUV,NAP
+Youssouf Mulumbu|fr|PSG
+Brian Kidd|gb-eng|ARS,MCI,MUN||CL|MCI
+Miguel Britos|uy|NAP
+Emmanuel Rivière|fr|ASM
+Nuno Tavares|pt|ARS
+Ivan Cavaleiro|pt|ASM
+José Villalonga|es|||CL,EM|ATM,RMA
+Francis Lee|gb-eng|MCI
+Aristide Guarneri|it|INT,NAP||CL,EM
+Carlos José Castilho|br||Castilho|WM
+Issa Kaboré||MCI,SVW
+Samuel Lino|br|ATM
+Armando Castellazzi|it|INT||WM|INT
+John Bosman|nl|||EM
 Néstor Clausen|ar|||WM
-Dino Sani|br|ACM||CL,WM
-Ibrahim Ba|fr|ACM
-Antonio Angelillo|ar,it|ACM,INT,ROM|Antonio Valentín Angelillo
-Herbert Kilpin|gb-eng|ACM,INT|||ACM
-André Cruz|br|ACM,NAP
-Flavio Roma|it|ACM,ASM
-Steve Bould|gb-eng|ARS
-Stan Mortensen|gb-eng|ARS
-Paul Merson|gb-eng|ARS
+Thomas Dooley||LEV,S04||DFB
+Luca Marrone|it|JUV
+Giampiero Marini|it|INT|Gianpiero Marini|WM|INT
+Rüdiger Abramczik|de|BVB,S04
+Giacomo Bulgarelli|it|||EM
+Daniel Bravo|fr|ASM,PSG||EM
+Víctor Rodríguez Andrade|uy|||WM
+Tommy Docherty||ARS,CHE|||CHE,MUN
+Franco Tancredi|it|ACM,ROM
+Martin Stranzl||BMG,VFB
+Miguel Gutiérrez|es|LEV,NAP,RMA||CL
+Thomas Helveg||ACM,BMG,INT
+Oliver Norwood|gb-eng|MUN
+Harald Nielsen||INT,NAP
+Luis Islas|ar|ATM||WM
+Federico Peluso|it|JUV
+Mario Bertini|it|INT
+Ron Flowers|gb-eng|||WM
+Lucas Chevalier|fr|PSG||CL
+Joaquín Peiró|es|ATM,INT,ROM||CL|ATM
+Lewis Hall|gb-eng|CHE
+Mika Godts|be|PSG
+Mateus Fernandes|pt|TOT
+Josh Acheampong|gb-eng|CHE
+Marcelo Lipatín|uy|||||PSG
+Anthony Le Tallec|fr|LIV||CL
+José Águas|pt|||CL
+Alan Mullery|gb-eng|TOT
+Yvon Douis|fr|ASM
+Feliciano Rivilla|es|ATM||EM||RMA
+Michael Tarnat|de|FCB,MCI||CL,DFB
 Isaac Hayden|gb-eng|ARS
+Hennes Weisweiler|de|||DFB|BAR,BMG
+Ezequiel Ponce|ar,es,it|ROM
+Daniel Schwaab|de|LEV,VFB
+Andreas Görlitz|de|FCB||DFB
+Marlon Santos|br|BAR|Marlon
+Éverton Santos|br|PSG
+Rafael Borré||ATM,SGE,SVW|Rafael Santos Borré
+Tom Ince|gb-eng|LIV
+Julio Alberto Moreno|es|ATM,BAR|Julio Alberto
+Zetti|br|||WM
+Bruno Henrique|br|WOB
+Loïc Négo|fr|ROM|Loïc Nego
+Olivier Ntcham|fr|MCI
+Ryan Kent|gb-eng|LIV
+Giacomo Losi|it|ROM
+André Cruz|br|ACM,NAP
+Dino Sani|br|ACM||CL,WM
+Rômulo|it|JUV
+Mark Lawrenson|gb-eng|LIV||CL
+Carlos Lapetra|es|||EM
+Dženis Burnić||BVB,VFB
+Jean-Pierre Adams|fr|PSG
+Ivo Iličević|de,hr|HSV
+Álvaro Fernández|es|ASM
 Kenny Sansom|gb-eng|ARS
+Flavio Roma|it|ACM,ASM
+Michael Johnson|gb-eng|MCI
+Dario Knežević|hr|JUV
 Justin Hoyte|gb-eng|ARS
 Ted Drake|gb-eng|ARS|||CHE
-Ousmane Dabo|fr|ASM,INT,MCI
-Yvon Douis|fr|ASM
-Alain Traoré|fr|ASM
-Jean-Luc Ettori|fr|ASM
-Wim Suurbier|nl|ASM,S04||CL
-Álvaro Fernández|es|ASM
-Luciano Galletti|ar|ATM,NAP
-Guilherme Siqueira|br|ATM,INT
-Feliciano Rivilla|es|ATM||EM
-Julio Alberto Moreno|es|ATM,BAR|Julio Alberto
-Rubén Pérez|es|ATM|Rubén Pérez del Mármol
-Alemão|br|ATM,NAP
-Rafael Borré||ATM,SGE,SVW|Rafael Santos Borré
-Edgar Ié|pt|BAR
-Miguel Ángel Alonso|es|BAR|Periko Alonso
-Gai Assulin|es|BAR,MCI
+Simon Terodde|de|VFB
+Gai Assulin|es|MCI||||BAR
 Roberto Fernández Bonillo|es|BAR|Robert Fernández
-Venio Losert|hr|BAR
-Ruud Hesp|nl|BAR
-Marlon Santos|br|BAR|Marlon
-Adrián Bernabé|es|BAR,MCI
-Wolfgang Kleff|de|BMG||DFB,EM,WM
 Reinhard Libuda|de|BVB,S04||DFB
-Tamás Hajnal||BVB,S04,VFB
-Dženis Burnić||BVB,VFB
-Anthony Modeste|fr|BVB
+Stefano Okaka|it|ROM
+Ibrahim Ba|fr|ACM
+Marco Caneira|pt|INT
 Mark Bosnich||CHE,MUN
-Gökhan Töre|tr|CHE,HSV
-Josh Acheampong|gb-eng|CHE
-Lewis Hall|gb-eng|CHE
-Gernot Rohr|de|FCB
-Hans-Josef Kapellmann|de|FCB|Jupp Kapellmann|CL,WM
-Bruno Labbadia|de|FCB,HSV,SVW||DFB|HSV,LEV,VFB,WOB
-Michael Tarnat|de|FCB,MCI||CL,DFB
-Andreas Görlitz|de|FCB||DFB
+Houssine Kharja|fr|INT,ROM||||PSG
+Javier Portillo|es|RMA|Javier García Portillo
+Tamás Hajnal||BVB,S04,VFB
+Luciano Galletti|ar|ATM,NAP
+Matteo Brighi|it|JUV,ROM
+Joaquín Caparrós|es|||||RMA
+Germán Denis|ar|NAP
+Bruno Zuculini|ar,it|MCI
+Marcelo Bordon|br|S04,VFB
+Herbert Kilpin|gb-eng|ACM|||ACM|INT
+Guilherme Siqueira|br|ATM||||INT
+Ruud Hesp|nl|BAR
+Robert Acquafresca|it,pl|INT
+Khalilou Fadiga|be|INT||||PSG
+Ousmane Dabo|fr|ASM,INT,MCI
+Sammy Lee|gb-eng|LIV||CL
+Phil Thompson|gb-eng|LIV||CL
+Fabián Carini|uy|INT,JUV
+Paul Merson|gb-eng|ARS
 Julio dos Santos|es|FCB,WOB||DFB
+Alain Traoré|fr|ASM
+Giandomenico Mesto|it|NAP
+Paul Bosvelt|nl|MCI
+Grzegorz Rasiak|pl|TOT
+Sascha Riether|de|S04,WOB
+Márton Fülöp||MCI,TOT
+Neil Webb|gb-eng|MUN
+Ferdinand Daučík|||||ATM,BAR
+Arnold Mühren|nl|MUN||EM
+Sébastien Pocognoli|be||||ASM
+Erich Ribbeck|de||||BMG,BVB,FCB,LEV,SGE
+Charlie Daniels|gb-eng|TOT
+Ezequiel Schelotto|ar,it|INT
+Luis Carniglia|ar|||CL|ACM,JUV,RMA,ROM
+Anfilogino Guarisi|br|||WM
+Dion Dublin|gb-eng|MUN
+Eusebio Tejera|uy|||WM
+Wim Suurbier|nl|ASM,S04||CL
+Berry van Aerle|nl|||CL,EM
+Michael Skibbe|de|S04|||BVB,LEV,SGE
+Rubén Pérez|es|ATM|Rubén Pérez del Mármol
+Howard Kendall|gb-eng||||MCI
+Jean-Luc Ettori|fr|ASM
+Carlos Augusto|br|INT
+Adrián Bernabé|es|||||BAR,MCI
+Anthony Modeste|fr|BVB
+Pierre-Michel Lasogga|de|HSV,LEV,S04|||S04|WOB
+Bruno Labbadia|de|FCB,HSV,SVW||DFB|HSV,LEV,VFB,WOB
+Andre Wisdom|gb-eng|LIV
+Antonio Angelillo|ar,it|ACM,INT,ROM|Antonio Valentín Angelillo
+Bernhard Klodt|de|S04||WM
+Jérémie Bréchet|fr|INT
+Miguel Ángel Alonso|es|BAR|Periko Alonso
+Rodrigo Zalazar|uy|SGE
+Alemão|br|ATM,NAP
+Tomasz Wałdoch|pl|S04||DFB
+Gökhan Töre|tr|HSV||||CHE,LEV
+Sebastiano Esposito|it|INT
+Hans-Josef Kapellmann|de|FCB|Jupp Kapellmann|CL,WM
+Änis Ben-Hatira|de|HSV,SGE
+Roberto Anzolin|it|JUV
+Olaf Marschall|de|||DFB
+Ravel Morrison|gb-eng|MUN
+Rubens Fernando Moedim|br|JUV|Rubinho
+Marcin Bułka|pl|PSG
+Franco Foda|de|LEV,VFB||DFB
+Giancarlo Bercellino|it|JUV||EM
+Gernot Rohr|de|FCB
+Wolfgang Kleff|de|BMG||DFB,EM,WM
+Arnaud Kalimuendo|fr|PSG,SGE
+Herbert Erhard|de|FCB||WM
+Thomas Allofs|de|||DFB
+Luis Regueiro|es|RMA
+Venio Losert|hr|BAR
+Ricardo Villa|ar|TOT||WM
 Josef Posipal|de|HSV||WM
 Fritz Laband|de|HSV,SVW||WM
-Änis Ben-Hatira|de|HSV,SGE
-Ivo Iličević|de|HSV
-Pierre-Michel Lasogga|de|HSV,LEV,S04,WOB|||S04
-Khalilou Fadiga|be|INT
-Fabián Carini|uy|INT,JUV
-Houssine Kharja|fr|INT,PSG,ROM
-Ezequiel Schelotto|ar,it|INT
-Caner Erkin|tr|INT
-Marco Caneira|pt|INT
-Robert Acquafresca|it,pl|INT
-Jérémie Bréchet|fr|INT
-Sebastiano Esposito|it|INT
-Carlos Augusto|br|INT
-Giancarlo Bercellino|it|JUV||EM
-Dario Knežević|hr|JUV
-Rubens Fernando Moedim|br|JUV|Rubinho
-Rômulo|it|JUV
-Matteo Brighi|it|JUV,ROM
-Roberto Anzolin|it|JUV
-Franco Foda|de|LEV,VFB||DFB
-Daniel Schwaab|de|LEV,VFB
-Nathan Tella||LEV||DFB
-Anthony Le Tallec|fr|LIV||CL
-Sammy Lee|gb-eng|LIV||CL
-Gerry Byrne|gb-eng|LIV||WM
-Phil Thompson|gb-eng|LIV||CL
-Roy Evans|gb-eng|LIV|||LIV
-Mark Lawrenson|gb-eng|LIV||CL
-Ryan Kent|gb-eng|LIV
-Andre Wisdom|gb-eng|LIV
-Tom Ince|gb-eng|LIV
-Bruno Zuculini|ar|MCI
-Paul Bosvelt|nl|MCI
-Márton Fülöp||MCI,TOT
-Michael Johnson|gb-eng|MCI
-Olivier Ntcham|fr|MCI
-Ravel Morrison|gb-eng|MUN
-Matty James|gb-eng|MUN
-Neil Webb|gb-eng|MUN
-Arnold Mühren|nl|MUN||EM
-Dion Dublin|gb-eng|MUN
-Germán Denis|ar|NAP
-Giandomenico Mesto|it|NAP
-Marcelo Lipatín|uy|PSG
-Éverton Santos|br|PSG
-Mika Godts|be|PSG
-Jean-Pierre Adams|fr|PSG
-Marcin Bułka|pl|PSG
-Arnaud Kalimuendo|fr|PSG
-Joaquín Caparrós|es|RMA
-Javier Portillo|es|RMA|Javier García Portillo
-Luis Regueiro|es|RMA
-Marquitos|es|RMA||CL
-Miguel Ángel González Suárez|es|RMA
-Omar Mascarell|es|RMA||DFB
-Stefano Okaka|it|ROM
-Ezequiel Ponce|ar|ROM
-Loïc Négo|fr|ROM|Loïc Nego
-Giacomo Losi|it|ROM
-Tomasz Wałdoch|pl|S04||DFB
-Marcelo Bordon|br|S04,VFB
-Zé Roberto|br|S04|José Roberto de Oliveira
-Sascha Riether|de|S04,WOB
-Michael Skibbe|de|S04|||BVB,LEV,SGE
-Bernhard Klodt|de|S04||WM
-Rodrigo Zalazar|uy|SGE
-Charlie Daniels|gb-eng|TOT
-Alan Mullery|gb-eng|TOT
-Grzegorz Rasiak|pl|TOT
-Ricardo Villa|ar|TOT||WM
-Mateus Fernandes|pt|TOT
-Destiny Udogie|it|TOT
-Daniel Didavi|de|VFB,WOB
-Simon Terodde|de|VFB
-Bruno Henrique|br|WOB
-Berry van Aerle|nl|||CL,EM
-Howard Kendall|gb-eng||||MCI
-Ferdinand Daučík|||||ATM,BAR
-Hennes Weisweiler|de|||DFB|BAR,BMG
-Herbert Erhard|de|||WM
 Richard Herrmann|de|||WM
-Luis Carniglia|ar|||CL|ACM,JUV,RMA,ROM
-José Águas|pt|||CL
-Anfilogino Guarisi|br|||WM
-Julio Pérez|uy|||WM
-Eusebio Tejera|uy|||WM
-Erich Ribbeck|de||||BMG,BVB,FCB,LEV,SGE
-Sébastien Pocognoli|be||||ASM
-Carlos Lapetra|es|||EM
-Zetti|br|||WM
-Aymoré Moreira|br|||WM
+Omar Mascarell|es|RMA,S04,SGE||DFB
 Daniel Killer|ar|||WM
-Thomas Allofs|de|||DFB
-Olaf Marschall|de|||DFB
-Michael Agazzi|it|ACM
-Sebastiano Rossi|it|ACM||CL
-Luigi Radice|it|ACM|||ACM,INT,ROM
-Max Tonetto|it|ACM,ROM
-Pietro Arcari|it|ACM,NAP||WM
-Francesco Antonioli|it|ACM,ROM
-Giovanni Lodetti|it|ACM||CL,EM
-Simone Verdi|it|ACM,NAP
-Junior Messias|br|ACM
-Yacine Adli|fr|ACM,PSG
-Nigel Winterburn|gb-eng|ARS
-George Eastham|gb-eng|ARS||WM
-Ray Parlour|gb-eng|ARS
-Nelson Vivas|ar|ARS,INT
-Cliff Bastin|gb-eng|ARS
-Faiq Bolkiah||ARS,CHE
-Sambou Yatabaré|fr|ASM,SVW
-Benjamin Lecomte|fr|ASM
-Djimi Traoré||ASM,LIV||CL
-Adolfo Valencia||ATM,FCB
-Ricardo López Felipe|es|ATM,MUN|Ricardo
-Rubén Olivera|uy|ATM,JUV
-Ramón Grosso|es|ATM,RMA||CL
-Zé Castro|pt|ATM
-José Eulogio Gárate|es|ATM
-Nehuén Pérez|ar|ATM
-Matteo Ruggeri|it|ATM
-Lucien Muller|fr|BAR,RMA|||ASM,BAR
-Joan Segarra|es|BAR
-Gallego|es|BAR
-Fábio Rochemback|br|BAR
-István Nyers|fr|BAR,INT,ROM
-Juan José Nogués|es|BAR|||BAR
-Josep Martínez|es|BAR,INT,RBL||DFB
-Xavi Espart|es|BAR
-Olcay Şahan|de|BMG
-Armin Veh|de|BMG|||HSV,SGE,VFB,WOB
-Karl Del’Haye|de|BMG,FCB|Karl Del'Haye|EM
-Winfried Schäfer|de|BMG||DFB|VFB
-André Hahn|de|BMG
-Alexander Baumjohann|de|BMG,FCB,S04||DFB
-Martin Max|de|BMG,S04||DFB
-Tim Kleindienst|de|BMG
-Kota Takai||BMG,TOT
-Helmut Kremers|de|BMG,S04||DFB,WM|S04
-Heinrich Kwiatkowski|de|BVB,S04|Heinz Kwiatkowski|WM|BVB
-Jörg Heinrich|de|BVB||CL
-Steffen Freund|de|BVB,S04,TOT||CL,EM
-Bernd Storck|de|BVB||DFB|VFB
-Zlatan Alomerović|de|BVB
-Florian Kringe|de|BVB||DFB
-Isaiah Brown|gb-eng|CHE|Izzy Brown
-Charly Musonda|be|CHE
-Frode Grodås||CHE,S04,TOT||DFB
-Georg Niedermeier|de|FCB,VFB
-Hans Pflügler|de|FCB||DFB,WM
-Boubacar Sanogo||HSV,SVW||DFB
-Ditmar Jakobs|de|HSV||CL,DFB
-Giuliano Sarti|it|INT,JUV||CL
-Benito Lorenzi|it|INT
-Horst Szymaniak|de|INT
+Edgar Ié|pt|BAR
+Zé Roberto|br|S04|José Roberto de Oliveira
+Miguel Ángel González Suárez|es|RMA
+Marquitos|es|RMA||CL
+Steve Bould|gb-eng|ARS
+Destiny Udogie|it|TOT
+Matty James|gb-eng|MUN
+Daniel Didavi|de|VFB,WOB
+Stan Mortensen|gb-eng|ARS
+Aymoré Moreira|br|||WM
+Roy Evans|gb-eng|LIV|||LIV
+Julio Pérez|uy|||WM
+Caner Erkin|tr|INT
+Gerry Byrne|gb-eng|LIV||WM
+Nathan Tella||LEV||DFB||ARS
+Ishak Belfodil||INT,SVW||||PSG
 Carlo Ceresoli|it|INT,JUV||WM
-Zoumana Camara|fr|INT,PSG
-Igor Michailowitsch Schalimow||INT,NAP|Igor Shalimov
-Gianni De Biasi|it|INT
-Lorenzo Ariaudo|it|JUV
-Ernesto Castano|it|JUV||EM
+Carlo Parola|it|JUV|don panini||JUV
+Marco Cassetti|it|ROM
+Kota Takai||BMG,TOT|Kōta Takai
+Christian Gross|||||S04,TOT,VFB
+Rodrigo Mora|pt|ROM
+Luigi Radice|it|ACM|||ACM,INT,ROM
+Daniel Sanchez|fr|PSG
+Christian Streich|de|VFB
+Isaiah Brown|gb-eng|CHE|Izzy Brown
+Xavi Espart|es|BAR
+Manuel Velázquez|es|RMA||CL
+Ramón Grosso|es|ATM,RMA||CL
+Francesco Morini|it|JUV
+Roger Schmidt|de||||LEV
+Yannick Gerhardt|de|WOB
+Matthieu Delpierre|fr|VFB
+Giovanni Sio|fr|WOB
+Giuliano Sarti|it|INT,JUV||CL
+Tim Kleindienst|de|BMG
 Mario Genta|it|JUV||WM
 Nicola Leali|it|JUV
-Francesco Morini|it|JUV
-Carlos Alcaraz|ar|JUV
-Ricardo Faty|fr|LEV,ROM
-Boris Živković|hr|LEV,VFB
-Paulinho|br|LEV
-Miquel Roqué Farrero|es|LIV|Miki Roqué
-Paul Anderson|gb-eng|LIV
 Nigel Clough|gb-eng|LIV,MCI
-Alan Kennedy|gb-eng|LIV||CL
-Sebastián Leto|ar|LIV
-Frédéric Veseli||MCI,MUN
-Uwe Rösler|de|MCI
-Geert De Vlieger|be|MCI
+Benjamin Lecomte|fr|ASM
+Zlatan Alomerović|de|BVB
 Manu García|es|MCI
-Gary Bailey|gb-eng|MUN
-Jonathan Greening|gb-eng|MUN||CL
-Josip Radošević|hr|NAP
-Erwin Hoffer||NAP,SGE
-Sebastiano Nela|it|NAP,ROM
-Daniel Sanchez|fr|PSG
-Gabriel Calderón|ar|PSG
-Mathieu Bodmer|fr|PSG
-Kees Kist|nl|PSG
-Manuel Velázquez|es|RMA||CL
-Ángel Rodríguez Díaz|es|RMA|Ángel Luis Rodríguez Díaz
-David Barral|es|RMA
-Luis Molowny|es|RMA|||RMA
+Rubén Olivera|uy|ATM,JUV
 David Soria|es|RMA
-Óscar|es|RMA|Óscar Rodríguez Arnaiz
-Salih Uçan|tr|ROM
-Gianluca Curci|it|ROM
-Guido Masetti|it|ROM||WM|ROM
-Marco Cassetti|it|ROM
-Vitorino Antunes|pt|ROM
-Ivan Pelizzoli|it|ROM
-Devyne Rensch|nl|ROM
-Rodrigo Mora|pt|ROM
-Lincoln Cássio de Souza Soares|br|S04|Lincoln
-Darío Rodríguez|uy|S04
-Stephan Schröck|de|SGE
-Marko Rehmer|de|SGE
-Peter Niemeyer|de|SVW||DFB
-Max Lorenz|de|SVW||DFB
-Ian Crook|gb-eng|TOT
-Tim Sherwood|gb-eng|TOT|||TOT
-Julian Schuster|de|VFB
-Christian Streich|de|VFB
-Matthieu Delpierre|fr|VFB
-Santiago Ascacíbar|ar|VFB
-Yannick Gerhardt|de|WOB
-Giovanni Sio|fr|WOB
-Billy McNeill||||CL|MCI
-Marco Giampaolo|it||||ACM
-Carlo Parola|it||don panini||JUV
-Christian Gross|||||S04,TOT,VFB
-Jean-Marc Ferreri|fr|||CL,EM
-Giuseppe Dossena|it|||WM
-William Martínez|uy|||WM
-Matías González|uy|||WM
-Aníbal Paz|uy|||WM
-Miguel Capuccini|uy|||WM
-Domingo Tejera|uy|||WM
-Max Merkel|de||||ATM,BVB,S04
-Edoardo Reja|it||||NAP
-Philippe Bergeroo|fr||Philippe Bergerôo|EM|PSG
-Pál Csernai|||||BVB,FCB,SGE
+Charly Musonda|be|CHE
+Zoumana Camara|fr|INT,PSG
 José Maria Rodrigues Alves|br||Zé Maria|WM
+Edoardo Reja|it||||NAP
+Nelson Vivas|ar|ARS,INT
+Santiago Ascacíbar|ar|VFB
+Zé Castro|pt|ATM
+Djimi Traoré||ASM,LIV||CL
+István Nyers|fr|BAR,INT,ROM
+Gallego|es|BAR|Francisco Fernández Rodríguez
+Frode Grodås||CHE,S04,TOT||DFB
+Geert De Vlieger|be|MCI
+Mathieu Bodmer|fr|PSG
+Marco Giampaolo|it||||ACM
+Sambou Yatabaré|fr|ASM,SVW
+Faiq Bolkiah||ARS,CHE
+Óscar|es|RMA|Óscar Rodríguez Arnaiz
+Pál Csernai|||||BVB,FCB,SGE
+Frédéric Veseli||||||MCI,MUN
+Florian Kringe|de|BVB||DFB
+Max Tonetto|it|ACM,ROM
+Miquel Roqué Farrero|es|LIV|Miki Roqué
+Gianluca Curci|it|ROM
+Boubacar Sanogo||HSV,SVW||DFB
+Jonathan Greening|gb-eng|MUN||CL
+Paul Anderson|gb-eng|LIV
+Jeong Woo-yeong||FCB,VFB
+Adolfo Valencia||ATM,FCB
+Sebastián Leto|ar|LIV
+Nigel Winterburn|gb-eng|ARS
+Fábio Rochemback|br|BAR
+Ray Parlour|gb-eng|ARS
+Ricardo Faty|fr|LEV,ROM
+Jörg Heinrich|de|BVB||CL
+Paulinho|br|LEV
+Simone Verdi|it|ACM,NAP
+Ian Crook|gb-eng|TOT
+Juan José Nogués|es|BAR|||BAR
+Alexander Baumjohann|de|BMG,FCB,S04||DFB
+Cliff Bastin|gb-eng|ARS
+Kees Kist|nl|PSG
+Vitorino Antunes|pt|ROM
+Ricardo López Felipe|es|ATM,MUN|Ricardo
+Lincoln Cássio de Souza Soares|br|S04|Lincoln
+Peter Niemeyer|de|SVW||DFB
+Erwin Hoffer||NAP,SGE
+Lorenzo Ariaudo|it|JUV
+Ivan Pelizzoli|it|ROM
+Domingo Tejera|uy|||WM
+Michael Agazzi|it|ACM
+Horst Szymaniak|de|INT
+Max Lorenz|de|SVW||DFB
+Steffen Freund|de|BVB,S04,TOT||CL,EM
+Matías González|uy|||WM
+Gabriel Calderón|ar|PSG
+André Hahn|de|BMG,HSV
+Sebastiano Rossi|it|ACM||CL
+Luis Molowny|es|RMA|||RMA
+Billy McNeill||||CL|MCI
+Lucien Muller|fr|BAR,RMA|||ASM,BAR
+Yacine Adli|fr|ACM,PSG
+Darío Rodríguez|uy|S04
+Marko Rehmer|de|SGE
+Winfried Schäfer|de|BMG||DFB|VFB
+Hans Pflügler|de|FCB||DFB,WM
+José Eulogio Gárate|es|ATM
+Salih Uçan|tr|ROM
+Joan Segarra|es|BAR
+Igor Michailowitsch Schalimow||INT,NAP|Igor Shalimov
 José Daniel Valencia|ar|||WM
-Marcelo Trobbiani|ar|||WM
-Oscar Garré|ar|||WM
-Pedro Pasculli|ar|||WM
-Roger Schmidt|de||||LEV
+Gianni De Biasi|it|INT
+Philippe Bergeroo|fr||Philippe Bergerôo|EM|PSG
+Max Merkel|de||||ATM,BVB,S04
+Uwe Rösler|de|MCI
+Bernd Storck|de|BVB||DFB|VFB
+Ángel Rodríguez Díaz|es|RMA|Ángel Luis Rodríguez Díaz
+Nehuén Pérez|ar|ATM
+Georg Niedermeier|de|VFB||||FCB
+Armin Veh|de|BMG|||HSV,SGE,VFB,WOB
+Aníbal Paz|uy|||WM
+Pietro Arcari|it|ACM,NAP||WM
+Josep Martínez|es|BAR,INT,RBL||DFB
+Devyne Rensch|nl|ROM
+Karl Del’Haye|de|BMG,FCB|Karl Del'Haye|EM
+Julian Schuster|de|VFB
+Stephan Schröck|de|SGE
+Ditmar Jakobs|de|HSV||CL,DFB
 Franz Binder|de|||DFB
-Valerio Fiori|it|ACM
-Aldo Maldera|it|ACM,ROM
-Piero Pasinati|it|ACM|Pietro Pasinati|WM
-José María Romero|es|ACM,ATM|José Mari
-Willy Aubameyang||ACM,BVB
-Kyle Bartley|gb-eng|ARS
+Junior Messias|br|ACM
+Helmut Kremers|de|BMG,S04||DFB,WM|S04
+Martin Max|de|BMG,S04||DFB
+Francesco Antonioli|it|ACM,ROM
+Benito Lorenzi|it|INT
+Heinrich Kwiatkowski|de|BVB,S04|Heinz Kwiatkowski|WM|BVB
+George Eastham|gb-eng|ARS||WM
+Gary Bailey|gb-eng|MUN
+Oscar Garré|ar|||WM
+Giuseppe Dossena|it|||WM
+David Barral|es|||||RMA
+Jean-Marc Ferreri|fr|||CL,EM
+Olcay Şahan|de,tr|||||BMG,LEV
+Josip Radošević|hr|NAP
+Carlos Alcaraz|ar|JUV|Charly Alcaraz
+Boris Živković|hr|LEV,VFB
+Giovanni Lodetti|it|ACM||CL,EM
+Miguel Capuccini|uy|||WM
+Pedro Pasculli|ar|||WM
+Guido Masetti|it|ROM||WM|ROM
+Alan Kennedy|gb-eng|LIV||CL
+Tim Sherwood|gb-eng|TOT|||TOT
+Matteo Ruggeri|it|ATM
+William Martínez|uy|||WM
+Sebastiano Nela|it|NAP,ROM
+Ernesto Castano|it|JUV||EM
+Marcelo Trobbiani|ar|||WM
 Luke Ayling|gb-eng|ARS
-Alan Smith|gb-eng|ARS
-Semi Ajayi|gb-eng|ARS
-Nico Yennaris|gb-eng|ARS|Li Ke
-Delio Onnis|ar|ASM
-José Pastoriza|ar|ASM|||ATM
-Hugo Ibarra|ar|ASM
-Enzo Millot|fr|ASM,VFB||DFB
-Almamy Touré||ASM,SGE
-Ernesto Chevantón|uy|ASM|Ernesto Javier Chevantón
-Rubén Gracia Calmache|es|ATM|Rubén Gracia
-Miguel Reina|es|ATM,BAR
-Carlos Aguilera|es|ATM
-Luis Carreras|es|ATM,BAR|Lluís Carreras
-Abel Resino|es|ATM|||ATM
-Mirko Votava|de|ATM,BVB,SVW|Miroslav Votava|DFB,EM|SVW
-Salva Ballesta|es|ATM
-Roberto Óscar Bonano|ar|BAR|Roberto Bonano
-Martí Ventolrà|es|BAR
-Jesús Garay|es|BAR
-Keirrison|br|BAR
-Chico|es|BAR|José Manuel Flores
-Francesc Arnau|es|BAR
-Giovanni Silva de Oliveira|br|BAR
-Gerard Gumbau|es|BAR
-Pau Víctor|es|BAR
+Ismaël Gharbi|es|PSG
+Tom Bischof|de|FCB||DFB
+Valentín Carboni|ar|INT
+Jonas Urbig|de|||DFB
+Can Uzun|tr|SGE
 Héctor Fort|es|BAR
+Jesús Garay|es|BAR
 Nico Van Kerckhoven|be|BMG,S04||DFB
-Erik Thorstvedt||BMG,TOT
-Henning Jensen||BMG,RMA||DFB
+Piero Pasinati|it|ACM|Pietro Pasinati|WM
+José Araquistáin|es|RMA||CL
+José Basualdo|ar|VFB
+Emilio Recoba|uy|||WM
+Karl-Heinz Körbel|de|SGE||DFB|SGE
+Antonio Maceda|es|RMA
+Simone Scuffet|it|NAP
+Nicolás López|uy|ROM
+Armando Izzo|it|NAP
+Rubén Sobrino|es|MCI,RMA
+Tony Dorigo|gb-eng|CHE
+Gerard Gumbau|es|BAR
+Jonjoe Kenny|gb-eng|S04
+Mike Summerbee|gb-eng|MCI
+Lucidio Sentimenti|it|JUV
+Luis Carreras|es|ATM,BAR|Lluís Carreras
+Josh Onomah|gb-eng|TOT
+Sheyi Ojo|gb-eng|LIV
+Almamy Touré||ASM,SGE
+Luca Waldschmidt|de|HSV,SGE,WOB
+Joel Pereira|pt|MUN
+Francesc Arnau|es|BAR
+Hugo Ibarra|ar|ASM
+Marc Oliver Kempf|de|SGE,VFB
+Semi Ajayi|gb-eng|ARS
+Zoilo Saldombide|uy|||WM
+David Martin|gb-eng|LIV
+Jelle Van Damme|be|SVW
+Dida|br||Edvaldo Alves de Santa Rosa|WM
+Jonas Eduardo Américo|br||Edu|WM
+Abel Braga|br|PSG
+Juan Antonio Señor|es|RMA
+Mauricio Pineda|ar|NAP
+Yann Karamoh|fr|INT
+Daniel Xuereb|fr|PSG
+Eraldo Pecci|it|NAP
+Ernesto Chevantón|uy|ASM|Ernesto Javier Chevantón
+Junior Malanda|be|WOB||DFB
+Vitaly Janelt|de|RBL
+Pol Lirola|es|JUV
+Alberto Bueno|es|RMA
+Mario Pizziolo|it|||WM
+Darko Čurlinov||S04,VFB
+Rolando Bianchi|it|MCI
+Keirrison|br|BAR
 Jan Schlaudraff|de|BMG,FCB||DFB
+Valerio Fiori|it|ACM
+Abel Resino|es|ATM|||ATM
+Rodrigo Possebon|br,it|MUN
+Enzo Zidane|es,fr|RMA||CL||JUV
+Adaílson Pereira Coelho|br|WOB|Abuda
+Carlos Vinícius|br|ASM,NAP,TOT
+Josemi|es|LIV||CL
+Rubén Gracia Calmache|es|ATM|Rubén Gracia/Cani
+Adi Hütter|||||ASM,BMG,SGE
+Guglielmo Stendardo|it|JUV,NAP
+Miguel Oviedo|ar|||WM
+Adrián González|es|RMA
+Giovanni Silva de Oliveira|br|BAR
+José María Romero|es|ACM,ATM|José Mari
+Antonio Donnarumma|it|NAP
+Trevor Sinclair|gb-eng|MCI
+Luca Cigarini|it|NAP
+Willy Aubameyang||ACM,BVB
+Luis García Fernández|es|RMA
+Alexander Zickler|de|FCB||CL
+Laurent Robert|fr|PSG
+Miguel Reina|es|ATM,BAR
+Roberto Óscar Bonano|ar|BAR|Roberto Bonano
+Andrea Carnevale|it|NAP,ROM
+Ulrich Biesinger|de|||WM
+Andreas Thom|de|LEV||DFB
+Herbert Zimmermann|de|FCB||CL,DFB,EM
+Jonathan Cícero Moreira|br,it|INT|Jonathan Moreira
+Luca Bucci|it|NAP
+Dario José dos Santos|br||Dadá Maravilha|WM
+Bastian Oczipka|de|LEV,S04,SGE
+Pahiño|es|RMA
+Aldo Maldera|it|ACM,ROM
+Delio Onnis|ar|ASM
+Víctor|es|RMA|Víctor Sánchez|CL
+Ola John|nl|HSV
+Philipp Wollscheid|de|LEV,WOB
+Kyle Bartley|gb-eng|ARS
+Sammy McIlroy||MCI,MUN
+Martí Ventolrà|es|BAR
+Erik Thorstvedt||BMG,TOT
+Alain Roche|fr|PSG
+José Rodríguez|es|RMA|José Rodríguez Martínez
+Colin Dagba|fr|PSG
+Rabbi Matondo||S04||||MCI
+Jamal Blackman|gb-eng|CHE
+Jonathan Burkardt|de|SGE
+Jens Hegeler|de|LEV
+Uli Stein|de|HSV,SGE||CL,DFB
+Dedê|br|BVB
+Nico Yennaris|gb-eng|ARS|Li Ke
+Hélder Costa|pt|ASM
+Tarik Oulida|nl|||CL
+Giancarlo Marocchi|it|JUV||CL
+Carlos Aguilera|es|ATM
+Chico|es||José Manuel Flores|||BAR
+Sacha Boey|fr|FCB
+Leonidas Stergiou||VFB||DFB
+Henning Jensen||BMG,RMA||DFB
+Norbert Eder|de|FCB||DFB
+Enzo Millot|fr|ASM,VFB||DFB
+José Pastoriza|ar|ASM|||ATM
+Fritz Szepan|de|S04||DFB|S04
 Heiko Herrlich|de|BMG,BVB,LEV||CL,DFB|LEV
 Michael Frontzeck|de|BMG,MCI,VFB|||BMG,WOB
-Dedê|br|BVB
-Tony Dorigo|gb-eng|CHE
-Jamal Blackman|gb-eng|CHE
-Norbert Eder|de|FCB||DFB
-Johnny Ekström||FCB,SGE
-Alexander Zickler|de|FCB||CL
-Herbert Zimmermann|de|FCB||CL,DFB,EM
-Sacha Boey|fr|FCB
-Tom Bischof|de|FCB||DFB
-Caspar Memering|de|HSV,S04||DFB,EM
-Uli Stein|de|HSV,SGE||CL,DFB
-Ola John|nl|HSV
-Lido Vieri|it|INT||EM
-Renato Olmi|it|INT,JUV||WM
-Jonathan Cícero Moreira|br|INT|Jonathan Moreira
-Humberto Maschio|it|INT
-Fulvio Bernardini|it|INT,ROM|||ROM
-Armando Picchi|it|INT||CL|JUV
-Yann Karamoh|fr|INT
-Valentín Carboni|ar|INT
-Lucidio Sentimenti|it|JUV
-Enzo Zidane|fr|JUV,RMA||CL
-Giancarlo Marocchi|it|JUV||CL
-Guglielmo Stendardo|it|JUV,NAP
-Pol Lirola|es|JUV
-Andreas Thom|de|LEV||DFB
-Bastian Oczipka|de|LEV,S04,SGE
-Junior Fernándes|br|LEV|Júnior Fernándes
-Philipp Wollscheid|de|LEV,WOB
-Jens Hegeler|de|LEV
-Josemi|es|LIV||CL
-David Martin|gb-eng|LIV
-Sheyi Ojo|gb-eng|LIV
-Trevor Sinclair|gb-eng|MCI
-Rubén Sobrino|es|MCI,RMA
-Sammy McIlroy||MCI,MUN
-Mike Summerbee|gb-eng|MCI
-Rolando Bianchi|it|MCI
-Rabbi Matondo||MCI,S04
-Rodrigo Possebon|br,it|MUN
-John Connelly|gb-eng|MUN||WM
-Joel Pereira|pt|MUN
-Andrea Carnevale|it|NAP,ROM
-Eraldo Pecci|it|NAP
-Luca Bucci|it|NAP
-Carlos Vinícius|br|NAP
-Antonio Donnarumma|it|NAP
-Armando Izzo|it|NAP
-Simone Scuffet|it|NAP
-Mauricio Pineda|ar|NAP
-Luca Cigarini|it|NAP
-Laurent Robert|fr|PSG
-Alain Roche|fr|PSG
-Ismaël Gharbi|es|PSG
-Gérard Janvion|fr|PSG
-Daniel Xuereb|fr|PSG
-Colin Dagba|fr|PSG
-Abel Braga|br|PSG
-Lazar Samardžić|de|RBL
-Vitaly Janelt|de|RBL
-José Araquistáin|es|RMA||CL
-José Rodríguez|es|RMA|José Rodríguez Martínez
-Antonio Maceda|es|RMA
-Adrián González|es|RMA
-Juan Antonio Señor|es|RMA
-Luis García Fernández|es|RMA
-Pahiño|es|RMA
-Víctor|es|RMA|Víctor Sánchez|CL
-Alberto Bueno|es|RMA
-Nicolás López|uy|ROM
-Jonjoe Kenny|gb-eng|S04
-Kurt Jara||S04|||HSV
-Oliver Reck|de|S04,SVW||DFB,EM|S04
-Matthias Herget|de|S04||DFB
-Fritz Szepan|de|S04||DFB|S04
-Karl-Heinz Körbel|de|SGE||DFB|SGE
-Luca Waldschmidt|de|SGE
-Marc Oliver Kempf|de|SGE,VFB
-Can Uzun|tr|SGE
-Jonathan Burkardt|de|SGE
 David Abraham|ar|SGE||DFB
-Jelle Van Damme|be|SVW
-Håvard Flo||SVW||DFB
-Josh Onomah|gb-eng|TOT
+Armando Picchi|it|INT||CL|JUV
+Caspar Memering|de|HSV,S04||DFB,EM||SVW
 Karl Allgöwer|de|VFB
-José Basualdo|ar|VFB
-Junior Malanda|be|WOB||DFB
-Adaílson Pereira Coelho|br|WOB
+Gérard Janvion|fr|PSG
+Johnny Ekström||FCB,SGE
+Kurt Jara||S04|||HSV
+Matthias Herget|de|S04||DFB
+Mirko Votava|de|ATM,BVB,SVW|Miroslav Votava|DFB,EM|SVW
 Paul Mebus|de|||WM
-Ulrich Biesinger|de|||WM
-Tarik Oulida|nl|||CL
-Mario Pizziolo|it|||WM
-Rubén Morán|uy|||WM
-Emilio Recoba|uy|||WM
-Zoilo Saldombide|uy|||WM
-Adi Hütter|||||ASM,BMG,SGE
-Dario José dos Santos|br||Dadá Maravilha|WM
-Newton de Sordi|br||Nílton de Sordi/Nílton De Sordi|WM
-Jonas Eduardo Américo|br||Edu|WM
-Dida|br||Edvaldo Alves de Santa Rosa|WM
-Juan López|uy||Juan López Fontana|WM
+Oliver Reck|de|S04,SVW||DFB,EM|S04
+Salva Ballesta|es|ATM
+Alan Smith|gb-eng|ARS
+John Connelly|gb-eng|MUN||WM
 Rubén Pagnanini|ar|||WM
-Miguel Oviedo|ar|||WM
-Jonas Urbig|de|||DFB
-Angelo Sormani|br|ACM,NAP,ROM||CL|NAP,ROM
-Giovanni Stroppa|it|ACM||CL
-Bruno Chizzo|it|ACM||WM
-Francesco Moriero|it|ACM,INT,NAP,ROM
-Tabaré Viudez|uy|ACM
-Pietro Paolo Virdis|it|ACM,JUV||CL
-Mark Hateley|gb-eng|ACM,ASM
-Fabio Cudicini|it|ACM,ROM||CL
-Soualiho Meïté|fr|ACM
+Lido Vieri|it|INT||EM
+Håvard Flo||SVW||DFB
+Newton de Sordi|br||Nílton de Sordi/Nílton De Sordi|WM
+Juan López|uy||Juan López Fontana|WM
+Rubén Morán|uy|||WM
+Renato Olmi|it|INT,JUV||WM
+Humberto Maschio|ar,it|INT
+Lazar Samardžić|de|RBL
+Fulvio Bernardini|it|INT,ROM|||ROM
+Junior Fernándes|br|LEV|Júnior Fernándes
+Pau Víctor|es|BAR
 Mario Gila|es|ACM,RMA
-Omari Hutchinson|gb-eng|ACM,CHE
+Bryan Zaragoza|es|FCB,ROM
+Omari Hutchinson|gb-eng|ACM,CHE||||ARS
+Nicolas Isimat-Mirin|fr|ASM
+Tommy Smith|gb-eng|LIV||CL
+Bernard Allou|fr|PSG
+Luca Jaquez||VFB||DFB
+Chido Obi||MUN||||ARS
+Geovany Quenda|pt|CHE
+Marco Palestra|it|CHE||||INT
+Jiří Němec||S04||DFB
+Rob Friend||BMG,SGE
+Héctor Zelada|ar|||WM
+Steve Heighway||LIV||CL
+Mario Perazzolo|it|||WM
+Thierry Tusseau|fr|||EM
+Giuseppe Savoldi|it|NAP
+Luciano Castellini|it|NAP|||INT
+Marcel Tisserand|fr|ASM,WOB
+Pablo Felipe Teixeira|br|||||RMA
+Álvaro Medrán|es|RMA
+Hrvoje Milić|hr|NAP
+Paulo Assunção|br|ATM
+João Domingos Pinto|pt|||CL
+Steve Hodge|gb-eng|TOT
+Sinan Kurt|de,tr|FCB
+William Ayache|fr|PSG
+Patric|es|BAR|Patricio Gabarrón
+Alex Werner|ar|ATM|Axel Werner
+Jean-Kévin Augustin|fr|ASM,PSG,RBL
+Pachín|es|RMA||CL
+Sergi Canós|es|BAR,LIV
+Keko|es|ATM
+Zoran Mamić|hr|LEV
+Marco Antônio Feliciano|br||Marco Antônio|WM
+Leivinha|br|ATM
+Djamel Belmadi||MCI,PSG
+Niklas Dorsch|de|FCB
+Joel Camargo|br|PSG||WM
+Geovanni|br|BAR,MCI|Geovanni Deiberson Maurício
+Ángel Melogno|uy|||WM
+Luis García Plaza|es|ATM
+Matej Delač|hr|CHE
+Stefan Bell|de|SGE
+Alejandro Fernández Iglesias|es|RMA|Álex Fernández
+Giovanni Stroppa|it|ACM||CL
+Roberto López Ufarte|es|ATM
+Carlo Pinsoglio|it|JUV
+Sergio Omar Almirón|ar|||WM
+Dave Beasant|gb-eng|CHE,TOT
+Steve Nicol||LIV||CL
+Damien Plessis|fr|LIV
+Mike Phelan|gb-eng|MUN|||MUN
+José Bordalás|es|BAR
+Luis Jiménez|it|INT|Luis Antonio Jiménez
+Ian Michael Walker|gb-eng|TOT|Ian Walker
 Pedro Botelho|br|ARS|Pedro Mamerto Silva Botelho
 Joe Mercer|gb-eng|ARS|||MCI
-Omar Rekik|nl|ARS
-Nicolas Isimat-Mirin|fr|ASM
-Albert Rust|fr|ASM||EM
-Frédéric Piquionne|fr|ASM
-Franck Sauzée|fr|ASM||CL
-Marcel Tisserand|fr|ASM,WOB
-Jean-Kévin Augustin|fr|ASM,PSG,RBL
-Leivinha|br|ATM
-Marcos Alonso Peña|es|ATM,BAR,RMA|Marcos Alonso||ATM
-José Luis Capón|es|ATM
-Paulo Assunção|br|ATM
-Heriberto Herrera|es|ATM|||INT,JUV
-Iván Sánchez Rico Soto|es|ATM,RMA|Riki
-Luis García Plaza|es|ATM
-Emiliano Velázquez|uy|ATM
-Elías Mendes Trindade|br|ATM|Elias
-Jorge Otero|es|ATM
-Roberto López Ufarte|es|ATM
-Keko|es|ATM
-Alex Werner|ar|ATM|Axel Werner
-Manuel Sanchís|es|BAR,RMA|Manuel Sanchís Martínez|CL
-Patric|es|BAR|Patricio Gabarrón
-Domènec Balmanya|es|BAR|||ATM,BAR
-Steve Archibald||BAR,TOT
-Geovanni|br|BAR,MCI|Geovanni Deiberson Maurício
-Rubén Miño|es|BAR
-José Bordalás|es|BAR
-Sergi Canós|es|BAR,LIV
-Álex Collado|es|BAR
-Rob Friend||BMG,SGE
-Albert Brülls|de|BMG||DFB
-Filip Daems|be|BMG
-Lukas Rupp|de|BMG,VFB
-Manfred Burgsmüller|de|BVB,SVW
-Mateu Morey|es|BVB||DFB
-Niclas Jensen||BVB,MCI
-Júlio César da Silva|br|BVB,JUV,SVW|Júlio César|CL
-Matej Delač|hr|CHE
-Dave Beasant|gb-eng|CHE,TOT
-Geovany Quenda|pt|CHE
-Marco Palestra|it|CHE
-Mehmet Ekici|de|FCB,SVW
-Sinan Kurt|de,tr|FCB
-Niklas Dorsch|de|FCB
-Bryan Zaragoza|es|FCB,ROM
-Hans Bauer|de|FCB||DFB,WM
-Alfréd Schaffer||FCB,HSV,SGE|||FCB,ROM
-Patrick Ochs|de|FCB,SGE,WOB||DFB
-Sonny Kittel|de|HSV,SGE
-Dennis Diekmeier|de|HSV,SVW
-Nicolai Müller|de|HSV
-Gaby Mudingayi|be|INT
-Luigi De Agostini|it|INT,JUV
-Samuele Longo|it|INT
-Sandro Puppo|it|INT,ROM|||BAR,JUV
-Luis Jiménez|it|INT|Luis Antonio Jiménez
-Salvatore Bagni|it|INT,NAP
-Sergio Brio|it|JUV||CL
-Antonello Cuccureddu|it|JUV
-Giuseppe Furino|it|JUV
-Fabián O’Neill|uy|JUV|Fabián O'Neill
-Carlo Pinsoglio|it|JUV
-Attilio Lombardo|it|JUV||CL|MCI
+Tabaré Viudez|uy|ACM
 Davide Lanzafame|it|JUV
-Tiago Djaló|pt|JUV
-Zoran Mamić|hr|LEV
-Steve Heighway||LIV||CL
-Damien Plessis|fr|LIV
-Steve Nicol||LIV||CL
-Tommy Smith|gb-eng|LIV||CL
-Djamel Belmadi||MCI,PSG
-Ronald Waterreus|nl|MCI
-Tim Flowers|gb-eng|MCI
-Mohammed Abu||MCI,SGE
-Mike Phelan|gb-eng|MUN|||MUN
-Giuseppe Savoldi|it|NAP
-Bruno Giordano|it|NAP
-Luciano Castellini|it|NAP|||INT
-Matuzalém|br|NAP
-Hrvoje Milić|hr|NAP
-Clément Chantôme|fr|PSG
-William Ayache|fr|PSG
-Bernard Mendy|fr|PSG
-Antoine Kombouaré|fr|PSG|||PSG
-Joel Camargo|br|PSG||WM
+Rubén Miño|es|BAR
+Iván Sánchez Rico Soto|es||Riki|||ATM,RMA
 Sylvain Armand|fr|PSG
-Humberto Coelho|pt|PSG
-Bernard Allou|fr|PSG
-Dominik Kaiser|de|RBL
-Pachín|es|RMA||CL
-Pedro Contreras|es|RMA
-Tomás Mejías|es|RMA
-Álvaro Medrán|es|RMA
-Julio César Britos|uy|RMA||WM
-Sergio Sánchez|es|RMA|Sergio Sánchez Ortega
-Pablo Felipe Teixeira|br|RMA
-Albano Bizzarri|ar|RMA
-Alejandro Fernández Iglesias|es|RMA|Álex Fernández
-Bruno Peres|br|ROM
-Danny Latza|de|S04
-Dieter Burdenski|de|S04,SVW
-David Wagner||S04,SGE|||BVB,S04
-Jiří Němec||S04||DFB
-Norbert Nigbur|de|S04||DFB,WM
+Ronald Waterreus|nl|MCI
+Frédéric Piquionne|fr|ASM
+José Luis Capón|es|ATM
 Habib Bellaïd|fr|SGE
-Oka Nikolov|de|SGE
-Felix Wiedwald|de|SGE,SVW
-Lajos Détári||SGE||DFB
-Stefan Bell|de|SGE
-Aleksandar Ignjovski|de|SGE,SVW
-Ivica Horvat||SGE|||S04,SGE
-Fahrudin Jusufi||SGE|||S04
-Uwe Reinders|de|SVW
-Günter Hermann|de|SVW||DFB,WM
-Steve Hodge|gb-eng|TOT
-Ian Michael Walker|gb-eng|TOT|Ian Walker
-Japhet Tanganga|gb-eng|TOT
-Paul-Georges Ntep|fr|WOB
-Paul Steiner|de|||DFB,WM
-Derlei|br|||CL
-Rinus Israël|nl|||CL
-João Domingos Pinto|pt|||CL
-Mario Perazzolo|it|||WM
-Klaus Toppmöller|de||||HSV,LEV,SGE
-Juan Ramón López Caro|es||||RMA
-Juan Carlos Calvo|uy|||WM
-Carlos Riolfo|uy|||WM
-Ángel Melogno|uy|||WM
-Juan Carlos González|uy|||WM
-Thierry Tusseau|fr|||EM
-Marco Antônio Feliciano|br||Marco Antônio|WM
-Roberto Miranda|br|||WM
-Carlos Tapia|ar|||WM
-Héctor Zelada|ar|||WM
-Sergio Omar Almirón|ar|||WM
-Artur Jorge|pt|||CL|PSG
+Matuzalém|br|NAP
+Bernard Mendy|fr|PSG
+Mateu Morey|es|BVB||DFB||BAR
+Gaby Mudingayi|be|INT
 Bruno Saltor|es||||CHE
+Dominik Kaiser|de|RBL
+Filip Daems|be|BMG
+Tomás Mejías|es|RMA
+Clément Chantôme|fr|PSG
+Bruno Peres|br|ROM
+Samuele Longo|it|INT
+Artur Jorge|pt|||CL|PSG
+Tiago Djaló|pt|JUV
+Álex Collado|es|BAR
+Angelo Sormani|br,it|ACM,NAP,ROM||CL|NAP,ROM
+Klaus Toppmöller|de||||HSV,LEV,SGE
+Elías Mendes Trindade|br|ATM|Elias/Elias Mendes Trindade
+Sandro Puppo|it|INT,ROM|||BAR,JUV
+Domènec Balmanya|es|BAR|||ATM,BAR
+Franck Sauzée|fr|ASM||CL
+Jorge Otero|es|ATM
+Steve Archibald||BAR,TOT
+Sergio Sánchez|es|RMA|Sergio Sánchez Ortega
+Tim Flowers|gb-eng|MCI
+Giuseppe Furino|it|JUV
+Albano Bizzarri|ar|RMA
+Emiliano Velázquez|uy|ATM
+Juan Ramón López Caro|es||||RMA
+Danny Latza|de|S04
+Salvatore Bagni|it|INT,NAP
+Niclas Jensen||BVB,MCI
+Nicolai Müller|de|HSV,SGE
+Dennis Diekmeier|de|HSV,SVW
+Albert Brülls|de|BMG||DFB
+Uwe Reinders|de|SVW
+Francesco Moriero|it|ACM,INT,NAP,ROM
+Antoine Kombouaré|fr|PSG|||PSG
+Antonello Cuccureddu|it|JUV
+Júlio César da Silva|br|BVB,JUV,SVW|Júlio César|CL
+Alfréd Schaffer||FCB,HSV,SGE|||FCB,ROM
+Oka Nikolov|de|SGE
+Mehmet Ekici|de,tr|FCB,SVW
+Carlos Riolfo|uy|||WM
+Bruno Giordano|it|NAP
+Roberto Miranda|br|||WM
+Patrick Ochs|de|SGE,WOB||DFB||FCB
+Hans Bauer|de|FCB||DFB,WM
+Manfred Burgsmüller|de|BVB,SVW
+Lukas Rupp|de|BMG,VFB
+Fahrudin Jusufi||SGE|||S04
+Norbert Nigbur|de|S04||DFB,WM
+Sergio Brio|it|JUV||CL
+Japhet Tanganga|gb-eng|TOT
+Ivica Horvat||SGE|||S04,SGE
+Günter Hermann|de|SVW||DFB,WM
+Dieter Burdenski|de|S04,SVW
 Marco Engelhardt|de|||DFB
+Paul Steiner|de|||DFB,WM
+Mark Hateley|gb-eng|ACM,ASM
+Derlei|br|||CL
+Pedro Contreras|es|RMA
+Mohammed Abu||MCI,SGE
+Fabián O’Neill|uy|JUV|Fabián O'Neill
+Paul-Georges Ntep|fr|WOB
+Pietro Paolo Virdis|it|ACM,JUV||CL
+Fabio Cudicini|it|ACM,ROM||CL
+Juan Carlos González|uy|||WM
+Luigi De Agostini|it|INT,JUV
+Humberto Coelho|pt|PSG
+Soualiho Meïté|fr|ACM
+Attilio Lombardo|it|JUV||CL|MCI
+Manuel Sanchís|es|RMA|Manuel Sanchís Martínez|CL||BAR
+Marcos Alonso Peña|es|ATM,BAR|Marcos Alonso||ATM|RMA
+Sonny Kittel|de|HSV,SGE
 Stephan Engels|de|||DFB
-Diego Fuser|it|ACM,ROM
-Cyril Domoraud||ACM,ASM,INT
-Bruno Mora|it|ACM,JUV||CL
-Romano Fogli|it|ACM||CL
-Giuseppe Zappella|it|ACM
-Ottavio Bianchi|it|ACM,NAP|||INT,NAP,ROM
-Gianluigi Lentini|it|ACM||CL
-Giuseppe Galderisi|it|ACM,JUV
-Luciano Spinosi|it|ACM,JUV,ROM|||ROM
-Gino Pivatelli|it|ACM,NAP||CL
-Léo Duarte|br|ACM
-Don Howe|gb-eng|ARS|||ARS
-Pascal Cygan|fr|ARS
-Jay Simpson|gb-eng|ARS
-Mark Randall|gb-eng|ARS
-Kevin Campbell|gb-eng|ARS
-Wellington Alves da Silva|br|ARS|Wellington Silva
-Stephy Mavididi|gb-eng|ARS,JUV
-Juan Simón|ar|ASM
-José Touré|fr|ASM
-Mounir Obbadi||ASM,PSG
-Éric Di Meco|fr|ASM||CL
-Jean Petit|fr|ASM|||ASM
-Caio Henrique|br|ASM,ATM
-Ramón de la Fuente|es|ATM|Ramón de la Fuente Leal||ATM
-Miquel Soler|es|ATM,BAR,RMA
-Delfí Geli|es|ATM,BAR
-Luís Pereira|br|ATM
-Borja González|es|ATM|Borja Bastón
-Javier Pinola|ar|ATM||DFB
-Donato Gama da Silva|br|ATM|Donato Gama da Silveira
-Fernando Moner|ar|ATM
-Patrik Ćavar|hr|BAR
-Rubén Rochina|es|BAR
-Pablo Maqueda|es|BAR
-Pedro María Artola|es|BAR
-Alberto Entrerríos|es|BAR
-Víctor Vázquez|es|BAR|Víctor Vázquez Solsona
-Albert Tomas|es|BAR|Albert Tomàs
-José Vicente Sánchez|es|BAR
-Damià Abella Pérez|es|BAR|Damià Abella
-Álex Moreno|es|BAR|Alexandre Moreno Lopera
-Dro Fernández|es|BAR,PSG||CL
-Igor de Camargo|be|BMG
-Wilfried Hannes|de|BMG,S04
-Tony Jantschke|de|BMG
-Andrzej Juskowiak|pl|BMG,WOB
-Wolfram Wuttke|de|BMG,HSV,S04
-Koray Günter|de|BVB
-Atakan Karazor|de|BVB,VFB||DFB
+Felix Wiedwald|de|SGE,SVW
+El Bilal Touré||VFB||DFB
+David Wagner||S04,SGE|||BVB,S04
+Heriberto Herrera|es|ATM|||INT,JUV
+Aleksandar Ignjovski|de|SGE,SVW
+Albert Rust|fr|ASM||EM
+Andri Guðjohnsen||||||BAR,RMA
+Omar Rekik|nl|ARS||||MCI
+Julio César Britos|uy|RMA||WM
+Juan Carlos Calvo|uy|||WM
+Rinus Israël|nl|||CL
+Carlos Tapia|ar|||WM
+Lajos Détári||SGE||DFB
+Bruno Chizzo|it|ACM||WM
 Ansgar Knauff|de|BVB,SGE
-Harald Konopka|de|BVB||DFB
-Markus Feulner|de|BVB,FCB||DFB
-Nathan Allan de Souza|br|CHE|Nathan
-Alcides Araújo Alves|br|CHE,S04
-Jake Clarke-Salter|gb-eng|CHE
-Aarón Anselmino|ar|CHE|Aaron Anselmino
-Markus Weinzierl|de|FCB|||S04,VFB
-Gerhard Tremmel|de|FCB,SVW
-Max Grün|de|FCB,WOB||DFB
-Franz Roth|de|FCB||CL,DFB
-Valérien Ismaël|fr|FCB,SVW||DFB|WOB
-Lars Lukas Mai|de|FCB||DFB
-Walter Junghans|de|FCB,LEV,S04||DFB,EM
-Conny Torstensson||FCB||CL
-Holger Hieronymus|de|HSV||CL|HSV
-Alex Silva|br|HSV
-Rudi Kargus|de|HSV||DFB
-Marco Richter|de|HSV
-Marco Ballotta|it|INT
-Aldo Donati|it|INT,ROM||WM
-Ludo Coeck|be|INT
-Zé Elias|br|INT,LEV
-José Marcelo Ferreira|br|INT|Zé Maria
-Paolo Orlandoni|it|INT
-Annibale Frossi|it|INT|||INT,NAP
-Mariano González|ar|INT
-Tommaso Berni|it|INT
-Federico Bonazzoli|it|INT
-Michele Di Gregorio|it|INT,JUV
-Massimo Carrera|it|JUV,NAP||CL|JUV
-Lionello Manfredonia|it|JUV,ROM
-Antonio Chimenti|it|JUV,ROM
-Anastasios Donis||JUV,VFB|Tasos Donis
-Kaio Jorge|br|JUV
-Dominik Kohr|de|LEV,SGE
-Ezequiel Fernández|ar|LEV|Ezequiel Fernández
-Ben Davies|gb-eng|LIV
-Ronny Rosenthal||LIV,TOT
-Stan Collymore|gb-eng|LIV
-Mark Wright|gb-eng|LIV
-Titi Camara|fr|LIV
-Jerome Sinclair|gb-eng|LIV
-Giovanni Leoni|it|LIV
-Maurizio Gaudino|de|MCI,SGE,VFB
-Michael Ball|gb-eng|MCI
-Philippe Sandler|nl|MCI
-Taylor Harwood-Bellis|gb-eng|MCI
-David Jones|gb-eng|MUN
-Marnick Vermijl|be|MUN
-Lee Martin|gb-eng|MUN
-Antonio Doblas|es|NAP|Toni Doblas
-Michael Folorunsho|it|NAP
-Jesús Dátolo|ar|NAP
-Bertrand Crasson|be|NAP
-Fernando Cruz|pt|PSG||CL
-Patrice Loko|fr|PSG
-Michel Bibard|fr|PSG
-Hervin Ongenda|fr|PSG
-Rodrigo Batata|br|PSG
-Adil Aouchiche|fr|PSG
-Dominique Baratelli|fr|PSG
-Bernardo Fernandes da Silva Junior|br|RBL
-Mariano García Remón|es|RMA|||RMA
-Luis Hernández Rodríguez|es|RMA
-Mikel Lasa|es|RMA
-David Aganzo|es|RMA
-Gonzalo Bergessio|ar|RMA
-Gaetano D’Agostino|it|ROM|Gaetano D'Agostino
-Júlio Sérgio Bertagnoli|br|ROM
+Giuseppe Zappella|it|ACM
 Cristian Volpato|it|ROM
-Marco Höger|de|S04
-Donis Avdijaj|de|S04
-Danilo Avelar|br|S04||DFB
-Willi Koslowski|de|S04|||S04
-Mark Uth|de|S04
-Marco Russ|de|SGE,WOB||DFB
-Marc Stendera|de|SGE||DFB
-Philipp Bargfrede|de|SVW
-Santiago García|ar|SVW
-Anthony Gardner|gb-eng|TOT
-Ben Alnwick|gb-eng|TOT
-Reece Oxford|gb-eng|TOT
-Alex Pritchard|gb-eng|TOT
-Marcelinho|br|WOB|Marcelinho Paraíba
-Alexander Esswein|de|WOB
-Ferhan Hasani|de|WOB
-Steve Marlet|fr|WOB
-Llorenç Serra Ferrer|es||Lorenzo Serra Ferrer||BAR
-Giorgio Ferrini|it|||EM
+Romano Fogli|it|ACM||CL
+David Aganzo|es|RMA
+Igor de Camargo|be|BMG
+Delfí Geli|es|ATM,BAR
+Aarón Anselmino|ar|BVB,CHE|Aaron Anselmino
+Dominique Baratelli|fr|PSG
+Giovanni Leoni|it|LIV
+Marco Höger|de|S04||||LEV
 Sjaak Swart|nl|||CL
-Conduelo Píriz|uy|||WM
-Jair Marinho de Oliveira|br||Jair Marinho|WM
+Luciano Spinosi|it|ACM,JUV,ROM|||ROM
+Dro Fernández|es|BAR,PSG||CL
+Ludo Coeck|be|INT
+Hervin Ongenda|fr|PSG
+Mariano García Remón|es|RMA|||RMA
+Markus Weinzierl|de|FCB|||S04,VFB
+Fernando Cruz|pt|PSG||CL
+Álex Moreno|es|BAR|Alexandre Moreno Lopera
+Federico Bonazzoli|it|INT
+Nathan Allan de Souza|br|CHE|Nathan
+Franz Roth|de|FCB||CL,DFB
+Rudi Kargus|de|HSV||DFB
+Willi Koslowski|de|S04|||S04
+Pascal Cygan|fr|ARS
+Harald Konopka|de|BVB||DFB
+Donis Avdijaj|de|S04
+Anastasios Donis||JUV,VFB|Tasos Donis
+Reece Oxford|gb-eng|TOT
+José Marcelo Ferreira|br|INT|Zé Maria
+Zé Elias|br|INT,LEV
+Jerome Sinclair|gb-eng|LIV
+Rodrigo Batata|br|PSG
+Donato Gama da Silva|br|ATM|Donato Gama da Silveira
+Lee Martin|gb-eng|MUN
+Albert Tomas|es|BAR|Albert Tomàs
+Fernando Moner|ar|ATM
+Bernardo Fernandes da Silva Junior|br|RBL|Bernardo
+Luís Pereira|br|ATM
+Jake Clarke-Salter|gb-eng|CHE
+José Vicente Sánchez|es|BAR
+Marnick Vermijl|be|MUN
+Ramón de la Fuente|es|ATM|Ramón de la Fuente Leal||ATM
 Oreco|br|||WM
-Davide Di Gennaro|it|ACM
-Mario Magnozzi|it|ACM|||ACM
-Paolo Barison|it|ACM,NAP,ROM|||ACM
-Massimo Maccarone|it|ACM
-Michelangelo Albertazzi|it|ACM
-Agostino Di Bartolomei|it|ACM,ROM
-Mathías Cardaccio|uy|ACM
-Filippo Galli|it|ACM||CL
-Tommaso Pobega|it|ACM
-Clive Allen|gb-eng|ARS,CHE,MCI,TOT|||TOT
-George Armstrong|gb-eng|ARS
-Gavin Hoyte|gb-eng|ARS
-Kerrea Gilbert|gb-eng|ARS
+Léo Duarte|br|ACM
+Anthony Gardner|gb-eng|TOT
+Jair Marinho de Oliveira|br||Jair Marinho|WM
+Philippe Sandler|nl|MCI
+Marcelinho|br|WOB|Marcelinho Paraíba
+Jean Petit|fr|ASM|||ASM
+Santiago García|ar|SVW
+Borja González|es|ATM|Borja Bastón
+Annibale Frossi|it|INT|||INT,NAP
+Antonio Doblas|es|NAP|Toni Doblas
+Caio Henrique|br|ASM,ATM
+Stephy Mavididi|gb-eng|ARS,JUV
+Éric Di Meco|fr|ASM||CL
+Max Grün|de|FCB,WOB||DFB
+Marc Stendera|de|SGE||DFB
+Mark Uth|de|S04
+Paolo Orlandoni|it|INT
+Michael Ball|gb-eng|MCI
+Bertrand Crasson|be|NAP
+Antonio Chimenti|it|JUV,ROM
+Mariano González|ar|INT
+Mark Randall|gb-eng|ARS
+Koray Günter|de,tr|BVB
+Gaetano D’Agostino|it|ROM|Gaetano D'Agostino
+Marco Richter|de|HSV
+Michele Di Gregorio|it|INT,JUV
+Jesús Dátolo|ar|NAP
+José Touré|fr|ASM
+Alex Silva|br|HSV
+Marco Ballotta|it|INT
+Dominik Kohr|de|LEV,SGE
+Stan Collymore|gb-eng|LIV
+Jay Simpson|gb-eng|ARS
+Valérien Ismaël|fr|FCB,SVW||DFB|WOB
+David Jones|gb-eng|MUN
+Alcides Araújo Alves|br|CHE,S04
+Damià Abella Pérez|es|BAR|Damià Abella
+Júlio Sérgio Bertagnoli|br|ROM
+Patrice Loko|fr|PSG
+Alex Pritchard|gb-eng|TOT
+Atakan Karazor|de,tr|VFB||DFB||BVB
+Ben Davies|gb-eng|LIV
+Philipp Bargfrede|de|SVW
+Steve Marlet|fr|WOB
+Rubén Rochina|es|BAR
+Wilfried Hannes|de|BMG,S04
+Andrzej Juskowiak|pl|BMG,WOB
+Lars Lukas Mai|de|FCB,SVW||DFB
+Alberto Entrerríos|es|BAR
+Mark Wright|gb-eng|LIV
+Cyril Domoraud||ASM,INT||||ACM
+Markus Feulner|de|BVB,FCB||DFB
+Alexander Ring||BMG||||LEV
+Ben Alnwick|gb-eng|TOT
+Tony Jantschke|de|BMG
+Walter Junghans|de|FCB,LEV,S04||DFB,EM
+Kaio Jorge|br|JUV
+Víctor Vázquez|es|BAR|Víctor Vázquez Solsona
+Luis Hernández Rodríguez|es||Luis Hernández|||RMA
+Mounir Obbadi||ASM,PSG
+Tommaso Berni|it|INT
+Conny Torstensson||FCB||CL
+Adil Aouchiche|fr|PSG,S04
+Wellington Alves da Silva|br|ARS|Wellington Silva
+Michel Bibard|fr|PSG
+Ottavio Bianchi|it|ACM,NAP|||INT,NAP,ROM
+Lionello Manfredonia|it|JUV,ROM
+Michael Folorunsho|it|NAP
+Holger Hieronymus|de|HSV||CL|HSV
+Wolfram Wuttke|de|BMG,HSV,S04
+Taylor Harwood-Bellis|gb-eng|MCI
+Gerhard Tremmel|de|FCB,SVW
+Maurizio Gaudino|de|MCI,SGE,VFB
+Giuseppe Galderisi|it|ACM,JUV
+Marco Russ|de|SGE,WOB||DFB
+Llorenç Serra Ferrer|es||Lorenzo Serra Ferrer||BAR
+Gianluigi Lentini|it|ACM||CL
+Don Howe|gb-eng|ARS|||ARS
+Ronny Rosenthal||LIV,TOT
+Alexander Esswein|de|VFB,WOB
+Patrik Ćavar|hr|BAR
+Aldo Donati|it|INT,ROM||WM
+Pablo Maqueda|es|BAR
+Ezequiel Fernández|ar|LEV|Ezequiel Fernández/Equi Fernández
+Miquel Soler|es|ATM,BAR,RMA
+Kevin Campbell|gb-eng|ARS
+Mikel Lasa|es|RMA
+Titi Camara|fr|LIV
+Pedro María Artola|es|BAR
+Ferhan Hasani|de|WOB
+Gino Pivatelli|it|ACM,NAP||CL
+Javier Pinola|ar|ATM||DFB
+Juan Simón|ar|ASM
+Gonzalo Bergessio|ar|RMA
+Danilo Avelar|br|S04||DFB
+Conduelo Píriz|uy|||WM
+Diego Fuser|it|ACM,ROM
+Giorgio Ferrini|it|||EM
+Massimo Carrera|it|JUV,NAP||CL|JUV
+Bruno Mora|it|ACM,JUV||CL
+João Carlos Teixeira|pt|LIV
+Michael Hector||CHE,SGE
+Fabio Miretti|it|JUV
+Lorenzo Lucca|it|NAP|Lorenzo Giacomo Lucca
+Laureano Sanabria Ruiz|es|RMA
 Marquinhos|br|ARS
-Laurent Bonnart|fr|ASM
+Claudio Sala|it|NAP
+Iván Fresneda|es|RMA
+Wesley|br|ROM|Wesley França
+Alejo Véliz|ar|TOT
+Álvaro Rodríguez|uy|RMA
+Brajan Gruda|de|RBL
+Miguel de las Cuevas|es|ATM
+Jacobo Ramón|es|RMA
+Dragan Holcer||S04,VFB
+Victor Skripnik||SVW|Viktor Skrypnyk/Viktor Skripnik|DFB|SVW
+Bernd Krauss|de|BMG,BVB|||BMG,BVB
+Chema|es|RMA,VFB|Chema Andrés
+Paolo Barison|it|ACM,NAP,ROM|||ACM
+Thiago Pitarch|es|ATM,RMA
+Luis María Echeberría|es|||EM
+Vicente Miera|es|RMA|||ATM
+Hendrik Bonmann|de|BVB||DFB
+Timo Baumgartl|de|VFB
+Federico Mattiello|it|JUV
+Juan Alonso|es|RMA||CL
+Pascal Stenzel|de|BVB,VFB||DFB
+Rodri|es|BAR|Sergio Rodríguez García
+Artur Moraes|br|ROM
+Paolo Conti|it|ROM
+Janis Blaswich|de|BMG||DFB
+Florian Lejeune|fr|MCI
+Marcos Assunção|br|ROM
+Allan|br|LIV,SGE
+Cameron Brannagan|gb-eng|LIV
+Marcelo Saracchi|uy|RBL
+Oriol Riera|es|BAR
+Cristiano Lupatelli|it|ROM
+Jack Harrison|gb-eng|MCI||||LIV,MUN
+Leandro Cabrera|uy|ATM
+Tomás Reñones|es|ATM,BAR|Tomás Reñones Crego
+Sylvain N'Diaye|fr|ASM
+Luis Rijo|uy|||WM
+Álvaro Mejía|es|RMA|Álvaro Mejía Pérez
+Ásgeir Sigurvinsson||FCB,VFB||DFB
+Antonio Betancort|es|RMA||CL
+Ramón Heredia|ar|ATM,PSG
+Altair|br|||WM
+Mario Magnozzi|it|ACM|||ACM
+Dalbert Henrique|br|INT|Dalbert
+Francisco Montañés|es|BAR|Paco Montañés
+Aymen Barkok||S04,SGE||DFB
+Andrea Pinamonti|it|INT
+Adrián Ortolá|es|BAR
+Carlos Romero|uy|||WM
+Christian Clemens|de|S04
+Juan Valera Espín|es|ATM
+Mauro Esposito|it|ROM
 Corentin Jean|fr|ASM
 Guido Carrillo|ar|ASM
-Christian Dalger|fr|ASM
-Sylvain N'Diaye|fr|ASM
-Mickaël Madar|fr|ASM,PSG
-Lucas Bernardi|ar|ASM
-David di Tommaso|fr|ASM|David Di Tommaso
-Miguel de las Cuevas|es|ATM
-Tomás Reñones|es|ATM,BAR|Tomás Reñones Crego
-Leandro Cabrera|uy|ATM
-Martín Marculeta|es|ATM|||ATM
-Juan Carlos Lorenzo|ar|ATM|||ATM,ROM
-Juan Velasco Damas|es|ATM
-José Manuel Jiménez Ortiz|es|ATM
-Ramón Heredia|ar|ATM,PSG
-Juan Valera Espín|es|ATM
-Sílvio Manuel Azevedo Ferreira Sá Pereira|pt|ATM|Sílvio Manuel Pereira
-Thiago Pitarch|es|ATM,RMA
-Ramón Calderé|es|BAR
-Rodri|es|BAR|Sergio Rodríguez García
-Francisco Rufete|es|BAR
-Carles Planas|es|BAR
-Sebastián Riep|ar|BAR|Rodrigo Riep
-Oriol Riera|es|BAR
-Rubén Garabaya|es|BAR
-Francisco Bru|es|BAR|||RMA
-Adrián Ortolá|es|BAR
-Antonio Olmo|es|BAR
-Francisco Montañés|es|BAR
-Klaus-Dieter Sieloff|de|BMG,VFB||DFB
-Norbert Meier|de|BMG,SVW|||BMG
-Bernd Krauss|de|BMG,BVB|||BMG,BVB
-Peniel Mlapa|de|BMG
-Janis Blaswich|de|BMG||DFB
-Erwin Kremers|de|BMG,S04||DFB,EM
-Diego Klimowicz|ar|BVB,WOB
-Rudi Assauer|de|BVB,SVW|||S04,SVW
-Ewerthon|br|BVB,VFB
-Michael Zorc|de|BVB||CL,DFB
-Pascal Stenzel|de|BVB,VFB||DFB
-Manfred Binz|de|BVB,SGE||DFB
-Hendrik Bonmann|de|BVB||DFB
-Stefan Klos|de|BVB||CL
-Paul Parker|gb-eng|CHE,MUN
-Mustafa İzzet|gb-eng,tr|CHE|Muzzy Izzet
-Faustino Anjorin|gb-eng|CHE|Tino Anjorin
-Ásgeir Sigurvinsson||FCB,VFB||DFB
-Vadis Odjidja-Ofoe|be|HSV
-Jan Furtok|pl|HSV,SGE
-Javier Farinós|es|INT
-Lisandro Ezequiel López|ar|INT
-Luca Caldirola|it|INT,SVW
-Francesco Bardi|it|INT
-Roberto Tricella|it|INT,JUV
-Dalbert Henrique|br|INT|Dalbert
-Andrea Pinamonti|it|INT
+Gavin Hoyte|gb-eng|ARS
+Kerrea Gilbert|gb-eng|ARS
 Michele Pazienza|it|JUV,NAP
-Manuele Blasi|it|JUV,NAP,ROM
-Federico Mattiello|it|JUV
-Fabio Miretti|it|JUV
-Andrzej Buncol|pl|LEV|||LEV
-Radosław Kałużny|pl|LEV
-Paulo Rink|de|LEV
-Steve McMahon|gb-eng|LIV,MCI
-Jack Hobbs|gb-eng|LIV
-João Carlos Teixeira|pt|LIV
-Cameron Brannagan|gb-eng|LIV
-Allan|br|LIV
-Jack Harrison|gb-eng|MCI
-Florian Lejeune|fr|MCI
-Lee Sharpe|gb-eng|MUN
-Teden Mengi|gb-eng|MUN
-Claudio Sala|it|NAP
-Antonio Floro Flores|it|NAP
-Lorenzo Lucca|it|NAP|Lorenzo Giacomo Lucca
-Nicolao Dumitru|it|NAP
-Claudio Husaín|ar|NAP
-Carlos Bueno|uy|PSG
-Stanley N’Soki|fr|PSG|Stanley Nsoki
-Brajan Gruda|de|RBL
-Marcelo Saracchi|uy|RBL
-Vicente Miera|es|RMA|||ATM
-Juan Alonso|es|RMA||CL
-Poli Rincón|es|RMA|Hipólito Rincón
-Miguel Tendillo|es|RMA
-José María Zárraga|es|RMA||CL
-Álvaro Mejía|es|RMA|Álvaro Mejía Pérez
-Juan Carlos Pérez López|es|RMA
-Antonio Betancort|es|RMA||CL
-Laureano Sanabria Ruiz|es|RMA
-Iván Fresneda|es|RMA
-Álvaro Rodríguez|uy|RMA
-Jacobo Ramón|es|RMA
-Chema|es|RMA,VFB|Chema Andrés
-Artur Moraes|br|ROM
-Aleandro Rosi|it|ROM
-Mauro Esposito|it|ROM
-Gianni Guigou|uy|ROM
-Marcos Assunção|br|ROM
-Cristiano Lupatelli|it|ROM
-Paolo Conti|it|ROM
+Antonio Olmo|es|BAR
 Mauro Goicoechea|uy|ROM
-Wesley|br|ROM|Wesley França
-Bent Christensen Arensøe||S04||EM
-Dragan Holcer||S04,VFB
-Christian Clemens|de|S04
-Christoph Moritz|de|S04
-Srđan Lakić|hr|SGE,WOB
-Aymen Barkok||SGE||DFB
 Željko Čajkovski||SVW|||FCB
-Victor Skripnik||SVW|Viktor Skrypnyk/Viktor Skripnik|DFB|SVW
-Ryan Fredericks|gb-eng|TOT
-John Bostock|gb-eng|TOT
-Alejo Véliz|ar|TOT
-Timo Baumgartl|de|VFB
-Günter Sawitzki|de|VFB||DFB
-Raphael Schäfer|de|VFB||DFB
+Agostino Di Bartolomei|it|ACM,ROM
+Laurent Bonnart|fr|ASM
+Mathías Cardaccio|uy|ACM
+Jack Hobbs|gb-eng|LIV
+Manuele Blasi|it|JUV,NAP,ROM
+Rudi Assauer|de|BVB,SVW|||S04,SVW
+Stanley N’Soki|fr|PSG|Stanley Nsoki
+Carlos Bueno|uy|PSG
+Davide Di Gennaro|it|ACM
+Diego Klimowicz|ar|BVB,WOB
+Radosław Kałużny|pl|LEV
 Heinz Kubsch|de|||WM
-Karl-Heinz Metzner|de|||WM
-António Simões|pt|||CL
-Arsenio Iglesias|es||||RMA
-Ernesto Vidal|uy|||WM
-Juan Burgueño|uy|||WM
-Luis Rijo|uy|||WM
-Carlos Romero|uy|||WM
-Eberhard Vogel|de||||BMG
+Norbert Meier|de|BMG,SVW|||BMG
+Francesco Bardi|it|INT
+Antonio Floro Flores|it|NAP
+Ewerthon|br|BVB,VFB
+Srđan Lakić|hr|SGE,WOB
 Ron Springett|gb-eng|||WM
-Francesco Guidolin|it||||ASM
-Luis María Echeberría|es|||EM
-Altair|br|||WM
-José Guilherme Baldocchi|br|||WM
+Francisco Rufete|es|BAR
+Juan Velasco Damas|es|ATM
+Aleandro Rosi|it|ROM
 Malik Fathi|de||||VFB
-Giuseppe Pancaro|it|ACM
-Giuseppe Sabadini|it|ACM
-Gianmarco Zigoni|it|ACM
-Paul Dickov||ARS,MCI
-David Rocastle|gb-eng|ARS,CHE,MCI
-Craig Eastmond|gb-eng|ARS
-Thomas Eisfeld|de|ARS
-Francis Jeffers|gb-eng|ARS
-Josh Dasilva|gb-eng|ARS
-Brian McDermott|gb-eng|ARS
-Andrea Raggi|it|ASM
+Christoph Moritz|de|HSV,S04
+Francesco Guidolin|it||||ASM
+José Manuel Jiménez Ortiz|es|||||ATM
+Manfred Binz|de|BVB,SGE||DFB
+Roberto Tricella|it|INT,JUV
+Tommaso Pobega|it|ACM
+José Guilherme Baldocchi|br|||WM
+Michael Zorc|de|BVB||CL,DFB
+Sebastián Riep|ar|BAR|Rodrigo Riep
+Christian Dalger|fr|ASM
+António Simões|pt|||CL
+Raphael Schäfer|de|VFB||DFB
+Poli Rincón|es|RMA|Hipólito Rincón
+Peniel Mlapa|de|BMG
+Mickaël Madar|fr|ASM,PSG
+Rubén Garabaya|es|BAR
+Karl-Heinz Metzner|de|||WM
+Erwin Kremers|de|BMG,S04||DFB,EM
+Eberhard Vogel|de||||BMG
+Faustino Anjorin|gb-eng|CHE|Tino Anjorin
+Günter Sawitzki|de|VFB||DFB
+Klaus-Dieter Sieloff|de|BMG,VFB||DFB
+Paulo Rink|de|LEV
+Stefan Klos|de|BVB||CL
+Arsenio Iglesias|es||||RMA
+Lee Sharpe|gb-eng|MUN
+Steve McMahon|gb-eng|LIV,MCI
+Clive Allen|gb-eng|ARS,CHE,MCI,TOT|||TOT
+David di Tommaso|fr|ASM|David Di Tommaso
+Sílvio Manuel Azevedo Ferreira Sá Pereira|pt|ATM|Sílvio Manuel Pereira
+Francisco Bru|es|BAR|||RMA
+Miguel Tendillo|es|RMA
+Lisandro Ezequiel López|ar|INT
+Vadis Odjidja-Ofoe|be|HSV
+George Armstrong|gb-eng|ARS
+Massimo Maccarone|it|ACM
+Lucas Bernardi|ar|ASM
+Ryan Fredericks|gb-eng|TOT
+Mustafa İzzet|gb-eng,tr|CHE|Muzzy Izzet
+Javier Farinós|es|INT
+Paul Parker|gb-eng|CHE,MUN
+José María Zárraga|es|RMA||CL
+Ramón Calderé|es|BAR
+Bent Christensen Arensøe||S04||EM
+Michelangelo Albertazzi|it|ACM
+John Bostock|gb-eng|TOT
+Juan Burgueño|uy|||WM
+Filippo Galli|it|ACM||CL
+Juan Carlos Pérez López|es|RMA|Juan Carlos
+Claudio Husaín|ar|NAP
+Luca Caldirola|it|INT,SVW
+Martín Marculeta|es|ATM|||ATM
+Gianni Guigou|uy|ROM
+Andrzej Buncol|pl|LEV|||LEV
+Nicolao Dumitru|it|NAP
+Juan Carlos Lorenzo|ar|ATM|||ATM,ROM
+Teden Mengi|gb-eng|MUN
+Carles Planas|es|||||BAR
+Ernesto Vidal|uy|||WM
+Jan Furtok|pl|HSV,SGE
+Carlo Mazzone|it|ROM|||NAP,ROM
+Júnior Caiçara|br|S04
+Dário Essugo|pt|CHE
+Jordi Roura|es|BAR|Jordi Roura Solà
+Samuel Iling-Junior|gb-eng|JUV
+Ferran Jutglà|es|BAR
+Adam Aznou||FCB||||BAR
+Gabriel Moscardo|br|PSG
+Vincent Guérin|fr|PSG
+Dominique Bathenay|fr|PSG
+Markus Steinhöfer|de|SGE||||FCB
+Enrique Mateos|es|RMA||CL
+Jean-François Domergue|fr|||EM
+Nico Claesen|be|TOT,VFB
+Tomasz Hajto|pl|S04||DFB
+Jorge Franco Alviz|es||Jorge Franco/Burgui|||RMA
+Réver Humberto Alves Araújo|br|WOB
+Alfred Nijhuis|nl|BVB
+Lars Unnerstall|de|S04
+Jean-François Larios|fr|ATM
+Leon Benko|hr|||DFB
+Gerrie Mühren|nl|||CL
+Gabriel Boschilia|br,it|ASM
+Reece James|gb-eng|MUN
+Jimmy Case|gb-eng|LIV||CL
+Peter Van der Heyden|be|WOB
+Tony Book|gb-eng|MCI|||MCI
+Aurelio Milani|it|INT||CL
+Andreas Reinke|de|HSV,SVW||DFB
+Marvin Friedrich|de|BMG,S04
+Leart Paçarada|de||Leart Paqarada|||LEV,SVW
+Timon Wellenreuther|de|S04
+Mark Robins|gb-eng|MCI,MUN
+Michael Robinson||LIV,MCI||CL
+Iván Cuéllar|es|ATM
+Rafael Lesmes|es|RMA||CL||ATM
+Zlatan Bajramović|de|S04,SGE|||HSV
+David Lombán|es|BAR
+Johannes Eggestein|de|SVW
+Stan Bowles|gb-eng|MCI
+Rodolfo Pini|uy|||WM
+Antonio Jiménez Sistachs|es|ATM,BAR|Toni Jiménez
+Bryan Rabello|pl|RMA
+José Manuel Arnáiz Díaz|es|BAR|José Arnaiz/José Arnáiz
+Sebastián Losada|es|ATM,RMA
+Christian Früchtl|de|FCB||CL,DFB
 Alain Couriol|fr|ASM,PSG
-Kevin N'Doram|fr|ASM
-Willem Geubbels|fr|ASM
-Rui Barros|pt|ASM,JUV
-Irvin Cardona|fr|ASM
-Gabriel Boschilia|br|ASM
-Peter Luccin|fr|ATM,PSG
-Rubén Ayala|ar|ATM
-Esteban Suárez|es|ATM|Esteban Andrés Suárez
+Marc Valiente|es|BAR
+Leonardo Rodríguez|ar|BVB
+Marco Antônio de Mattos Filho|br|ROM|Marquinho
+Francisco Villarroya|es|RMA
+Ado|br|||WM
+Thomas Eisfeld|de|ARS
+Aloísio Pires Alves|br|BAR
+Giuseppe Sabadini|it|ACM
 Juan Manuel López|es|ATM
 Pedro Uralde|es|ATM
+Zequinha|br|||WM
+Gonzalo García García|uy|RMA
+Kevin N'Doram|fr|ASM|Kévin N’Doram
+Didier Digard|fr|PSG
+Ovie Ejaria|gb-eng|LIV||||ARS
+Sergio Gori|it|INT,JUV
 Jesús Glaría|es|ATM
-Jean-François Larios|fr|ATM
-Iván Cuéllar|es|ATM
-Rafael Lesmes|es|ATM,RMA||CL
-Gonzalo de los Santos|uy|ATM
-Sebastián Losada|es|ATM,RMA
-Antonio Jiménez Sistachs|es|ATM,BAR|Toni Jiménez
-Manolo|es|ATM
-Roberto Solozábal|es|ATM
-Javi Montero|es|ATM
-Domingo Cisma|es|ATM
-Jordi Roura|es|BAR|Jordi Roura Solà
-Joaquim Rifé|es|BAR|||BAR
-Josep Gonzalvo|es|BAR|José Gonzalvo||BAR
-Frédéric Déhu|fr|BAR,PSG
-Luciano Becchio|ar|BAR
-Carles Busquets|es|BAR
-Juan Carlos Unzué|es|BAR
-Marc Valiente|es|BAR
-David Lombán|es|BAR
-Raúl Baena|es|BAR
-Marinho Peres|br|BAR
-Aloísio Pires Alves|br|BAR
-José Manuel Arnáiz Díaz|es|BAR|José Arnaiz
-Jorge Cuenca|es|BAR
+Ohis Felix Uduokhai|de|WOB|Felix Uduokhai
+Javier Paredes|es|RMA
 Marc Navarro|es|BAR
-Ferran Jutglà|es|BAR
-Bamba Anderson|br|BMG,LEV,SGE|Anderson Bamba
-Bernd Thijs|be|BMG
+Irvin Cardona|fr|ASM
+Jorge Cuenca|es|BAR
+Craig Johnston|gb-eng|LIV||CL
+Ragnar Ache|de|SGE
+Brian McDermott|gb-eng|ARS
+David Bellion|fr|MUN
+Gianmarco Zigoni|it|ACM
+Adaílton Martins Bolzan|br|PSG
+Peter Luccin|fr|ATM,PSG
+Josh Dasilva|gb-eng|ARS
+Paul Dickov||ARS,MCI
+Adrie Koster|nl||||VFB
+Mirko Valdifiori|it|NAP
+Pedro de Felipe|es|RMA||CL
+Hanno Balitsch|de|LEV
+Željko Buvač|||||BVB,LIV
+Willem Geubbels|fr|ASM
+Ludovit Reis|nl|BAR,HSV,SVW
+Marañón|es|RMA|Rafael Carlos Pérez González
+Mert Çetin|tr|ROM
+Craig Eastmond|gb-eng|ARS
+Carlo Nash|gb-eng|MCI
+Elias Kachunga|de|BMG
+Bruno Cheyrou|fr|LIV
+Bruno Cirillo|it|INT
+Tobias Weis|de|SGE,VFB
+Danny da Costa|de|LEV,SGE||DFB
+Michael Bella|de|||EM
+Gerhard Strack|de||Gerd Strack|DFB
+Andrea Masiello|it|JUV
+Andrea Raggi|it|ASM
+Dalian Atkinson|gb-eng|MCI
+Rolf Rüssmann|de|BVB,S04||DFB
+Wallace Oliveira dos Santos|br|CHE,INT
+Josha Vagnoman|de|HSV,VFB||DFB
+Stefano Sorrentino|it|JUV
+André Ramalho|br|LEV
 Roel Brouwers|nl|BMG
 Uli Borowka|de|BMG,SVW||DFB
-Elias Kachunga|de|BMG
-Nando Rafael|de|BMG
-Tobias Sippel|de|BMG
-Ioan Lupescu||BMG,LEV||DFB
-Alfred Nijhuis|nl|BVB
-Rolf Rüssmann|de|BVB,S04||DFB
-Leonardo Rodríguez|ar|BVB
-Jürgen Damm|de|BVB
-Michael Schulz|de|BVB,SVW
-Wolfgang Paul|de|BVB||DFB
-Damien Le Tallec|fr|BVB
-Wallace Oliveira dos Santos|br|CHE,INT
-Erland Johnsen||CHE,FCB
-Dário Essugo|pt|CHE
-Robin Benzing|de|FCB
-Roland Wohlfarth|de|FCB||DFB
-Markus Steinhöfer|de|FCB,SGE
-Christian Früchtl|de|FCB||CL,DFB
 Bernd Dreher|de|FCB,LEV
-Ruggiero Rizzitelli|it|FCB,ROM||DFB
-Werner Krämer|de|HSV
-Rudolf Noack|de|HSV||DFB
-Andreas Reinke|de|HSV,SVW||DFB
-Josha Vagnoman|de|HSV||DFB
-Ludovit Reis|nl|HSV
-Aurelio Milani|it|INT||CL
-Bruno Cirillo|it|INT
-Sergio Gori|it|INT,JUV
-Lucien Agoumé|fr|INT
-Andrea Masiello|it|JUV
-Stefano Sorrentino|it|JUV
+Terry Paine|gb-eng|||WM
+Federico Barba|it|ROM,VFB
 Michelangelo Rampulla|it|JUV||CL
-Nicola Amoruso|it|JUV,NAP
-Samuel Iling-Junior|gb-eng|JUV
-Thanos Petsos||LEV,SVW
-Hanno Balitsch|de|LEV
-Danny da Costa|de|LEV||DFB
-Dario Krešić|hr|LEV,VFB
-André Ramalho|br|LEV
-Manfred Manglitz|de|LEV
-Leart Paçarada|de|LEV|Leart Paqarada
-Antonio Núñez|es|LIV,RMA
-Jimmy Case|gb-eng|LIV||CL
-Michael Robinson||LIV,MCI||CL
-Bruno Cheyrou|fr|LIV
-Ovie Ejaria|gb-eng|LIV
-Craig Johnston|gb-eng|LIV||CL
-Tony Book|gb-eng|MCI|||MCI
-Mark Robins|gb-eng|MCI,MUN
-Dalian Atkinson|gb-eng|MCI
-Carlo Nash|gb-eng|MCI
-Joe Corrigan|gb-eng|MCI
-Stan Bowles|gb-eng|MCI
-Garry Birtles|gb-eng|MUN||CL
-Raimond van der Gouw|nl|MUN||CL
-Reece James|gb-eng|MUN
-David Bellion|fr|MUN
-Natan Bernardo de Souza|br|NAP
-Mirko Valdifiori|it|NAP
-Reynald Pedros|fr|NAP
-Igor Protti|it|NAP
-Gabriel Moscardo|br|PSG
-Didier Digard|fr|PSG
-Dominique Bathenay|fr|PSG
-Vincent Guérin|fr|PSG
-Adaílton Martins Bolzan|br|PSG
-Enrique Mateos|es|RMA||CL
-Pedro de Felipe|es|RMA||CL
-Marañón|es|RMA
-Bryan Rabello|pl|RMA
-Gonzalo García García|uy|RMA
-Francisco Villarroya|es|RMA
-Jorge Franco Alviz|es|RMA|Jorge Franco
-Javier Paredes|es|RMA
+Giuseppe Pancaro|it|ACM
+Daniel Baier|de|WOB
+Georgie Welcome||ASM||||ARS
+Frédéric Déhu|fr|BAR,PSG
+Carles Busquets|es|BAR
+Coen Moulijn|nl|||CL
+Juan Carlos Unzué|es|BAR
+Michael Schulz|de|BVB,SVW
+Valdet Rama|de|WOB
+Ruggiero Rizzitelli|it|FCB,ROM||DFB
+Javi Montero|es|ATM,HSV
+Lucien Agoumé|fr|INT
 Jonathan Silva|ar|ROM|Jonathan Silváa
-Marco Antônio de Mattos Filho|br|ROM
-Carlo Mazzone|it|ROM|||NAP,ROM
-Mert Çetin|tr|ROM
-Mohamed Amsif|de|S04
-Marvin Friedrich|de|S04
-Lars Unnerstall|de|S04
-Timon Wellenreuther|de|S04
-Gustavo Varela|uy|S04
-Zlatan Bajramović|de|S04,SGE|||HSV
-Youri Mulder|nl|S04
-Tomasz Hajto|pl|S04||DFB
+Jürgen Damm|de|BVB
 Ahmed Kutucu|tr|S04
-Júnior Caiçara|br|S04
-Tobias Weis|de|SGE,VFB
+Antonio Núñez|es|LIV,RMA
+Reynald Pedros|fr|NAP
+Gonzalo de los Santos|uy|ATM
+Marinho Peres|br|BAR
+Alexander Madlung|de|SGE,WOB
+Nicola Amoruso|it|JUV,NAP
 Jens Keller|de|SGE,VFB,WOB|||S04,VFB
-Ragnar Ache|de|SGE
+Rudi Gutendorf|de||||HSV,S04,VFB
+Franz Wohlfahrt||VFB||DFB
 Stefan Aigner|de|SGE
+Raúl Baena|es|BAR
+Wolfgang Paul|de|BVB||DFB
+Manfred Manglitz|de|LEV
+Werner Krämer|de|HSV
+Alejandro Gálvez|es|SVW|Álex Gálvez
+Roberto Solozábal|es|ATM
+Assani Lukimya|de|SVW|Assani Lukimya-Mulongoti
+Rudolf Noack|de|HSV||DFB
+Robin Benzing|de|FCB
+Friedhelm Funkel|de|||DFB|SGE
+Roland Wohlfarth|de|FCB||DFB
+Mohamed Amsif|de|S04
 Slobodan Komljenović|de|SGE
 Rudi Bommer|de|SGE||DFB|SGE
-Alexander Madlung|de|SGE,WOB
-Assani Lukimya|de|SVW|Assani Lukimya-Mulongoti
-Alejandro Gálvez|es|SVW|Álex Gálvez
-Johannes Eggestein|de|SVW
-Carlos Alberto Gomes de Jesus|br|SVW|Carlos Alberto|CL
-Nico Claesen|be|TOT,VFB
-Vic Buckingham|gb-eng|TOT|||BAR
-Federico Barba|it|VFB
-Franz Wohlfahrt||VFB||DFB
-Daniel Baier|de|WOB
-Valdet Rama|de|WOB
-Ohis Felix Uduokhai|de|WOB|Felix Uduokhai
-Réver Humberto Alves Araújo|br|WOB
-Peter Van der Heyden|be|WOB
-Józef Młynarczyk|pl|||CL
-Peter van Vossen|nl|||CL
-Gerrie Mühren|nl|||CL
-Coen Moulijn|nl|||CL
-Michael Bella|de|||EM
-Rudi Gutendorf|de||||HSV,S04,VFB
-Rodolfo Pini|uy|||WM
-Terry Paine|gb-eng|||WM
-Jean-François Domergue|fr|||EM
-Friedhelm Funkel|de|||DFB|SGE
-José de Anchieta Fontana|br|||WM
-Ado|br|||WM
-Zequinha|br|||WM
-Tayfun Korkut|de||||LEV,VFB
-Adrie Koster|nl||||VFB
-Željko Buvač|||||BVB,LIV
-Leon Benko|hr|||DFB
-Gerhard Strack|de||Gerd Strack|DFB
 Heinz Strehl|de|||DFB
-Ettore Puricelli|it,uy|ACM|||ACM
-Mario David|it|ACM,ROM||CL
-Massimo Donati|it|ACM
-Javi Moreno|es|ACM,ATM,BAR
-Nestor Combin|fr|ACM,JUV
-Massimo Taibi|it|ACM,MUN
-Alberto Bigon|it|ACM,NAP|||NAP
-Stefano Eranio|it|ACM||CL
-Bruno N’Gotty|fr|ACM,PSG|Bruno Ngotty
-Roberto Colombo|it|ACM,NAP
-Alessandro Plizzari|it|ACM
+Erland Johnsen||CHE,FCB
+Damien Le Tallec|fr|BVB
+Nando Rafael|de|BMG
+Peter van Vossen|nl|||CL
+Tayfun Korkut|de||||LEV,VFB
+Manolo|es|ATM
+Domingo Cisma|es|ATM
+Joe Corrigan|gb-eng|MCI
+Garry Birtles|gb-eng|MUN||CL
+Tobias Sippel|de|BMG
+Carlos Alberto Gomes de Jesus|br|SVW|Carlos Alberto|CL
+Thanos Petsos||LEV,SVW
+Rui Barros|pt|ASM,JUV
+Mustapha Dahleb|fr|PSG
+Gustavo Varela|uy|S04
+José de Anchieta Fontana|br|||WM
+David Rocastle|gb-eng|ARS,CHE,MCI
+Ioan Lupescu||BMG,LEV||DFB
+Józef Młynarczyk|pl|||CL
+Bamba Anderson|br|BMG,SGE|Anderson Bamba|||LEV
+Bernd Thijs|be|BMG
+Vic Buckingham|gb-eng|TOT|||BAR
+Esteban Suárez|es|ATM|Esteban Andrés Suárez
+Joaquim Rifé|es|BAR|||BAR
+Igor Protti|it|NAP
+Raimond van der Gouw|nl|MUN||CL
+Dario Krešić|hr|LEV,VFB
+Youri Mulder|nl|S04
+Francis Jeffers|gb-eng|ARS
+Rubén Ayala|ar|ATM
+Josep Gonzalvo|es|BAR|José Gonzalvo||BAR
+Luciano Becchio|ar|||||BAR
+Natan Bernardo de Souza|br|NAP
 Luther Blissett|gb-eng|ACM
-Lorenzo Colombo|it|ACM
-Gilles Grimandi|fr|ARS,ASM
-Peter Storey|gb-eng|ARS
-Gilles Sunu|fr|ARS
-Amaury Bischoff|fr,pt|ARS,SVW
-Eddie McGoldrick||ARS,MCI
-Jamie O’Hara|gb-eng|ARS,TOT|Jamie O'Hara
-Malcolm Macdonald|gb-eng|ARS
-Terry Neill||ARS|||ARS,TOT
-Gérard Soler|fr|ASM
-Nicolas Maurice-Belay|fr|ASM
-Sergio Bernardo Almirón|ar|ASM,JUV
-Franck Jurietti|fr|ASM
-Rúben Vinagre|pt|ASM
-Kévin Malcuit|fr|ASM,NAP
-Ronael Pierre-Gabriel|fr|ASM
-Wallace Fortuna dos Santos|br|ASM
-Rolland Courbis|fr|ASM
-Jordan Teze|nl|ASM
-Giulian Biancone|fr|ASM
-Kizito Musampa|nl|ATM,MCI|Kiki Musampa|CL
-Jorge Pulido|es|ATM,RMA
-Fabiano Eller|br|ATM
-Nicolás Schiappacasse|uy|ATM
-Jack Greenwell|gb-eng|BAR|||BAR
-Erhard Wunderlich|de|BAR
-Daniel García Lara|es|BAR,RMA
-Urko Pardo|be|BAR|Urko Rafael Pardo
-Franck Songo’o|fr|BAR|Franck Songo'o
+Alberto Cerri|it|JUV
 Eladio Silvestre|es|BAR
-Antonio Pinilla|es|BAR
-Nando|es|BAR,RMA|Fernando Muñoz|CL
-Salvador García|es|BAR
-Josep Seguer|es|BAR|||BAR
-Demetrio Lozano|es|BAR
-Esteban Vigo|es|BAR|||BAR
-Nahuel|ar|BAR|Matías Nahuel
-Jonathan Rodríguez Menéndez|es|BAR
-Bradley Carnell||BMG,VFB
+Wilson Odobert|fr|TOT
+Malcolm Macdonald|gb-eng|ARS
+Mario Martín|es|RMA||CL
+Willy Kambwala|fr|MUN
+David Fairclough|gb-eng|LIV||CL
+Dick van Dijk|nl|||CL
+Trey Nyoni|gb-eng|LIV
+Gérard Soler|fr|ASM
+Nicolás Federico Spolli|ar|ROM|Nicolás Spolli
+Alexander Zorniger|de||||RBL,VFB
 Hubert Fournier|fr|BMG
-Jan-Ingwer Callsen-Bracker|de|BMG,LEV
+Jan Rosenthal|de|SGE
+Shay Brennan||MUN||CL
+Sven Vermant|be|S04||DFB
+Radoslav Látal||S04||DFB
+Gary Shaw|gb-eng|||CL
+Stefano Eranio|it|ACM||CL
+Younousse Sankharé|fr|PSG
+Terry Neill||ARS|||ARS,TOT
+Roberto Muzzi|it|ROM
+Josep Seguer|es|BAR|||BAR
+Gianluca Caprari|it|ROM||||INT
+Nahuel|ar,es||Matías Nahuel/Matías Nahuel Leiva|||BAR
+Wallace Fortuna dos Santos|br|ASM
+Paolo Castellini|it|ROM
+Joel Fry|gb-eng|MCI
+Jonathan Rodríguez Menéndez|es|BAR
+José Augusto|pt|||CL
 Julian Korb|de|BMG
-Logan Bailly|be|BMG
-Peter Dietrich|de|BMG,SVW
-Niklas Beste|de|BVB,SVW|Jan-Niklas Beste
-Aki Schmidt|de|BVB|Alfred Schmidt|DFB
-Marian Sarr|de|BVB
-Yasin Öztekin|de|BVB
-Neil Sullivan||CHE,TOT
-Sergio Tejera|es|CHE
-Mal Donaghy||CHE,MUN
-Kerry Dixon|gb-eng|CHE
-Bjarne Goldbæk||CHE,S04
-Gordon Durie||CHE,TOT
-Pep Chavarría|es|CHE
-Pablo Thiam|de|FCB,VFB,WOB
-Björn Andersson||FCB||CL
-Allan Nielsen||FCB,TOT
-Werner Olk|de|FCB||DFB
-Rainer Zobel|de|FCB||CL,DFB
-Ludwig Goldbrunner|de|FCB|||FCB
-Ron-Thorben Hoffmann|de|FCB||CL
-Sebastian Langkamp|de|HSV
-Peter Nogly|de|HSV||DFB
-Tunay Torun|tr|HSV,VFB
+Kachaber Zchadadse||MCI,SGE|Kakhaber Tskhadadze
+Benno Schmitz|de|RBL||||FCB
+Nicolás Schiappacasse|uy|||||ATM
+Jordan Rossiter|gb-eng|LIV
+Roberto Colombo|it|ACM,NAP
+Daniele Verde|it|ROM
+Elek Schwartz|||||ASM,SGE
 Gideon Jung|de|HSV
-Jürgen Kurbjuhn|de|HSV||DFB
-Maximilian Beister|de|HSV
-Nicola Ventola|it|INT
-Aldo Campatelli|it|INT|||INT
-Gonzalo Sorondo|br|INT
-Gianluca Caprari|it|INT,ROM
-Vratislav Greško||INT,LEV
-Lorenzo Crisetig|it|INT
-Rubén Botta|ar|INT
-Mame Baba Thiam||INT,JUV|Mame Thiam
+Terry Fenwick|gb-eng|TOT
+Juan Cruz Sol|es|RMA
+Paweł Kryszałowicz|pl|SGE
+Simon Dawkins|gb-eng|TOT
+Onel Hernández|de|||||SVW,WOB
+Jay Dasilva|gb-eng|CHE
+Markus Schubert|de|S04
+Hilal El-Helwe|de|||||WOB
+Ronael Pierre-Gabriel|fr|ASM
+Daniele Gastaldello|it|JUV
+Hannes Wolf||BMG,RBL
+Florian Kohfeldt|de||||SVW,WOB|SVW
+Neil Sullivan||CHE,TOT
+Otto Glória|br||||ATM
+Eddie McGoldrick||ARS,MCI
+Mengálvio Pedro Figueiró|br||Mengálvio|WM
+Rolland Courbis|fr|ASM
+Salvador García|es|BAR
+Rúben Vinagre|pt|ASM
+Enrique Wolff|ar|RMA
+John Aston|gb-eng|MUN|John Aston, Jr./John Aston junior|CL
+Jorge Pulido|es|ATM||||RMA
+Sergio Tejera|es|CHE
+Sjaak Troost|nl|||EM
+Jack Greenwell|gb-eng|BAR|||BAR
+Kevin Hofland|nl|WOB
+Jan-Ingwer Callsen-Bracker|de|BMG,LEV
+Josh Harrop|gb-eng|MUN
+Alessandro Plizzari|it|ACM
+Antonio Blanco|es|RMA||CL
+Nicolas Maurice-Belay|fr|ASM
+Bernd Nickel|de|SGE||DFB
+Marian Sarr|de|BVB||||LEV,S04,WOB
+Esteban Vigo|es|BAR|||BAR
+Pablo Insua|es|S04
+Alfred Schreuder|nl||||BAR
+Massimo Taibi|it|ACM,MUN
+Niklas Beste|de|BVB|Jan-Niklas Beste|||SVW
+Marco Rossi|it|SGE
+Sergio Bernardo Almirón|ar|ASM,JUV
 Zinho Vanheusden|be|INT
+Jordan Teze|nl|ASM
+Amaury Bischoff|fr,pt|ARS,SVW
+Richard Eckersley|gb-eng|MUN
+Emílson Sánchez Cribari|br|NAP|Emílson Cribari
+Kizito Musampa|nl|ATM,MCI|Kiki Musampa|CL
 Sergio Pellissier|it|JUV
 Giuseppe Sculli|it|JUV
-Eugenio Corini|it|JUV,NAP
-Daniele Gastaldello|it|JUV
-Dimas Teixeira|pt|JUV
-Alberto Cerri|it|JUV
-Fabian Giefer|de|LEV,S04
-Lee Peltier|gb-eng|LIV
-David Fairclough|gb-eng|LIV||CL
-Jordan Rossiter|gb-eng|LIV
-Gary Ablett|gb-eng|LIV
-Rhys Williams|gb-eng|LIV
-Trey Nyoni|gb-eng|LIV
-Bradley Wright-Phillips|gb-eng|MCI
-Joe Royle|gb-eng|MCI|||MCI
-Joel Fry|gb-eng|MCI
-Kachaber Zchadadse||MCI,SGE|Kakhaber Tskhadadze
-Richard Eckersley|gb-eng|MUN
-Shay Brennan||MUN||CL
-John Aston|gb-eng|MUN|John Aston, Jr./John Aston junior|CL
-Josh Harrop|gb-eng|MUN
-Willy Kambwala|fr|MUN
-Nicolás Navarro|ar|NAP
-Luís Vidigal|pt|NAP|José Luís Vidigal
-Emílson Sánchez Cribari|br|NAP|Emílson Cribari
-Younousse Sankharé|fr|PSG
-Alexandre Letellier|fr|PSG
-Antoine Bernede|fr|PSG|Antoine Bernède
-Benno Schmitz|de|RBL
-Juan Cruz Sol|es|RMA
-David Cobeño|es|RMA
-Enrique Wolff|ar|RMA
-Agustín Rodríguez Santiago|es|RMA
-Rogelio Domínguez|ar|RMA||CL
-Roberto Muzzi|it|ROM
-Paolo Castellini|it|ROM
-Daniele Verde|it|ROM
+Jamie O’Hara|gb-eng|TOT|Jamie O'Hara|||ARS
 Francesco Tavano|it|ROM
-Nicolás Federico Spolli|ar|ROM
+Alexandre Letellier|fr|PSG
+Bradley Carnell||BMG,VFB
+Erhard Wunderlich|de|BAR
+Mario David|it|ACM,ROM||CL
+Fabiano Eller|br|ATM
+Andries Jonker|nl||||FCB,WOB
+Eugenio Corini|it|JUV,NAP
+Aki Schmidt|de|BVB|Alfred Schmidt|DFB
+Gregorio Manzano|es||||ATM
+Gary Ablett|gb-eng|LIV
+Franck Jurietti|fr|ASM
+Werner Olk|de|FCB||DFB
+Franck Songo’o|fr|BAR|Franck Songo'o
+Massimo Donati|it|ACM
+Vratislav Greško||INT,LEV
+Rainer Zobel|de|FCB||CL,DFB
+Bertie Mee|gb-eng||||ARS
+Ron-Thorben Hoffmann|de|FCB||CL
+Allan Nielsen||FCB,TOT
+Javi Moreno|es|ACM,ATM||||BAR
+Antoine Bernede|fr|PSG|Antoine Bernède
+Kevin Behrens|de|WOB||||SVW
+Jürgen Kurbjuhn|de|HSV||DFB
+Jurandir de Freitas|br||Jurandir|WM
+Fin Bartels|de|SVW
+Maximilian Beister|de|HSV
+Yasin Öztekin|de|BVB
+Giulian Biancone|fr|ASM
+Sebastian Polter|de|WOB
+Antonio Pinilla|es|BAR
+Nestor Combin|fr|ACM,JUV
+Tunay Torun|tr|HSV,VFB
+Ivica Mornar|hr|SGE
+Lorenzo Crisetig|it|INT
 Mirko Slomka|de|S04|||HSV,S04
 Tim Hoogland|de|S04,VFB
-Markus Schubert|de|S04
-Radoslav Látal||S04||DFB
-Sven Vermant|be|S04||DFB
-Heinz Hornig|de|S04||DFB
-Pablo Insua|es|S04
-Jan Rosenthal|de|SGE
-Bernd Nickel|de|SGE||DFB
-Paweł Kryszałowicz|pl|SGE
-Ivica Mornar|hr|SGE
-Marco Rossi|it|SGE
-Matthias Lehmann|de|SGE,VFB
-Cédric Makiadi|de|SVW,WOB|||SVW
-Mateo Pavlović|hr|SVW
-Onel Hernández|de|SVW,WOB
-Fin Bartels|de|SVW
-Florian Kohfeldt|de|SVW|||SVW,WOB
-Sean Davis|gb-eng|TOT
-Simon Dawkins|gb-eng|TOT
-Terry Fenwick|gb-eng|TOT
-Wilson Odobert|fr|TOT
-Helmut Roleder|de|VFB
 Fritz Walter|de|VFB
-Sebastian Polter|de|WOB
-Kevin Hofland|nl|WOB
-Martin Wagner|de|WOB||DFB
-Hilal El-Helwe|de|WOB
-Kevin Behrens|de|WOB
-Sjaak Troost|nl|||EM
-Richard Kohn|||||BAR,FCB
-Alfred Schreuder|nl||||BAR
-Alexander Zorniger|de||||RBL,VFB
-José Augusto|pt|||CL
-Dick van Dijk|nl|||CL
-Antonio Blanco|es|||CL
-Mario Martín|es|||CL
-Gary Shaw|gb-eng|||CL
-Bertie Mee|gb-eng||||ARS
-Dave Sexton|gb-eng||||CHE,MUN
-Andries Jonker|nl||||FCB,WOB
-Washington Ortuño|uy|||WM
-Otto Glória|br||||ATM
-Gregorio Manzano|es||||ATM
-Jos Luhukay|nl||||BMG,VFB
+Ludwig Goldbrunner|de|FCB|||FCB
+Rubén Botta|ar|INT
+Sebastian Langkamp|de|HSV
+Nando|es|BAR,RMA|Fernando Muñoz|CL
+Kévin Malcuit|fr|ASM,NAP
+Mal Donaghy||CHE,MUN
+Lorenzo Colombo|it|ACM
+Peter Nogly|de|HSV||DFB
+Peter Dietrich|de|BMG,SVW
 Gerd Zewe|de|||DFB|BMG
-Elek Schwartz|||||ASM,SGE
-Moacir Claudino Pinto|br|||WM
-Jurandir de Freitas|br||Jurandir|WM
-Mengálvio Pedro Figueiró|br||Mengálvio|WM
-Joel Antônio Martins|br|||WM
 Fritz Herkenrath|de|||DFB
-Ruben Buriani|it|ACM,NAP,ROM
-Júlio César Santos Correa|br|ACM,RMA
-Massimo Gobbi|it|ACM
-Angelo Colombo|it|ACM||CL
-Pasquale Foggia|it|ACM
-Saul Malatrasi|it|ACM,INT,ROM||CL
-Leandro Grimi|ar|ACM
-Maurizio Ganz|it|ACM,INT
-Luke Freeman|gb-eng|ARS
-John Hollins|gb-eng|ARS,CHE|||CHE
-Graham Rix|gb-eng|ARS,CHE|||CHE
-Matthew Connolly|gb-eng|ARS
-Jimmy Rimmer|gb-eng|ARS,MUN||CL
-Jay Emmanuel-Thomas|gb-eng|ARS
-Brooklyn Beckham|gb-eng|ARS
-João Virgínia|pt|ARS
-Valentin Eysseric|fr|ASM
-Jean-Claude Piumi|fr|ASM
-Adriano Pereira da Silva|br|ASM
-Ali Benarbia|fr|ASM,MCI,PSG
-Aníbal Tarabini|ar|ASM
-Philippe Léonard|be|ASM
-Olivier Sorlin|fr|ASM
-Eduardo Costa|br|ASM
-Dennis Appiah|fr|ASM
-Borja López|es|ASM
-Antonio López Habas|es|ATM|||ATM
-Roman Kosecki|pl|ATM
-Jorge da Silva|uy|ATM|Jorge Orosmán da Silva
-Adrián Escudero|es|ATM|||ATM
-Marcelino Pérez|es|ATM
-José Ufarte|es|ATM|||ATM
-Francisco Molinero Calderón|es|ATM|Francisco Molinero
-Rubén Cano|es|ATM
-Ismael Falcón|es|ATM
-André Campos Moreira|pt|ATM
-Pablo Alfaro|es|ATM,BAR|Pablo Alfaro Armengot
-Rafael Guijosa|es|BAR
-Ludovic Sylvestre|fr|BAR
-Enrique Fernández|uy|BAR|Enrique Fernández Viola||BAR,RMA
-Joan Román|es|BAR,MCI|Goku Román
-Roger García Junyent|es|BAR
-Sergio Araujo|ar|BAR
-Luis López Rekarte|es|BAR
-Xavi Torres|es|BAR
-Rodri|es|BAR
-Ilie Sánchez|es|BAR
-José Manuel Casado|es|BAR|José Manuel Casado Bizcocho
-Richard Dutruel|fr|BAR,PSG
-Jordi Ferrón|es|BAR
-Rodrí|es|BAR|Francisco Rodríguez García||BAR
-Wálter Machado da Silva|br|BAR|Silva Batuta
-Abraham González Casanova|es|BAR
-Víctor Rodríguez Romero|es|BAR
-Juan Cámara|es|BAR|Juan del Carmen Cámara
-Marc Cardona|es|BAR
-Oriol Busquets|es|BAR,JUV
-Tolga Ciğerci|de|BMG,WOB
-Ewald Lienen|de|BMG|||BMG
-Daniel Ginczek|de|BVB,VFB
-Uwe Hünemeier|de|BVB
-Timo Konietzka|de|BVB|Friedhelm Konietzka|DFB|BVB
-Jeremy Dudziak||BVB,HSV
-Julian Koch|de|BVB
-Wolfgang Feiersinger||BVB||CL
-Bobby Tambling|gb-eng|CHE
-Jacopo Sala|it|CHE,HSV
-Nuno Morais|pt|CHE
-Stipe Perica|hr|CHE
-Hans Dorfner|de|FCB
-Klaus Wunder|de|FCB,SVW||CL
-Steffen Hofmann|de|FCB
-Stephan Beckenbauer|de|FCB|||FCB
-Hans Nowak|de|FCB,S04||DFB
-Bernd Dürnberger|de|FCB||CL,DFB
-Lukas Raeder|de|FCB||CL,DFB
-Willi Giesemann|de|FCB,HSV,WOB|Willy Giesemann|DFB
-Sven Schipplock|de|HSV,VFB
-Georg Volkert|de|HSV,VFB||DFB
-Ivan Buljan|hr|HSV
-Matthias Ostrzolek|de|HSV
-Gerard Plessers|be|HSV|Gérard Plessers|DFB
-Julian Pollersbeck|de|HSV
-Macauley Chrisantus|es|HSV
-Raphael Wolf|de|HSV,SVW
-Pelé|pt|INT
-César Aparecido Rodrigues|br|INT
-Virgilio Fossati|it|INT|||INT
-Daniele Adani|it|INT
-Francesco Bolzoni|it|INT
-Andrea Mandorlini|it|INT
-Luigi Sartor|it|INT,JUV,ROM
-Giulio Donati|de|INT,LEV
-Davide Faraoni|it|INT|Marco Davide Faraoni
-Spartaco Landini|it|INT,NAP||CL
-Cristian Pasquato|it|JUV
-Vincenzo Fiorillo|it|JUV
-Andrea Gasbarroni|it|JUV
-Andrea Fortunato|it|JUV
-Salvatore Aronica|it|JUV,NAP
-Luca Fusi|it|JUV,NAP
-Antonio Vojak|it|JUV,NAP|||NAP
-Gianpietro Marchetti|it|JUV
-Jorge Andrés Martínez|uy|JUV
-Renato Cesarini|ar|JUV|||JUV
-Luigi Simoni|it|JUV,NAP|||INT,NAP
-Léo Bonatini|br|JUV
-Landry Bonnefoi|fr|JUV
-Adam Matysek|pl|LEV
-Daniel Bierofka|de|LEV,VFB
-Josip Tadić|hr|LEV
-Paul Freier|de|LEV
-Ralf Falkenmayer|de|LEV,SGE
-Marcel Risse|de|LEV
-David Johnson|gb-eng|LIV,MCI||CL
-Torben Piechnik||LIV||EM
-Chris Mavinga|fr|LIV,PSG
-Nathan Eccleston|gb-eng|LIV
-Rafael Camacho|pt|LIV||CL
-Bobby Clark|gb-eng|LIV
-Adam Clayton|gb-eng|MCI
-Mike Doyle|gb-eng|MCI
-Neil Young|gb-eng|MCI
-Michael Brown|gb-eng|MCI,TOT
-Shaun Goater||MCI,MUN
-José Ángel Pozo|es|MCI,RMA
-Antoine Sibierski|fr|MCI
+Heinz Hornig|de|S04||DFB
+Cédric Makiadi|de|SVW,WOB|||SVW
+Helmut Roleder|de|VFB
+Alberto Bigon|it|ACM,NAP|||NAP
+Mame Baba Thiam||INT,JUV|Mame Thiam
+Bjarne Goldbæk||CHE,S04
+Matthias Lehmann|de|SGE||||VFB
+Fabian Giefer|de|LEV,S04
+Demetrio Lozano|es|BAR
+Martin Wagner|de|WOB||DFB
+Kerry Dixon|gb-eng|CHE
+Pablo Thiam|de|FCB,VFB,WOB
+Gordon Durie||CHE,TOT
+Logan Bailly|be|BMG
+Nicola Ventola|it|INT
+Bruno N’Gotty|fr|ACM,PSG|Bruno Ngotty
+Nicolás Navarro|ar|NAP
+Mateo Pavlović|hr|SVW
+Gilles Grimandi|fr|ARS,ASM
+David Cobeño|es|RMA
+Dimas Teixeira|pt|JUV
+Gonzalo Sorondo|br,uy|INT
+Luís Vidigal|pt|NAP|José Luís Vidigal
+Peter Storey|gb-eng|ARS
+Dave Sexton|gb-eng||||CHE,MUN
+Lee Peltier|gb-eng|LIV
+Sean Davis|gb-eng|TOT
+Rogelio Domínguez|ar|RMA||CL
+Aldo Campatelli|it|INT|||INT
+Richard Kohn|||||BAR,FCB
+Jos Luhukay|nl||||BMG,VFB
+Björn Andersson||FCB||CL
+Bradley Wright-Phillips|gb-eng|MCI
+Joe Royle|gb-eng|MCI|||MCI
+Alex Tchuimeni-Nimely|gb-eng|MCI|Alex Nimely
+Moacir Claudino Pinto|br|||WM
+Daniel García Lara|es|BAR,RMA
+Joel Antônio Martins|br|||WM
+Agustín Rodríguez Santiago|es|RMA
+Urko Pardo|be|BAR|Urko Rafael Pardo
+Pep Chavarría|es|CHE
+Washington Ortuño|uy|||WM
+Ettore Puricelli|it,uy|ACM|||ACM
+Gilles Sunu|fr|ARS
+Rhys Williams|gb-eng|LIV
 Josh Wilson-Esbrand|gb-eng|MCI
-Tommy Doyle|gb-eng|MCI
-J. Ernest Mangnall|gb-eng|MUN|Ernest Mangnall||MCI,MUN
-Pat Crerand||MUN|Paddy Crerand|CL
-David May|gb-eng|MUN
-Diego Sinagra|it|NAP
-Gianluca Gaetano|it|NAP
-Luigi Sepe|it|NAP
-Zinédine Machach|fr|NAP
-Alberto Grassi|it|NAP
-Laurent Fournier|fr|PSG|||PSG
-Jérémy Clément|fr|PSG
-Pierre-Alain Frau|fr|PSG
-Arthur Zagre|fr|PSG|Arthur Zagré
-Florian Maurice|fr|PSG
-Timothée Dembélé|fr|PSG|Timothée Pembélé
-Tom Krauß|de|RBL
-Massimo Bruno|be|RBL
-Fabian Bredlow|de|RBL,VFB||DFB
-Francisco Álvarez Uría|es|RMA|Francisco Javier Uría
-Joseíto|es|RMA|José Iglesias Fernández|CL
-Juanfran|es|RMA
-Borja Fernández|es|RMA
-Fernando Serena|es|RMA
-Isidoro San José|es|RMA
-Jordi Figueras Montel|es|RMA
-Carlos Secretário|pt|RMA
-Javier Camuñas Gallego|es|RMA|Javier Camuñas
-Federico Magallanes|uy|RMA
-Adrián Embarba Blázquez|es|RMA
-Valmiro Lopes Rocha|br|RMA|Valdo
-Cristo|es|RMA|Cristo González
-Grégoire Defrel|fr|ROM
-Daniele Conti|it|ROM
-Marco D'Alessandro|it|ROM
-William Vainqueur|fr|ROM
 Konstantinos Koulierakis||ROM,WOB
-Vicente Sánchez|uy|S04
-Johan de Kock|nl|S04
-Friedel Rausch|de|S04|||BMG,S04,SGE
-Dieter Eckstein|de|S04,SGE
-Mimoun Azaouagh|de|S04
-Martin Lanig|de|SGE,VFB
-Lucas Torró|es|SGE
-Jens Todt|de|SVW,VFB||DFB,EM
-Kuno Klötzer|de|SVW|||HSV,SVW
-Leon Guwara|de|SVW
-Noé Pamarot|fr|TOT
-Dean Marney|gb-eng|TOT
-Gary Mabbutt|gb-eng|TOT
-Jens Grahl|de|VFB
-Steffen Baumgart|de|WOB|||HSV
-Vinicius Souza|br|WOB
+Anrie Chase||VFB||DFB
+Luca Fusi|it|JUV,NAP
+Arthur|br|LEV,SVW||DFB
+Bobby Clark|gb-eng|LIV
+Xavi Torres|es|BAR
+Gianpietro Marchetti|it|JUV
+Danny Blum|de|SGE||DFB||S04
+Diego Sinagra|it|NAP
+Lukas Raeder|de|FCB||CL,DFB
+David Johnson|gb-eng|LIV,MCI||CL
+Michael Brown|gb-eng|MCI,TOT
+Gerard Plessers|be|HSV|Gérard Plessers|DFB
+John Hollins|gb-eng|ARS,CHE|||CHE
+Laurent Fournier|fr|PSG|||PSG
+Neil Young|gb-eng|MCI
+Juanfran|es|RMA
+Ali Benarbia|fr|ASM,MCI,PSG
+Jimmy Rimmer|gb-eng|ARS,MUN||CL
+Francisco Álvarez Uría|es|RMA|Francisco Javier Uría
+Renato Cesarini|ar|JUV|||JUV
 Malcolm Allison|gb-eng||||MCI
-Robert Moreno|es||||ASM,BAR,ROM
-Domènec Torrent|es|||CL,DFB|BAR,FCB
-Pedro Emanuel|pt|||CL
-Germano de Figueiredo|pt|||CL
-Nigel Spink|gb-eng|||CL
+Shaun Goater||MCI,MUN
+Joseíto|es|RMA|José Iglesias Fernández|CL
+Rodrí|es|BAR|Francisco Rodríguez García||BAR
+Adrián Embarba Blázquez|es|RMA
+Jens Grahl|de|VFB
+Lucas Torró|es|SGE||||RMA
 Heinz Stuy|nl|||CL
-Eddy Pieters Graafland|nl|||CL
-Markus Gisdol|de||||HSV
-Héctor Vilches|uy|||WM
-Héctor Núñez|uy||||ATM
+Rubén Cano|es|ATM
+Fabian Bredlow|de|RBL,VFB||DFB
+Torben Piechnik||LIV||EM
+Jean-Claude Piumi|fr|ASM
+Brooklyn Beckham|gb-eng|ARS
+Cristo|es|RMA|Cristo González
+José Ángel Pozo|es|MCI,RMA
+Alberto Grassi|it|NAP
+André Campos Moreira|pt|ATM
+Luigi Sartor|it|INT,JUV,ROM
+Macauley Chrisantus|es|HSV
+Léo Bonatini|br|JUV
+Zinédine Machach|fr|NAP
+Isidoro San José|es|RMA
+Jordi Figueras Montel|es||Jordi Figueras|||RMA
+Jérôme Onguéné||SGE,VFB
+Leon Guwara|de|SVW
+Luis López Rekarte|es|BAR
+Chris Mavinga|fr|LIV,PSG
+Steffen Baumgart|de|WOB|||HSV
+Paul Freier|de|LEV
+Jeremy Dudziak||BVB,HSV||||S04
+Domènec Torrent|es|||CL,DFB|BAR,FCB
+Rodri|es|BAR
+Germano de Figueiredo|pt|||CL
+Júlio César Santos Correa|br|ACM,RMA
+Marcelino Pérez|es|ATM
+Jordi Ferrón|es|BAR
 Fred Pentland|gb-eng||||ATM
-Luca Rossettini|it||||ROM
+Eduardo Costa|br|ASM
+Spartaco Landini|it|INT,NAP||CL
+William Vainqueur|fr|ROM
+José Manuel Casado|es|BAR|José Manuel Casado Bizcocho
+Luigi Simoni|it|JUV,NAP|||INT,NAP
+Ilie Sánchez|es|||||BAR
+Eddy Pieters Graafland|nl|||CL
+José Ufarte|es|ATM|||ATM
+Tolga Ciğerci|de|BMG,WOB
+Marco D'Alessandro|it|ROM
+Marc Cardona|es|BAR
+Massimo Bruno|be,it|RBL
+Adam Clayton|gb-eng|MCI
+Julian Pollersbeck|de|HSV
+Wálter Machado da Silva|br|BAR|Silva Batuta
+Nigel Spink|gb-eng|||CL
+Pelé|pt|INT
+Landry Bonnefoi|fr|JUV
+Valentin Eysseric|fr|ASM
+Klaus Wunder|de|FCB,SVW||CL
+Saul Malatrasi|it|ACM,INT,ROM||CL
+Adam Matysek|pl|LEV
+Antonio López Habas|es|ATM|||ATM
+Jorge Andrés Martínez|uy|JUV
+Leandro Grimi|ar|ACM
+Fernando Serena|es|RMA
+Noé Pamarot|fr|TOT
+Adriano Pereira da Silva|br|ASM
+Oriol Busquets|es|BAR||||JUV
+Abraham González Casanova|es|BAR
+Adrián Escudero|es|ATM|||ATM
+Aníbal Tarabini|ar|ASM
+Víctor Rodríguez Romero|es|BAR
+Vicente Sánchez|uy|S04
+Olivier Sorlin|fr|ASM
+Stephan Beckenbauer|de|FCB|||FCB
+Javier Camuñas Gallego|es|RMA|Javier Camuñas
+Salvatore Aronica|it|JUV,NAP
+Ludovic Sylvestre|fr|BAR
+Uwe Hünemeier|de|BVB
+Luke Freeman|gb-eng|ARS
+Timo Konietzka|de|BVB|Friedhelm Konietzka|DFB|BVB
+Dieter Eckstein|de|S04,SGE
+Hans Nowak|de|FCB,S04||DFB
+Andrea Fortunato|it|JUV
+Andrea Gasbarroni|it|JUV
+Andrea Mandorlini|it|INT
+Matthias Ostrzolek|de,pl|HSV
+Joan Román|es||Goku Román|||BAR,MCI
+Antoine Sibierski|fr|MCI
+Ismael Falcón|es|ATM
+Nathan Eccleston|gb-eng|LIV
+Valmiro Lopes Rocha|br|RMA|Valdo
+Dennis Appiah|fr|ASM
+Angelo Colombo|it|ACM||CL
+Massimo Gobbi|it|ACM
+Jérémy Clément|fr|PSG
+Friedel Rausch|de|S04|||BMG,S04,SGE
+Graham Rix|gb-eng|ARS,CHE|||CHE
+Kuno Klötzer|de|SVW|||HSV,SVW
+Davide Faraoni|it|INT|Marco Davide Faraoni
+Willi Giesemann|de|FCB,HSV,WOB|Willy Giesemann|DFB
+Raphael Wolf|de|HSV,SVW
+Pasquale Foggia|it|ACM
+Grégoire Defrel|fr|ROM
+Borja Fernández|es|RMA
+Matthew Connolly|gb-eng|ARS
+Philippe Léonard|be|ASM
+Bernd Dürnberger|de|FCB||CL,DFB
+João Virgínia|pt|ARS
+Borja López|es|ASM,BAR
+David May|gb-eng|MUN
+Rafael Camacho|pt|LIV||CL||MCI
+Antonio Vojak|it|JUV,NAP|||NAP
+Gianluca Gaetano|it|NAP
+Dean Marney|gb-eng|TOT
+Martin Lanig|de|SGE,VFB
+Tom Krauß|de|RBL
+Juan Cámara|es|BAR|Juan del Carmen Cámara
+Arthur Zagre|fr|PSG|Arthur Zagré
+Robert Moreno|es||||ASM,BAR,ROM
 Sebastian Hoeneß|de|||DFB|FCB,VFB
+Giulio Donati|de,it|INT,LEV
+Mimoun Azaouagh|de|S04||||SGE
+Ralf Falkenmayer|de|LEV,SGE
+Hans Dorfner|de|FCB
+Sven Schipplock|de|HSV,VFB
+Daniel Bierofka|de|FCB,LEV,VFB
+Ewald Lienen|de|BMG|||BMG
 Dominic Maroh|de||||VFB
-Arthur|br|||DFB
-Danny Blum|de|||DFB
-Rudolf Raftl|de|||DFB
+Pablo Alfaro|es|ATM,BAR|Pablo Alfaro Armengot
+Jens Todt|de|SVW,VFB||DFB,EM
+Luigi Sepe|it|NAP
 Willibald Kreß|de|||DFB
-Alessandro Melli|it|ACM
-Stefano Borgonovo|it|ACM||CL
-Maurizio Domizzi|it|ACM,NAP
-Nicola Pozzi|it|ACM,NAP
-Rodrigo Becão|br|ACM
-Chuks Aneke|gb-eng|ARS
-Moritz Volz|de|ARS,S04|||FCB,RBL
-Rui Fonte|pt|ARS
-Jon Toral|es|ARS,BAR
-Michael Thomas||ARS,LIV
-Yohan Mollo|fr|ASM
-Hassan El Fakiri||ASM,BMG
-Toifilou Maoulida|fr|ASM
-Édouard Cissé|fr|ASM,PSG
-Han-Noah Massengo|fr|ASM
-Camel Meriem|fr|ASM
-Julien Rodriguez|fr|ASM
-Robert Navarro|es|ASM,BAR
-Juan Carlos Rodríguez|es|ATM,BAR||CL
-Gerson Guimarães Junior|br|ATM
-Rodrigo Fabri|br|ATM,RMA
-Pablo Amo|es|ATM
-Marcel Domingo|fr|ATM|||ATM
-Eugenio Leal|es|ATM
-Iván Amaya|es|ATM
-Pedro Mario Álvarez|es|ATM,BAR|Pedro Mario Álvarez Abrante
-Manu Sánchez|es|ATM
-Quique Álvarez|es|BAR
-Salvador Artigas|es|BAR|||BAR
-Romà Forns|es|BAR|||BAR
-José Antonio Zaldúa|es|BAR
-Antonio Carlos Ortega|es|BAR
-Cristian Hidalgo|es|BAR
-Carlos Prieto|es|BAR|Carlos Prieto Martos
-Enric Masip i Borràs|es|BAR
-Toni Velamazán|es|BAR
-Ramón Guzmán|es|BAR|||BAR
-José Manuel Abascal|es|BAR
-Ramón Encinas|es|BAR|||RMA
-František Straka|de|BMG
-Tobias Strobl|de|BMG
-Thorben Marx|de|BMG
-Peer Kluge|de|BMG,S04||DFB
-Dietmar Danner|de|BMG,S04||DFB
-Chris Löwe|de|BVB||DFB
-Wolfgang de Beer|de|BVB||DFB
-Lasse Sobiech|de|BVB,HSV
-Marco Stiepermann|de|BVB
-Terry Phelan||CHE,MCI
-Ron Harris|gb-eng|CHE
-Dujon Sterling|gb-eng|CHE
-Todd Kane|gb-eng|CHE
-Ramiro Blacut||FCB||DFB
-Stephan Fürstner|de|FCB
-Patrick Weihrauch|de|FCB||CL,DFB
-Zvonko Bego||FCB,LEV
-Kwasi Okyere Wriedt|de|FCB
-Adrian Fein|de|FCB,HSV
-Arijon Ibrahimović|de|FCB
-Thomas von Heesen|de|HSV||CL,DFB
-Mathias Schober|de|HSV,S04||DFB
-Horst Blankenburg|de|HSV||CL,DFB
-Bernardo Romeo|ar|HSV
-Mathias Abel|de|HSV,S04
-Daniel Heuer Fernandes|de|HSV
-Waldemar Matysik|pl|HSV
-Rouwen Hennings|de|HSV
-Gianfranco Bedin|it|INT||CL
-Benito Carbone|it|INT,NAP,ROM
-Federico Piovaccari|it|INT
-Jaime Valdés||INT,SVW
-Luís Vinício|br|INT,NAP|||NAP
-Leandro Rinaudo|it|JUV,NAP
-Giuliano Giannichedda|it|JUV
-Luciano Favero|it|JUV||CL
-Claudio Olinto de Carvalho|br|JUV
-Gabriel Appelt Pires|br|JUV
-Fausto Rossi|it|JUV
-Samuel Mbangula|be|JUV,SVW
-Richard Sukuta-Pasu|de|LEV
+Rudolf Raftl|de|||DFB
+Jay Emmanuel-Thomas|gb-eng|ARS
+Julian Koch|de|BVB
+Marcel Risse|de|LEV
+Steffen Hofmann|de|FCB
+Vinicius Souza|br|WOB
+Wolfgang Feiersinger||BVB||CL
+Ivan Buljan|hr|HSV
+Maurizio Ganz|it|ACM,INT
+Nuno Morais|pt|CHE
+J. Ernest Mangnall|gb-eng|MUN|Ernest Mangnall||MCI,MUN
+César Aparecido Rodrigues|br|INT
+Luca Rossettini|it||||ROM
+Gary Mabbutt|gb-eng|TOT
+Richard Dutruel|fr|BAR,PSG
+Carlos Secretário|pt|RMA
+Rafael Guijosa|es|BAR
+Pierre-Alain Frau|fr|PSG
+Georg Volkert|de|HSV,VFB||DFB
+Tommy Doyle|gb-eng|MCI
+Héctor Vilches|uy|||WM
+Roman Kosecki|pl|ATM
+Timothée Dembélé|fr|PSG|Timothée Pembélé
+Héctor Núñez|uy||||ATM
+Stipe Perica|hr|CHE
+Virgilio Fossati|it|INT|||INT
+Daniel Ginczek|de|BVB,VFB,WOB
+Kevin Stöger||BMG,VFB
+Daniele Adani|it|INT
+Bobby Tambling|gb-eng|CHE
+Jorge da Silva|uy|ATM|Jorge Orosmán da Silva
+Enrique Fernández|uy|BAR|Enrique Fernández Viola||BAR,RMA
+Vincenzo Fiorillo|it|JUV
+Markus Gisdol|de||||HSV
+Francesco Bolzoni|it|INT
+Pedro Emanuel|pt|||CL
+Daniele Conti|it|ROM
+Florian Maurice|fr|PSG
+Cristian Pasquato|it|JUV
+Francisco Molinero Calderón|es|ATM|Francisco Molinero
+Federico Magallanes|uy|RMA
+Roger García Junyent|es|BAR
+Johan de Kock|nl|S04
+Josip Tadić|hr|LEV
+Pat Crerand||MUN|Paddy Crerand|CL
+Sergio Araujo|ar|BAR
+Jacopo Sala|it|HSV||||CHE
+Mike Doyle|gb-eng|MCI
+Ruben Buriani|it|ACM,NAP,ROM
 Noah Mbamba|be|LEV||DFB
-Craig Lindfield|gb-eng|LIV
-Scott Wootton|gb-eng|LIV,MUN
-Adam Hammill|gb-eng|LIV
-Kevin Stewart||LIV,TOT
-Connor Randall|gb-eng|LIV
-Nicky Weaver|gb-eng|MCI
-Keith Curle|gb-eng|MCI
-Dino Toppmöller|de|MCI,SGE|||FCB,RBL,SGE
-Adrian Heath|gb-eng|MCI
-Earl Barrett|gb-eng|MCI
-Larnell Cole|gb-eng|MUN
-Patrick O’Connell||MUN|Patrick O'Connell||BAR
-Wilf McGuinness|gb-eng|MUN|||MUN
-Ryan Tunnicliffe|gb-eng|MUN
-David Sadler|gb-eng|MUN||CL
-Demetri Mitchell|gb-eng|MUN
-Giuseppe Mascara|it|NAP
-Vasco Regini|it|NAP
-Roberto Inglese|it|NAP
-Emanuele Calaiò|it|NAP
-Giovanni Francini|it|NAP
-Fábio César Montezine|br|NAP
-Fabiano Santacroce|br|NAP
-Roberto Insigne|it|NAP
-Sebastiano Luperto|it|NAP
-Lorenzo Tonelli|it|NAP
-Bruno Pesaola|it|NAP,ROM|||NAP
-Sammy Traoré|fr|PSG
-Grégory Bourillon|fr|PSG
-Marcos Venâncio de Albuquerque|br|PSG|Ceará
-Hélder Cristóvão|pt|PSG
-Fabrice Abriel|fr|PSG
-El Chadaille Bitshiabu|fr|PSG,RBL
+Gabriel Appelt Pires|br,pt|JUV|Gabriel Appelt
+Kevin Stewart|gb-eng|LIV,TOT
+Samuel Mbangula|be|JUV,SVW
 Cher Ndour|it|PSG
-Yoram Zague|fr|PSG
-Granddi Ngoyi|fr|PSG|Granddi N'Goyi
-Loïc Mbe Soh|fr|PSG
-Jules Bocandé|fr|PSG
-Larrys Mabiala|fr|PSG
-Didier Domi|fr|PSG
-Jean-Eudes Maurice|fr|PSG
-Christopher Lenz|de|RBL,SGE
-Hugo Novoa|es|RBL||DFB
-Pekka Lagerblom||RBL,SVW,VFB
-John Metgod|nl|RMA,TOT
-César Navas|es|RMA
-Sabino Barinaga|es|RMA|Sabino Barinaga Alberdi||ATM
-Óscar Plano|es|RMA
-Gerardo García León|es|RMA
-Óscar Mas|ar|RMA|Oscar Más
-Miguel Ángel García Pérez-Roldán|es|RMA|Corona
-David Belenguer|es|RMA
-Derik Osede|es|RMA
-Édgar Antonio Méndez Ortega|es|RMA
-Javi Muñoz|es|RMA|Javier Muñoz
-Víctor Chust|es|RMA
-Carlo Zotti|it|ROM
-Leandro Greco|it|ROM
 Santiago Castro|ar|ROM
 Tommaso Baldanzi|it|ROM
-Cedric Teuchert|de|S04
-Hans Bongartz|de|S04|Hannes Bongartz||BMG
-Horst Heldt|de|SGE,VFB
-Christian Maicon Hening|br|SGE,VFB,WOB
-Faton Toski|de|SGE
-Lennart Thy|de|SVW
-Gustavo Nery|br|SVW|Gustavo Nery de Sá da Silva
-Sebastian Mielitz|de|SVW
-Gary Stevens|gb-eng|TOT
-Martin Chivers|gb-eng|TOT
-Sercan Sararer|de|VFB
-Rudolf Hoffmann|de|VFB|Rudi Hoffmann|DFB
-Boris Vukčević|de|VFB
-Timo Gebhart|de|VFB
-Zhang Xizhe||WOB||DFB
-Fernando Baiano|br|WOB
-Landry Dimata|be|WOB
-Elvis Rexhbecaj|de|WOB|Elvis Rexhbeçaj
-Hrvoje Čale|hr|WOB
-Paul Seguin|de|WOB||DFB
-Joop Hiele|nl|||EM
-Hendrik Krüzen|nl||Hendrie Krüzen|EM|LEV
-Jesse Carver|gb-eng||||INT,JUV,ROM
-Rino Marchesi|it||||INT,JUV,NAP
-Achim Beierlorzer|de||||RBL
-Zsolt Lőw|||||CHE,FCB,PSG,RBL
-Eugenio Bersellini|it||||INT
-Kieran McKenna|||||MUN,TOT
-Barry Hulshoff|nl|||CL
-Gordon Cowans|gb-eng|||CL
-António Sousa|pt|||CL
-Alberto da Costa Pereira|pt|||CL
-Pascal Olmeta|fr|||CL
-René Meulensteen|nl||||MUN
-Ricardo Moniz|nl||||HSV
-Karel Geraerts|be||||S04
+Federico Piovaccari|it|INT
+El Chadaille Bitshiabu|fr|PSG,RBL
 Francesco Calzona|it||||NAP
-Luigi De Canio|it||||NAP
-Gerardo Seoane|||||BMG,LEV
-Pierre Sinibaldi|fr||||ASM
-Sascha Lewandowski|de||||LEV
-Heinz Wewers|de|||DFB
-Roman Wójcicki|pl|||DFB
-Pako Ayestarán|es||||LIV
+Arijon Ibrahimović|de|FCB
+Derik Osede|es|||||RMA
+David Sadler|gb-eng|MUN||CL
 Tom Watson|gb-eng||||LIV
-Francesco Romano|it|ACM,NAP
-Paulo Vitor Barreto de Souza|br|ACM|Paulo Vitor Barreto De Souza
-Osvaldo Bagnoli|it|ACM|||INT
-Walter Novellino|it|ACM|||NAP
-Federico Giunti|it|ACM
-Ricardo Ferreira|pt|ACM
+Yoram Zague|fr|PSG
+Luigi De Canio|it||||NAP
+Wolfgang de Beer|de|BVB||DFB
+Waldemar Matysik|pl|HSV
+Gianfranco Bedin|it|INT||CL
+John Metgod|nl|RMA,TOT
+Enric Masip i Borràs|es|BAR
+Jules Bocandé|fr|PSG
+Hassan El Fakiri||ASM,BMG
+František Straka|de|BMG
+Jean-Eudes Maurice|fr|PSG
+Roman Wójcicki|pl|||DFB
+Yohan Mollo|fr|ASM
+Giovanni Francini|it|NAP
+Luciano Favero|it|JUV||CL
+Pierre Sinibaldi|fr||||ASM
+Claudio Olinto de Carvalho|br|JUV|Nené
+Eugenio Bersellini|it||||INT
+Alberto da Costa Pereira|pt|||CL
+Gary Stevens|gb-eng|TOT
+Daniel Heuer Fernandes|de|HSV
+Gerson Guimarães Junior|br|||||ATM
+Christian Maicon Hening|br|SGE,WOB|Chris|||VFB
+Benito Carbone|it|INT,NAP,ROM
+Hendrik Krüzen|nl||Hendrie Krüzen|EM|LEV
+Lorenzo Tonelli|it|NAP
+Joop Hiele|nl|||EM
+Boris Vukčević|de|VFB
+Elohor Godswill|es||Godswill Ekpolo|||BAR
+Édgar Antonio Méndez Ortega|es|RMA
+Patrick O’Connell||MUN|Patrick O'Connell||BAR
+Demetri Mitchell|gb-eng|MUN
+Cedric Teuchert|de|S04
+Javi Muñoz|es|RMA|Javier Muñoz
+Achim Beierlorzer|de||||RBL
+Connor Randall|gb-eng|LIV
+Sebastiano Luperto|it|NAP
+Eugenio Leal|es|ATM
+Wilf McGuinness|gb-eng|MUN|||MUN
+Chuks Aneke|gb-eng|ARS
+Rino Marchesi|it||||INT,JUV,NAP
+Antonio Carlos Ortega|es|BAR
+Alessandro Melli|it|ACM
+Scott Wootton|gb-eng|LIV,MUN
+Zsolt Lőw|||||CHE,FCB,PSG,RBL
+Juan Carlos Rodríguez|es|ATM,BAR||CL
+Pascal Olmeta|fr|||CL
+Zvonko Bego||FCB,LEV
+René Meulensteen|nl||||MUN
+Paul Seguin|de|S04,WOB||DFB
+Tobias Strobl|de|BMG
+Landry Dimata|be|WOB
+Toni Velamazán|es|BAR
+Ricardo Moniz|nl||||HSV
+Adam Hammill|gb-eng|LIV
+Kwasi Okyere Wriedt|de|FCB
+Terry Phelan||CHE,MCI
+Édouard Cissé|fr|ASM,PSG
+Earl Barrett|gb-eng|MCI
+Michael Thomas|gb-eng|ARS,LIV
+Dujon Sterling|gb-eng|CHE
+Christopher Lenz|de|RBL,SGE||||BMG
+Toifilou Maoulida|fr|ASM
+Óscar Mas|ar|RMA|Oscar Más
+Víctor Chust|es|RMA
+Iván Amaya|es|ATM
+Marco Stiepermann|de|BVB
+Chris Löwe|de|BVB||DFB
+Patrick Weihrauch|de|FCB||CL,DFB
+Ron Harris|gb-eng|CHE
+Gerardo Seoane|||||BMG,LEV
+Ramiro Blacut||FCB||DFB
+Craig Lindfield|gb-eng|LIV
+Adrian Heath|gb-eng|MCI
+Fausto Rossi|it|JUV
+Vasco Regini|it|NAP
+Óscar Plano|es|RMA
+Sabino Barinaga|es|RMA|Sabino Barinaga Alberdi||ATM
+Mathias Schober|de|HSV,S04||DFB
+Nikolas Nartey||VFB||DFB
+Sammy Traoré|fr|PSG
+Bernardo Romeo|ar|HSV
+Leandro Rinaudo|it|JUV,NAP
+Elvis Rexhbecaj|de|WOB|Elvis Rexhbeçaj
+Lennart Thy|de|SVW
+Luís Vinício|br|INT,NAP|||NAP
+Sebastian Mielitz|de|SVW
+Lasse Sobiech|de|BVB,HSV
+Marcel Domingo|fr|ATM|||ATM
+Marcos Venâncio de Albuquerque|br|PSG|Ceará/Marcos Ceará
+Heinz Wewers|de|||DFB
+Richard Sukuta-Pasu|de|LEV
+Grégory Bourillon|fr|PSG
+Rodrigo Fabri|br|ATM,RMA
+Carlos Prieto|es|BAR|Carlos Prieto Martos
+Barry Hulshoff|nl|||CL
+Romà Forns|es|BAR|||BAR
+Jaime Valdés||INT,SVW
+Stefano Borgonovo|it|ACM||CL
+Rodrigo Becão|br|ACM
+César Navas|es|||||RMA
+Giuseppe Mascara|it|NAP
+Rouwen Hennings|de|HSV
+Gustavo Nery|br|SVW|Gustavo Nery de Sá da Silva
+Cristian Hidalgo|es|||||BAR
+Pablo Amo|es|ATM
+Adrian Fein|de|FCB,HSV
+Hans Bongartz|de|S04|Hannes Bongartz||BMG
+Kieran McKenna|gb-eng||||MUN,TOT|TOT
+Martin Chivers|gb-eng|TOT
+Han-Noah Massengo|fr|ASM
+Ramón Guzmán|es|BAR|||BAR
+Fabrice Abriel|fr|PSG
+Robert Navarro|es|ASM,BAR
+Granddi Ngoyi|fr|PSG|Granddi N'Goyi
+António Sousa|pt|||CL
+Todd Kane|gb-eng|CHE
+Timo Gebhart|de|VFB
+Horst Heldt|de|SGE,VFB
+Loïc Mbe Soh|fr|PSG
+Karel Geraerts|be||||S04
+Thomas von Heesen|de|HSV||CL,DFB
+Pekka Lagerblom||RBL,SVW||||VFB
+Horst Blankenburg|de|HSV||CL,DFB
+Jesse Carver|gb-eng||||INT,JUV,ROM
+Dietmar Danner|de|BMG,S04||DFB
+Pedro Mario Álvarez|es|BAR|Pedro Mario Álvarez Abrante|||ATM
+Hélder Cristóvão|pt|PSG
+Ramón Encinas|es|BAR|||RMA
+Larnell Cole|gb-eng|MUN
+Sercan Sararer|de|VFB
+Mathias Abel|de|HSV,S04||||BVB
+Rudolf Hoffmann|de|VFB|Rudi Hoffmann|DFB
+Peer Kluge|de|BMG,S04||DFB
+Fabiano Santacroce|br,it|NAP
+Moritz Volz|de|ARS|||FCB,RBL|S04
+Camel Meriem|fr|ASM
+Julien Rodriguez|fr|ASM
+Thorben Marx|de|BMG
+Stephan Fürstner|de|FCB
+Faton Toski|de|SGE
+Fernando Baiano|br|WOB
+Giuliano Giannichedda|it|JUV
+Carlo Zotti|it|ROM
+José Manuel Abascal|es|BAR
+Pako Ayestarán|es||||LIV
+Roberto Inglese|it|NAP
+Emanuele Calaiò|it|NAP
+Nicky Weaver|gb-eng|MCI
+Maurizio Domizzi|it|ACM,NAP
+Manu Sánchez|es|ATM
+Zhang Xizhe||WOB||DFB
+Sascha Lewandowski|de||||LEV
+Ryan Tunnicliffe|gb-eng|MUN
+Roberto Insigne|it|NAP
+Dino Toppmöller|de|MCI,SGE|||FCB,RBL,SGE
+Jon Toral|es|ARS||||BAR
+Larrys Mabiala|fr|PSG
+Gordon Cowans|gb-eng|||CL
+Didier Domi|fr|PSG
+Fábio César Montezine|br|NAP
+Salvador Artigas|es|BAR|||BAR
+Nicola Pozzi|it|ACM,NAP
+Leandro Greco|it|ROM
+Miguel Ángel García Pérez-Roldán|es||Corona|||RMA
+Quique Álvarez|es|BAR
+Gerardo García León|es|||||RMA
+David Belenguer|es|||||RMA
+Rui Fonte|pt|ARS
+Hrvoje Čale|hr|WOB
+José Antonio Zaldúa|es|BAR
+Keith Curle|gb-eng|MCI
+Bruno Pesaola|it|NAP,ROM|||NAP
+Hugo Novoa|es|RBL||DFB
+Erwin Waldner|de|VFB||DFB
+Neil Ruddock|gb-eng|LIV,TOT
+Diant Ramaj|de|SGE
 Charlie George|gb-eng|ARS
-Jerome Thomas|gb-eng|ARS
-Joe Baker|gb-eng|ARS
-Christopher Wreh||ARS,ASM
-Julio Pleguezuelo|es|ARS,BAR
-Matt Macey|gb-eng|ARS
-Dominique Bijotat|fr|ASM
-Jean-Philippe Rohr|fr|ASM
-Rémy Vogel|fr|ASM
-Jonathan Panzo|gb-eng|ASM
-Samuel Grandsir|fr|ASM
-Christian Perez|fr|ASM,PSG
-Eliot Matazo|be|ASM
-Thomas Mangani|fr|ASM
-Moussa Sylla|fr|ASM
-Gil Bastião Dias|pt|ASM,VFB
-Alejandro Alonso|ar|ASM
-Romain Faivre|fr|ASM
-Juan Antonio Ipiña|es|ATM,RMA|||RMA
-Marcelo Sosa|uy|ATM
-Daniel da Cruz Carvalho|pt|ATM
-José Antonio García Calvo|es|ATM,RMA
-Marcial Pina|es|ATM,BAR
-Emerson Moisés Costa|br|ATM
-Braulio Nóbrega|es|ATM
-Juan Carlos Arteche|es|ATM
-Antonio Guzmán Núñez|es|ATM
-Gonzalo Colsa|es|ATM
-Juan Manuel Ortiz|es|ATM
-José María Movilla|es|ATM,RMA
-Javier Casquero|es|ATM
-Óscar López Hernández|es|BAR
-Jesús Olmo Lozano|es|BAR|Jesús Olmo
-Martí Riverola|es|BAR
+Gabriel Vidović|de,hr|FCB
 Andrea Orlandi|es,it|BAR
-Pichi Alonso|es|BAR
-Joan Lino Martínez|es|BAR
-Nayim|es|BAR,TOT
-Luis Miró|es|BAR|||BAR,ROM
-Javier Espinosa|es|BAR
-Armando Lozano|es|BAR
-Josep Planas|es|BAR|||BAR
-Antoni Torres|es|BAR
-Julio César Giménez|uy|BAR|Julio César Jiménez
-Oriol Rosell|es|BAR
-David Juncà|es|BAR
-Aitor Cantalapiedra|es|BAR
 Sergi Domínguez|es|BAR
+César Palacios|es|RMA
+Dominique Bijotat|fr|ASM
+Joe Baker|gb-eng|ARS
 Toni Fernández|es|BAR
-Christofer Heimeroth|de|BMG,S04
-Jörg Albertz|de|BMG,HSV
-Rubén González Rocha|es|BMG,RMA
-André Schubert|de|BMG|||BMG
-Hans-Günter Bruns|de|BMG,S04||DFB
-Evanilson|br|BVB|Evanílson Aparecido Ferreira
-Werner Lorant|de|BVB,S04,SGE||DFB
-Dennis Gentenaar|nl|BVB
-René Schneider|de|BVB,HSV||CL,EM
-Steffen Tigges|de|BVB||DFB
-Christian Nerlinger|de|BVB,FCB||DFB
-Enrique de Lucas|es|CHE,PSG
-Amin Affane||CHE,WOB
-Kano|gb-eng|CHE
-Stefano Celozzi|de|FCB,SGE,VFB
-Johnny Hansen||FCB||CL,DFB
-Felix Götze|de|FCB
-Fabian Benko|de|FCB
-Meritan Shabani|de|FCB
-Gabriel Vidović|hr|FCB
-Levon Hayrapetyan|de|HSV
-Bastian Reinhardt|de|HSV|||HSV
-Ouasim Bouy|nl|HSV,JUV
-Benjamin Lauth|de|HSV,VFB
-Rodolfo Esteban Cardoso|ar|HSV,SVW|Rodolfo Cardoso||HSV
-Robert Tesche|de|HSV
-Rick van Drongelen|nl|HSV
-André Breitenreiter|de|HSV,WOB||DFB|S04
-Fabio Galante|it|INT
-Marco Branca|it|INT,ROM
-Stéphane Dalmat|fr|INT,PSG,TOT
-Carlo Carcano|it|INT,NAP|||INT,JUV
-Lauri Dalla Valle||INT,LIV
-Felipe|br|INT|Felipe dal Belo
+Fernando Sanz|es|RMA
+Walter Novellino|it|ACM|||NAP
+Emerson Moisés Costa|br|ATM
+Nayim|es|BAR,TOT
+Paul Walsh|gb-eng|LIV,MCI,TOT
+Joan Lino Martínez|es|BAR
+Leonardo Pisculichi|ar|PSG
+Federico Giunti|it|ACM
+Borja García Freire|es|RMA
+François Brisson|fr|PSG
 Fabrizio Cacciatore|it|JUV
-Matteo Paro|it|JUV
+Melvyn Lorenzen|de|SVW
+Federico Ricci|it|ROM
+George Raynor|gb-eng||||JUV
+Rubén Belima|es|RMA
+Jean-Philippe Rohr|fr|ASM
+Julio Pleguezuelo|es|ARS,BAR
+Luis Miró|es|BAR|||BAR,ROM
+Marius Müller|de|RBL,S04,WOB
+Josep Planas|es|BAR|||BAR
+Michael Zetterer|de|SVW
+Zoltan Sebescen|de|LEV,WOB|Zoltán Sebescen
+Gil Bastião Dias|pt|ASM,VFB|Gil Dias
+Marnon Busch|de|SVW
+Theo van Duivenbode|nl|||CL
+Fabian Benko|de,hr|FCB
+Lucien Leduc|fr||||ASM,PSG
+Luke Chadwick|gb-eng|MUN
+Felix Götze|de|FCB||||BVB
+Ouasim Bouy|nl|HSV,JUV
+Matthias Blübaum|de|SVW
+Matt Macey|gb-eng|ARS
+Wilbert Suvrijn|nl|||EM
+Wim Koevermans|nl|||EM
+Antonio Guzmán Núñez|es|ATM
+Óscar Miñambres|es|RMA
+Juanan|es|||||RMA
+Christian Vander|de|SVW
+Pavel Hapal||LEV||DFB
+Juan Carlos Arteche|es|ATM
+Aitor Cantalapiedra|es|||||BAR
+Nordin Wooter|nl|||CL
+Ismail Azzaoui|be|WOB||||TOT
+Álvaro Tejero|es|RMA||CL
+Rick van Drongelen|nl|HSV
+Brandon Barker|gb-eng|MCI
+João Victor Santos Sá|br|WOB|João Victor
 Silvio Longobucco|it|JUV
 Andrea Favilli|it|JUV
-Filippo Romagna|it|JUV
-Zoltan Sebescen|de|LEV,WOB|Zoltán Sebescen
-Pavel Hapal||LEV||DFB
-Grégory Vignal|fr|LIV
-Paul Walsh|gb-eng|LIV,MCI,TOT
-Paul Jewell|gb-eng|LIV
-Peter Thompson|gb-eng|LIV
-Ronnie Moran|gb-eng|LIV|||LIV
-Neil Ruddock|gb-eng|LIV,TOT
-Steve Howey|gb-eng|MCI
-Ishmael Miller|gb-eng|MCI
-Brandon Barker|gb-eng|MCI
-Luke Chadwick|gb-eng|MUN
-Tom Thorpe|gb-eng|MUN
-Danny Pugh|gb-eng|MUN
-Ethan Laird|gb-eng|MUN
-Mario Santana|ar|NAP
-Gianluca Grava|it|NAP
-Attila Sallustro|it|NAP|||NAP
-Fabio Rossitto|it|NAP
-François Brisson|fr|PSG
-Leonardo Pisculichi|ar|PSG
-Thierry Laurey|fr|PSG
-Denílson Martins Nascimento|br|PSG|Denilson Martins Nascimento
-Axel Ngando|fr|PSG
-Nicolas Ouédec|fr|PSG
+Michael Duberry|gb-eng|CHE
+Marcelo Sosa|uy|ATM
+Martí Riverola|es|BAR
 Lionel Letizi|fr|PSG
-Wilfried Kanga|fr|PSG
-Anthony Jung|de|RBL,SGE
-Marius Müller|de|RBL,S04,WOB
-Fernando Sanz|es|RMA
-Borja García Freire|es|RMA
-Pedro Filipe Mendes|pt|RMA|Pedro Mendes
-Fernando Miguel Fernández|es|RMA|Fernando Fernández Escribano
-Óscar Miñambres|es|RMA
-Víctor Manuel Fernández Gutiérrez|es|RMA|Víctor
+Steffen Tigges|de|BVB||DFB
+Gianluca Grava|it|NAP
 Víctor Laguardia|es|RMA
-Juanan|es|RMA
-Miguel Ángel Guerrero|es|RMA
-Fernando Sánchez Cipitria|es|RMA
-Rubén Belima|es|RMA
-Álvaro Tejero|es|RMA||CL
-José María Martín Bejarano-Serrano|es|RMA
-Carlos Aranda|es|RMA
-César Palacios|es|RMA
-Federico Ricci|it|ROM
-Daniele Galloppa|it|ROM
-Michael Langer||S04,VFB
-Philipp Hofmann|de|S04
-Franz Hasil||S04||CL
-Taleb Twatiha||SGE|Taleb Tawatha|DFB
-Diant Ramaj|de|SGE
-Gunnar Sauer|de|SVW||DFB
-Marnon Busch|de|SVW
-Melvyn Lorenzen|de|SVW
-Tom Trybull|de|SVW
-Christian Vander|de|SVW
-Michael Zetterer|de|SVW
-Matthias Blübaum|de|SVW
-Felix Agu|de|SVW
-Justin Edinburgh|gb-eng|TOT
-Ricardo Rocha|pt|TOT
-Ismail Azzaoui|be|TOT,WOB
-Patrick Funk|de|VFB
-Gilbert Gress|fr|VFB
-Élson Falcão da Silva|br|VFB|Élson
-Tobias Werner|de|VFB
-Robin Yalçın|de|VFB
-Ameen Al-Dakhil|be|VFB|Ameen al-Dakhil|DFB
-Erwin Waldner|de|VFB||DFB
-Leon Dajaku|de|VFB||DFB
-Sergej Karimow|de|WOB|Sergei Karimov
-Daniel Adlung|de|WOB
+Fabio Rossitto|it|NAP
+Javier Espinosa|es|BAR
+Filippo Romagna|it|JUV
+Christian Perez|fr|ASM,PSG
+Pichi Alonso|es|BAR
 Jannes Horn|de|WOB
-João Victor Santos Sá|br|WOB
-Wim Koevermans|nl|||EM
-Wilbert Suvrijn|nl|||EM
-Ljubiša Broćić|||||BAR,JUV
-George Raynor|gb-eng||||JUV
-Theo van Duivenbode|nl|||CL
-Nordin Wooter|nl|||CL
-Jürgen Sundermann|de||||S04,VFB
+Thomas Mangani|fr|ASM
+Jerome Thomas|gb-eng|ARS
+Élson Falcão da Silva|br|VFB|Élson
+Miguel Ángel Guerrero|es|RMA
+Samuel Grandsir|fr|ASM
+Carlos Aranda|es|RMA
+José María Movilla|es|ATM||||RMA
+José María Martín Bejarano-Serrano|es|RMA
+Fernando Sánchez Cipitria|es|||||RMA
+Antoni Torres|es|BAR
+Danny Pugh|gb-eng|MUN
+Fabio Galante|it|INT
+Ronnie Moran|gb-eng|LIV|||LIV
+Óscar López Hernández|es|BAR
 Emiliano Mondonico|it||||NAP
-Lucien Leduc|fr||||ASM,PSG
-Rudolf Brunnenmeier|de|||DFB
-Johann Pesser|de||Hans Pesser|DFB
-Engelbert Kraus|de|||DFB
 Richard Hofmann|de|||DFB
-Pelé|pt|ACM
-Roberto D’Aversa|it|ACM|Roberto D'Aversa
-Bruno Montelongo|uy|ACM
-Matteo Contini|it|ACM,NAP
-Sergio Porrini|it|ACM,JUV||CL
-William Garbutt|gb-eng|ARS|||ACM,NAP,ROM
-Arturo Lupoli|it|ARS
-John Radford|gb-eng|ARS
-Paulo Nagamura|br|ARS
-Tom Whittaker|gb-eng|ARS|||ARS
-James Bellamy|gb-eng|ARS|Jim Bellamy||BAR
-Daniel Crowley|gb-eng|ARS
-Peter Simpson|gb-eng|ARS
-Charlie Patino|gb-eng|ARS
-Chris Willock|gb-eng|ARS
-Fabien Audard|fr|ASM
-Fabian Guedes|br|ASM|Bolívar
-Olivier Veigneau|fr|ASM
-Alex Nyarko||ASM,PSG
-Japhet N’Doram|fr|ASM|Japhet N'Doram
-Franck Dumas|fr|ASM
-Gonzalo Vargas|uy|ASM
-Gary Kagelmacher|uy|ASM,RMA
-José Antonio Delgado Villar|es|ATM
-Patxi Ferreira|es|ATM
-Fernando Correa|uy|ATM
-Roberto Fresnedoso|es|ATM
-Jorge Larena|es|ATM
-Quique Estebaranz|es|ATM,BAR
-Toché|es|ATM
-Carlos Antonio Muñoz Cobo|es|ATM,BAR
-Paco Llorente|es|ATM,RMA|Francisco Llorente Gento
-Iván Cuadrado|es|BAR|Ibán Cuadrado
-Andreu Guerao|es|BAR|Andreu Guerao Mayoral
-Dragan Škrbić|es|BAR
-Edu Bedia|es|BAR
-Quique Costas|es|BAR
-Francisco Javier Peral|es|BAR
-Felip Ortiz|es|BAR
-Jordi López|es|BAR,RMA
-Pedro María Zabalza|es|BAR
-Cristian Ceballos|es|BAR,TOT
-José Aurelio Suárez|es|BAR
+Pedro Filipe Mendes|pt||Pedro Mendes|||RMA
+Thierry Laurey|fr|PSG
+Tom Thorpe|gb-eng|MUN
+Oriol Rosell|es|BAR
+Julio César Giménez|uy||Julio César Jiménez|||BAR
+Wilfried Kanga|fr|PSG
+Franz Hasil||S04||CL
+Jonathan Panzo|gb-eng|ASM||||CHE
+Kano|gb-eng|CHE
+Werner Lorant|de|BVB,S04,SGE||DFB
+Axel Ngando|fr|PSG
+Rudolf Brunnenmeier|de|||DFB
+Denílson Martins Nascimento|br|PSG|Denilson Martins Nascimento
+Robert Tesche|de|HSV
+Ricardo Rocha|pt|TOT
+Daniele Galloppa|it|ROM
+Paulo Vitor Barreto de Souza|br|ACM|Paulo Vitor Barreto De Souza
+André Breitenreiter|de|HSV,WOB||DFB|S04
+Johann Pesser|de||Hans Pesser|DFB
+Rubén González Rocha|es|BMG,RMA
+Meritan Shabani|de|FCB
+André Schubert|de|BMG|||BMG
+Felix Agu|de|SVW
+David Juncà|es|BAR
+Osvaldo Bagnoli|it|ACM|||INT
+Moussa Sylla|fr|ASM,S04
+Braulio Nóbrega|es|ATM
+Taleb Twatiha||SGE|Taleb Tawatha|DFB
+Mario Santana|ar|NAP
+Engelbert Kraus|de|||DFB
+Nicolas Ouédec|fr|PSG
+Matteo Paro|it|JUV
+Rémy Vogel|fr|ASM
+Ishmael Miller|gb-eng|MCI
+René Schneider|de|BVB,HSV||CL,EM
+Fernando Miguel Fernández|es|RMA|Fernando Fernández Escribano
+Hans-Günter Bruns|de|BMG,S04||DFB
+Anthony Jung|de,es|RBL,SVW||||SGE
+Grégory Vignal|fr|LIV
+Christopher Wreh||ARS,ASM
+Leon Dajaku|de|FCB,VFB||DFB
+Romain Faivre|fr|ASM
+Felipe|br|INT|Felipe dal Belo
+Attila Sallustro|it|NAP|||NAP
+Stefano Celozzi|de|FCB,SGE,VFB
+Benjamin Lauth|de|HSV,VFB
+Justin Edinburgh|gb-eng|TOT
+Gonzalo Colsa|es|ATM
+Víctor Manuel Fernández Gutiérrez|es|RMA|Víctor
+Levon Hayrapetyan|de|||||HSV
+Christofer Heimeroth|de|BMG,S04
+Johnny Hansen||FCB||CL,DFB
+Christian Nerlinger|de|BVB,FCB||DFB
+Jörg Albertz|de|HSV||||BMG
+Gunnar Sauer|de|SVW||DFB
+Daniel Adlung|de|WOB
+Sergej Karimow|de|WOB|Sergei Karimov
+Tom Trybull|de|SVW
+Gilbert Gress|fr|VFB
+Armando Lozano|es|||||BAR
+Patrick Funk|de|VFB
+Stéphane Dalmat|fr|INT,PSG,TOT
+Bastian Reinhardt|de|HSV|||HSV|WOB
+Javier Casquero|es|||||ATM
+Juan Manuel Ortiz|es|ATM|Juanma Ortiz
+Enrique de Lucas|es|CHE,PSG
+Evanilson|br|BVB|Evanílson Aparecido Ferreira
+Alejandro Alonso|ar|ASM
+Ricardo Ferreira|pt|ACM
+Jürgen Sundermann|de||||S04,VFB
+Daniel da Cruz Carvalho|pt|ATM
+Ethan Laird|gb-eng|MUN
+Peter Thompson|gb-eng|LIV
+Marco Branca|it|INT,ROM
+Michael Langer||S04,VFB
+Amin Affane||CHE||||WOB
+Tobias Werner|de|VFB
+Philipp Hofmann|de|S04
+Carlo Carcano|it|INT|||INT,JUV|NAP
+Steve Howey|gb-eng|MCI
+Ljubiša Broćić|||||BAR,JUV
+Lauri Dalla Valle||LIV||||INT
+Jesús Olmo Lozano|es|BAR|Jesús Olmo
+Paul Jewell|gb-eng|LIV
+José Antonio García Calvo|es|ATM,RMA
+Dennis Gentenaar|nl|BVB
+Marcial Pina|es|ATM,BAR
+Juan Antonio Ipiña|es|ATM,RMA|||RMA
+Kevin Richardson|gb-eng|ARS
+Robin Yalçın|de|VFB
+Francesco Romano|it|ACM,NAP
+Rodolfo Esteban Cardoso|ar|HSV,SVW|Rodolfo Cardoso||HSV
+Ameen Al-Dakhil|be|VFB|Ameen al-Dakhil|DFB
+Eliot Matazo|be|ASM
+Dane Scarlett|gb-eng|TOT
 Lamare Bogarde|nl|BAR
+Francisco Geraldes|pt|SGE|Chico Geraldes
+Kayky|br|MCI
+Charlie Patino|gb-eng|ARS|Charlie Patiño
+Slobodan Medojević||SGE,WOB
 Dani Rodríguez|es|BAR
+Divin Mubama|gb-eng|MCI
+Hami Mandıralı|tr|S04
+Nicolò Savona|it|JUV
 Ángel Alarcón|es|BAR
 Ander Astralaga|es|BAR
-Lluís Sastre|es|BAR
-Eduard Oriol|es|BAR
-Jofre Torrents|es|BAR
-Johannes van den Bergh|de|BMG
-Uwe Kamps|de|BMG||DFB|BMG
-Matthias Zimmermann|de|BMG,VFB
-Milan Fukal||BMG,HSV
-Holger Fach|de|BMG,LEV||DFB|BMG,WOB
-Marco Kurz|de|BVB,S04,VFB
-Jovan Kirovski||BVB,MUN||CL
-Lennard Maloney|de|BVB
-Antônio da Silva|br|BVB,SGE,VFB||DFB
-Reinhard Fabisch|de|BVB
-Daniel Gordon|de|BVB
-Juan Familia-Castillo|nl|CHE|Juan Familia Castillo
-Jürgen Röber|de|FCB,LEV,SVW||DFB|BVB,VFB,WOB
-Tobias Rau|de|FCB,WOB||DFB
-Udo Horsmann|de|FCB||CL,DFB
-Stefan Wessels|de|FCB
-Frans Krätzig|de|FCB
-Stefan Beinlich|de|HSV,LEV
-Lars Bastrup||HSV||CL
-Erik Meijer|nl|HSV,LEV,LIV
-Özcan Arkoç|tr|HSV|||HSV
-Christian Mathenia|de|HSV
-Lucas Perrin|fr|HSV
-Giovanni Invernizzi|it|INT|||INT
-Franco Semioli|it|INT
-Alessandro Bianchi|it|INT
-Renato Cappellini|it|INT,ROM
-Alessandro Pistone|it|INT
-Marcelo Pagani|ar|INT
-Riccardo Meggiorini|it|INT
-Lampros Choutos||INT,ROM
-Pietro Fanna|it|INT,JUV|Pierino Fanna
-Alex Cordaz|it|INT
-Desmond N'Ze|it|INT
-Giovanni Pasquale|it|INT,JUV
-Raffaele Di Gennaro|it|INT
-Facundo Colidio|ar|INT
-Bruno Nicolè|it|JUV,ROM
-Rubén Pereira|uy|JUV|Ruben Pereira
-Michele Paolucci|it|JUV
-Michele Padovano|it|JUV,NAP||CL
-Roberto Galia|it|JUV
-Jocelyn Blanchard|fr|JUV
-Teobaldo Depetrini|it|JUV|||JUV
-Federico Munerati|it|JUV|||JUV
-Simone Bentivoglio|it|JUV
-Guido Vadalá|ar|JUV|Guido nahuel Vadalá
-Alberto Brignoli|it|JUV
-Franco Israel|uy|JUV
-Nicolò Savona|it|JUV
-Christoph Preuß|de|LEV,SGE
-Niklas Lomb|de|LEV||DFB
-Deniz Naki|de|LEV
-Falko Götz|de|LEV
-Lennart Grill|de|LEV
-Mark Kennedy||LIV,MCI
-Neil Mellor|gb-eng|LIV
-John Scales|gb-eng|LIV,TOT
 Dave Watson|gb-eng|LIV
-Leighton Clarkson|gb-eng|LIV
-Jayden Danns|gb-eng|LIV
-Marcello Trotta|it|MCI,NAP
-Ben Thatcher||MCI,TOT
-Shaleum Logan|gb-eng|MCI
+David Ashworth|gb-eng||||LIV,MCI
+David Button|gb-eng|TOT
 David Watson|gb-eng|MCI,SVW
-Jack Crompton|gb-eng|MCI,MUN|||MUN
-Honorato Gláuber|br|MCI|Gláuber
-Kayky|br|MCI
-Divin Mubama|gb-eng|MCI
-Claudio Gomes|fr|MCI
+John Radford|gb-eng|ARS
+Noah Darvich|de|BAR,VFB
+Jayden Danns|gb-eng|LIV
+Frans Krätzig|de|FCB,VFB
+Daniel Thioune|de||||HSV,SVW
 Max Alleyne|gb-eng|MCI
-Allan|br|MCI
-Alan Tate|gb-eng|MUN
-Davide Petrucci|it|MUN
-Adam Eckersley|gb-eng|MUN
-A. H. Albut|gb-eng|MUN|||MUN
-Paul Heckingbottom|gb-eng|MUN
-Joe Rothwell|gb-eng|MUN
-Andrea Russotto|it|NAP
-Philippe Jeannol|fr|PSG
-André Luiz Moreira|br|PSG
-Jérôme Leroy|fr|PSG
-Ronan Le Crom|fr|PSG
-Quentin Ndjantou|fr|PSG||CL
-Kays Ruiz-Atil|fr|PSG
-Franck Dja Djédjé|fr|PSG
-Jean-Luc Sassus|fr|PSG
-Denis Thomalla|de|RBL
-Philipp Tschauner|de|RBL||DFB
-Rodnei|br|RBL
-Alberto Marcos Rey|es|RMA
-Jaime Sánchez Fernández|es|RMA||CL
-Ramón Marsal|es|RMA||CL
-Ángel Atienza|es|RMA||CL
-Félix Ruiz|es|RMA
-Alberto Rivera Pizarro|es|RMA
-Francisco Javier Aguilar García|es|RMA
-Jaime Romero|es|RMA
-Edwin Congo|es|RMA
-Adolfo Aldana|es|RMA
-Roque Olsen|ar,es|RMA|||BAR
+Fabian Guedes|br|ASM|Bolívar
 Samuel Sáiz|es|RMA
-Javier Dorado Bielsa|es|RMA|Javier Dorado
+Raffaele Di Gennaro|it|INT
+Allan|br|MCI
+Paulo Nagamura|br|||||ARS
+Jofre Torrents|es|BAR
+Quentin Ndjantou|fr|PSG||CL
+Jaime Sánchez Fernández|es|RMA||CL
+Olivier Veigneau|fr|ASM
+Federico Munerati|it|JUV|||JUV
+Jovan Kirovski||BVB,MUN||CL
+Mark Kennedy||LIV,MCI
+Simone Bentivoglio|it|JUV
+Franck Dumas|fr|ASM
+Alessandro Bianchi|it|INT
+Besar Halimi|de|||||SGE,VFB
+Cristian Ceballos|es|BAR,TOT
+Jean Zimmer|de|VFB
 Luís Castro|pt|RMA
+Guido Vadalá|ar|JUV|Guido nahuel Vadalá
+Rodnei|br|RBL
+Roberto Fresnedoso|es|ATM
+Alberto Brignoli|it|JUV
+James Bellamy|gb-eng|ARS|Jim Bellamy||BAR
+Philippe Jeannol|fr|PSG
+Jordi López|es|RMA||||BAR
+Jorge Larena|es|ATM
+Milan Fukal||BMG,HSV
+Christian Mathenia|de|HSV
+Lukas Schmitz|de|S04,SVW
+Alex Cordaz|it|INT
+William Garbutt|gb-eng|ARS|||ACM,NAP,ROM
+Michele Padovano|it|JUV,NAP||CL
+Victor Agali||S04||DFB
+José Aurelio Suárez|es|BAR
+Joe Rothwell|gb-eng|MUN
 Alberto Abalde|es|RMA
-Víctor Pérez Alonso|es|RMA
-Aleix Febas|es|RMA
-Javier Sánchez de Felipe|es|RMA
-Aurelio Andreazzoli|it|ROM
+Pelé|pt|ACM,ASM
+Ramón Marsal|es|RMA||CL
 Ubaldo Righetti|it|ROM
-Souleymane Diamoutene|it|ROM
-Valerio Verre|it|ROM
+Aleix Febas|es|RMA
+Daniel Crowley|gb-eng|ARS
+Roberto Galia|it|JUV
+Fabian Klos|de|||||WOB
+Arturo Lupoli|it|ARS
+Pietro Fanna|it|INT,JUV|Pierino Fanna
+José Antonio Delgado Villar|es|ATM
+Jérôme Leroy|fr|PSG
+Andrea Russotto|it|NAP
+Gonzalo Vargas|uy|ASM
+Quique Costas|es|BAR
+Jaime Magalhães|pt|||CL
+Neil Mellor|gb-eng|LIV
 Federico Viviani|it|ROM
 Jorge Luís Andrade|br|ROM|Andrade
-Elio Capradossi|it|ROM
-Sérgio da Silva Pinto|de|S04|Sérgio Pinto
-Simon Cziommer|de|S04
-Lukas Schmitz|de|S04,SVW
-Chad Deering||S04,SVW,WOB
-Adolf Urban|de|S04||DFB
-Hami Mandıralı|tr|S04
-Rudolf Gellesch|de|S04||DFB
-Victor Agali||S04||DFB
-Ronald Borchers|de|SGE|Ronny Borchers|DFB
-Caio|br|SGE|Caio Alves
-Tuta|br|SGE|Lucas Silva Melo
-Slobodan Medojević||SGE,WOB
-Francisco Geraldes|pt|SGE
-Maik Franz|de|SGE,WOB
-Wolfgang Sidka|de|SVW|||SVW
-Alexander Nouri|de|SVW|||SVW
-David Button|gb-eng|TOT
 Cyril Knowles|gb-eng|TOT
-Peter Taylor|gb-eng|TOT
-Dane Scarlett|gb-eng|TOT
-Heiko Gerber|de|VFB|||VFB
-Besar Halimi|de|VFB
-Jean Zimmer|de|VFB
-Christian Tiffert|de|VFB
-Johan Audel|fr|VFB
-Jonathan Akpoborie|de|VFB,WOB
-Aykut Erçetin|de|VFB
-Abdelaziz Ahanfouf|de|VFB
-Jeff Chabot|de|VFB||DFB
-Alexander Meyer|de|VFB
+Quique Estebaranz|es|ATM,BAR
+André Luiz Moreira|br|PSG
+Fernando Correa|uy|ATM
+Berkay Özcan|tr|HSV,VFB
+Edu Bedia|es|||||BAR
+Alexander Nouri|de||||SVW|SVW
+Toché|es|ATM
+Chris Willock|gb-eng|ARS
+Elio Capradossi|it|ROM
+Pedro María Zabalza|es|BAR
+Teobaldo Depetrini|it|JUV|||JUV
+Jaime Romero|es|||||RMA
+Lluís Sastre|es|BAR
+John Scales|gb-eng|LIV,TOT
+Matthias Zimmermann|de|BMG,VFB
+Eduard Oriol|es|BAR
+A. H. Albut|gb-eng|MUN|||MUN
+Víctor Pérez Alonso|es|RMA
+Giovanni Invernizzi|it|INT|||INT
+Adolfo Aldana|es|RMA
+Desmond N'Ze|it|INT
+Franck Dja Djédjé|fr|PSG|Franck Dja Djedje
+Abdelaziz Ahanfouf|de|||||VFB
 Thorsten Kirschbaum|de|VFB
-Berkay Özcan|tr|VFB
-Noah Darvich|de|VFB
-Fabian Klos|de|WOB
+Daniel Gordon|de|BVB
+Adam Eckersley|gb-eng|MUN
+Jack Crompton|gb-eng|MCI,MUN|||MUN
+Adolf Urban|de|S04||DFB
+Davide Petrucci|it|MUN||||ROM
+Alex Nyarko||ASM,PSG
+Paco Llorente|es|ATM,RMA|Francisco Llorente Gento
+Felip Ortiz|es|BAR
+Bruno Montelongo|uy|ACM
+Patxi Ferreira|es|ATM
+Jeff Chabot|de|VFB||DFB||RBL,SGE
+Valerio Verre|it|ROM
+Ángel Atienza|es|RMA||CL
+Peter Taylor|gb-eng|TOT
 Akaki Gogia|de|WOB
-David Ashworth|gb-eng||||LIV,MCI
-Robin Dutt|de||||LEV,SVW
-Willi Multhaup|de||||BVB,SVW
-Daniel Thioune|de||||HSV,SVW
-António Lima Pereira|pt|||CL
-Jaime Magalhães|pt|||CL
-Dennis Mortimer|gb-eng|||CL
-Baltasar Albéniz|es||||RMA
-Hans Meyer|de||||BMG
-Karl Decker|de|||DFB
+Facundo Colidio|ar,it|INT
+Denis Thomalla|de|RBL
+Ronald Borchers|de|SGE|Ronny Borchers|DFB
+Udo Horsmann|de|FCB||CL,DFB
+Johannes van den Bergh|de|BMG||||LEV
+Aurelio Andreazzoli|it|ROM
+Niklas Lomb|de|LEV||DFB
+Andreu Guerao|es||Andreu Guerao Mayoral|||BAR
+Michele Paolucci|it|JUV
+Rudolf Gellesch|de|S04||DFB
+Lennard Maloney|de|BVB
+Calum Davenport|gb-eng|TOT
+Javier Dorado Bielsa|es|RMA|Javier Dorado
+Uwe Kamps|de|BMG||DFB|BMG
+Lampros Choutos||INT,ROM|Lambros Choutos
 Herbert Neumann|de|||DFB
-Ferdinando Coppola|it|ACM,NAP
-Andrea Caracciolo|it|ACM
-Andrea Pazzagli|it|ACM,ROM
-Andrés Guglielminpietro|ar|ACM,INT
-Domenico Morfeo|it|ACM,INT
-Francesco Zagatti|it|ACM|||ACM
-Dario Bonetti|it|ACM,JUV,ROM
-Cristian Zenoni|it|ACM,JUV
-Luciano Chiarugi|it|ACM,NAP
-John Lukic|gb-eng|ARS
-Guillaume Warmuz|fr|ARS,ASM,BVB
-Paul Davis|gb-eng|ARS
-Kaba Diawara|fr|ARS,PSG
-Peter Nicholas||ARS,CHE
+Karl Decker|de|||DFB
+Tom Whittaker|gb-eng|ARS|||ARS
+Francisco Javier Aguilar García|es|RMA|Ico Aguilar
+Claudio Gomes|fr|MCI||||PSG
+Alberto Marcos Rey|es|RMA
+Wolfgang Sidka|de|SVW|||SVW
+Roberto D’Aversa|it|ACM|Roberto D'Aversa
+Reinhard Fabisch|de|BVB
+Javier Sánchez de Felipe|es|RMA
+Giovanni Pasquale|it|INT||||JUV
+Kays Ruiz-Atil|fr|PSG||||BAR
+Christoph Preuß|de|LEV,SGE
+Stefan Beinlich|de|HSV,LEV
+Carlos Antonio Muñoz Cobo|es|ATM|Carlos Muñoz Cobo|||BAR
+Franco Israel|uy|JUV
+Lennart Grill|de|LEV
+António Lima Pereira|pt|||CL
+Antônio da Silva|br|BVB,SGE,VFB||DFB
+Tuta|br|SGE|Lucas Silva Melo
+Juan Familia-Castillo|nl||Juan Familia Castillo|||CHE
+Stefan Wessels|de|FCB
+Peter Simpson|gb-eng|ARS
+Hans Meyer|de||||BMG
+Özcan Arkoç|tr|HSV|||HSV
+Lars Bastrup||HSV||CL
+Jürgen Röber|de|FCB,LEV,SVW||DFB|BVB,VFB,WOB
+Félix Ruiz|es|RMA
+Marco Kurz|de|BVB,S04,VFB
+Alexander Meyer|de|VFB
+Sérgio da Silva Pinto|de|S04|Sérgio Pinto
+Deniz Naki|de|||||LEV
+Lucas Perrin|fr|HSV
+Robin Dutt|de||||LEV,SVW
+Marcello Trotta|it|MCI,NAP
+Jocelyn Blanchard|fr|JUV
+Holger Fach|de|BMG,LEV||DFB|BMG,WOB
+Gary Kagelmacher|uy|ASM,RMA
+Falko Götz|de|LEV
+Heiko Gerber|de|VFB|||VFB
+Tobias Rau|de|FCB,WOB||DFB
+Erik Meijer|nl|HSV,LEV,LIV
+Simon Cziommer|de|S04
+Franco Semioli|it|INT
+Maik Franz|de|SGE,WOB
+Souleymane Diamoutene|it|ROM
+Jonathan Akpoborie|de|VFB,WOB
+Paul Heckingbottom|gb-eng|MUN
+Francisco Javier Peral|es|||||BAR
+Johan Audel|fr|VFB
+Ronan Le Crom|fr|PSG
+Caio|br|SGE|Caio Alves
+Chad Deering||S04,SVW,WOB
+Matteo Contini|it|NAP||||ACM
+Aykut Erçetin|de|VFB
+Alberto Rivera Pizarro|es|RMA
+Christian Tiffert|de|VFB
+Alan Tate|gb-eng|MUN
+Leighton Clarkson|gb-eng|LIV
+Iván Cuadrado|es||Ibán Cuadrado|||BAR
+Baltasar Albéniz|es||||RMA
+Ben Thatcher||MCI,TOT
+Philipp Tschauner|de|RBL||DFB
+Honorato Gláuber|br|MCI|Gláuber
+Edwin Congo|es|RMA
+Dragan Škrbić|es|BAR
+Sergio Porrini|it|ACM,JUV||CL
+Alessandro Pistone|it|INT
+Bruno Nicolè|it|JUV,ROM
+Renato Cappellini|it|INT,ROM
+Dennis Mortimer|gb-eng|||CL
+Willi Multhaup|de||||BVB,SVW
+Rubén Pereira|uy|JUV|Ruben Pereira
+Jean-Luc Sassus|fr|PSG
+Roque Olsen|ar,es|RMA|||BAR
+Fabien Audard|fr|ASM
+Riccardo Meggiorini|it|INT
+Shaleum Logan|gb-eng|MCI
+Japhet N’Doram|fr|ASM|Japhet N'Doram
+Marcelo Pagani|ar|INT
+Cebrails Makreckis|de|LEV|Cebrail Makreckis
+Chris Lawler|gb-eng|LIV
+Christian Giménez|ar|RMA
+Felipe Lopes|br,pt|VFB,WOB|Felipe Aliste Lopes
+Cícero Santos|br|WOB
+Sebastián Rambert|ar|INT|Esteban Staniscia
+Bashir Humphreys|gb-eng|CHE
+Dariusz Adamczuk|pl|SGE
 David Hillier|gb-eng|ARS
-Jamie Ashdown|gb-eng|ARS
-Rhys Murphy|gb-eng|ARS
-Stefan O’Connor|gb-eng|ARS|Stefan O'Connor
-Robert Špehar|hr|ASM
-Sébastien Puygrenier|fr|ASM
-Jérémy Berthod|fr|ASM
-Paul Nardi|fr|ASM
-Aladji Bamba|fr|ASM
-Moussa Saïb||ASM,TOT
-Pierre Lechantre|fr|ASM
-Hugo Leal|pt|ATM,PSG
-Michele Serena|it|ATM,INT,JUV
-Fernando Macedo da Silva|es|ATM,BAR|Nano
-Pedro Luis Jaro|es|ATM,RMA
-Yanko Daučík|es|ATM,RMA|Yanko Daucik
-Juan Vizcaíno|es|ATM
-David Rodríguez Sánchez|es|ATM
-Iván Alejo Peralta|es|ATM
-David Álvarez Aguirre|es|ATM|Kily Álvarez
-Roberto Olabe del Arco|es|ATM
-Víctor Mollejo|es|ATM
-Héctor Hernández Marrero|es|ATM
-Andrei Xepkin|es|BAR
-José Luis Romero|es|BAR|||ATM,BAR
-Juan Carlos Pérez López|es|BAR
-Manuel Clares|es|BAR
-Urbano Ortega|es|BAR
-Ángel Pedraza|es|BAR
-Llorenç Riera Ortega|es|BAR
-Francisco Martos|es|BAR|Javi Martos
-Ángel Cuéllar|es|BAR
-Cristóbal Parralo|es|BAR,PSG
-Juan Carlos Heredia|es|BAR
-Ronnie Ekelund||BAR,MCI
-Gerardo Miranda|es|BAR
-Sergi López Segú|es|BAR
-Francisco Javier Garcia Pimienta|es|BAR|García Pimienta
-Paqui|es|BAR
-Antonio Rodríguez Dovale|es|BAR|Toni Dovale
-Carlos González Peña|es|BAR
-Dani Nieto|es|BAR
+David Thompson|gb-eng|LIV
 Álvaro Cortés|es|BAR
 Andrés Cuenca|es|BAR
-Bachirou Salou|de|BMG,BVB,SGE
-Harald Nickel|de|BMG
-Thomas Kleine|de|BMG,LEV
-Patrick Paauwe|nl|BMG
-Jens Wissing|de|BMG
-Krisztián Lisztes||BMG,SVW,VFB
-Markus Münch|de|BMG,FCB,LEV
-Peter Nielsen||BMG||DFB,EM
-Federico Insúa|ar|BMG
-Marvin Bakalorz|de|BVB,SGE
-Ahmed Madouni|fr|BVB,LEV|Ahmed Reda Madouni
-Marc Ziegler|de|BVB,VFB
-Lukas Kruse|de|BVB
-Mohammed Gargo||BVB,FCB
-Martin Kree|de|BVB,LEV||CL,DFB
-Martin Amedick|de|BVB,SGE
-Bashir Humphreys|gb-eng|CHE
-Ludwig Kögl|de|FCB,VFB
-Willem Hesselink|nl|FCB|||FCB
-Zlatko Škorić||FCB,VFB
-Willi Reimann|de|HSV||DFB|HSV,SGE,WOB
-Jimmy Hartwig|de|HSV||CL
-Zhi Gin Lam|de|HSV|Lam Zhi Gin
-Charly Dörfel|de|HSV|Gert Dörfel|DFB
-Almami Moreira|pt|HSV
-Dani Schahin|de|HSV
-Stephan Ambrosius|de|HSV
-Graziano Bini|it|INT
-Giancarlo Cella|it|INT
-Marco Ferrante|it|INT,NAP
-Mario Frustalupi|it|INT
-Alessandro Potenza|it|INT
-Luciano Siqueira de Oliveira|br|INT
-Antonio Pacheco|uy|INT|Antonio Pacheco D'Agosti
-Sebastián Rambert|ar|INT|Esteban Staniscia
-Lorenzo Pirola|it|INT
-Carlo Bigatto|it|JUV|||JUV
-Massimo Briaschi|it|JUV||CL
-Athirson|br|JUV,LEV|Athirson Mazzoli e Oliveira
-Beniamino Vignola|it|JUV||CL
-Massimo Mauro|it|JUV,NAP
-Renato Buso|it|JUV,NAP
-Dario Del Fabro|it|JUV
-Mattia Vitale|it|JUV
-Matheus Pereira da Silva|br|JUV|Matheus Pereira
-Francesco Cassata|it|JUV
-Rogério|br|JUV
-Okan Aydın|de|LEV
-Christian Schreier|de|LEV
-Carlos Vinícius Santos de Jesús|br|LEV|Carlos Vinícius Santos de Jesus
-Jan Šimák||LEV,VFB
-Cebrails Makreckis|de|LEV|Cebrail Makreckis
-Anderson Lucoqui|de|LEV
-Kennet Eichhorn|de|LEV
-Bobby Campbell|gb-eng|LIV|||CHE
-Jean-Michel Ferri|fr|LIV
-Barry Venison|gb-eng|LIV
-Chris Lawler|gb-eng|LIV
-David Thompson|gb-eng|LIV
-Pepijn Lijnders|nl|LIV|||LIV,MCI
-Adam Morgan|gb-eng|LIV
-Hussein Yasser||MCI,MUN
-Ian Bowyer|gb-eng|MCI||CL
-Mick Channon|gb-eng|MCI
-Peter Barnes|gb-eng|MCI,MUN
-Cameron Humphreys|gb-eng|MCI
-Joel Latibeaudiere|gb-eng|MCI
-Rui Faria|pt|MUN
-Brian Greenhoff|gb-eng|MUN
-Michael Gray|gb-eng|MUN
-Walter Crickmer|gb-eng|MUN|||MUN
-Luke Daniels|gb-eng|MUN
 Kieran Lee|gb-eng|MUN
-Luke Steele|gb-eng|MUN
+Diego Aguado|es|RMA
+Jamie Ashdown|gb-eng|ARS
+Kennet Eichhorn|de|LEV
+Aladji Bamba|fr|ASM
+Almami Moreira|pt|HSV
+Fernando Macedo da Silva|es|ATM,BAR|Nano
+Massimo Mauro|it|JUV,NAP
+Serge Branco||SGE,VFB
+Sergi López Segú|es|BAR
+Pascal Nouma|fr|PSG
+Walter Crickmer|gb-eng|MUN|||MUN
+Jonathan Blondel|be|TOT
+Luke Daniels|gb-eng|MUN
+Mick Channon|gb-eng|MCI
+Graziano Bini|it|INT
+Dario Bonetti|it|ACM,JUV,ROM
+Patrick Rakovsky|de|S04
+Massimo Briaschi|it|JUV||CL
+Thomas Dähne|de|RBL
+Paul Nardi|fr|ASM
+Giancarlo Cella|it|INT
+Luciano Chiarugi|it|ACM,NAP
+John Lukic|gb-eng|ARS
+José Luis Romero|es|BAR|||ATM,BAR
+Héctor Hernández Marrero|es|ATM
+Hugo Leal|pt|ATM,PSG
+Benjamin Uphoff|de|VFB
+Marco Ferrante|it|INT,NAP
+Stefan O’Connor|gb-eng|ARS|Stefan O'Connor
+Gianluca Comotto|it|ROM
+Dominic Ball|gb-eng|TOT
+Gonzalo Melero|es|RMA
+Juan Carlos Pérez López|es|BAR
+Andrea Pazzagli|it|ACM,ROM
+Zhi Gin Lam|de|HSV|Lam Zhi Gin
+Mattia Vitale|it|JUV
+Alan Oakes|gb-eng|MCI
+Cristóbal Parralo|es|BAR,PSG
+Tony Morley|gb-eng|||CL
+Pedro Iarley|br||Iarley|||RMA
+Alec Georgen|fr|PSG
+Zlatko Škorić||FCB,VFB
+Antonio Rozzi|it|||||RMA
+Urbano Ortega|es|BAR
+Ángel Pedraza|es|BAR
+Leandrinho|br|NAP
+Llorenç Riera Ortega|es|BAR
+Iván Alejo Peralta|es|ATM
+Matheus Pereira da Silva|br|JUV|Matheus Pereira
+David Rodríguez Sánchez|es|ATM
+Francisco Martos|es|BAR|Javi Martos
+Fabian Reese|de|S04,WOB
+Jorge Vilda|es|||WM
+Mario Frustalupi|it|INT
+Thomas Ouwejan|nl|S04
 Ashley Fletcher|gb-eng|MUN
+Cameron Humphreys|gb-eng|MCI
+Mohammed Gargo||||||BVB,FCB
+Sinan Gümüş|de|VFB
 Joe Riley|gb-eng|MUN
 James Weir|gb-eng|MUN
-Massimo Crippa|it|NAP
-Mariano Bogliacino|uy|NAP
-Leandrinho|br|NAP
-José Luis Calderón|ar|NAP|José Luis Calderon
-Pascal Nouma|fr|PSG
-Jean-Michel Larqué|fr|PSG
+Paqui|es|BAR
 Aloísio José da Silva|br|PSG|Aloísio Chulapa
-Alec Georgen|fr|PSG
-David Hellebuyck|fr|PSG
-Jean-Claude Lemoult|fr|PSG
-Tim Sebastian|de|RBL
-Juri Judt|de|RBL
-Atınç Nukan|tr|RBL
-Thomas Dähne|de|RBL
-César Luís Prates|br|RMA|César Prates
-Pedro Iarley|br|RMA|Iarley
-Antonio Rozzi|it|RMA
-Álvaro Benito|es|RMA|Álvarito Benito
-Miguel Ángel Portugal|br,es|RMA
-Miguel Palanca|es|RMA
-Gonzalo Melero|es|RMA
-Christian Giménez|ar|RMA
+Jean-Michel Ferri|fr|LIV
+Ronnie Ekelund||BAR,MCI
+Andrés Guglielminpietro|ar|ACM,INT
+Juan Carlos Heredia|es|BAR
+Pedro Luis Jaro|es|ATM,RMA
+Willem Hesselink|nl|FCB|||FCB
 Luismi Quezada|es|RMA
-Diego Aguado|es|RMA
-Luca Antei|it|ROM
-Gianluca Comotto|it|ROM
-Francisco Lima|br|ROM
-Alessandro Crescenzi|it|ROM
-Thomas Ouwejan|nl|S04
-Fabian Reese|de|S04
-Ernst Kuzorra|de|S04||DFB|BVB,S04
-Christian Wetklo|de|S04
-Levent Mercan|de|S04
-Niko Bungert|de|S04
-Patrick Rakovsky|de|S04
-Michael Thurk|de|SGE
-Chadli Amri|fr|SGE
-Dariusz Adamczuk|pl|SGE
-Serge Branco||SGE,VFB
-Erol Bulut|tr|SGE
-Daniel Haas|de|SGE
-Wesley|br|SVW|Wesley Lopes Beltrame
-Timo Schultz|de|SVW
-Frank Fahrenhorst|de|SVW|||VFB
-Jonathan Blondel|be|TOT
-Anton Walkes|gb-eng|TOT
-Andy Sinton|gb-eng|TOT
-Dorian Dervite|fr|TOT
-Dominic Ball|gb-eng|TOT
-Benjamin Uphoff|de|VFB
-Felipe Lopes|br|VFB,WOB|Felipe Aliste Lopes
-Mateo Klimowicz|de|VFB
-Sinan Gümüş|de|VFB
-Charles Akonnor|de|WOB|Charles Kwabla Akonnor
-Caiuby|br|WOB
-Simon Jentzsch|de|WOB
-Cícero Santos|br|WOB
-Frank Clark|gb-eng|||CL|MCI
-Georg Knöpfle|de||||FCB,HSV,SVW
-António André|pt|||CL
+Hussein Yasser||MCI,MUN
+Patrick Paauwe|nl|BMG
+José Luis Calderón|ar|NAP|José Luis Calderon
 Augusto Inácio|pt|||CL
-Tony Morley|gb-eng|||CL
-Franco Scoglio|it||||NAP
+Alessandro Crescenzi|it|ROM
+Francisco Javier Garcia Pimienta|es|BAR|García Pimienta
+Peter Nicholas||ARS,CHE
+Anton Walkes|gb-eng|TOT
+Moussa Saïb||ASM,TOT
+Miguel Ángel Portugal|br,es|RMA
+Francisco Lima|br|ROM
+Kaba Diawara|fr|ARS,PSG
+Pierre Lechantre|fr|ASM
+Barry Venison|gb-eng|LIV
+Anderson Lucoqui|de|LEV
+Francesco Cassata|it|JUV
+Roberto Olabe del Arco|es|ATM
+Álvaro Benito|es|RMA|Álvarito Benito
+Joel Latibeaudiere|gb-eng|MCI
+Andrejs Ciganiks||LEV|Andrejs Cigaņiks|||S04
+Rogério|br|JUV
+Domenico Morfeo|it|ACM,INT
+Antonio Rodríguez Dovale|es|BAR|Toni Dovale
+Markus Münch|de|BMG,FCB,LEV
+Willi Reimann|de|HSV||DFB|HSV,SGE,WOB
+Adam Morgan|gb-eng|LIV
+Ahmed Madouni|fr|BVB,LEV|Ahmed Reda Madouni
+Paul Davis|gb-eng|ARS
+Renato Buso|it|JUV,NAP
+Michael Thurk|de|SGE
+Carlos González Peña|es|BAR
+Jimmy Hartwig|de|HSV||CL
+Charly Dörfel|de|HSV|Gert Dörfel|DFB
+Ian Bowyer|gb-eng|MCI||CL
+Christian Schreier|de|LEV
+Bachirou Salou|de|BMG,BVB,SGE
+Tim Sebastian|de|RBL
+Pepijn Lijnders|nl|LIV|||LIV,MCI
+Timo Schultz|de|SVW
+Ernst Kuzorra|de|S04||DFB|BVB,S04
+Andrea Caracciolo|it|ACM
+Michael Gray|gb-eng|MUN
+Andrei Xepkin|es|BAR
+Carlos Vinícius Santos de Jesús|br|LEV|Carlos Vinícius Santos de Jesus/Carlinhos
+Stephan Ambrosius|de|HSV
+Athirson|br|JUV,LEV|Athirson Mazzoli e Oliveira
+Dani Nieto|es|BAR
+Dario Del Fabro|it|||||JUV
+Harald Nickel|de|BMG
+Christian Wetklo|de|S04
+Miguel Palanca|es|RMA
+Andy Sinton|gb-eng|TOT
+Niko Bungert|de|S04
+Rhys Murphy|gb-eng|ARS
+Thomas Kleine|de|BMG,LEV
+Charles Akonnor|de|WOB|Charles Kwabla Akonnor
+Martin Kree|de|BVB,LEV||CL,DFB
+Caiuby|br|WOB
+Erol Bulut|de,tr|SGE
+Dani Schahin|de|||||HSV
+César Luís Prates|br||César Prates|||RMA
+Francesco Zagatti|it|ACM|||ACM
+Antonio Pacheco|uy|INT|Antonio Pacheco D'Agosti
+Víctor Mollejo|es|ATM
+António André|pt|||CL
+Mateo Klimowicz|ar,de|VFB||||BVB
+Luke Steele|gb-eng|MUN
+Juan Vizcaíno|es|ATM
+Marc Ziegler|de|BVB,VFB
+Ludwig Kögl|de|FCB,VFB
+Jérémy Berthod|fr|ASM
+Massimo Crippa|it|NAP
+Frank Fahrenhorst|de|SVW|||VFB|S04
+Krisztián Lisztes||BMG,SVW,VFB
+Alessandro Potenza|it|INT
+Levent Mercan|de,tr|S04
+Juri Judt|de|RBL
+Peter Barnes|gb-eng|MCI,MUN
+Lorenzo Pirola|it|INT
+Carlo Bigatto|it|JUV|||JUV
+Gerardo Miranda|es|BAR
+Simon Jentzsch|de|WOB
+Anthony Rouault|fr|VFB||DFB
+Martin Amedick|de|BVB,SGE
+Daniel Haas|de|SGE
+Rui Faria|pt|MUN
+David Hellebuyck|fr|PSG
+Mariano Bogliacino|uy|NAP
+Federico Insúa|ar|BMG
+Peter Nielsen||BMG||DFB,EM
 Karl-Heinz Feldkamp|de||||BVB,SGE
-Jorge Vilda|es|||WM
+Jean-Michel Larqué|fr|PSG
+David Álvarez Aguirre|es||Kily Álvarez|||ATM
+Atınç Nukan|tr|RBL
+Okan Aydın|de,tr|LEV
+Yanko Daučík|es|ATM,RMA|Yanko Daucik
+Beniamino Vignola|it|JUV||CL
+Marvin Bakalorz|de|BVB,SGE
+Bobby Campbell|gb-eng|LIV|||CHE
 Helmut Benthaus|de||||VFB
-Anthony Rouault|fr|||DFB
-Marcus Diniz|br|ACM
-Gianni Comandini|it|ACM,INT
-Mattia Valoti|it|ACM
-Lino Marzorati|it|ACM
-Paolo Sammarco|it|ACM
+Lukas Kruse|de|BVB
+Guillaume Warmuz|fr|ARS,ASM,BVB
+Dorian Dervite|fr|TOT
+Brian Greenhoff|gb-eng|MUN
+Wesley|br|SVW|Wesley Lopes Beltrame
+Jean-Claude Lemoult|fr|PSG
+Jens Wissing|de|BMG||||S04
+Sébastien Puygrenier|fr|ASM
+Chadli Amri|fr|SGE
+Michele Serena|it|ATM,INT,JUV
+Luciano Siqueira de Oliveira|br|INT
+Cristian Zenoni|it|JUV||||ACM
+Manuel Clares|es|BAR
+Frank Clark|gb-eng|||CL|MCI
+Jan Šimák||LEV,VFB
+Ángel Cuéllar|es|BAR
+Georg Knöpfle|de||||FCB,HSV,SVW
+Ferdinando Coppola|it|ACM,NAP
+Franco Scoglio|it||||NAP
+Luca Antei|it|ROM
+Robert Špehar|hr|ASM
+Luca Garritano|it|INT
+Isaac Donkor|it|INT
 Giacomo Beretta|it|ACM
-Stefano Nava|it|ACM
-Sergio Battistini|it|ACM,INT
-Gilberto Noletti|it|ACM,JUV
-Villiam Vecchi|it|ACM
-Adrià Carmona|es|ACM
-Samuele Dalla Bona|it|ACM,CHE,NAP||CL
-George Allison|gb-eng|ARS|||ARS
-Michal Papadopulos||ARS,LEV
-Glenn Helder|nl|ARS
-George Swindin|gb-eng|ARS|||ARS
-Joe Hulme|gb-eng|ARS|||TOT
-Brooke Norton-Cuffy|gb-eng|ARS
-Gaetano Monachello|it|ASM,INT
-Patrick Blondeau|fr|ASM
-Malaury Martin|fr|ASM
-Farès Bahlouli|fr|ASM
-Yohann Thuram-Ulien|fr|ASM
-Jordi Mboula|es|ASM
-Julien Serrano|fr|ASM
-Patrice Luzi|fr|ASM,LIV
-Jean-Paul Rostagni|fr|ASM,PSG
-Stéphane Porato|fr|ASM
-Djamel Bakar|fr|ASM
-Stjepan Andrijašević|hr|ASM
-Philippe Anziani|fr|ASM
-Charles Fabian|br|ATM|Charles Fabian Figueiredo Santos
-Diego Rivas|es|ATM
-Victoriano Rivas|es|ATM|Nano Rivas
-Daniel Aquino Pintos|es|ATM
-Matías Lequi|ar|ATM
-Marcelo Saralegui|uy|ATM
-Rufino Segovia del Burgo|es|ATM
-Tote|es|ATM,RMA
-Enrique Ramos González|es|ATM
-Íñigo López Montaña|es|ATM
-Antonio Muñoz Gómez|es|ATM
-Jesús Landáburu|es|ATM,BAR
-José Manuel Rodríguez Benito|es|ATM
-Iván Sánchez Aguayo|es|ATM|Iván Sánchez
-Jorge Miramón|es|ATM
-Borja Garcés|es|ATM
-Germán Valera|es|ATM
-Santiago Mouriño|uy|ATM
-Julio César Benítez|uy|BAR
-Onésimo Sánchez|es|BAR
+Stuart Thurgood|gb-eng|TOT
+Mark Duffy|gb-eng|LIV
+Édouard Michut|fr|PSG
+Juary|br|INT
+Rodrigo Defendi|br|ROM,TOT
+Benedikt Röcker|de|VFB
+Claudio Terzi|it|NAP
+Brooke Norton-Cuffy|gb-eng|||||ARS,CHE
+Rômulo Cardoso|br|RBL|Rômulo José Cardoso da Cruz
 Cristian Ugalde|es|BAR
-Antonio Hidalgo|es|BAR
-Mariano González Maroto|es|BAR
-Federico Bessone|ar|BAR
+Andrea Silenzi|it|NAP
+Eddie Newton|gb-eng|CHE
+Jean-Mattéo Bahoya|fr|SGE
+Santiago Mouriño|uy|ATM
+Mauricio Taricco|ar|TOT
+Dominick Drexler|de|S04|||S04|LEV
+Johannes Flum|de|SGE
+Sergio Battistini|it|ACM,INT
+Evaristo Beccalossi|it|INT
+Gary Megson|gb-eng|MCI
+Ilario Castagner|it||||ACM,INT
+Perry Groves|gb-eng|ARS
+Enrique Orizaola|es||||BAR
+Malaury Martin|fr|ASM
 Goran Vučević|hr|BAR
-José Quirante|es|BAR,RMA|||RMA
-Mario Rosas|es|BAR
-Miguel Ángel Lozano|es|BAR
-Alberto García Cabrera|es|BAR
+William Townley|gb-eng|MCI|||FCB
+Jurij Maksymow||SVW|Yuriy Maksymov/Jurij Maksimow|DFB
+Paulo Amaral|br||||JUV
+Julio Álvarez|es|RMA|Julio Álvarez Mosquera
+Petar Chubtschew||HSV,SGE|Petar Hubchev||SGE,WOB
+Giuseppe Chiappella|it||||INT,NAP
+George Swindin|gb-eng|ARS|||ARS
+Facundo Quiroga|ar|NAP,WOB|Facundo Hernán Quiroga
+Gilberto Noletti|it|ACM,JUV
+Bruno Bolchi|it|INT
+Farès Bahlouli|fr|ASM
+Matheus Vivian|br|SGE|Matheus Coradini Vivian
+Tim Leibold|de|VFB
+Murdo MacLeod||BVB||DFB
+Erik Thommy|de|VFB
+Manuel Baum|de||||S04
+José Manuel Rodríguez Benito|es||Chema Rodríguez|||ATM
+Johnny Mølby||BMG||DFB,EM
+Jérôme Alonzo|fr|PSG
+Kevin Müller|de|VFB
+Janek Sternberg|de|HSV,SVW
+Iván Sánchez Aguayo|es|ATM|Iván Sánchez
+Francesco Colonnese|it|INT,NAP,ROM
+Gianni Comandini|it|ACM,INT
+Marvin Hinton|gb-eng|CHE
+Felix Platte|de|S04
+Marcelo Djaló|es|JUV||||RMA
+Ben Pearson|gb-eng|MUN
+Dean Richards|gb-eng|TOT
+Julio César Benítez|uy|BAR
+Mamadou Sylla|es||Mamadou Sylla Diallo|||BAR
+Otto Bumbel|br||||ATM
+Antonio Ruiz Cervilla|es|RMA||CL
+Alec Stock||TOT|||ROM
+Max Besuschkow|de|SGE,VFB
+Jesús Landáburu|es|ATM,BAR
+Jorge Miramón|es|ATM
 Rubén Alcaraz|es|BAR
 Xavier Quintillà i Guasch|es|BAR|Xavi Quintillà
-Pepín||BAR,ROM|José Machín
-Marc Gual|es|BAR
+Pepín||ROM|José Machín|||BAR
+Eric Oelschlägel|de|SVW
+Marco Lanna|it|ROM
+Lino Marzorati|it|ACM
+Adrián Dalmau|es|RMA
+Diego Rivas|es|ATM
+Christophe Revault|fr|PSG
+Marcelo Saralegui|uy|||||ATM
+Charles Fabian|br|ATM|Charles Fabian Figueiredo Santos
+Glenn Helder|nl|ARS
+Mariano González Maroto|es|||||BAR
+Omar Milanetto|it|JUV
+Christophe Landrin|fr|PSG
+Gaetano Monachello|it|ASM,INT
+Miguel Ángel Lozano|es|||||BAR
+Marcos Tébar|es|RMA
+Daniel Aquino Pintos|es|ATM
+Pegguy Arphexad|fr|LIV
+Ignacio Fideleff|ar|NAP
+Tote|es|ATM,RMA
+Lawrence Vigouroux||LIV,TOT
+Michel Bensoussan|fr|PSG
 Vitinho|br|BAR|Victor Hugo Santana Carvalho
-Juan Brandáriz|es|BAR
-Ruben Kluivert|nl|BAR
-Agostinho Cá|pt|BAR
-Bernd Rupp|de|BMG,SVW||DFB
-Benjamin Auer|de|BMG
-Christian Kulik|de|BMG||DFB
-Johnny Mølby||BMG||DFB,EM
-Tobias Levels|de|BMG
-Willi Neuberger|de|BVB,SGE,SVW||DFB
-Wladimir Wladimirowitsch But|de|BVB|Vladimir But|CL
-Murdo MacLeod||BVB||DFB
-Yves Makabu-Makalambay|be|CHE|Yves Ma-Kalambay
-Eddie Newton|gb-eng|CHE
+Jesús Solana|es|RMA|Jesús Ángel Solana
+Alan Brazil||MUN,TOT
+Stjepan Andrijašević|hr|ASM
+Florian Trinks|de|SVW
+Philippe Anziani|fr|ASM
 Charlie Colkett|gb-eng|CHE
-Marvin Hinton|gb-eng|CHE
-Dieter Brenninger|de|FCB,VFB||DFB
+Hannes Wolf|de||||BVB,HSV,LEV,VFB
+Íñigo López Montaña|es|ATM
+Juanjo Camacho|es|RMA
+Paolo Sammarco|it|ACM
+Rufino Segovia del Burgo|es|ATM
+Ruel Fox|gb-eng|TOT
+Maurizio Lanzaro|it|ROM
+Marc Gual|es|BAR
+Andrés Avelino Zapico Junquera|es|RMA
+Ritchie Jones|gb-eng|MUN
+Jordi Mboula|es|ASM||||BAR
 Oliver Kreuzer|de|FCB
-Maximilian Riedmüller|de|FCB
+Christian Kulik|de|BMG||DFB
+Patrick Blondeau|fr|ASM
+Julian Dicks|gb-eng|LIV
 Konrad Heidkamp|de|FCB|Conrad Heidkamp||FCB
-Andrew Sinkala||FCB||DFB
-Khalid Sinouh|nl|HSV
-Ronald Maul|de|HSV
-Janek Sternberg|de|HSV,SVW
-Petar Chubtschew||HSV,SGE|Petar Hubchev||SGE,WOB
-Jürgen Groh|de|HSV||CL
-Evaristo Beccalossi|it|INT
-Fabrizio Bentivoglio|it|INT
-Benoît Cauet|fr|INT,PSG
-Bruno Bolchi|it|INT
-József Viola||INT,JUV|||ACM,INT,JUV
-Francesco Colonnese|it|INT,NAP,ROM
-Luca Garritano|it|INT
-Juary|br|INT
+Levent Ayçiçek|de,tr|SVW
+Laureano Ruiz|es||||BAR
+Mario Rosas|es|BAR
+Fernando Zunzunegui|es|RMA
+Antonio Muñoz Gómez|es|ATM
+Stefano Nava|it|ACM
+Andrés Sabido|es|RMA
+Antonio Calpe|es|RMA
+José Quirante|es|BAR,RMA|||RMA
+Adolf Patek|||||FCB,SGE
+Izidor Kürschner|||||FCB,SGE
+Eddie Salcedo|it|INT
+Alberto García Cabrera|es|BAR
 Paolo Tramezzani|it|INT,TOT
 Pasquale Padalino|it|INT
-Matteo Bianchetti|it|INT
-Eddie Salcedo|it|INT
-Emanuele Belardi|it|JUV,NAP
-Omar Milanetto|it|JUV
-Stefano Beltrame|it|JUV
-Marcelo Djaló|es|JUV
-Angelo Alessio|it|JUV|||CHE,JUV
-Dominick Drexler|de|LEV|||S04
-Lukas Sinkiewicz|de|LEV
-Adam Ledwoń|de|LEV
-Larry Lloyd|gb-eng|LIV||CL
-Mark Walters|gb-eng|LIV
+Villiam Vecchi|it|ACM
+Adrià Carmona|es|ACM
+Fabrizio Bentivoglio|it|INT
+Nick Proschwitz|de|||||HSV,WOB
+Willi Neuberger|de|BVB,SGE,SVW||DFB
+Ronald Maul|de|HSV
+Agostinho Cá|pt|||||BAR
 Sean Dundee|de|LIV,VFB
-Pegguy Arphexad|fr|LIV
-Lawrence Vigouroux||LIV,TOT
-Mark Duffy|gb-eng|LIV
-Julian Dicks|gb-eng|LIV
-William Townley|gb-eng|MCI|||FCB
-Gary Megson|gb-eng|MCI
-Dragoslav Stepanović||MCI,SGE|||LEV,SGE
-Alan Brazil||MUN,TOT
-Ritchie Jones|gb-eng|MUN
-Ben Pearson|gb-eng|MUN
-Andrea Silenzi|it|NAP
-Antonio Rosati|it|NAP
-Claudio Terzi|it|NAP
-Alessio Zerbin|it|NAP
-Claudio Garella|it|NAP
-Facundo Quiroga|ar|NAP,WOB|Facundo Hernán Quiroga
-Luigi Vitale|it|NAP
-Francesco Baiano|it|NAP
-Daniele Portanova|it|NAP,ROM
-Gennaro Iezzo|it|NAP
-Ignacio Fideleff|ar|NAP
-Jérôme Alonzo|fr|PSG
-Michel Bensoussan|fr|PSG
-Christophe Landrin|fr|PSG
-Édouard Michut|fr|PSG
-Christophe Revault|fr|PSG
-Fabrice Pancrate|fr|PSG
-Filipe Teixeira|fr,pt|PSG
-Rômulo Cardoso|br|RBL|Rômulo José Cardoso da Cruz
-Nils Quaschner|de|RBL
-Andrés Sabido|es|RMA
-Julio Álvarez|es|RMA|Julio Álvarez Mosquera
-Antonio Calpe|es|RMA
-Fernando Zunzunegui|es|RMA
-Antonio Ruiz Cervilla|es|RMA||CL
-Jesús Solana|es|RMA|Jesús Ángel Solana
-Marcos Tébar|es|RMA
-Juanjo Camacho|es|RMA
-Andrés Avelino Zapico Junquera|es|RMA
-Jorge Casado|es|RMA
-Manuel Herrera Yagüe|es|RMA
-Adrián Dalmau|es|RMA
-Stefano Sabelli|it|ROM
-Francesco Rocca|it|ROM
-Marco Lanna|it|ROM
-Maurizio Lanzaro|it|ROM
-Rodrigo Defendi|br|ROM,TOT
-Felix Platte|de|S04
-Mike Büskens|de|S04||DFB|S04
-Antoine Hey|de|S04
-Torsten Kracht|de|SGE,VFB
-Heiko Butscher|de|SGE,VFB
-Matheus Vivian|br|SGE|Matheus Coradini Vivian
-Johannes Flum|de|SGE
-Jean-Mattéo Bahoya|fr|SGE
-Jan Zimmermann|de|SGE||DFB|SGE
-Marcel Heller|de|SGE
-Jurij Maksymow||SVW|Yuriy Maksymov/Jurij Maksimow|DFB
-Alexander Walke|de|SVW
-Levent Ayçiçek|de|SVW
-Florian Trinks|de|SVW
-Eric Oelschlägel|de|SVW
-Oliver Deman|be|SVW
-Mauricio Taricco|ar|TOT
-Stuart Thurgood|gb-eng|TOT
-Alec Stock||TOT|||ROM
-Dean Richards|gb-eng|TOT
-Ruel Fox|gb-eng|TOT
-Benedikt Röcker|de|VFB
-Tim Leibold|de|VFB
-Mario Carević|hr|VFB
-Rainer Adrion|de|VFB|||VFB
-Erik Thommy|de|VFB
-Max Besuschkow|de|VFB
-Tanguy Coulibaly|fr|VFB
-Kevin Müller|de|VFB
-Sebastian Schindzielorz|de|WOB
-Nick Proschwitz|de|WOB
-Ron Saunders|gb-eng||||MCI
-Ralph Kirby|gb-eng||Conyers Kirby||BAR
-Enrique Orizaola|es||||BAR
-Laureano Ruiz|es||||BAR
-Ilario Castagner|it||||ACM,INT
-Paulo Amaral|br||||JUV
-Even Pellerud||||EM,WM
-Giuseppe Chiappella|it||||INT,NAP
-António Frasco|pt|||CL
 Florian Jungwirth|de||||HSV
-Hannes Wolf|de||||BVB,HSV,LEV,VFB
-Manuel Baum|de||||S04
-Jörg Berger|de||||S04,SGE
-Kees van Wonderen|nl||||S04
-Otto Bumbel|br||||ATM
-Izidor Kürschner|||||FCB,SGE
-Adolf Patek|||||FCB,SGE
+Andrew Sinkala||FCB||DFB
+Antonio Rosati|it|NAP
+Julien Serrano|fr|ASM
+Emanuele Belardi|it|JUV,NAP
+Enrique Ramos González|es|ATM
 Reinhard Saftig|de||||BVB,FCB,LEV
-Dominik Reinhardt|de|||DFB
-Dario Smoje|hr|ACM
-Oscar Damiani|it|ACM,INT,JUV,NAP
-Dimitrios Eleftheropoulos||ACM,ROM|Dimitris Eleftheropoulos
-Tomas Locatelli|it|ACM
-Luigi Sala|it|ACM
-Simone Romagnoli|it|ACM
-Nicky Maynard|gb-eng|ARS
-Geoff Barnett|gb-eng|ARS
-Rohan Ricketts|gb-eng|ARS,TOT
-Jack Crayston|gb-eng|ARS|||ARS
-Bob McNab|gb-eng|ARS
-Alan Hudson|gb-eng|ARS,CHE
-Andy Linighan|gb-eng|ARS
-Kyle Ebecilio|nl|ARS
-Gustavo Costas|ar|ARS
-Albert Emon|fr|ASM
-Alain Moizan|fr|ASM
-Henri Stambouli|fr|ASM
-Mathieu Coutadeur|fr|ASM
-Franck Passi|fr|ASM
-Andreas Wolf|de|ASM,SVW||DFB
-Manuel dos Santos|fr|ASM|Manuel Dos Santos
-Jean Baeza|fr|ASM
-David Henen|be|ASM
-Sebastián Ribas|uy|ASM,INT|Sebastián Rivas
-Vincent Muratori|fr|ASM
-Fernando Marqués|es|ATM|José Fernando Marqués Martín
-Javi Guerrero|es|ATM,RMA
-Agustín Elduayen|es|ATM
-Juan Carlos Carcedo|es|ATM,PSG
-Roberto Marina|es|ATM
-Álvaro Novo|es|ATM
-José Luis Villarreal|ar|ATM
-Jean-François Hernández|fr|ATM
-Francisco Delgado Melo|es|ATM|Paco Melo
-Richard Núñez|uy|ATM
-Sergio Marcos González|es|ATM
-Nacho Monsalve|es|ATM
-Javi Serrano|es|ATM
-Marc Pedraza|es|BAR
-Daniel Toribio|es|BAR
-Xavier O’Callaghan|es|BAR|Xavier O'Callaghan
-Aitor Etxaburu|es|BAR
-Jofre Mateu González|es|BAR|Jofre Mateu
-Luis Cembranos|es|BAR
-Ricardo Serna|es|BAR
-Luis Gustavo Ledes|pt|BAR
-Sebastián Méndez|ar,it|BAR
-Jesús Angoy|es|BAR
-José Manuel Martínez Toral|es|BAR
-Isaac Becerra|es|BAR,RMA
-Joan Campins|es|BAR
-Rodrigo Tarín|es|BAR
-Àlex Carbonell|es|BAR|Álex Carbonell
-Valery Fernández|es|BAR
-Lorenz-Günther Köstner|de|BMG|||VFB,WOB
-Hans-Jürgen Wittkamp|de|BMG,S04
-Jean-Sébastien Jaurès|fr|BMG
-Marcel Witeczek|de|BMG,FCB
-Marcel Meeuwis|nl|BMG
-Bernd Meier|de|BMG,BVB
-Marcel Ndjeng|de|BMG,HSV|||BMG
-Niels Oude Kamphuis|nl|BMG,S04||DFB
-Marvin Schulz|de|BMG
-Michael Fink|de|BMG,SGE,VFB
-Thomas Broich|de|BMG|||SGE
-Mahir Sağlık|de|BVB,WOB
-Wolfgang Frank|de|BVB,VFB
-Marc Arnold|de|BVB
-Giovanni Federico|de|BVB
-Sebastian Tyrała|de|BVB
-Mehmet Akgün|de|BVB
-René Tretschok|de|BVB||CL
-Sahr Senesie|de|BVB
-Christopher Nöthe|de|BVB
-Ingo Anderbrügge|de|BVB,S04
-Erwin Kostedde|de|BVB,SVW
-Stewart Houston||CHE,MUN|||ARS
-Allan Harris|gb-eng|CHE|||BAR
-Kenny Swain|gb-eng|CHE||CL
-Ken Monkou|nl|CHE
-Jody Morris|gb-eng|CHE
-John Swift|gb-eng|CHE
-John Tait Robertson||CHE|Jacky Robertson||CHE,MUN
-Duncan McKenzie|gb-eng|CHE
-Eddie Niedzwiecki||CHE|||ARS
+Claudio Garella|it|NAP
+Mike Büskens|de|S04||DFB|S04
+Alexander Walke|de|SVW
+Borja Garcés|es|ATM
+Jürgen Groh|de|HSV||CL
+Alan Sunderland|gb-eng|ARS
+Patrice Luzi|fr|ASM,LIV
+Juan Brandáriz|es|BAR
+Dominik Reinhardt|de|||DFB||FCB,LEV
+Antoine Hey|de|S04
+Jan Zimmermann|de|SGE||DFB|SGE
+Lukas Sinkiewicz|de|LEV
+Antonio Hidalgo|es|||||BAR
+Joe Hulme|gb-eng|ARS|||TOT
+Yohann Thuram-Ulien|fr|ASM
+Alessio Zerbin|it|NAP||||INT
+António Frasco|pt|||CL
+Federico Bessone|ar|BAR
+Angelo Alessio|it|JUV|||CHE,JUV
+Jorge Casado|es|RMA
+Khalid Sinouh|nl|HSV
+Adam Ledwoń|de,pl|LEV
+Ron Saunders|gb-eng||||MCI
+Benjamin Auer|de|BMG
+Jörg Berger|de||||S04,SGE
+Maximilian Riedmüller|de|FCB
+Tanguy Coulibaly|fr|VFB
+Mario Carević|hr|VFB
+Luke Brattan|gb-eng|MCI
+Kees van Wonderen|nl||||S04
+Matteo Bianchetti|it|INT
+Sebastian Schindzielorz|de|WOB
+Tobias Levels|de|BMG
+Marcel Heller|de|SGE
+Oliver Deman|be|SVW|Olivier Deman
+Dragoslav Stepanović||MCI,SGE|||LEV,SGE
+Jean-Paul Rostagni|fr|ASM,PSG
+Francesco Baiano|it|NAP
+Paul Allen|gb-eng|TOT
+Luigi Vitale|it|NAP
+Heiko Butscher|de|SGE||||VFB
+George Allison|gb-eng|ARS|||ARS
+Torsten Kracht|de|SGE,VFB
+Dieter Brenninger|de|FCB,VFB||DFB
+Larry Lloyd|gb-eng|LIV||CL
+Victoriano Rivas|es|ATM|Nano Rivas
+Stefano Beltrame|it|JUV
+Stefano Sabelli|it|ROM
+Mark Walters|gb-eng|LIV
+Francesco Rocca|it|ROM
+Germán Valera|es|ATM
+Benoît Cauet|fr|INT,PSG
+Nils Quaschner|de|RBL
+Bernd Rupp|de|BMG,SVW||DFB
+Ruben Kluivert|nl|BAR
+Moussa Sissako|fr|PSG
+Rainer Adrion|de|VFB|||VFB
+Daniele Portanova|it|NAP||||ROM
+József Viola||INT,JUV|||ACM,INT,JUV
+Fabrice Pancrate|fr|PSG
+Stéphane Porato|fr|ASM
+Even Pellerud||||EM,WM
+Djamel Bakar|fr|ASM
+Yves Makabu-Makalambay|be|CHE|Yves Ma-Kalambay
+Filipe Teixeira|fr,pt|PSG
+Gennaro Iezzo|it|NAP
+Matías Lequi|ar|ATM
+Wladimir Wladimirowitsch But|de|BVB|Vladimir But|CL
+Onésimo Sánchez|es|BAR
+Michal Papadopulos||ARS,LEV
+Manuel Herrera Yagüe|es|RMA
+Samuele Dalla Bona|it|ACM,CHE,NAP||CL
+Marcus Diniz|br|ACM
+Ralph Kirby|gb-eng||Conyers Kirby||BAR
+Mattia Valoti|it|ACM
+Iván Pérez Muñoz|es|RMA
 Alec Chamberlain|gb-eng|CHE,LIV
-Michael Wiesinger|de|FCB||CL
-Rouven Sattelmaier|de|FCB,VFB
-August Starek||FCB||DFB
-Ylli Sallahi|de|FCB
-Benedict Hollerbach|de|FCB,VFB
-Derrick Köhn|de|FCB
-Bernd Wehmeyer|de|HSV||CL
-Bernd Hollerbach|de|HSV|||HSV,WOB
-Albert Streit|de|HSV,S04,SGE,VFB,WOB
-Ferdinand Keller|de|HSV
-Dimitrios Grammozis|de|HSV|Dimitris Grammozis||S04
-Christian Rahn|de|HSV|||HSV
-Marcel Maltritz|de|HSV,WOB
-Simone Benedetti|it|INT
-Alessio Scarpi|it|INT
-Stefano Desideri|it|INT,ROM
-Gionatha Spinesi|it|INT
-Gennaro Sardo|it|INT
-Caio Ribeiro|br|INT,NAP
-Massimo Marazzina|it|INT,ROM
-Diego Falcinelli|it|INT
-Rincón|br|INT
-Andrea Palazzi|it|INT
-Massimiliano Vieri|it|JUV,NAP|Max Vieri
-Ercole Rabitti|it|JUV|||JUV
-Prince-Désir Gouano|fr|JUV
-Giovanni Sacco|it|JUV
+Oscar Damiani|it|ACM,INT,JUV,NAP
+John Tait Robertson||CHE|Jacky Robertson||CHE,MUN
+Javi Serrano|es|ATM
+Uwe Neuhaus|de||||BVB
+Cristian Bucchi|it|NAP
 Domenico Marocchino|it|JUV
-Lorenzo Squizzi|it|JUV
-Gianfranco Zigoni|it|JUV,ROM
-Gladstone Pereira della Valentina|br|JUV
-Alberto Masi|it|JUV
-Gabriele Pin|it|JUV
-Manolo Portanova|it|JUV
+Giovanni Sacco|it|JUV
+Roberto Trotta|ar|ROM
+Patrick Bauer|de|VFB
+Finn Jeltsch|de|VFB||DFB
+David Henen|be|ASM
+Alberto Toril|es|RMA|||RMA
+Eddie Niedzwiecki||CHE|||ARS
 Jeff Ekhator|it|JUV
-Rüdiger Vollborn|de|LEV||DFB|LEV
-Thomas Hörster|de|LEV|||LEV
-Sezer Öztürk|de|LEV
-Ioannis Masmanidis|de|LEV,WOB
-Klaus Täuber|de|LEV,S04|||S04
-Rachid Tiberkanine|be|LEV
+John Neal|gb-eng||||CHE
+Marco Baroni|it|NAP,ROM
+Sebastiano Siviglia|it|ROM
+Peter Davenport|gb-eng|MUN
+Jeremy Monga|gb-eng|MCI
+Noham Kamara|fr|PSG
+Oscar Ahumada|ar|WOB
+Michél Mazingu-Dinzey|de|VFB
+Madjer|pt|ROM
+Gladstone Pereira della Valentina|br|JUV
+Ken Monkou|nl|CHE
+Manuel dos Santos|fr|ASM|Manuel Dos Santos/Manuel dos Santos Fernandes
+Jofre Mateu González|es|BAR|Jofre Mateu
+Alan Hudson|gb-eng|ARS,CHE
+John Bentley|gb-eng||||MUN
+Alain Moizan|fr|ASM
 Richard Money|gb-eng|LIV
 John Welsh|gb-eng|LIV
-David Amoo|gb-eng|LIV
-Phil Taylor|gb-eng|LIV|||LIV
-John Gidman|gb-eng|LIV,MCI,MUN
-Lloyd Jones|gb-eng|LIV
-Andy Hinchcliffe|gb-eng|MCI
-Matt Mills|gb-eng|MCI
-Ivan Golac|hr|MCI
-Darren Huckerby|gb-eng|MCI
-Harry Bunn|gb-eng|MCI
-Terry Cooke|gb-eng|MCI,MUN
-Benjamín Garré|ar|MCI
-Jeremy Monga|gb-eng|MCI
-Garth Crooks|gb-eng|MUN,TOT
-Markus Neumayr|de|MUN
-James West|gb-eng|MUN|||MUN
-Stuart Pearson|gb-eng|MUN
-Peter Davenport|gb-eng|MUN
-Souleymane Mamam|be|MUN
-Michael Tonge|gb-eng|MUN
-Febian Brandy|gb-eng|MUN
-Michael Appleton|gb-eng|MUN
-Sam Hewson|gb-eng|MUN
-Cristian Bucchi|it|NAP
-Naim Krieziu||NAP,ROM|Naim Kryeziu||ROM
-Dario Marcolin|it|NAP
-Marco Baroni|it|NAP,ROM
-Elia Caprile|it|NAP
+Gabriele Pin|it|JUV
+Joan Campins|es|||||BAR
 Giancarlo Corradini|it|NAP|||JUV
-Giuseppe Bruscolotti|it|NAP
-Mario Cvitanović|hr|NAP
-Louis Cardiet|fr|PSG
-Amara Diané|fr|PSG
-Tripy Makonda|fr|PSG
+Giovanni Federico|de,it|BVB
+Alexander Blessin|de|VFB|||BMG,RBL
+Ylli Sallahi|de|FCB
+James West|gb-eng|MUN|||MUN
+John Swift|gb-eng|CHE
+Josef Zinnbauer|de||||HSV
 Romain Habran|fr|PSG
-Loris Arnaud|fr|PSG
-Noham Kamara|fr|PSG
-Alain Goma|fr|PSG
-Paulo César Arruda Parente|br|PSG
-Agostinho|pt|PSG,RMA
-Jean-Luc Vasseur|fr|PSG
-John-Patrick Strauß|de|RBL
-Jorge D'Alessandro|ar|RMA
-Juan Carlos Mandiá|es|RMA
-Manuel Bueno Cabral|es|RMA
-Juan Carlos Touriño|ar|RMA
-José María Antón|es|RMA
-Miguel Ángel Nieto|es|RMA
-Danilo Veron Bairros|br|RMA,S04|Danilinho
-David Bettoni|fr|RMA
-Carlos Javier Acuña|es|RMA
-Christopher Schorch|de|RMA
-Maximiliano Olivera|uy|RMA
+Ray Clarke|gb-eng|TOT
+Francisco Rodríguez|es|WOB|Francisco Rodriguez
+Souleymane Mamam|be|MUN
+Andrea Palazzi|it|INT
+Marc Pedraza|es|BAR
+Daniel Toribio|es|BAR
+Nathan Oduwa|gb-eng|TOT
+Lloyd Jones|gb-eng|LIV
+Sergio Marcos González|es|ATM
+Nicky Maynard|gb-eng|ARS
+Nico Braun||S04||DFB
+Bohdan Masztaler|pl|SVW
+Terry Cooke|gb-eng|MCI,MUN
+Jean Baeza|fr|ASM
 Rafael García Cortés|es|RMA
-Rubén Martín Pulido|es|RMA|Rubén Pulido
+Marvin Schulz|de|BMG
+Xavier O’Callaghan|es|BAR|Xavier O'Callaghan
+Marcel Sobottka|de|||||S04
+Rodrigo Tarín|es|BAR
+Prince-Désir Gouano|fr|JUV
+Ralph Coates|gb-eng|TOT
+Àlex Carbonell|es|BAR|Álex Carbonell
+Marco Tumminello|it|ROM
+Aitor Etxaburu|es|BAR
+Stefano Desideri|it|INT,ROM
+Fausto Salsano|it|ROM
+Alain Goma|fr|PSG
+Loris Arnaud|fr|PSG
+Luis Cembranos|es|BAR
+Dario Smoje|hr|ACM
+Fernando Marqués|es|ATM|José Fernando Marqués Martín
+Nacho Monsalve|es|ATM
+Iván González|es||Iván González López|||RMA
+Marcel Meeuwis|nl|BMG
+Thomas Reis|de|SGE,VFB|||S04
+Edward Linskens|nl|||CL
+Vincent Muratori|fr|ASM
+Henk Wery|nl|||CL
+Álvaro Novo|es|ATM
+Paulo Otávio|br|WOB
+Gennaro Sardo|it|INT
 Borja Gómez Pérez|es|RMA
 José Aurelio Gay|es|RMA
-Manu Barreiro|es|RMA
-Joaquín Marín|es|RMA|Quini
-Iván González|es|RMA|Iván González López
-Lucas Ontivero|ar|RMA
-Enrique Corrales Martín|es|RMA|Enrique Corrales
-Alberto Toril|es|RMA|||RMA
-Iván Pérez Muñoz|es|RMA
-Sebastiano Siviglia|it|ROM
-Madjer|pt|ROM
-Thomas Jaguaribe|br|ROM
-Fausto Salsano|it|ROM
-Roberto Trotta|ar|ROM
-Marco Tumminello|it|ROM
-Andreas Müller|de|S04,VFB
-Marcel Sobottka|de|S04
-Phil Neumann|de|S04
-Nico Braun||S04||DFB
-Moritz Jenz|de|S04,WOB
-Aníbal Matellán|ar|S04
-Giuseppe Gemiti|de|SGE
-Olaf Janßen|de|SGE|||VFB
-Thomas Reis|de|SGE,VFB|||S04
-Benjamin Köhler|de|SGE
-Thomas Kessler|de|SGE
-Markus Pröll|de|SGE
-Ivica Banović|hr|SVW||DFB
-Bohdan Masztaler|pl|SVW
-Florian Hartherz|de|SVW,WOB
-Senne Lynen|be|SVW
-Luca Plogmann|de|SVW
+Ricardo Serna|es|BAR
+Phil Neumann|de|||||S04
+Lorenzo Squizzi|it|JUV
+Massimo Marazzina|it|INT,ROM
+Agustín Elduayen|es|ATM
+Sebastián Ribas|uy|ASM,INT|Sebastián Rivas
+Bob McNab|gb-eng|ARS
 Niklas Schmidt|de|SVW
-José Dominguez|pt|TOT
-Ray Clarke|gb-eng|TOT
-Ralph Coates|gb-eng|TOT
-Yannick Kamanan|fr|TOT
-Jonathan Obika|gb-eng|TOT
-Chris Armstrong|gb-eng|TOT
-Nathan Oduwa|gb-eng|TOT
-Marco Haber|de|VFB||DFB
-Marco Caligiuri|de|VFB
-Michél Mazingu-Dinzey|de|VFB
-Patrick Bauer|de|VFB
-Alexander Stolz|de|VFB
-Marcus Sorg|de|VFB|||BAR
-Roberto Massimo|de|VFB
-Alexander Blessin|de|VFB|||BMG,RBL
-Matthias Langkamp|de|WOB
+Matt Mills|gb-eng|MCI
 Tom van der Leegte|nl|WOB|Tommie van der Leegte
-Krzysztof Nowak|pl|WOB
-Paulo Otávio|br|WOB
-Sefa Yılmaz|de|WOB
-Oscar Ahumada|ar|WOB
-Gustavo Giagnoni|it||||ACM,ROM
-Luigi Maifredi|it||||JUV
-Cristian Stellini|it||||TOT
-Fred Grim|nl|||CL
-Eduardo Luís Marques Kruss Gomes|pt||Eduardo Luís|CL
-Edward Linskens|nl|||CL
-Henk Wery|nl|||CL
-Leslie Knighton|gb-eng||||ARS,CHE
-John Bentley|gb-eng||||MUN
-Aleksandar Ristić|||||HSV,S04
-Josef Zinnbauer|de||||HSV
-Robert Firth|gb-eng||||RMA
-Michael Keeping|gb-eng||||RMA
-Ton Lokhoff|nl||||VFB,WOB
-Luigi Barbesino|it||||ROM
-Hermann Gerland|de||||FCB
-Uwe Neuhaus|de||||BVB
-John Neal|gb-eng||||CHE
-Ramon Hendriks|nl|||DFB
-Wolfgang Funkel|de|||DFB
-Finn Jeltsch|de|||DFB
+Rachid Tiberkanine|be|||||LEV
+Albert Emon|fr|ASM
+Allan Harris|gb-eng|CHE|||BAR
+Andy Hinchcliffe|gb-eng|MCI
 William Edward Barclay|gb-eng||||LIV
+Ton Lokhoff|nl||||VFB,WOB
+Franck Passi|fr|ASM
+Paulo César Arruda Parente|br|PSG
+Henri Stambouli|fr|ASM
+José Luis Villarreal|ar|ATM
+Ingo Anderbrügge|de|BVB,S04
+Jean-François Hernández|fr|ATM
+René Tretschok|de|BVB||CL
+Klaus Täuber|de|LEV,S04|||S04
+Kyle Ebecilio|nl|ARS
+Markus Neumayr|de|MUN||||SGE
+Sahr Senesie|de|BVB
+August Starek||FCB||DFB
+Christopher Nöthe|de|BVB||||S04
+José Dominguez|pt|TOT
+Louis Cardiet|fr|PSG
+Mahir Sağlık|de|BVB,WOB
+Gustavo Costas|ar|ARS
+Luis Gustavo Ledes|pt|BAR
+Jorge D'Alessandro|ar|RMA
+Juan Carlos Mandiá|es|RMA
+Francisco Delgado Melo|es|ATM|Paco Melo
+Jonathan Obika|gb-eng|TOT
+Ian Allinson|gb-eng|ARS
+Ivan Golac|hr|MCI
+Carlos Javier Acuña|es|||||RMA
+Chris Armstrong|gb-eng|TOT
+José María Antón|es|||||RMA
+Dario Marcolin|it|NAP
+David Bettoni|fr|RMA
+John-Patrick Strauß|de|||||RBL
+Gustavo Giagnoni|it||||ACM,ROM
+Jesús Angoy|es|BAR
+Juan Carlos Touriño|ar|RMA
+Sebastián Méndez|ar,it|BAR
+Maximiliano Olivera|uy|RMA
+Agostinho|pt|PSG,RMA
+Tripy Makonda|fr|PSG
+Thomas Jaguaribe|br|ROM
+Alberto Masi|it|JUV
+Benjamín Garré|ar|MCI
+Jean-Luc Vasseur|fr|PSG
+Giuseppe Gemiti|de|SGE
+Yannick Kamanan|fr|TOT
+Simone Romagnoli|it|ACM
+Roberto Massimo|de|VFB
+Sefa Yılmaz|de|WOB
+Robert Firth|gb-eng||||RMA
+Rüdiger Vollborn|de|LEV||DFB|LEV
+Amara Diané|fr|PSG
+Hermann Gerland|de||||FCB
+Cristian Stellini|it||||TOT
+Bernd Wehmeyer|de|HSV||CL
+Ivica Banović|hr|SVW||DFB
+Olaf Janßen|de|SGE|||VFB
+Dimitrios Grammozis|de|HSV|Dimitris Grammozis||S04
+Ferdinand Keller|de|HSV
+Michael Tonge|gb-eng|MUN
+Senne Lynen|be|SVW
+Andreas Wolf|de|ASM,SVW||DFB
+Florian Hartherz|de|SVW||||SGE,WOB
+Kenny Swain|gb-eng|CHE||CL
+Febian Brandy|gb-eng|MUN
+Gionatha Spinesi|it|INT
+Lorenz-Günther Köstner|de|BMG|||VFB,WOB
+Andy Linighan|gb-eng|ARS
+Diego Falcinelli|it|INT
+Thomas Hörster|de|LEV|||LEV
+John Gidman|gb-eng|MCI,MUN||||LIV
+Bernd Meier|de|BMG,BVB
+Naim Krieziu||NAP,ROM|Naim Kryeziu||ROM
+Marcel Ndjeng|de|BMG,HSV|||BMG
+Dimitrios Eleftheropoulos||ACM,ROM|Dimitris Eleftheropoulos
+Manu Barreiro|es|RMA
+Marcel Witeczek|de|BMG,FCB
+Aleksandar Ristić|||||HSV,S04
+Marco Caligiuri|de,it|VFB
+Geoff Barnett|gb-eng|ARS
+Roberto Marina|es|ATM
+Ramon Hendriks|nl|VFB||DFB
+José Manuel Martínez Toral|es|BAR
+Luca Plogmann|de|SVW
+Sezer Öztürk|de|LEV
+Harry Bunn|gb-eng|MCI
+Wolfgang Funkel|de|||DFB
+Christian Rahn|de|HSV|||HSV
+Marcel Maltritz|de|HSV,WOB
+Krzysztof Nowak|pl|WOB
+David Amoo|gb-eng|LIV
+Valery Fernández|es|BAR
+Manuel Bueno Cabral|es|RMA
+Massimiliano Vieri|it|JUV,NAP|Max Vieri
+Juan Carlos Carcedo|es|ATM,PSG
+Lucas Ontivero|ar|RMA
+Elia Caprile|it|NAP
+Miguel Ángel Nieto|es|RMA
+Tomas Locatelli|it|ACM
+Duncan McKenzie|gb-eng|CHE
+Rincón|br|INT
+Ercole Rabitti|it|JUV|||JUV
+Niels Oude Kamphuis|nl|BMG,S04||DFB
+Isaac Becerra|es|BAR,RMA
+Caio Ribeiro|br|INT,NAP
+Aníbal Matellán|ar|S04
+Danilo Veron Bairros|br|RMA,S04|Danilinho
+Sam Hewson|gb-eng|MUN
+Phil Taylor|gb-eng|LIV|||LIV
+Joaquín Marín|es|RMA|Quini
+Benjamin Köhler|de|SGE
+Manolo Portanova|it|JUV
+Richard Núñez|uy|ATM
+Mehmet Akgün|de,tr|BVB
+Erwin Kostedde|de|BVB,SVW
+Michael Wiesinger|de|FCB||CL
+Thomas Broich|de|BMG|||SGE
+Rubén Martín Pulido|es|RMA|Rubén Pulido
+Marco Haber|de|VFB||DFB
+Ioannis Masmanidis|de|LEV||||WOB
+Matthias Langkamp|de|WOB
+Sebastian Tyrała|de|BVB
+Thomas Kessler|de|SGE
+Michael Appleton|gb-eng|MUN
+Michael Fink|de|BMG,SGE||||VFB
+Fred Grim|nl|||CL
+Derrick Köhn|de|SVW||||FCB,HSV
+Albert Streit|de|HSV,S04,SGE,WOB||||VFB
+Markus Pröll|de|SGE
+Christopher Schorch|de|||||RMA
+Stuart Pearson|gb-eng|MUN
+Darren Huckerby|gb-eng|MCI
+Rouven Sattelmaier|de|FCB,VFB
+Leslie Knighton|gb-eng||||ARS,CHE
+Stewart Houston||CHE,MUN|||ARS
+Simone Benedetti|it|INT
+Garth Crooks|gb-eng|MUN,TOT
+Jody Morris|gb-eng|CHE
+Javi Guerrero|es|ATM||||RMA
+Andreas Müller|de|S04,VFB
+Rohan Ricketts|gb-eng|ARS,TOT
+Luigi Sala|it|ACM
+Marcus Sorg|de||||BAR|VFB
+Michael Keeping|gb-eng||||RMA
+Luigi Barbesino|it||||ROM
+Alexander Stolz|de|VFB
+Gianfranco Zigoni|it|JUV,ROM
+Bernd Hollerbach|de|HSV|||HSV,WOB
+Wolfgang Frank|de|BVB,VFB
+Joy-Lance Mickels||||||BMG,S04
+Hans-Jürgen Wittkamp|de|BMG,S04
+Marc Arnold|de|BVB
+Eduardo Luís Marques Kruss Gomes|pt||Eduardo Luís|CL
+Giuseppe Bruscolotti|it|NAP
+Jean-Sébastien Jaurès|fr|BMG
+Enrique Corrales Martín|es||Enrique Corrales|||RMA
+Mario Cvitanović|hr|NAP
+Luigi Maifredi|it||||JUV
+Jack Crayston|gb-eng|ARS|||ARS
+Alessio Scarpi|it|INT
+Mathieu Coutadeur|fr|ASM
+Moritz Jenz|de|S04,WOB
+Benedict Hollerbach|de|FCB,VFB
+André Weis|de|VFB
+Bortolo Mutti|it|INT|||NAP
+Ivano Bonetti|it|JUV
+Karl Bögelein|de|VFB||DFB|VFB
 Aldo Bet|it|ACM,INT,ROM
-Alessandro Orlando|it|ACM,JUV
-Francesco Cozza|it|ACM
-Ambrogio Pelagalli|it|ACM,ROM
-Steinar Nilsen||ACM,NAP
-Angelo Carbone|it|ACM,NAP
-Attila Filkor||ACM,INT
-Lee Johnson|gb-eng|ARS
-Lee Chapman|gb-eng|ARS
-Juan Maldonado Jaimez Júnior|br|ARS|Juan Maldonado Jaimez
-Brian Talbot|gb-eng|ARS
-Ryan Smith|gb-eng|ARS
-Stephen Hughes|gb-eng|ARS
-Sebastian Svärd||ARS,BMG
-Ömer Rıza|tr|ARS
-Jean-Michel Cavalli|fr|ASM
-Sylvain Monsoreau|fr|ASM
-David Gigliotti|fr|ASM
-Marcel Dib|fr|ASM
-Pierre Pleimelding|fr|ASM
-José-Karl Pierre-Fanfan|fr|ASM,PSG
-Loïc Badiashile|fr|ASM
-Sylvain Legwinski|fr|ASM
-Wagneau Eloi|fr|ASM
-Jessy Pi|fr|ASM
-Dominique Malonga|fr|ASM
-Jordy Gaspar|fr|ASM
-Martin Djetou|fr|ASM
-Luís Henrique Pereira dos Santos|br|ASM
-Ibrahima Diallo|fr|ASM
-Jean Marcelin|fr|ASM
-Eusebio Bejarano|es|ATM
-Hugo Fraile|es|ATM
-Iselín Santos Ovejero|ar|ATM|Iselín Ovejero
-Julio Prieto Martín|es|ATM
-Víctor Daniel Bravo|es|ATM,BAR
-Juan González|uy|ATM
-Leonardo Biagini|ar|ATM
-Jordi Lardín|es|ATM
-Aitor Monroy|es|ATM|Aitor Monroy Rueda
-Alberto Gómez Fernández|es|ATM
-Jacobo Ynclán|es|ATM
-Yordi|es|ATM
-Abdelkader Oueslati|fr|ATM
-Sergio Aragoneses|es|ATM|Sergio Hercules Hector
-Armando Álvarez|es|ATM
-Pedro Martín|es|ATM
-Sergio Sánchez Sánchez|es|ATM
-Alberto Fernández Fernández|es|ATM
-Martín Mantovani|ar,it|ATM|Martín Maximiliano Mantovani
-Toni Moya|es|ATM
-Daniel Fernández Artola|es|BAR
-Paco Fortes|es|BAR
-Jack Alderson|gb-eng|BAR|||BAR
-Iván Carril Regueiro|es|BAR|Iván Carril
-Iván Iglesias|es|BAR
-Cristian Lobato|es|BAR
-Sergio Santamaría|es|BAR
-Juan Carlos Moreno Rodríguez|es|BAR
-Toni Calvo|es|BAR
-José Manuel Rueda|es|BAR
-Miguel Ángel Bustillo|es|BAR
-Josep Maria Comadevall|es|BAR
-Alejandro García Casañas|es|BAR
-Paco Clos|es|BAR
-Eduard Campabadal|es|BAR
-Fernando Quesada|es|BAR
-Moisés Delgado López|es|BAR
-Francisco José Perdomo Borges|es|BAR
-José Antonio Martínez Gil|es|BAR
-Aleix Garrido|es|BAR
-Tommy Marqués|es|BAR
-Hans Klinkhammer|de|BMG
-Michael Delura|de|BMG,S04
-Željko Sopić|hr|BMG
-Pascal Ojigwe||BMG,LEV
-Sead Ramović|de|BMG,WOB
-Marlon Ritter|de|BMG,S04
-Moritz Nicolas|de|BMG
-Ronny Teuber|de|BVB
-Karsten Baumann|de|BVB
-Knut Reinhardt|de|BVB,LEV||CL
-Hamadi Al Ghaddioui|de|BVB,VFB
-Dieter Kurrat|de|BVB||DFB|BVB
-Mark Strudal||BVB||DFB
-Ibrahim Tanko|de|BVB||CL
-Markus Brzenska|de|BVB
-Gerhard Kleppinger|de|BVB,S04|||S04
-Kosi Saka||BVB,HSV
-Tony Hateley|gb-eng|CHE,LIV
-Barry Bridges|gb-eng|CHE
+Salvatore Fresi|it|INT,JUV,NAP
+Alberto Di Chiara|it|ROM
+Jürgen Kramny|de|VFB|||SGE,VFB
 Paul Elliott|gb-eng|CHE
-David Mitchell||CHE,SGE|Dave Mitchell
-Pop Robson|gb-eng|CHE
-Daishawn Redan|nl|CHE
-Ian Pearce|gb-eng|CHE
-Bernd Martin|de|FCB,VFB||DFB
-Josef Pöttinger|de|FCB|||FCB,VFB
-Josef Weiß|de|FCB|Sepp Weiß|CL
+Steinar Nilsen||ACM,NAP
+Aleix Garrido|es|BAR
+Amir Ibragimov|gb-eng|MUN
+David Mitchell||SGE|Dave Mitchell|||CHE
+Florian Bruns|de||||SVW|SVW
+Dieter Kurrat|de|BVB||DFB|BVB
+Sergio Clerici|br|NAP
+Luc Borrelli|fr|PSG
+Piá|br|NAP
+Naoufel El Hannach|fr|PSG
+Mike Marsh|gb-eng|LIV
+Enric Rabassa|es||||BAR
+Tommy Marqués|es|BAR
+Perry Bräutigam|de||||RBL
+Rick Hoogendorp|nl|WOB
+Nicolás Amodio|uy|NAP
+Sixto Peralta|ar|INT
+Vic Akers|gb-eng||||ARS
+Simone Loria|it|JUV,ROM
+Sebastian Svärd||ARS,BMG
+Ryan Smith|gb-eng|ARS
+Antonino Bernardini|it|ROM
 Radmilo Mihajlović||FCB,S04,SGE
+Wolfgang Wolf|de||||WOB
+Frank Kramer|de||||S04|FCB
+Luciano Bodini|it|INT,JUV
+Eduard Campabadal|es|BAR
+Jessy Pi|fr|ASM
+Ronny Marcos|de|HSV
+Gonçalo Brandão|pt|JUV
+Angelo Carbone|it|ACM,NAP
+Fernando Quesada|es|BAR
+Hanno Behrens|de|HSV
+Cléber Reis|br|HSV|Cleber Janderson Pereira Reis
+Tomislav Gomelt|hr|TOT
+Valerio Lorenzo Rosseti|it|JUV|Valerio Rosseti
+Andrés Prieto Albert|es|RMA|Andrés Prieto
+Marco Rigoni|it|JUV
+Philip Heise|de|VFB||||BMG,LEV
+Jack Robson|gb-eng|MUN|||MUN
+Moisés Delgado López|es|BAR
+Luca Mazzitelli|it|ROM
+Ailton Ferreira Silva|br|VFB|Ailton
+Lee Johnson|gb-eng|ARS
+Pop Robson|gb-eng|CHE
+Steve Harkness|gb-eng|LIV
+Lee Chapman|gb-eng|ARS
+Matti Steinmann|de|HSV|Ville Matti Steinmann
+Marlon Ritter|de|BMG||||S04
+Martín Mantovani|ar,it|ATM|Martín Maximiliano Mantovani
 Leopold Zingerle|de|FCB
-Roland Grahammer|de|FCB
-Rainer Ohlhauser|de|FCB||DFB
-Antonio Di Salvo|de|FCB
+Jorginho|pt|MCI
+Fabrice Begeorgi|fr|SVW
+Michele Somma|it|JUV,ROM
+Steve Ogrizovic|gb-eng|LIV
+Damiano Ferronetti|it|ROM
+Shay Facey|gb-eng|MCI
 Lukas Görtler|de|FCB
+Fernando Bandeirinha|pt|||CL
+Jack Alderson|gb-eng|BAR|||BAR
+Yordi|es|ATM
+Stephen Wright|gb-eng|LIV
+Kevin Ingreso|de|||||HSV
+Francisco José Perdomo Borges|es|BAR|Nili Perdomo
+Lorenzo Callegari|fr|PSG
+Nikita Contini Baranovsky|it|NAP
+Arianit Ferati|de|HSV,VFB
+Iván Iglesias|es|BAR
+Rainer Ohlhauser|de|FCB||DFB
+Cristian Lobato|es|BAR
+Wagneau Eloi|fr|ASM
+Massimo Paganin|it|INT
+Leandro Putaro|de|WOB
+Dominique Malonga|fr|ASM
+Leonardo Biagini|ar|ATM
+Sylvain Legwinski|fr|ASM
+Zvonko Pamić|hr|LEV
+Luís Henrique Pereira dos Santos|br|ASM
+Sergio Santamaría|es|BAR
+Víctor Daniel Bravo|es|ATM,BAR
+Roberto Juan Martínez|es|RMA
+José Manuel Rueda|es|BAR
+Luca Siligardi|it|INT
+Toni Calvo|es|BAR
+Ian Pearce|gb-eng|CHE
+Juan Carlos Moreno Rodríguez|es|BAR
+Attila Filkor||ACM,INT
+Hans Küppers|de|||DFB
+Martin Djetou|fr|ASM
+Frantz Bertin|fr|JUV
+Hugo Fraile|es|ATM
+Loïc Badiashile|fr|ASM
+Romain Rocchi|fr|PSG
+Jordi Lardín|es|ATM
+John Deehan|gb-eng|MCI
+David White|gb-eng|MCI
+Raffaele Maiello|it|NAP
+Jordy Gaspar|fr|ASM
+Ole Werner|de||||RBL,SVW
+David Gigliotti|fr|ASM
+Dmitrij Kollars|de|SVW
+Josep Maria Comadevall|es|BAR
+Leandro Fernandes|br|JUV
+Miguel Ángel Bustillo|es|BAR
+Kosi Saka||BVB,HSV
+Luca Itter|de|WOB|Gian-Luca Itter|||SGE
+Enrico Brignola|it|ROM
+Axel Bakayoko|fr|INT
+Bruno Germain|fr|PSG
+Ömer Rıza|tr|ARS
+Alejandro García Casañas|es|BAR
+José Cobos|fr|PSG
+Marcel Dib|fr|ASM
+Peter Reichel|de|SGE||DFB
+Pascal Ojigwe||BMG,LEV
+Gerhard Kleppinger|de|BVB,S04|||S04
+Frank Lieberam|de|WOB
+Hans-Jürgen Gede|de|S04
+Sergio Aragoneses|es|ATM|Sergio Hercules Hector
+Francesco Cozza|it|ACM
+Hamadi Al Ghaddioui|de|VFB||||BVB,LEV
+Armando Álvarez|es|ATM
+Luis Miguel Ramis|es|RMA
+Michael Barnes|gb-eng|MUN
+Pierre Pleimelding|fr|ASM
+Domenico Maietta|it|JUV
+Edward Hanney|gb-eng|MCI|Ted Hanney||VFB
+Barry Bridges|gb-eng|CHE
+Yann Lachuer|fr|PSG
+Alberto Fernández Fernández|es|ATM
+Alessandro Orlando|it|ACM,JUV
+Ambrogio Pelagalli|it|ACM,ROM
+Kai Wagner|de|||||S04
+Nicola Caricola|it|JUV
+José Antonio Martínez Gil|es|BAR
+Volkmar Groß|de|S04
+Paco Clos|es|BAR
+Joaquim Santana Silva Guimarães|pt||Joaquim Santana|CL
+Iselín Santos Ovejero|ar|ATM|Iselín Ovejero
+José Antonio Salguero García|es|RMA
+Julio Prieto Martín|es|ATM
+Orazio Rancati|it|INT
+Ángel de Los Santos Cano|es|RMA|Ángel de los Santos
+Mats Köhlert|de|HSV
+Toni Moya|es|ATM
+Panagiotis Vlachodimos|de|||||VFB
+Alípio Duarte Brandão|br||Alípio|||RMA
+Moreno Ferrario|it|NAP,ROM
+Antonio Di Salvo|de,it|FCB
+Ingo Hertzsch|de|HSV,LEV,RBL,SGE
+Roland Grahammer|de|FCB
+Manfred Bockenfeld|de|SVW||DFB
+Knut Reinhardt|de|BVB,LEV||CL
+Bernd Hobsch|de|SVW||DFB
+Aitor Monroy|es||Aitor Monroy Rueda|||ATM
+Alberto Gómez Fernández|es|ATM
+Mirko Antonucci|it|ROM
+Karsten Baumann|de|BVB
+Davide Fontolan|it|INT
+Marcos Alvarez|de|SGE|Marcos Álvarez|||FCB
+Paco Fortes|es|BAR
+Ralf Minge|de||||LEV
+Jacobo Ynclán|es|ATM||||RMA
+Stephen Hughes|gb-eng|ARS
+Michael Delura|de,pl|BMG,S04
+Dietmar Beiersdorfer|de|HSV,SVW||DFB
+Ibrahim Tanko|de|BVB||CL
+Armin Görtz|de|SGE||||BVB
+Heiko Scholz|de|LEV,SVW||DFB
+Giuliano Giuliani|it|NAP
+José-Karl Pierre-Fanfan|fr|ASM,PSG
+David Burrows|gb-eng|LIV
+Charles Takyi|de|HSV|||S04|S04
+Daniele Mannini|it|NAP
+Markus Brzenska|de|BVB
+Tobias Schweinsteiger|de||||FCB,HSV
+Eckhard Krautzun|de||||WOB
+Daishawn Redan|nl|CHE
+Kevin Schindler|de|SVW|||SVW
+Gary Williams|gb-eng|||CL
+Oliver Schäfer|de|||DFB
+Christopher Reinhard|de|SGE
+Ibrahima Diallo|fr|ASM
+Moritz Nicolas|de|BMG
+Jean Marcelin|fr|ASM
+René Eijkelkamp|nl|S04
+Stefano Guberti|it|ROM
+Christian Wück|de|WOB
+Abdelkader Oueslati|fr|ATM
+Pedro Martín|es|ATM
+Maurizio Iorio|it|INT,ROM
+Williamis Souza|br|PSG|Willamis de Souza Silva
+Jan Siewert|de||||BVB
+İlkay Durmuş|de,tr|VFB
+Sergio Sánchez Sánchez|es|ATM
+Xavier Amaechi|gb-eng|HSV
+Thomas Zdebel|pl|LEV|Tomasz Zdebel
+Juan Armet|es||||RMA
+Gerardo Bruna|ar|LIV
 Reinhold Mathy|de|FCB||DFB
 Martin Pieckenhagen|de|HSV
-Mustafa Kučuković|de|HSV
-Ingo Hertzsch|de|HSV,LEV,RBL,SGE
-Daniel Stendel|de|HSV
-Cléber Reis|br|HSV|Cleber Janderson Pereira Reis
-Matti Steinmann|de|HSV|Ville Matti Steinmann
-Cristian Raúl Ledesma|ar|HSV
-Kevin Ingreso|de|HSV
-Charles Takyi|de|HSV,S04|||S04
-Ronny Marcos|de|HSV
-Dietmar Beiersdorfer|de|HSV,SVW||DFB
-Xavier Amaechi|gb-eng|HSV
-Mats Köhlert|de|HSV
-Mario Vušković|hr|HSV
-Hanno Behrens|de|HSV
-Sixto Peralta|ar|INT
-Karim Laribi|it|INT
-Enrico Alfonso|it|INT
-Luciano Bodini|it|INT,JUV
-Davide Fontolan|it|INT
-Bortolo Mutti|it|INT|||NAP
-Salvatore Fresi|it|INT,JUV,NAP
-Massimo Paganin|it|INT
-Lucio Filomeno|ar|INT
-Luca Siligardi|it|INT
-Maurizio Iorio|it|INT,ROM
-Orazio Rancati|it|INT
-Axel Bakayoko|fr|INT
-Jonathan Bachini|it|JUV
-Gonçalo Brandão|pt|JUV
-Davide Baiocco|it|JUV
-Ivano Bonetti|it|JUV
-Marco Rigoni|it|JUV
-Frantz Bertin|fr|JUV
-Simone Loria|it|JUV,ROM
-Nicola Caricola|it|JUV
-Domenico Maietta|it|JUV
-Valerio Lorenzo Rosseti|it|JUV|Valerio Rosseti
-Michele Somma|it|JUV,ROM
-Leandro Fernandes|br|JUV
-Jonas Meffert|de|LEV
-Zvonko Pamić|hr|LEV
-Heiko Scholz|de|LEV,SVW||DFB
-Thomas Zdebel|pl|LEV|Tomasz Zdebel
-Benedikt Fernandez|de|LEV
 Sascha Dum|de|LEV
-Mike Marsh|gb-eng|LIV
-David Burrows|gb-eng|LIV
-Gerardo Bruna|ar|LIV
-Steve Harkness|gb-eng|LIV
-Steve Ogrizovic|gb-eng|LIV
-Stephen Wright|gb-eng|LIV
-Alec Lindsay|gb-eng|LIV
-Billy Koumetio|fr|LIV
-Edward Hanney|gb-eng|MCI|Ted Hanney||VFB
-John Deehan|gb-eng|MCI
-Jorginho|pt|MCI
-Shay Facey|gb-eng|MCI
-Jack Robson|gb-eng|MUN|||MUN
-Ben Collett|gb-eng|MUN
-Jimmy Davis|gb-eng|MUN
-Mike Duxbury|gb-eng|MUN
-Michael Barnes|gb-eng|MUN
-Amir Ibragimov|gb-eng|MUN
-Raffaele Maiello|it|NAP
-Sergio Clerici|br|NAP
-Piá|br|NAP
-Giuliano Giuliani|it|NAP
-Daniele Mannini|it|NAP
-Nicolás Amodio|uy|NAP
-Nikita Contini Baranovsky|it|NAP
-Moreno Ferrario|it|NAP,ROM
-Matteo Gianello|it|NAP
-Yann Lachuer|fr|PSG
-Luc Borrelli|fr|PSG
-Williamis Souza|br|PSG|Willamis de Souza Silva
-Romain Rocchi|fr|PSG
-Lorenzo Callegari|fr|PSG
-Bruno Germain|fr|PSG
-José Cobos|fr|PSG
-Bandiougou Fadiga|fr|PSG
-Timo Rost|de|RBL,VFB
-Luis Miguel Ramis|es|RMA
-José Antonio Salguero García|es|RMA
-Ángel de Los Santos Cano|es|RMA|Ángel de los Santos
-Alípio Duarte Brandão|br|RMA|Alípio
-Roberto Juan Martínez|es|RMA
-Andrés Prieto Albert|es|RMA|Andrés Prieto
-Stefano Guberti|it|ROM
-Antonino Bernardini|it|ROM
-Damiano Ferronetti|it|ROM
-Luca Mazzitelli|it|ROM
-Mirko Antonucci|it|ROM
-Enrico Brignola|it|ROM
-Alberto Di Chiara|it|ROM
-Volkmar Groß|de|S04
-Kai Wagner|de|S04
-Hans-Jürgen Gede|de|S04
-René Eijkelkamp|nl|S04
-Carlos Grossmüller|uy|S04
-Luca Itter|de|SGE|Gian-Luca Itter
-Marcos Alvarez|de|SGE
-Armin Görtz|de|SGE
-Christopher Reinhard|de|SGE
-Peter Reichel|de|SGE||DFB
+Lucio Filomeno|ar|INT
 Lilian Brassier|fr|SGE
-Krešo Ljubičić|de|SGE
-Bernd Hobsch|de|SVW||DFB
-Manfred Bockenfeld|de|SVW||DFB
-Kevin Schindler|de|SVW|||SVW
-Fabrice Begeorgi|fr|SVW
-Marco Reich|de|SVW
-Dmitrij Kollars|de|SVW
-Nathan Byrne|gb-eng|TOT
-Tomislav Gomelt|hr|TOT
-Jürgen Kramny|de|VFB|||SGE,VFB
-Panagiotis Vlachodimos|de|VFB
-İlkay Durmuş|de,tr|VFB
-Ailton Ferreira Silva|br|VFB
-Arianit Ferati|de|VFB
-Bernd Nehrig|de|VFB
-André Weis|de|VFB
-Philip Heise|de|VFB
-Karl Bögelein|de|VFB||DFB|VFB
-Christian Wück|de|WOB
 Rodrigo Alvim|br|WOB
-Frank Lieberam|de|WOB
-Leandro Putaro|de|WOB
-Rick Hoogendorp|nl|WOB
-Enric Rabassa|es||||BAR
-Florian Bruns|de||||SVW
-Ole Werner|de||||RBL,SVW
-Perry Bräutigam|de||||RBL
-Gerry Francis|gb-eng||||TOT
-Fernando Bandeirinha|pt|||CL
-Gary Williams|gb-eng|||CL
-Joaquim Santana Silva Guimarães|pt||Joaquim Santana|CL
-Vic Akers|gb-eng||||ARS
-Tobias Schweinsteiger|de||||FCB,HSV
-Juan Armet|es||||RMA
-Eckhard Krautzun|de||||WOB
-Wolfgang Wolf|de||||WOB
-Frank Kramer|de||||S04
+Mustafa Kučuković|de|HSV||||S04
+Marco Reich|de|SVW
+Krešo Ljubičić|de,hr|SGE
+Christoph Knasmüllner||FCB||||INT
+Carlos Grossmüller|uy|S04
+Benedikt Fernandez|de|LEV
+Sead Ramović|de|BMG,WOB
+Nathan Byrne|gb-eng|TOT
+Tony Hateley|gb-eng|CHE,LIV
+Karim Laribi|it|INT
+Mario Vušković|hr|HSV
+Ronny Teuber|de|BVB
+Juan González|uy|ATM
+Juan Maldonado Jaimez Júnior|br|ARS|Juan Maldonado Jaimez
+Billy Koumetio|fr|LIV
+Daniel Fernández Artola|es|BAR
+Željko Sopić|hr|BMG
+Ben Collett|gb-eng|MUN
+Josef Weiß|de|FCB|Sepp Weiß|CL
 Heiko Vogel|de||||BMG,FCB
-Ralf Minge|de||||LEV
-Jan Siewert|de||||BVB
-Hans Küppers|de|||DFB
-Oliver Schäfer|de|||DFB
+Enrico Alfonso|it|INT
+Hans Klinkhammer|de|BMG
+Daniel Stendel|de|HSV
 Karl-Heinz Thielen|de|||DFB
+Brian Talbot|gb-eng|ARS
+Bernd Martin|de|FCB,VFB||DFB
+Jonas Meffert|de|HSV,LEV
 George Patterson|gb-eng||||LIV
-Mario Sampirisi|it|ACM
+Jean-Michel Cavalli|fr|ASM
+Sylvain Monsoreau|fr|ASM
+Alec Lindsay|gb-eng|LIV
+Josef Pöttinger|de|FCB|||FCB,VFB
+Bernd Nehrig|de|VFB
+Gerry Francis|gb-eng||||TOT
+Mike Duxbury|gb-eng|MUN
+Timo Rost|de|RBL,VFB
+Iván Carril Regueiro|es|BAR|Iván Carril
+Eusebio Bejarano|es|ATM
+Mark Strudal||BVB||DFB
+Cristian Raúl Ledesma|ar|HSV
+Matteo Gianello|it|NAP
+Jimmy Davis|gb-eng|MUN
+Jonathan Bachini|it|JUV
+Davide Baiocco|it|JUV
+Bandiougou Fadiga|fr|PSG
+Kaide Gordon|gb-eng|LIV
+Arnau Comas|es|BAR
+Massimo Piloni|it|JUV
 Filippo Maniero|it|ACM
-Giorgio Frezzolini|it|ACM,INT
-Matteo Bruscagin|it|ACM
-Marco Ezio Fossati|it|ACM
-Kingsley Boateng|it|ACM
-Jon Sammels|gb-eng|ARS
-Bobby Gould|gb-eng|ARS|||CHE
-Chris Kiwomya|gb-eng|ARS
-Dave Bacuzzi|gb-eng|ARS,MCI
-Thomas Cruise|gb-eng|ARS
-Lennard Sowah|de|ARS,HSV
-Gus Caesar|gb-eng|ARS
-Willie Young||ARS,TOT
-James Harper|gb-eng|ARS
-David Court|gb-eng|ARS
-Jordi Osei-Tutu|gb-eng|ARS
-Marc Bola|gb-eng|ARS
-Ben Sheaf|gb-eng|ARS
-Cohen Bramall|gb-eng|ARS
-Bruno Rodriguez|fr|ASM,PSG
-Claude Quittet|fr|ASM
-Nicolas Plestan|fr|ASM,S04
+Soufian Benyamina|de|VFB
+Solomon Bonnah|nl|RBL||DFB
+Mario Sampirisi|it|ACM
+Jesús Herrera Alonso|es|RMA
+Fabrizio Di Mauro|it|ROM
+Víctor Barberà|es|BAR
+Alberto Marchetti|it|JUV
+Daniel Frahn|de|RBL
+Oumar Dieng|fr|PSG
+Pedro Valentín Mora|es|BAR
+David Webb|gb-eng|CHE|||CHE
+Lukas Ullrich|de|BMG
+Carles Martínez|es||Carles Martínez Novell||LEV
+Nicky Ajose|gb-eng|MUN
+Mahamadou Susoho|es,gb-eng|MCI
+Dominik Stroh-Engel|de|SGE
+Stefan Kutschke|de|RBL,WOB
+Renato Marin|it|PSG,ROM
+Antonio Bocchetti|it|NAP
+Frank Verlaat|nl|SVW,VFB||DFB
 Frédéric Nimani|fr|ASM
-Víctor Trossero|ar|ASM
-Amara Simba|fr|ASM,PSG
-Sébastien Grax|fr|ASM
-Xavier Gravelaine|fr|ASM,PSG
-Stéphane Dumont|fr|ASM
+Gledson|br|VFB
+JJ Gabriel|gb-eng|MUN
+Riccardo Bonetto|it|JUV
+Calum McFarlane|gb-eng|CHE|||CHE
+Alfonso De Lucia|it|NAP
+José Luis Sánchez Capdevila|es||José Luis Capdevil|||RMA
+José Ignacio Zahinos|es|ATM|José Ignacio Zahínos
+Gerard Autet|es|BAR
+Pasquale Rocco|it|INT
+Frank Schäffer|de|BMG
+Roberto Bordin|it|NAP
+Marvin Wanitzek|de|VFB
+Pasquale Bruno|it|JUV
+Roberto Sosa|ar|NAP
+Giacomo Tedesco|it|NAP
+Gianfranco Matteoli|it|INT
+Pietro Carmignani|it|JUV,NAP
+Kingsley Boateng|it|ACM
+Federico Palacios|de,es|RBL||||WOB
+Hallam Hope|gb-eng|MCI
+Heinz Steinmann|de|SVW||DFB
+Sergio Aguza|es|RMA
 Marc-Aurèle Caillard|fr|ASM
+Juan Eduardo Lescano|ar|RMA
+Robert Costa|es|BAR
+Xavier Gravelaine|fr|ASM,PSG
+Kevin Méndez|uy|ROM
+João Alves|pt|PSG|João Resende Alves
+Dominique Casagrande|fr|PSG
+Stephen Sama|de|LIV,VFB
+Pol García|es|BAR,JUV
+Juan Lozano|be|RMA
+Colin Irwin|gb-eng|LIV
+Ralf Sievers|de|SGE||DFB
+Samuel Firmino de Jesus|br|SVW
+Jack Dunn|gb-eng|LIV
+Franco Cordova|it|INT,ROM
+Mickey Thomas||CHE,MUN
+Mandela Egbo|gb-eng|BMG
+José Alberto Percudani|ar||José Percudani|||ATM
+Mark Gower|gb-eng|TOT
+Amara Simba|fr|ASM,PSG
+Mamadou Doucouré|fr|BMG,PSG
+David Córcoles|es|BAR
+Jean Carlos Silva Rocha|br|RMA
+Viktor Maier|de|WOB
+Jordi Vinyals|es|BAR
+Peter Hyballa|de|LEV|||LEV
+Peter Kupferschmidt|de|FCB||DFB
+Jean-Noël Huck|fr|PSG
+Liam Grimshaw|gb-eng|MUN
+Luca Zander|de|SVW|Luca-Milan Zander
+Ramón Ros|es|BAR
+Ralf Kellermann|de||||WOB
+Piet Romeijn|nl|||CL
+Stéphane Dumont|fr|ASM
+Jordi Pablo Ripollés|es|ATM
+Emmanuel Iyoha|de|LEV
+Lee Bradbury|gb-eng|MCI
+Roberto Stellone|it|NAP
+Marco Zanchi|it|JUV
+Vágner Rogério Nunes|br|ROM
 James Debbah||ASM,PSG
-Abdoulkader Thiam|fr|ASM
-Franck Gava|fr|ASM,PSG
+David Faupala|fr|MCI
+Oskar Zawada|pl|WOB
+William Prunier|fr|MUN,NAP
+César Belli|br|PSG
+Ricardo Noir|ar|BAR
 Luis Tevenet|es|ATM
+Thomas Schneider|de|VFB||DFB|VFB
+Toni Leistner|de|HSV
+Paolo Hernán Dellafiore|it|INT
+Franck Gava|fr|ASM,PSG
+Roberto Vieri|it|JUV,ROM
+Edgar Pacheco|pt|RMA
+Grégory Paisley|fr|PSG
+Philip Ifil|gb-eng|TOT
+Ralf Loose|de|BVB
+Juan Epitié|es|RMA
+Txomin Nagore|es|ATM
+Lionel Potillon|fr|PSG
+Finn Porath|de|HSV,S04
+Senna Miangue|be|INT|Senna Miangué
+Grégory Arnolin|fr|PSG
+Mike Pollitt|gb-eng|MUN
+Roland Mitoraj|fr|PSG
+Amato Ciciretti|it|NAP,ROM
+Cohen Bramall|gb-eng|ARS
+Maurice Banach|de|BVB
+Alfons Groenendijk|nl|MCI
+Marc Bola|gb-eng|ARS
+Bruno Rodriguez|fr|ASM,PSG
+Carl Baker|gb-eng|LIV
+Claude Quittet|fr|ASM
+Manfred Schwabl|de|FCB
+Lluís Pujol|es|BAR
+Roger Van Gool|be|||DFB
+Willi Lippens|de|BVB
+Frank Rohde|de|HSV
+Dietrich Weise|de|SGE|||SGE
+Peter Kunter|de|SGE||DFB
+Horst Wohlers|de|BMG|||BMG
+Jean-Marc Pilorget|fr|PSG
+Alexander Bade|de|BVB,HSV
+Dirk Heyne|de|BMG
+Bernd Dörfel|de|HSV
+Stefan Böger|de|HSV|||HSV
+Waldemar Ksienzyk|de|S04
+Sven Neuhaus|de|HSV,RBL
+Christopher Buchtmann|de|||||BVB,LIV
+Anthony Grant|gb-eng|CHE
+Antonio Gómez Pérez|es|RMA
+José Juan Figueras|es|LIV|José Juan Figueiras
+Juanmi García|es|RMA
+David Gaskell|gb-eng|MUN
+Christian Dorda|de,pl|BMG
+Neil Banfield|gb-eng||||ARS
+Víctor Trossero|ar|ASM
+Alf Arrowsmith|gb-eng|LIV
+Antonio García Navajas|es|RMA
+Antonio Sabato|it|INT
+Francisco David Sousa Franquelo|es||David Sousa|||RMA
+Michael Clegg|gb-eng|MUN
+Bob Bolder|gb-eng|LIV
+Jacques Novi|fr|PSG|Jacky Novi
+Cesare Poli|it|INT
+Claudemir Vítor Marques|br|RMA|Claudemir Vítor
+Juan Aguilera Núñez|es|RMA
+Ferruccio Mazzola|it|INT
+Giorgio Frezzolini|it|ACM,INT
+Giorgio Venturin|it|ATM,NAP
+Albert Dalmau|es|BAR
 Heraldo Bezerra|br|ATM
 Ignacio Salcedo|es|ATM
+Philipp Förster|de|VFB
 Ángel Jesús Mejías Rodríguez|es|ATM
 Fernando Usero|es|ATM
 Gaspar Gálvez Burgos|es|ATM
-Luis Mario Cabrera|ar|ATM|Mario Cabrera
-Txomin Nagore|es|ATM
-Antonio González Álvarez|es|ATM
-Alberto Perea|es|ATM,BAR
-Juan Francisco Rodríguez Herrera|es|ATM
-Clemente Villaverde Huelga|es|ATM
-Jose Pedrosa Galan|es|ATM|José Pedrosa Galán
-José Ignacio Zahinos|es|ATM|José Ignacio Zahínos
-Miguel Ángel Ruiz García|es|ATM
-Rubén Oswaldo Díaz|ar|ATM|Rubén Díaz
-José Alberto Percudani|ar|ATM|José Percudani
-Jordi Pablo Ripollés|es|ATM
-Giorgio Venturin|it|ATM,NAP
-David Sánchez Rodríguez|es|BAR
-Jesús Méndez|ar|BAR
-Enric Vallès|es|BAR
-Ramon Llorens|es|BAR|Ramón Llorens i Pujadas||BAR
-José Pérez Serer|es|BAR
-David Córcoles|es|BAR
-Ramón Ros|es|BAR
-Jordi Vinyals|es|BAR
-Ricardo Noir|ar|BAR
-Gerard Autet|es|BAR
-Lluís Pujol|es|BAR
-Albert Dalmau|es|BAR
-Narcís Martí Filosia|es|BAR
-Ricardo Ferrero|ar|BAR
-Manuel Lanzarote Bruno|es|BAR
-Pedro Valentín Mora|es|BAR
-Robert Costa|es|BAR
-Pol García|es|BAR,JUV
-Arnau Comas|es|BAR
-Víctor Barberà|es|BAR
-Karlheinz Pflipsen|de|BMG||DFB
-Hartwig Bleidick|de|BMG
-Olaf Bodden|de|BMG
-René Klingbeil|de|BMG,HSV
-Frank Schäffer|de|BMG
-Horst Wohlers|de|BMG|||BMG
-Dirk Heyne|de|BMG
-Mandela Egbo|gb-eng|BMG
-Christian Dorda|de|BMG
-Lukas Ullrich|de|BMG
-Peter Meyer|de|BMG
-Mathieu Béda|fr|BMG
-Giuseppe Reina|de|BVB
-Christian Timm|de|BVB
-Cedric van der Gun|nl|BVB
-Frank Pagelsdorf|de|BVB|||HSV
-Theo Bücker|de|BVB,S04
-Marc-André Kruska|de|BVB
-Alexander Bade|de|BVB,HSV
-Ralf Loose|de|BVB
-Jannik Bandowski|de|BVB
-Maurice Banach|de|BVB
-Willi Lippens|de|BVB
-Anthony Grant|gb-eng|CHE
-Jacob Mellis|gb-eng|CHE||CL
-Mickey Thomas||CHE,MUN
-Filipe Oliveira|pt|CHE
-Kyle Scott|gb-eng|CHE
-David Webb|gb-eng|CHE|||CHE
-Mick Harford|gb-eng|CHE
-Calum McFarlane|gb-eng|CHE|||CHE
-Kurt Niedermayer|de|FCB,VFB||DFB
-Fabian Müller|de|FCB
-Reiner Maurer|de|FCB,VFB||DFB
-Manfred Schwabl|de|FCB
-Ludwig Hofmann|de|FCB|||FCB
-Wolfgang Kraus|de|FCB,SGE||DFB
-Gerhard Siedl|de|FCB||DFB
-Peter Kupferschmidt|de|FCB||DFB
-Pasi Rautiainen||FCB,SVW
-Hans Weiner|de|FCB||DFB
-Alexander Bugera|de|FCB
-Jean Carlos Dondé|br|HSV
-Toni Leistner|de|HSV
-Peter Hidien|de|HSV||DFB
-Amir Shapourzadeh|de|HSV
-Yusuf-Muri Adewunmi|de|HSV|Yusuf Adewunmi
-Frank Rohde|de|HSV
-Finn Porath|de|HSV,S04
-Arno Steffenhagen|de|HSV
-Bernd Dörfel|de|HSV
-Sherjill MacDonald|nl|HSV|Sherjill Mac-Donald
-Stefan Böger|de|HSV|||HSV
-Tim Walter|de|HSV,VFB|||FCB,HSV,VFB
-Sven Neuhaus|de|HSV,RBL
-Ibrahim Maaroufi|be|INT
-Pasquale Rocco|it|INT
-Gianfranco Matteoli|it|INT
-Franco Cordova|it|INT,ROM
-Fausto Pari|it|INT,NAP
-Ferruccio Mazzola|it|INT
-Paolo Hernán Dellafiore|it|INT
-Antonio Sabato|it|INT
-Ugo Tomeazzi|it|INT,NAP
-Evans Kondogbia|fr|INT
-Cesare Poli|it|INT
-Sergio Santarini|it|INT,ROM
 Mario Giubertoni|it|INT
-Senna Miangue|be|INT|Senna Miangué
-Xian Emmers|be|INT
-Raffaele Ametrano|it|JUV,NAP
-Pietro Carmignani|it|JUV,NAP
-Pasquale Bruno|it|JUV
-Massimo Piloni|it|JUV
-Alberto Marchetti|it|JUV
-Marco Zanchi|it|JUV
-Riccardo Bonetto|it|JUV
-Douglas Ricardo Packer|br|JUV|Douglas Packer
-Giuseppe Materazzi|it|JUV
-Roberto Vieri|it|JUV,ROM
-Luca Clemenza|it|JUV
-Paolo Gozzi|it|JUV
-Alessandro Vogliacco|it|JUV
-Marco Olivieri|it|JUV
-Simone Muratore|it|JUV
-Andreas Neuendorf|de|LEV
-Dirk Heinen|de|LEV,SGE,VFB
-Burak Kaplan|tr|LEV
-Peter Hyballa|de|LEV|||LEV
-Emmanuel Iyoha|de|LEV
-Sam Schreck|de|LEV
-Bob Bolder|gb-eng|LIV
-Colin Irwin|gb-eng|LIV
-Derek Acorah|gb-eng|LIV
-Christopher Buchtmann|de|LIV
-Godwin Antwi|es|LIV
-Alf Arrowsmith|gb-eng|LIV
-Carl Baker|gb-eng|LIV
-Jack Dunn|gb-eng|LIV
-José Juan Figueras|es|LIV|José Juan Figueiras
-Stephen Sama|de|LIV,VFB
-Kaide Gordon|gb-eng|LIV
-Phil Boyer|gb-eng|MCI
-Alfons Groenendijk|nl|MCI
-Hallam Hope|gb-eng|MCI
-Ken McNaught||MCI||CL
-Luke Bolton|gb-eng|MCI
-David Faupala|fr|MCI
-Lee Bradbury|gb-eng|MCI
-Mahamadou Susoho|es,gb-eng|MCI
-Jimmy Greenhoff|gb-eng|MUN
-David Gaskell|gb-eng|MUN
-William Prunier|fr|MUN,NAP
-Michael Clegg|gb-eng|MUN
-Mark Crossley|gb-eng|MUN
-Mike Pollitt|gb-eng|MUN
-Nicky Ajose|gb-eng|MUN
-Nathan Bishop|gb-eng|MUN
-JJ Gabriel|gb-eng|MUN
-Antonio Bocchetti|it|NAP
-Amato Ciciretti|it|NAP,ROM
-Claudio Bellucci|it|NAP
-Roberto Bordin|it|NAP
-Roberto Sosa|ar|NAP
-Giacomo Tedesco|it|NAP
-Alfonso De Lucia|it|NAP
 Salvatore Esposito|it|NAP
-Jacopo Dezi|it|NAP
-Mirko Savini|it|NAP
-Roberto Stellone|it|NAP
-João Alves|pt|PSG|João Resende Alves
-Dominique Casagrande|fr|PSG
-Francis Piasecki|fr|PSG
-Geraldão|br|PSG
-Jean-Noël Huck|fr|PSG
-Mamadou Doucouré|fr|PSG
-Lionel Potillon|fr|PSG
-Renato Marin|it|PSG,ROM
-Grégory Paisley|fr|PSG
-César Belli|br|PSG
-Roland Mitoraj|fr|PSG
-Bernard Pardo|fr|PSG
-Oumar Dieng|fr|PSG
-Cyrille Pouget|fr|PSG
-Grégory Arnolin|fr|PSG
-Jacques Novi|fr|PSG|Jacky Novi
-Jean-Marc Pilorget|fr|PSG
-Luan Cândido|br|RBL
-Solomon Bonnah|nl|RBL||DFB
-Daniel Frahn|de|RBL
-Stefan Kutschke|de|RBL,WOB
-Federico Palacios|de|RBL
-José Luis Sánchez Capdevila|es|RMA|José Luis Capdevil
-Juanmi García|es|RMA
-Antonio García Navajas|es|RMA
-Ilombe Mboyo|be|RMA
-Antonio Gómez Pérez|es|RMA
-Matías Alustiza|ar|RMA
-Juan Aguilera Núñez|es|RMA
-Francisco David Sousa Franquelo|es|RMA|David Sousa
-Claudemir Vítor Marques|br|RMA|Claudemir Vítor
+Sergio Santarini|it|INT,ROM
+Ugo Tomeazzi|it|INT,NAP
+Vincenzo Guerini|it||||NAP
+Ben Sheaf|gb-eng|ARS
+Matteo Bruscagin|it|ACM
+Luca Clemenza|it|||||JUV
+Derek Acorah|gb-eng|LIV
 Miguel Ángel Cordero Sánchez|es|RMA|Miguel Ángel Cordero
-Juan Lozano|be|RMA
-Armando Sosa Peña|es|RMA|Mandi
-Edgar Pacheco|pt|RMA
-Juan Epitié|es|RMA
-José Luis López Peinado|es|RMA
-Rolando Zárate|ar|RMA
-Javi Hernández|es|RMA
-Julio Llorente|es|RMA
-José Antonio Grande|es|RMA
-Isidro Díaz González|es|RMA
-Sergio Aguza|es|RMA
-Jesús Herrera Alonso|es|RMA
-Juan Eduardo Lescano|ar|RMA
-Jean Carlos Silva Rocha|br|RMA
-Rafael Obrador|es|RMA
-Kevin Méndez|uy|ROM
-Vágner Rogério Nunes|br|ROM
-Fabrizio Di Mauro|it|ROM
-William Bianda|fr|ROM
-Daniel Fuzato|br|ROM
-Hendrik Herzog|de|S04,VFB
-Michael Tönnies|de|S04
-Toni Tapalović|de|S04
-Herbert Burdenski|de|S04,SVW|||BVB,SVW
-Gustavo Franchin Schiavolin|br|S04
-Waldemar Ksienzyk|de|S04
-Alexander Huber|de|SGE
-Ralf Sievers|de|SGE||DFB
-Dietrich Weise|de|SGE|||SGE
-Marijan Ćavar||SGE||DFB
-Peter Kunter|de|SGE||DFB
-Marcel Titsch-Rivero|de|SGE
-Mounir Chaftar|de|SGE
-Dominik Stroh-Engel|de|SGE
-Dominik Schmidt|de|SGE,SVW
+Jean Carlos Dondé|br|HSV
+Lennard Sowah|de|||||ARS,HSV
 Aykut Özer|tr|SGE
-Frank Verlaat|nl|SVW,VFB||DFB
-Samuel Firmino de Jesus|br|SVW
-Niklas Andersen|de|SVW
-Christoph Dabrowski|de|SVW||DFB
-Heinz Steinmann|de|SVW||DFB
-Arnold Schütz|de|SVW||DFB
-Diethelm Ferner|de|SVW|||S04
-Luca Zander|de|SVW|Luca-Milan Zander
-Martin Kobylański|de,pl|SVW
-Jean-Manuel Mbom|de|SVW
-Mark Gower|gb-eng|TOT
-Philip Ifil|gb-eng|TOT
-Marvin Wanitzek|de|VFB
-Soufian Benyamina|de|VFB
-Danny Schwarz|de|VFB||DFB|FCB
-Ante Čović|hr|VFB
-Christoph Hemlein|de|VFB
-Philipp Förster|de|VFB
-Gledson|br|VFB
-Yannik Keitel|de|VFB||DFB
-Thomas Schneider|de|VFB||DFB|VFB
+Axel Roos|de|||DFB
+Yusuf-Muri Adewunmi|de|HSV|Yusuf Adewunmi
+Herbert Burdenski|de|S04,SVW|||BVB,SVW
+William Bianda|fr|ROM
+Frank Pagelsdorf|de|BVB|||HSV
+Vicente Sasot|es||Vicenç Sasot||BAR
+Olaf Bodden|de|BMG
+Amir Shapourzadeh|de|||||HSV
+Arno Steffenhagen|de|HSV
+Pasi Rautiainen||FCB,SVW
+Alberto Perea|es|ATM,BAR
+Marijan Ćavar||SGE||DFB
+Theo Bücker|de|BVB,S04
+Michael Oenning|de||||HSV
+Antonio González Álvarez|es|ATM
+Armando Sosa Peña|es|RMA|Mandi
+Xian Emmers|be|INT
+Narcís Martí Filosia|es|BAR
+Luis Mario Cabrera|ar|ATM|Mario Cabrera
+Juan Francisco Rodríguez Herrera|es|ATM
+Kyle Scott|gb-eng|CHE
+Niklas Andersen|de|SVW||||HSV,S04,SGE
+René Klingbeil|de|BMG,HSV
+Fabian Müller|de|||||FCB
+Chris Kiwomya|gb-eng|ARS
+Abdoulkader Thiam|fr|ASM
+Fausto Pari|it|INT,NAP
+Nathan Bishop|gb-eng|MUN
 André Fomitschow|de|WOB
 André Lenz|de|WOB
+Dave Bacuzzi|gb-eng|ARS,MCI
+Gus Caesar|gb-eng|ARS
+James Harper|gb-eng|ARS
+Ken McNaught||MCI||CL
+Christoph Dabrowski|de|SVW||DFB
+Marc-André Kruska|de|BVB||||SVW
+Tim Walter|de|HSV,VFB|||FCB,HSV,VFB
+Evans Kondogbia|fr|INT
 Stephan Loboué|de|WOB
+Francis Piasecki|fr|PSG
+Daniel Fuzato|br|ROM
+Marcel Titsch-Rivero|de|SGE
+Mounir Chaftar|de|SGE
+Alexander Bugera|de|FCB
+Simone Muratore|it|JUV
+Ante Čović|hr|VFB
+Jean-Manuel Mbom|de|SVW
+Sam Schreck|de|LEV
+Clemente Villaverde Huelga|es|ATM
+Ilombe Mboyo|be|RMA
+Geraldão|br|PSG
+Luan Cândido|br|RBL
+Matías Alustiza|ar|RMA
+Jacopo Dezi|it|NAP
+Jose Pedrosa Galan|es||José Pedrosa Galán|||ATM
+Alessandro Vogliacco|it|JUV
+Diethelm Ferner|de|SVW|||S04
+Sébastien Grax|fr|ASM
+Marco Olivieri|it|JUV
+Claudio Bellucci|it|NAP
+Isidro Díaz González|es|RMA
+Luke Bolton|gb-eng|MCI
+Ricardo Ferrero|ar|BAR
+José Luis López Peinado|es|RMA
+Paolo Gozzi|it|JUV
+Jordi Osei-Tutu|gb-eng|||||ARS
+David Court|gb-eng|ARS
+Filipe Oliveira|pt|CHE
+Dominik Schmidt|de|SGE,SVW
+Manuel Lanzarote Bruno|es|BAR
+Marco Ezio Fossati|it|ACM
+Mick Harford|gb-eng|CHE
+Miguel Ángel Ruiz García|es|ATM
+Markus Berger||||||SGE,VFB
+Arnold Schütz|de|SVW||DFB
+Dirk Heinen|de|LEV,SGE,VFB
 Oliver Kragl|de|WOB
-Viktor Maier|de|WOB
-Oskar Zawada|pl|WOB
-Vicente Sasot|es||Vicenç Sasot||BAR
-Gero Bisanz|de|||EM|LEV
-Piet Romeijn|nl|||CL
-Neil Banfield|gb-eng||||ARS
-Michael Oenning|de||||HSV
-Ralf Kellermann|de||||WOB
+Mathieu Béda|fr|BMG
+Karlheinz Pflipsen|de|BMG||DFB
+Jimmy Greenhoff|gb-eng|MUN
+Ibrahim Maaroufi|be|INT
+Jon Sammels|gb-eng|ARS
+Jesús Méndez|ar|BAR
+Kurt Niedermayer|de|FCB,VFB||DFB
 Peter Neururer|de||||S04
-Vincenzo Guerini|it||||NAP
+Douglas Ricardo Packer|br|JUV|Douglas Packer
+David Sánchez Rodríguez|es|BAR
+Rubén Oswaldo Díaz|ar|ATM|Rubén Díaz
+Cyrille Pouget|fr|PSG
+Christian Timm|de|BVB
 Albert Sing|de||||VFB
-Carles Martínez|es||Carles Martínez Novell||LEV
-Axel Roos|de|||DFB
+Danny Schwarz|de|VFB||DFB|FCB|FCB
+Hendrik Herzog|de|S04,VFB
+Bobby Gould|gb-eng|ARS|||CHE
+Ludwig Hofmann|de|FCB|||FCB
+Peter Meyer|de|BMG
+Cedric van der Gun|nl|BVB
+Martin Kobylański|de,pl|SVW
+Bernard Pardo|fr|PSG
+Toni Tapalović|de|S04
+Godwin Antwi|es|LIV
+Yannik Keitel|de|VFB||DFB
+Giuseppe Materazzi|it|JUV
+Wolfgang Kraus|de|FCB,SGE||DFB
+Michael Tönnies|de|S04
+Gerhard Siedl|de|FCB||DFB
+Peter Hidien|de|HSV||DFB
+Hartwig Bleidick|de|BMG
+Alexander Huber|de|SGE||||HSV
+Hans Weiner|de|FCB||DFB
+Gero Bisanz|de|||EM|LEV
 Heinz Simmet|de|||DFB
-Roger Van Gool|be|||DFB
+Christoph Hemlein|de|VFB
+Julio Llorente|es|RMA
+Jannik Bandowski|de|BVB
 Don Welsh|gb-eng||||LIV
-Davide Succi|it|ACM
-Fabio Moro|it|ACM
-Derek Decamps|fr|ACM
-Giampiero Maini|it|ACM,ROM
-Germán Pacheco|ar|ACM,ATM,SVW
-Elia Legati|it|ACM,ASM
-Giorgio Morini|it|ACM,INT,ROM
-Giulio Nuciari|it|ACM
-Claiton Machado dos Santos|br|ACM
-Mario Ielpo|it|ACM
-Michele Ferri|it|ACM
-Massimo Agostini|it|ACM,NAP,ROM
-Mauro Bressan|it|ACM
-Niccolò Zanellato|it|ACM
-Leroy Abanda Mfomo|fr|ACM
-David Grondin|fr|ARS
-Tommy Baldwin|gb-eng|ARS,CHE,MUN
-Alan Miller|gb-eng|ARS
-Joe Shaw|gb-eng|ARS|||ARS
-Eric Obinna Chukwunyelu|fr|ARS
-Harry Bradshaw|gb-eng|ARS|||ARS
-Jeff Blockley|gb-eng|ARS
-Fabián Caballero|ar,es|ARS
-Niccolò Galli|it|ARS
-Marcus McGuane|gb-eng|ARS
-Tafari Moore|gb-eng|ARS
-Brandon Ormonde-Ottewill|gb-eng|ARS
-Fabrice Poullain|fr|ASM,PSG
-Albert Vanucci|fr|ASM
-Angelo Hugues|fr|ASM
-Sébastien Hamel|fr|ASM
-Georges Casolari|fr|ASM
-Jérôme Gnako|fr|ASM
-Alexandre Licata|fr|ASM
-Marco Ramos|pt|ASM
-Patrick Valéry|fr|ASM
-Tristan Dingomé|fr|ASM
-Éric Pécout|fr|ASM,PSG
-Léo Schwechlen|fr|ASM
-Juanma|es|ATM
-Óscar Alcides Mena|ar|ATM
-Iván Hernández|es|ATM
-César Ortiz|es|ATM
+José Antonio Grande|es|RMA
+Mirko Savini|it|NAP
+Enric Vallès|es|BAR
+Willie Young||ARS,TOT
+Reiner Maurer|de|FCB,VFB||DFB
+Ramon Llorens|es|BAR|Ramón Llorens i Pujadas||BAR
+Sherjill MacDonald|nl|HSV|Sherjill Mac-Donald
+Burak Kaplan|tr|LEV
+Mark Crossley|gb-eng|MUN
+Rolando Zárate|ar|RMA
+Phil Boyer|gb-eng|MCI
+Javi Hernández|es|RMA
+Andreas Neuendorf|de|LEV
+Giuseppe Reina|de|BVB
+Nicolas Plestan|fr|ASM,S04
+José Pérez Serer|es|BAR
+Thomas Cruise|gb-eng|ARS
+Rafael Obrador|es|RMA
+Gustavo Franchin Schiavolin|br|S04
+Raffaele Ametrano|it|JUV,NAP
+Jacob Mellis|gb-eng|CHE||CL
+Patrick Kohlmann|de|BVB|||RBL,SVW
+Robert Leipertz|de|S04
+Karim Zedadka|fr|NAP
+Calum Butcher|gb-eng|TOT
+Juan Díaz Sánchez|es|BAR
+Oliver Gill|gb-eng|MUN
+Alessandro Zanoli|it|NAP
+Paul Stewart|gb-eng|LIV,MCI,TOT
 Stefano Torrisi|it|ATM
-Leonel Pilipauskas|uy|ATM
-Jonathan Carril Regueiro|es|ATM,BAR|Jonathan Carril
-Miguel Bastón|es|ATM
-Walter Iglesias|ar|ATM
-Alberto Noguera|es|ATM
-Óscar Sánchez Fuentes|es|ATM
+Özkan Yildirim|de|SVW|Özkan Yıldırım
+Tom Taiwo|gb-eng|CHE
+Enea Masiero|it|INT|||INT
+Gianluigi Savoldi|it|JUV
+Gianluca Festa|it|INT,ROM
+Fernando Viola|it|JUV
+Giorgio Morini|it|ACM,INT,ROM
 Pedro González Martínez|es|ATM
-Domingo Benegas|es|ATM
-Federico Azcárate|ar|ATM
-Pollo|es|ATM
+Gordon Hill|gb-eng|MUN
+Diego León|es|||||RMA
+Alessandro Longoni|it|PSG
+Paul Simonis|nl|WOB|||WOB
+Axel Tape|fr|LEV,PSG
+Elia Legati|it|ACM,ASM
+Enrico Fantini|it|JUV
+Giuseppe Bigogno|it||||ACM,INT
+Jimmy Walker|gb-eng|TOT
+Tiago Calvano|br|BAR
+Sébastien Hamel|fr|ASM
+Marcin Mięciel|pl|BMG
+Lal Hilditch|gb-eng|MUN|||MUN
+Joe Shaw|gb-eng|ARS|||ARS
+Valerio Virga|it|ROM
+Harry Bradshaw|gb-eng|ARS|||ARS
+Felix Lohkemper|de|||||VFB
+Silvino Bercellino|it|JUV
+John Thorrington||LEV,MUN
+Sebastian Stolze|de|WOB
+Mauro Bressan|it|ACM
+Massimiliano Cappioli|it|ROM
+Javier Fernández Abruñedo|es||Bicho|||BAR
 Sergio Cidoncha|es|ATM
+Miguel Bañuz|es|BAR
+Hans-Jürgen Ripp|de|HSV
+Peter Abbott|gb-eng|MUN
+Horst Steffen|de|BMG|||SVW
+Tim Smolders|be||||S04
+Devante Cole|gb-eng|MCI
+Víctor Curto|es|BAR
+Jonathan Carril Regueiro|es||Jonathan Carril|||ATM,BAR
+José Antonio Solano|es||José Antonio Solano Moreno|||BAR
+José Ramón de la Fuente|es|BAR
+Alun Evans|gb-eng|LIV
+Grant Ward|gb-eng|TOT
+Kahê|br|BMG
+Khaled Narey|de|BVB,HSV||||LEV
+Andree Wiedener|de|SGE,SVW||DFB
+Roberto Tancredi|it|JUV
+Tafari Moore|gb-eng|ARS
+Orkan Çınar|tr|WOB
+Rafael Páez|es|LIV
+Ashley Ward|gb-eng|MCI
+Manlio Scopigno|it|NAP|||ROM
+Daniel Kenedy|pt|PSG
+Lee Martin|gb-eng|MUN
+Leonardo Morosini|it|INT
+Luis Ruiz Sayago|es|ATM
+Johnnie Jackson|gb-eng|TOT
+Ismail H'Maidat|nl|ROM
+Mohamed Gouaida|fr|HSV
+Philipp Laux|de|BVB
+Pedro Astray López|es||Pedro Astray|||ATM,RMA
+Manuel Torres|es||Manuel Torres Jiménez|||S04
+Marco Ramos|pt|ASM
+Pollo|es|ATM
+Matteo Ricci|it|ROM
+Rico Strieder|de|FCB
+Juan Ramón Fernández|ar|BVB
+David Pirri|es|BAR
+Andrea Mei|it|INT
+Mirosław Okoński|pl|HSV||DFB
+Oliver Hüsing|de|SVW
+Josep Moratalla|es|BAR
+José Omar Perdomo Machado|es|ATM
+Roberto Crivello|it|JUV
+Prince Owusu|de|||||VFB
+Peter Houseman|gb-eng|CHE
+Arturo Calabresi|it|ROM
+Tomasz Bobel|pl|LEV
+Brandon Ormonde-Ottewill|gb-eng|ARS
+Francesco Vicari|it|ROM
+Federico Azcárate|ar|ATM
+Rudolf Nafziger|de|FCB||DFB
 Juan Manuel Barrero Barrero|es|ATM
+Óscar Álvarez Sanjuán|es|BAR
+Joel Soñora|ar|||||VFB
+Alberto Fontana|it|INT,NAP
+Fabio Moro|it|ACM
+Giuseppe Scurto|it|ROM
+Michele Paramatti|it|JUV
+Davide Succi|it|ACM
+David Grondin|fr|ARS
+Idrissa Touré|de|RBL||||JUV,S04,SVW
+Juanma|es|ATM
+Stefan Leitl|de|FCB
+Stefano Cincotta|de|SGE|Stefano Cincotta Giordano
+Sean Goss|de|MUN
+Holger Willmer|de|FCB||DFB
+Agyemang Diawusie|de|RBL
+Jordi Condom Aulí|es|BAR
+Willy Grondin|fr|PSG
+Derek Decamps|fr|ACM
+Dimas Delgado Morgado|es|BAR
+Zé António|pt|BMG
+Junior Mendes|gb-eng|CHE
+Bruno Mazzia|it|JUV
+Germán Pacheco|ar|ACM,ATM,SVW
+Carlos Sánchez García|es|RMA
+Ali Gökdemir|de|VFB
+Stefano Rossini|it|INT
+Iván Hernández|es|ATM
+Leonel Pilipauskas|uy|ATM
+Fabrice Moreau|fr|PSG
+John Sutton|gb-eng|TOT
+Antonio Longás|es|BAR
+Gianluca Signorini|it|ROM
+Shayon Harrison|gb-eng|TOT
+Rudy Haddad|fr|PSG
+Léo Schwechlen|fr|||||ASM
+Francisco Feuillassier|ar|RMA
+Frank Schaefer|de||||LEV
+Alan Miller|gb-eng|ARS
+Albert Vanucci|fr|ASM
+Alberto Vitoria|es|RMA
+Alex Dias de Almeida|br|PSG|Alex Dias
+Angelo Hugues|fr|ASM
+Demetrius Ferreira|br|NAP
+Éric Pécout|fr|ASM,PSG
+Belchior|pt|ROM
+Yoan Severin|fr|JUV
+Giuseppe Colucci|it|ROM
+Jeff Blockley|gb-eng|ARS
+Martín Domínguez|es|BAR
+Francisco García Hernández|es|RMA
+Óscar Sánchez Fuentes|es|ATM
+Riccardo Marchizza|it|ROM
+Matty Willock|gb-eng|MUN
+Daniel Horlaville|fr|PSG
+Radosław Gilewicz|pl|VFB||DFB
+Grégory Béranger|fr|BAR
+Fabijan Komljenović|hr|S04
+Fabrice Poullain|fr|ASM,PSG
+Santiago Aragón|es|RMA
+Georges Casolari|fr|ASM
+Edgar Schmitt|de|SGE
+Norbert Nachtweih|de|FCB,SGE||DFB
+Dieter Schatzschneider|de|HSV,S04
+Matthias Maucksch|de|WOB
+Jürgen Pahl|de|SGE||DFB
+Nizamettin Çalışkan|de,tr|BVB
+Helmut Winklhofer|de|FCB,LEV||DFB
+Siegfried Reich|de|BMG,BVB,WOB
+Stefan Buck|de|FCB|||RBL,SGE
+Ludwig Müller|de|BMG
+Jérôme Gnako|fr|ASM
+Keith Weller|gb-eng|CHE,TOT
+Erdal Kılıçaslan|de|||||FCB
+Uli Bayerschmidt|de|FCB
+Daniele Fortunato|it|JUV
+Arturo Di Napoli|it|INT,NAP
+Walter Iglesias|ar|ATM
+Rob Maas|nl||||LEV
+Raymond Victoria|nl|FCB
+Said Ahmed Said|it|INT
+Dino Fava|it|NAP
+Óscar Díaz González|es|RMA
 Agustín Abadía|es|ATM
 Alfredo Santaelena|es|ATM
+Jordy Brouwer|nl|LIV
+Patrick Valéry|fr|ASM
+Phil Chisnall|gb-eng|LIV,MUN
+Philippe Redon|fr|PSG
+Gavin Peacock|gb-eng|CHE
+Pierluigi Frattali|it|ROM
+Pierre Dréossi|fr|PSG
+Luca Mezzano|it|INT
+Nick Culkin|gb-eng|MUN
+Giampiero Maini|it|ACM,ROM
+Ron Suart|gb-eng||||CHE
+Ted MacDougall||LIV,MUN
+Tommy Rowe|gb-eng|MUN
+Tristan Dingomé|fr|ASM
+Ezio Vendrame|it|NAP
+Andy Myers|gb-eng|CHE
+Antonio Manicone|it|INT
+Claiton Machado dos Santos|br|ACM
+Claudio Merlo|it|INT
+Domingo Benegas|es|ATM
+John Curtis|gb-eng|MUN
+Gerry Ehrmann|de|||DFB
+Dani Morer|es|BAR
+Francisco Pineda|es|RMA
+Gianni Di Marzio|it||||NAP
+Giulio Nuciari|it|ACM
+Giuseppe Pillon|it|JUV
 Gabriel Moya|es|ATM
-José Omar Perdomo Machado|es|ATM
-Nicolás Ibáñez|ar|ATM
-Luis Ruiz Sayago|es|ATM
-José Antonio Solano|es|BAR|José Antonio Solano Moreno
-José Ramón de la Fuente|es|BAR
-Víctor Curto|es|BAR
-Óscar Álvarez Sanjuán|es|BAR
-David Pirri|es|BAR
-Dani Tortolero|es|BAR
-Josep Moratalla|es|BAR
-Héctor Verdés|es|BAR
-Dimas Delgado Morgado|es|BAR
-Miguel Bañuz|es|BAR
-Martín Domínguez|es|BAR
-Tiago Calvano|br|BAR
-Antonio Longás|es|BAR
-Grégory Béranger|fr|BAR
+Howard Gayle|gb-eng|LIV||CL
+Niccolò Zanellato|it|ACM
 Jorge Luis Gabrich|ar|BAR|Jorge Gabrich
 José María García Lafuente|es|BAR|José María García Lasfuentes
+Michele Ferri|it|ACM
+Luciano Marangon|it|INT,JUV,NAP,ROM
+Luigi Danova|it|JUV
+Mario Ielpo|it|ACM
+Massimo Rastelli|it|NAP
+Elio Rinero|it|JUV
+Niccolò Galli|it|ARS
+Roberto Mozzini|it|INT
+Santiago Villafañe|ar|RMA
+Ahmet Cebe|de,tr|||||S04
+Willie Anderson|gb-eng|MUN
+Marcus McGuane|gb-eng|ARS
+George Moncur|gb-eng|TOT
+José Moré Bonet|es|BAR
+Julian Dudda|de|SGE||||SVW
+Harry Koch|de|||DFB
+Frank Neubarth|de|SVW||DFB|S04
+Richard Golz|de|HSV|||HSV
+Carl-Heinz Rühl|de|||DFB|BVB
+Hans-Peter Lehnhoff|de|LEV
+Sven Kmetsch|de|HSV,S04|||S04
+Rainer Rauffmann|de|SGE
+Alois Reinhardt|de|FCB,LEV||DFB
+Thomas Wolter|de|SVW||DFB|SVW
+Jürgen Milewski|de|HSV||CL
+Sascha Kirschstein|de|HSV
+Erdal Keser|tr|BVB
+Aleksandar Stevanović|de|SVW||||S04
+Herbert Waas|de|HSV,LEV
+Batuhan Altıntaş|tr|HSV
+Ángel Martín González|es|RMA
+Óscar Alcides Mena|ar|ATM
 Enrique Martín Sánchez|es|BAR
 Jordi Xumetra|es|BAR
-Pepito Ramos|es|BAR|José Antonio Ramos Huete
-Juan Díaz Sánchez|es|BAR
-Javier Fernández Abruñedo|es|BAR
-Jordi Condom Aulí|es|BAR
-Dani Morer|es|BAR
-José Moré Bonet|es|BAR
-Sascha Rösler|de|BMG
-Herbert Heidenreich|de|BMG
-Klaus Ackermann|de|BMG,BVB
-Max Eberl|de|BMG,FCB
-Wolfgang Kneib|de|BMG
-Herbert Laumen|de|BMG,SVW
-Darius Kampa|de|BMG
-Uwe Gospodarek|de|BMG,FCB
-Kahê|br|BMG
-Zé António|pt|BMG
-Christian Hochstätter|de|BMG||DFB
-Marcin Mięciel|pl|BMG
-Damir Burić|hr|BMG
-Berkant Göktan|tr|BMG,FCB
-Horst Steffen|de|BMG|||SVW
-Ludwig Müller|de|BMG
-Siegfried Reich|de|BMG,BVB,WOB
-Gerhard Poschner|de|BVB,VFB||DFB
-Harry Decheiver|nl|BVB
-Patrick Kohlmann|de|BVB|||RBL,SVW
-Erdal Keser|tr|BVB
-Günter Kutowski|de|BVB||DFB
-Juan Ramón Fernández|ar|BVB
-Philipp Laux|de|BVB
-Khaled Narey|de|BVB
-Nizamettin Çalışkan|de,tr|BVB
-Peter Houseman|gb-eng|CHE
-Graham Roberts|gb-eng|CHE,TOT
-Tommy Langley|gb-eng|CHE
-Keith Weller|gb-eng|CHE,TOT
-Tom Taiwo|gb-eng|CHE
-Gavin Peacock|gb-eng|CHE
-Andy Myers|gb-eng|CHE
-Fábio Paím|pt|CHE
-Jacob Maddox|gb-eng|CHE
-Junior Mendes|gb-eng|CHE
-Sławomir Wojciechowski|pl|FCB||CL,DFB
-Norbert Nachtweih|de|FCB,SGE||DFB
-Daniel Sikorski|pl|FCB
-Stefan Buck|de|FCB|||RBL,SGE
-Uli Bayerschmidt|de|FCB
-Erdal Kılıçaslan|de|FCB
-Raymond Victoria|nl|FCB
-Helmut Winklhofer|de|FCB,LEV||DFB
-Manfred Müller|de|FCB||DFB
-Erich Maas|de|FCB
-Helmut Schneider|de|FCB|||BVB,FCB
-Rico Strieder|de|FCB
-Alois Reinhardt|de|FCB,LEV||DFB
-Holger Willmer|de|FCB||DFB
-Rudolf Nafziger|de|FCB||DFB
-Stefan Leitl|de|FCB
-Philipp Heerwagen|de|FCB
-Franck Evina|de|FCB
-Francisco Copado|de|HSV,SGE
-Peter Hermann|de|HSV,LEV|||BVB,FCB,HSV,LEV,S04
-Sergio Zárate|ar|HSV
-Batuhan Altıntaş|tr|HSV
-Richard Golz|de|HSV|||HSV
-Boriša Đorđević||HSV||CL
-Sven Kmetsch|de|HSV,S04|||S04
-Jürgen Milewski|de|HSV||CL
-Nico-Jan Hoogma|nl|HSV
-Mirosław Okoński|pl|HSV||DFB
-Sascha Kirschstein|de|HSV
-Christian Groß|de|HSV|||SVW
-Dieter Schatzschneider|de|HSV,S04
-Ken Reichel|de|HSV
-Hans-Jürgen Ripp|de|HSV
-Herbert Waas|de|HSV,LEV
-Mohamed Gouaida|fr|HSV
-Fabio Morena|de|HSV,VFB
-Arturo Di Napoli|it|INT,NAP
-Said Ahmed Said|it|INT
-Martín Rivas|uy|INT
-Luca Mezzano|it|INT
-Alberto Fontana|it|INT,NAP
-Andrea Mei|it|INT
-Gianluca Festa|it|INT,ROM
-Antonio Manicone|it|INT
-Luciano Marangon|it|INT,JUV,NAP,ROM
-Roberto Mozzini|it|INT
-Enea Masiero|it|INT|||INT
-Stefano Rossini|it|INT
-Anselmo Robbiati|it|INT,NAP
-Claudio Merlo|it|INT
-Leonardo Morosini|it|INT
-Felice Piccolo|it|JUV
-Bruno Mazzia|it|JUV
-Gianluigi Roveta|it|JUV
-Nicolò Napoli|it|JUV
-Daniele Fortunato|it|JUV
-Roberto Tancredi|it|JUV
-Fernando Viola|it|JUV
-Gianluigi Savoldi|it|JUV
-Michele Paramatti|it|JUV
-Enrico Fantini|it|JUV
-Luca Castiglia|it|JUV
-Silvino Bercellino|it|JUV
-Elio Rinero|it|JUV
-Giuseppe Pillon|it|JUV
-Luigi Danova|it|JUV
-Roberto Crivello|it|JUV
-Idrissa Touré|de|JUV,RBL
-Yoan Severin|fr|JUV
+Fabián Caballero|ar,es|ARS
+Eric Obinna Chukwunyelu|fr|ARS
+Nicolás Ibáñez|ar|ATM
+Gary Mills|gb-eng|||CL
 Giangiacomo Magnani|it|JUV
-John Thorrington||LEV,MUN
-Hans-Peter Lehnhoff|de|LEV
-Tomasz Bobel|pl|LEV
-Pierre De Wit|de|LEV|Pierre de Wit
-Axel Tape|fr|LEV,PSG
-Howard Gayle|gb-eng|LIV||CL
-David Hodgson|gb-eng|LIV||CL
+Kevin Kraus|de|SGE
+Christian Hochstätter|de|BMG||DFB
+César Ortiz|es|ATM
+Franck Evina|de|FCB
+Dean Austin|gb-eng|TOT
+Yves Eigenrauch|de|S04||DFB
+Philipp Heerwagen|de|FCB
+Eddy Gnahoré|fr|NAP
+Darius Kampa|de|BMG
 Mike Hooper|gb-eng|LIV
-Alun Evans|gb-eng|LIV
-Paul Stewart||LIV,MCI,TOT
-Phil Chisnall|gb-eng|LIV,MUN
-Ted MacDougall||LIV,MUN
-Jordy Brouwer|nl|LIV
-Rafael Páez|es|LIV
-Luis Longstaff|gb-eng|LIV
+Uwe Gospodarek|de|BMG,FCB
+Víctor Torres Mestre|es|RMA
+Francisco Bonet Serrano|es|RMA
+Tommy Baldwin|gb-eng|ARS,CHE,MUN
+Fábio Paím|pt|CHE
+Torsten Oehrl|de|SVW
+Fabio Morena|de|||||HSV,VFB
+David Hodgson|gb-eng|LIV||CL
+Reinhard Stumpf|de|||DFB
+Oliver Bias|de|RBL
+Jacob Maddox|gb-eng|CHE
+Kilian Ludewig|de|S04||||RBL
+Anselmo Robbiati|it|INT,NAP
+Pierre De Wit|de|LEV|Pierre de Wit
+Bastian Schulz|de|RBL||||WOB
+Timo Perthel|de|SVW
+Alberto Noguera|es|ATM
+José Antonio Barrios|es|RMA
+Pepito Ramos|es|BAR|José Antonio Ramos Huete
+Antonino Asta|it|NAP
+Miguel Bastón|es|ATM
+Fabrice Fiorèse|fr|PSG
+Mamoudou Karamoko|fr|WOB
 Jamie Pollock|gb-eng|MCI
-Paul Beesley|gb-eng|MCI
-Wyn Davies||MCI,MUN
+Ángel Pérez García|es|RMA
+Derry John Murkin|gb-eng|S04|Derry Murkin
+Leroy Abanda Mfomo|fr|ACM
+Alexandre Licata|fr|ASM
 John Beresford|gb-eng|MCI
 John Burridge|gb-eng|MCI
-Ashley Ward|gb-eng|MCI
-Devante Cole|gb-eng|MCI
-Diego Rosa|br|MCI
-Richie Wellens|gb-eng|MUN
-Lee Martin|gb-eng|MUN
-John Curtis|gb-eng|MUN
-Oliver Gill|gb-eng|MUN
-Tommy Rowe|gb-eng|MUN
-Reece Brown|gb-eng|MUN
-Willie Anderson|gb-eng|MUN
-Lal Hilditch|gb-eng|MUN|||MUN
-Gordon Hill|gb-eng|MUN
-Nick Culkin|gb-eng|MUN
-Tony Young|gb-eng|MUN
-Peter Abbott|gb-eng|MUN
-Sean Goss|de|MUN
-Matty Willock|gb-eng|MUN
-D'Mani Mellor|gb-eng|MUN
-Demetrius Ferreira|br|NAP
-Ezio Vendrame|it|NAP
-Antonino Asta|it|NAP
-Dino Fava|it|NAP
-Alessandro Zanoli|it|NAP
-Massimo Rastelli|it|NAP
-Eddy Gnahoré|fr|NAP
-Alessandro Renica|it|NAP
-Manlio Scopigno|it|NAP|||ROM
-Philippe Redon|fr|PSG
-Pierre Dréossi|fr|PSG
-Daniel Kenedy|pt|PSG
-Fabrice Fiorèse|fr|PSG
-Alessandro Longoni|it|PSG
+Damir Burić|hr|BMG
+Dani Tortolero|es|BAR
+Berkant Göktan|tr|BMG,FCB
+Héctor Verdés|es|BAR
 Loïck Landre|fr|PSG
-Willy Grondin|fr|PSG
-Alex Dias de Almeida|br|PSG|Alex Dias
-Rudy Haddad|fr|PSG
-Bruno Carotti|fr|PSG
-Daniel Horlaville|fr|PSG
-Fabrice Moreau|fr|PSG
-Oliver Bias|de|RBL
-Bastian Schulz|de|RBL,WOB
-Agyemang Diawusie|de|RBL
-Óscar Díaz González|es|RMA
-Francisco Pineda|es|RMA
-Santiago Villafañe|ar|RMA
-Carlos Sánchez García|es|RMA
-Francisco Bonet Serrano|es|RMA
-Ángel Martín González|es|RMA
-José Antonio Barrios|es|RMA
-Alberto Vitoria|es|RMA
-Francisco García Hernández|es|RMA
-Santiago Aragón|es|RMA
-Ángel Pérez García|es|RMA
-Víctor Torres Mestre|es|RMA
-Diego León|es|RMA
-Noé Acosta|es|RMA
-Pedro Astray López|es|RMA
-Francisco Feuillassier|ar|RMA
-Valerio Virga|it|ROM
-Pierluigi Frattali|it|ROM
-Massimiliano Cappioli|it|ROM
-Sebastián Cejas|ar|ROM
-Ismail H'Maidat|nl|ROM
-Giuseppe Scurto|it|ROM
-Francesco Vicari|it|ROM
-Gianluca Signorini|it|ROM
-Belchior|pt|ROM
-Giuseppe Colucci|it|ROM
-Matteo Ricci|it|ROM
-Riccardo Marchizza|it|ROM
-Arturo Calabresi|it|ROM
-Robert Leipertz|de|S04
-Ahmet Cebe|de|S04
-Marvin Pourie|de|S04
-Derry John Murkin|gb-eng|S04|Derry Murkin
-Kilian Ludewig|de|S04
-Yves Eigenrauch|de|S04||DFB
-Manuel Torres|es|S04|Manuel Torres Jiménez
-Fabijan Komljenović|hr|S04
-Julian Dudda|de|SGE
-Michael Mutzel|de|SGE,VFB,WOB
-Rainer Rauffmann|de|SGE
-Kevin Kraus|de|SGE
-Andree Wiedener|de|SGE,SVW||DFB
-Edgar Schmitt|de|SGE
-Stefano Cincotta|de|SGE|Stefano Cincotta Giordano
-Jürgen Pahl|de|SGE||DFB
-Selim Teber|de|SGE
-Frank Neubarth|de|SVW||DFB|S04
-Aleksandar Stevanović|de|SVW
-Özkan Yildirim|de|SVW|Özkan Yıldırım
-Thomas Wolter|de|SVW||DFB|SVW
-Oliver Hüsing|de|SVW
-Torsten Oehrl|de|SVW
-Timo Perthel|de|SVW
-Dean Austin|gb-eng|TOT
-Jimmy Walker|gb-eng|TOT
-Johnnie Jackson|gb-eng|TOT
-John Sutton|gb-eng|TOT
-Calum Butcher|gb-eng|TOT
-Shayon Harrison|gb-eng|TOT
-Lee Barnard|gb-eng|TOT
-Grant Ward|gb-eng|TOT
-George Moncur|gb-eng|TOT
+Sławomir Wojciechowski|pl|FCB||CL,DFB
+Gerhard Poschner|de|BVB,VFB||DFB
 Rüdiger Kauf|de|VFB
-Ali Gökdemir|de|VFB
-Manuel Fischer|de|VFB
-Silvio Meißner|de|VFB
+Daniel Sikorski|pl|||||FCB
+Lee Barnard|gb-eng|TOT
+Selim Teber|de|SGE
+Harry Decheiver|nl|BVB
+Sergio Zárate|ar|HSV
+Manuel Fischer|de|VFB||||FCB
+Sascha Rösler|de|BMG
+Sebastián Cejas|ar|ROM
+Paul Beesley|gb-eng|MCI
 Philipp Klement|de|VFB
+Nico-Jan Hoogma|nl|HSV
+Graham Roberts|gb-eng|CHE,TOT
+Tommy Langley|gb-eng|CHE
+Francisco Copado|de,es|HSV,SGE
 David Pisot|de|VFB
-Erich Berko|de|VFB
-Sven Mende|de|VFB
-Prince Owusu|de|VFB
-Rolf Geiger|de|VFB||DFB
-Radosław Gilewicz|pl|VFB||DFB
+Boriša Đorđević||HSV||CL
+Luca Castiglia|it|JUV
+Silvio Meißner|de|VFB
+Reece Brown|gb-eng|MUN
+Diego Rosa|br|MCI
+D'Mani Mellor|gb-eng|MUN
+Tony Young|gb-eng|MUN
+Luis Longstaff|gb-eng|LIV
+Wyn Davies||MCI,MUN
+Richie Wellens|gb-eng|MUN
+Herbert Heidenreich|de|BMG
+Noé Acosta|es|RMA
 Sebastian Hertner|de|VFB
-Felix Lohkemper|de|VFB
-Alexander Klitzpera|de|WOB
-Sebastian Stolze|de|WOB
-Orkan Çınar|tr|WOB
-Matthias Maucksch|de|WOB
-Mamoudou Karamoko|fr|WOB
-Paul Simonis|nl|WOB|||WOB
-Giuseppe Bigogno|it||||ACM,INT
-Gary Mills|gb-eng|||CL
-Tim Smolders|be||||S04
-Gianni Di Marzio|it||||NAP
+Marvin Pourie|de|S04|Marvin Pourié|||BVB,LIV
 Lajos Kovács|||||ROM,VFB
-Rob Maas|nl||||LEV
-Frank Schaefer|de||||LEV
-Carl-Heinz Rühl|de|||DFB|BVB
-Ron Suart|gb-eng||||CHE
+Massimo Agostini|it|ACM,NAP,ROM
+Klaus Ackermann|de|BMG,BVB
+Max Eberl|de|BMG,FCB
+Peter Hermann|de|HSV,LEV|||BVB,FCB,HSV,LEV,S04
+Manfred Müller|de|FCB||DFB
+Erich Maas|de|FCB
 Alfred Heiß|de|||DFB
-Gerry Ehrmann|de|||DFB
-Harry Koch|de|||DFB
-Reinhard Stumpf|de|||DFB
-Salvatore Lanna|it|ACM
-Joachim Fernandez|fr|ACM
-Alex Guerci|it|ACM
-Angelo Pagotto|it|ACM,NAP
-Richard Vanigli|it|ACM
-Massimo Pedrazzini|it|ACM
-Pierluigi Orlandini|it|ACM,INT
-Davide Pinato|it|ACM
-Fabrizio Ferron|it|ACM,INT
-Enzo Gambaro|it|ACM,NAP
-Luciano Zecchini|it|ACM
-Simone Andrea Ganz|it|ACM,JUV
-Stefano Carobbi|it|ACM
-Davide Di Molfetta|it|ACM
-Lorenzo Torriani|it|ACM
+Günter Kutowski|de|BVB||DFB
+Helmut Schneider|de|FCB|||BVB,FCB
+Herbert Laumen|de|BMG,SVW
+Wolfgang Kneib|de|BMG
+Erich Berko|de|||||VFB
+Sven Mende|de|VFB
+Michael Mutzel|de|SGE,VFB||||WOB
+Martín Rivas|uy|INT
+Gianluigi Roveta|it|JUV
+Bruno Carotti|fr|PSG
+Christian Groß|de|HSV,SVW|||SVW
+Felice Piccolo|it|JUV
+Rolf Geiger|de|VFB||DFB
+Alexander Klitzpera|de|||||FCB,WOB
+Nicolò Napoli|it|JUV
+Alessandro Renica|it|NAP
+Ken Reichel|de|||||HSV
+Mathyas Randriamamy|fr|PSG
 Ryan Garry|gb-eng|ARS
-James Shea|gb-eng|ARS
-Stewart Robson|gb-eng|ARS
-Terry Anderson|gb-eng|ARS
-Mark Howard|gb-eng|ARS
-Kenny Dyer||ARS,TOT
 Miguel Azeez|gb-eng|ARS
-Reice Charles-Cook|gb-eng|ARS
-Bernard Guignedoux|fr|ASM,PSG
+Ogechika Heil|de|HSV
+Martin Wasinski|be|S04
+Heiner Backhaus|de|||||BMG,S04,SVW
+Domenico Penzo|it|JUV,NAP,ROM
+Jude Soonsup-Bell|gb-eng|CHE
+Richard Vanigli|it|ACM
+Michael Schulze|de|WOB
+Yeray Hernández|es|RMA
+James Shea|gb-eng|ARS
+Pierluigi Orlandini|it|ACM,INT
+Olivier Renard|be|NAP
+Lion Semić|de|BVB
+Ashley Phillips|gb-eng|TOT
+Michael Ortega||LEV|Michael Javier Ortega|||BAR
+Gustavo Bartelt|ar|ROM
 Cyril Rool|fr|ASM
-Arnaud Dos Santos|fr|ASM
+Johannes Wurtz|de|SVW
+Igor Łasicki|pl|NAP
+David Pleat|gb-eng||||TOT
+Rodney Marsh|gb-eng|MCI
+Eduardo Belza|uy|ATM
+Trevor Storton|gb-eng|LIV
+Lothar Buchmann|de||||SGE,VFB
+Yusuf Kabadayı|de,tr|S04
+Dieter Koulmann|de|FCB||DFB
+Ayman Aourir|de|LEV||DFB
+Merlin Polzin|de||||HSV
+Charlie Sheringham|gb-eng|TOT
+Pere Romeu|es||||BAR
+Laurent Huard|fr||||PSG
+Edgar Schneider|de|FCB||DFB
+Jens Wemmer|de|||||SVW,WOB
+Lorenzo Torriani|it|ACM
+Antonio Arena|it|ROM
+Genesis Antwi|gb-eng|CHE
+Simone Farina|it|ROM
+Francesco Di Mariano|it|ROM
+Erminio Rullo|it|NAP||||INT
+Stiven Rivić|hr|S04
+Micky Droy|gb-eng|CHE
+Joris Van Hout|be|BMG
+Jon Otsemobor|gb-eng|LIV
+Silvano Benedetti|it|ROM
+Erminio Favalli|it|INT,JUV
+Stefano Bettarini|it|INT
+Félix Lacuesta|fr|ASM
+Jamie Clapham|gb-eng|TOT
+Kenneth Kronholm|de|WOB
+Mauro Bonomi|it|NAP
+Nicola Caccia|it|NAP
+Gerd Zimmermann|de|BMG||DFB
+Andrea Campagnolo|it|ROM
+Stefano Carobbi|it|ACM
+Shaquile Coulthirst|gb-eng|TOT|Shaq Coulthirst
+Markus Anfang|de|S04|||SVW|LEV
+Xabier Eskurza|es|BAR
+Vinny Samways|gb-eng|TOT
+Domenico Caso|it|INT,NAP
+Ernie Ackerley|gb-eng|MUN
+Giovanni Cervone|it|ROM
+Vincenzo Chiarenza|it|JUV
+Jack Barmby|gb-eng|MUN
+Reice Charles-Cook|gb-eng|ARS
+Nicola Mora|it|NAP
+Francisco Javier Bermejo|es|ATM
+Martin Stoll|de|VFB
+Ian Storey-Moore|gb-eng|MUN
+John Best|gb-eng|LIV
+Paul Warhurst|gb-eng|MCI
+Gabriele Moncini|it|JUV
+Juan José Jiménez Collar|es|RMA
+Benedikt Pliquett|de|HSV
+César Gómez|es|ROM||||RMA
+Maximiliano Estévez|ar|RMA
+Kristijan Đorđević||S04,VFB
+Paul Harrison|gb-eng|LIV
+Alan Navarro|gb-eng|LIV
+Tomislav Stipić|de||||SGE
+Malcolm Cacutalua|de|LEV
+John Cofie|de,gb-eng|MUN
+Ashton Götz|de|HSV
+Tom Mickel|de|HSV
+Nico Hidalgo|es|JUV
+Mirko Pigliacelli|it|ROM
+Jack Harper|es|RMA
+Sergio Juste|es|BAR
+Zoran Ban|hr|JUV
+Mike Newell|gb-eng|LIV
+Jimmy Juan|fr|ASM
+Sergiu Radu||VFB,WOB
+Rúben Lameiras|pt|TOT
+Davide Di Molfetta|it|ACM
+Patricio Toranzo|ar|BAR
+Daniyel Cimen|de|SGE
+Sebastian Hofmann|de|VFB
+Filipe Morais|pt|CHE
+Pascal Testroet|de|SVW||||S04
+Patrick Platins|de|WOB
+Manel Expósito|es|||||ATM,BAR
+Didier Christophe|fr|ASM
+Julian von Haacke|de|SVW
+Dennis Tueart|gb-eng|MCI
+Louis Floch|fr|ASM,PSG
+Connor Ogilvie|gb-eng|TOT
+Edoardo Soleri|it|ROM
+Konrad Fünfstück|de||||SVW
+Julen Arellano|es|BAR
+Francesco Scardina|it|JUV
+Marlon Frey|de|LEV
+Grégory Lacombe|fr|ASM
+Patrick Drewes|de|BVB,WOB||DFB
+Antonio Acosta Rivera|es|ATM
+Anto Grgić|hr|VFB|Anto Grgic
+Kurt Sommerlatt|de|FCB||DFB
+Filipe Gomes|br|ROM
+Antonio Paganin|it|INT
+Joachim Fernandez|fr|ACM
+Miguel Palencia|es|RMA
+David Bermudo|es|BAR
+Toni Moral|es|BAR,RMA
+Youness Bengelloun|fr|PSG
+Oronzo Pugliese|it||||ROM
+Manuel Giandonato|it|JUV
+Carles Domingo Pladevall|es|BAR
+Johann Carrasso|fr|ASM
+Cristian Gabriel Chávez|ar|BAR,NAP
+Peter Lübeke|de|HSV
+Árpád Fazekas||FCB||DFB
+Martín Cardetti|ar|PSG
+Javan Vidal|gb-eng|MCI
+Wolfgang Solz|de|SGE
+Francisco Manuel Durán|es|LIV
+Gino Fechner|de|||||RBL
+Pere Gratacós|es|BAR
+Alex Guerci|it|ACM
+Nakor Bueno|es|BAR
+Jaime Seoane Valenciano|es|RMA
+Djibril Sidibé|fr|ASM
+Grégory Thil|fr|RMA
+Ben Williams|gb-eng|MUN
+Robert Fleßers|de|BMG
+Jérémy Guillemenot|fr,pt|||||BAR
+Pedro Delgado|pt|INT
+Angelo Pagotto|it|ACM,NAP
+Adriano Novellini|it|JUV
+Arnaud Dos Santos|fr|ASM|Arnaud dos Santos
+David Cubillo|es|ATM
+Antonio Orejuela|es|ATM
+Giuseppe Taglialatela|it|NAP
+Bernard Guignedoux|fr|ASM,PSG
+Iván Benítez|es|BAR
+Moha Moukhliss|es|RMA
+Jonas Arweiler|de|||||BVB
+Farid Benstiti|fr||||PSG
+Francesco Statuto|it|ROM
+Dren Feka|de|HSV
+Marco Ferreira|pt|ATM
+Dieter Bast|de|LEV
+Reinhold Fanz|de|||DFB|SGE,VFB
+Arie van Lent|de,nl|BMG,SGE,SVW||DFB|BMG
+Jean-Claude Bras|fr|PSG
+Jean-François Beltramini|fr|PSG
+Jean-Louis Garcia|fr|ASM
+Salvatore Gambino|de|BVB
+Jean-Marc Ferratge|fr|ASM
+Jean-Pierre Destrumelle|fr|PSG|||PSG
 Jean-Pierre Dogliani|fr|ASM,PSG
-Fritz Emeran|fr|ASM
+Uwe Weidemann|de|S04
+Cristian Fiél|de|VFB|||RBL
+Heinz Ditgens|de|BMG|||BMG
+Jonny Otten|de|SVW||DFB
+Jérôme Polenz|de|SVW|Jérome Polenz||SGE,WOB
+Alexander Voigt|de|BMG
+Filip Tapalović|hr|S04|||HSV
+Roy Präger|de|HSV,WOB
+André Gumprecht|de|LEV
+Michael Kraft|de||||SGE,SVW
+Volkan Ünlü|de|S04
+Marco van Hoogdalem|nl|S04||DFB
+Marijo Marić|hr|VFB
+Michael Woods|gb-eng|CHE
+Anel Džaka|de|LEV
+Mark Howard|gb-eng|ARS
+Sergio Díaz|es|RMA
+Iván Rocha|br|ATM
+Omar da Fonseca|ar|ASM,PSG
+Max Thompson|gb-eng|LIV
 Philippe Tibeuf|fr|ASM
 Pierre Mosca|fr|ASM
-Jean-Louis Garcia|fr|ASM
-Jean-Marc Ferratge|fr|ASM
-Omar da Fonseca|ar|ASM,PSG
-Félix Lacuesta|fr|ASM
-Matheus Carvalho|br|ASM
-Jimmy Juan|fr|ASM
-Grégory Lacombe|fr|ASM
-Didier Christophe|fr|ASM
-Louis Floch|fr|ASM,PSG
-Johann Carrasso|fr|ASM
-Djibril Sidibé|fr|ASM
-Umaro Embaló|pt|ASM|Úmaro Embaló
-Antonio Calle|es|ATM
-Ángel Bernabé|es|ATM
-Cenk Güvenç|de,tr|ATM
+Andrés Mendieta|es|RMA
+Manuel Canabal|es|RMA
+Sebastião Pereira do Nascimento|br|VFB|Didi
+İlyas Tüfekçi|tr|S04,VFB
+Bradley Collins|gb-eng|CHE
+Hans Segers|nl|TOT
+Raffaele Bianco|it|JUV
+Braydon Manu|de|HSV
+Roberto Rojas|es|RMA
+Fabio Gatti|it|NAP
+Massimo Pedrazzini|it|ACM
+Adrian Kunz||SVW||DFB
+Alan Waddle|gb-eng|LIV||CL
+Amador Lorenzo|es|BAR,RMA
+Manuel Tena López|es|RMA|Manuel Tena
+Antonio Calle|es|||||ATM
+Ednilson|pt|ROM
+Davide Pinato|it|ACM
+Enzo Gambaro|it|ACM,NAP
+Fabio Petruzzi|it|ROM
+Bernd Gersdorff|de|FCB
+Francesco Mancini|it|NAP
+Franco Varrella|it|JUV
+Xavier Roca Mateo|es|BAR
 Javi Poves|es|ATM
+Michael Ngoo|gb-eng|LIV
+Karim Kerkar|fr|MCI
+Luis Costa Juan|es|RMA
+Juan Quero|es|RMA
+Manu Sánchez|es|RMA
+Luciano Zecchini|it|ACM
+Marco Landucci|it|INT
+Fabrizio Ferron|it|ACM,INT
+Raffaele Pucino|it|NAP
+Óscar Arpón|es|BAR
+Russell Beardsmore|gb-eng|MUN
+Salvatore Matrecano|it|NAP
+Sergio Pellizzaro|it|INT,ROM
+Vito D'Amato|it|INT,ROM
+Torben Müsel|de|BMG
+Simone Andrea Ganz|it|ACM,JUV
+Jhon Pírez|uy|CHE
+Davide Bariti|it|NAP
+Sergio González Testón|es|ATM
+Gaëtan Robail|fr|PSG
+Fritz Emeran|fr|||||ASM
+Florian Heller|de|FCB
+David Raven|gb-eng|LIV
+Hakan Aslantaş|de,tr|||||VFB
+Timothy Eyoma|gb-eng|TOT|TJ Eyoma
+Pascal Borel|de|RBL,SVW
+Harald Spörl|de|HSV
+Stephan Paßlack|de|BMG,SGE
+Sebastian Ernst|de|S04
+Thomas Kroth|de|BVB,HSV,SGE||DFB
+Bernd Korzynietz|de|BMG,WOB
+Markus Heppke|de|S04
+Arthur Rowe|gb-eng|TOT|||TOT
+Christopher Gäng|de|RBL
+Martin Hess|de|SGE||||VFB
+Andrés Imperiale|ar|RMA
+Andy Barcham|gb-eng|TOT
+Anthony Barness|gb-eng|CHE
 Juan Sabas|es|ATM
 Diego Díaz Garrido|es|ATM
 Manuel Alfaro|es|ATM
-Juan José Enríquez|es|ATM,BAR
-David Cubillo|es|ATM
-Antonio Orejuela|es|ATM
+Andrea Luci|it|JUV
+Christian Titz|de||||HSV
+Chris Day|gb-eng|TOT
+Conor Thomas|gb-eng|LIV
+Raffaele Di Fusco|it|NAP
+Danny Granville|gb-eng|CHE,MCI
+Darren Caskey|gb-eng|TOT
+Doug Livermore|gb-eng|LIV|||TOT
+Pierre Vermeulen|nl|PSG
+Ralf Weber|de|SGE
 Emilio Guerra|es|ATM,BAR
-José Pacheco Gómez|es|ATM
-Iván Rocha|br|ATM
-Ramón Cabrero|ar,es|ATM
-Eduardo Belza|uy|ATM
-Marco Ferreira|pt|ATM
-Javier del Pino González|es|ATM
-Manel Expósito|es|ATM,BAR
-José Juan Luque|es|ATM
-Antonio Acosta Rivera|es|ATM
-Manu Hervás|es|ATM
-Francisco Javier Bermejo|es|ATM
-Sergio González Testón|es|ATM
-Sergio Castel|es|ATM
-Sergio Juste|es|BAR
-Jesús Rodríguez Tato|es|BAR
-Patricio Toranzo|ar|BAR
-Michael Ortega||BAR,LEV|Michael Javier Ortega
-Pere Gratacós|es|BAR
-David Bermudo|es|BAR
-Toni Moral|es|BAR,RMA
-Cristian Gabriel Chávez|ar|BAR,NAP
-Carles Domingo Pladevall|es|BAR
-Xabier Eskurza|es|BAR
-Iván Benítez|es|BAR
-Nakor Bueno|es|BAR
-Amador Lorenzo|es|BAR,RMA
-Xavier Roca Mateo|es|BAR
-Óscar Arpón|es|BAR
+Philipp Bönig|de|||||FCB
+Garry Brooke|gb-eng|TOT
+Gary Roberts|gb-eng|LIV
+Glyn Pardoe|gb-eng|MCI
 Juan Carlos Rojo|es|BAR
+Erik Majetschak|de|RBL
+Grant Hall|gb-eng|TOT
+Alessandro Riedle|de||||BMG|LIV,VFB
 Sebastián Herrera Zamora|es|BAR
-Julián Rubio|es|BAR
-Julen Arellano|es|BAR
-Nico Frommer|de|BMG,RBL,SGE,VFB
-Stephan Paßlack|de|BMG,SGE
-Marcelo Pletsch|de|BMG
-Bernd Korzynietz|de|BMG,WOB
-Heiner Backhaus|de|BMG,S04
-Robert Fleßers|de|BMG
-Alexander Voigt|de|BMG
-Joris Van Hout|be|BMG
-Heinz Ditgens|de|BMG|||BMG
 Dimo Wache|de|BMG
-Gerd Zimmermann|de|BMG||DFB
-Arie van Lent|de,nl|BMG,SGE,SVW||DFB|BMG
-Keanan Bennetts|gb-eng|BMG,TOT
-Torben Müsel|de|BMG
+Ansgar Brinkmann|de|SGE
+Fritz Pott|de|||DFB
+Wolfgang Hesl|de|HSV
+Aaron Opoku|de|HSV
+Keanan Bennetts|gb-eng|BMG||||TOT
+Horst Heese|de|HSV,SGE|||SGE
+Michaël Goossens|be|S04
+Irurzun|es|RMA
+Pablo Gil|es|RMA
+Toni Schumacher|de||Anton Schumacher|DFB
+Juan José Enríquez|es|ATM,BAR
+Adrian Stanilewicz|de,pl|LEV
+Ian Bishop|gb-eng|MCI
+Davide Bettella|it|INT
+Umaro Embaló|pt|ASM|Úmaro Embaló
+Javier del Pino González|es|ATM
+Clive Walker|gb-eng|CHE
+Philipp Prosenik||ACM||||CHE
+Kenny Dyer||ARS,TOT
+Javier Velayos|es|||||RMA
+José Pacheco Gómez|es|ATM
+Juan Planelles|es|RMA
+Julián Rubio|es|BAR
+José Juan Luque|es|ATM
+Justin Eilers|de|SVW||||WOB
+Maximilian Haas|de|FCB
+Marc Lamti|de|LEV
+Peter Perchtold|de|VFB|||VFB
+Manu Hervás|es|||||ATM
+Maxime Awoudja|de|VFB||||FCB
+Stefano Cugurra Teco|br|ROM
+Sergio Castel|es|ATM
+Jamie Cumming|gb-eng|CHE
+Lorenzo González|es|MCI
+Matheus Carvalho|br|ASM
+Pierre Ducrocq|fr|PSG
+Neil Shipperley|gb-eng|CHE
+Juan Carlos Menseguez|ar|WOB
+Marek Leśniak|pl|LEV
+Umut Koçin|de,tr|RBL
+Ken Shellito|gb-eng|CHE|||CHE
+Nigel Spackman|gb-eng|CHE,LIV
+Rory Allen|gb-eng|TOT
+Ramón Cabrero|ar,es|ATM
+Ángel Bernabé|es|ATM
+Marco Pischorn|de|VFB
+Franco Tongya|it|||||JUV
+Mert Yilmaz|tr||Mert Yılmaz|||FCB,RBL
+Shwan Jalal|gb-eng|TOT
+Attilio Tesser|it|NAP
+Cenk Güvenç|de,tr|||||ATM
+Terry Anderson|gb-eng|ARS
+Uli Maslo|de||||BVB,S04
+Marcelo Pletsch|br,de|BMG
+Jake Cain|gb-eng|LIV
+Benno Möhlmann|de|HSV,SVW|||HSV
+Willi Evseev|de|WOB
+Daniel Bauer|de||||WOB
+Erhan Önal|tr|FCB
+Marcelo Pitaluga|br|LIV
+Lilian Egloff|de|VFB
+Clinton Mola|gb-eng|VFB||||CHE
+Andrea Agostinelli|it|NAP
+Giancarlo Alessandrelli|it|JUV
+Eugen Bopp|de|||||FCB
+Karl-Heinz Marotzke|de||||S04
 Wilhelm Sturm|de|BVB||DFB
 Theodor Redder|de|BVB||DFB
-Thomas Kroth|de|BVB,HSV,SGE||DFB
-Jonas Arweiler|de|BVB
-Lion Semić|de|BVB
-Salvatore Gambino|de|BVB
-Patrick Drewes|de|BVB,WOB||DFB
-Ken Shellito|gb-eng|CHE|||CHE
-Michael Woods|gb-eng|CHE
-Nigel Spackman|gb-eng|CHE,LIV
-Joe Keenan|gb-eng|CHE
-Clive Walker|gb-eng|CHE
-Bradley Collins|gb-eng|CHE
-Danny Granville|gb-eng|CHE,MCI
-Filipe Morais|pt|CHE
-Jhon Pírez|uy|CHE
-Jamie Cumming|gb-eng|CHE
-Neil Shipperley|gb-eng|CHE
-Genesis Antwi|gb-eng|CHE
-Jude Soonsup-Bell|gb-eng|CHE
-Kurt Sommerlatt|de|FCB||DFB
-Florian Heller|de|FCB
-Erhan Önal|tr|FCB
-Eugen Bopp|de|FCB
-Edgar Schneider|de|FCB||DFB
-Árpád Fazekas||FCB||DFB
-Philipp Bönig|de|FCB
-Bernd Gersdorff|de|FCB
-Dieter Koulmann|de|FCB||DFB
-Maximilian Haas|de|FCB
-Torben Rhein|de|FCB
-Mert Yilmaz|tr|FCB,RBL|Mert Yılmaz
-Horst Heese|de|HSV,SGE|||SGE
-Peter Lübeke|de|HSV
-Harald Spörl|de|HSV
-Benedikt Pliquett|de|HSV
-Benno Möhlmann|de|HSV,SVW|||HSV
-Markus Karl|de|HSV
-Tom Mickel|de|HSV
-Björn Schlicke|de|HSV
-Ashton Götz|de|HSV
-Dren Feka|de|HSV
-Roy Präger|de|HSV,WOB
-Braydon Manu|de|HSV
-Wolfgang Hesl|de|HSV
-Ogechika Heil|de|HSV
-Aaron Opoku|de|HSV
-Erminio Rullo|it|INT,NAP
-Stefano Bettarini|it|INT
-Erminio Favalli|it|INT,JUV
-Domenico Caso|it|INT,NAP
-Antonio Paganin|it|INT
-Vito D'Amato|it|INT,ROM
-Sergio Pellizzaro|it|INT,ROM
-Marco Landucci|it|INT
-Davide Bettella|it|INT
-Pedro Delgado|pt|INT
-Andrea Papetti|it|INT
-Andrea Luci|it|JUV
-Zoran Ban|hr|JUV
-Raffaele Bianco|it|JUV
-Domenico Penzo|it|JUV,NAP,ROM
-Vincenzo Chiarenza|it|JUV
-Francesco Scardina|it|JUV
-Manuel Giandonato|it|JUV
-Adriano Novellini|it|JUV
-Giancarlo Alessandrelli|it|JUV
-Franco Varrella|it|JUV
-Gabriele Moncini|it|JUV
-Nico Hidalgo|es|JUV
-Franco Tongya|it|JUV
-Anel Džaka|de|LEV
-Marc Lamti|de|LEV
-Markus Anfang|de|LEV,S04|||SVW
-Dieter Bast|de|LEV
-Marlon Frey|de|LEV
-Malcolm Cacutalua|de|LEV
-André Gumprecht|de|LEV
-Marek Leśniak|pl|LEV
-Adrian Stanilewicz|de,pl|LEV
-Trevor Storton|gb-eng|LIV
-Michael Ngoo|gb-eng|LIV
-Conor Thomas|gb-eng|LIV
-Jon Otsemobor|gb-eng|LIV
-David Raven|gb-eng|LIV
-Gary Roberts|gb-eng|LIV
-Doug Livermore|gb-eng|LIV|||TOT
-Alan Navarro|gb-eng|LIV
-Mike Newell|gb-eng|LIV
-Francisco Manuel Durán|es|LIV
-Paul Harrison|gb-eng|LIV
-Alan Waddle|gb-eng|LIV||CL
-Max Thompson|gb-eng|LIV
-Marcelo Pitaluga|br|LIV
-Jake Cain|gb-eng|LIV
-Ian Bishop|gb-eng|MCI
-Rodney Marsh|gb-eng|MCI
-Karim Kerkar|fr|MCI
-Glyn Pardoe|gb-eng|MCI
-Paul Warhurst|gb-eng|MCI
-Dennis Tueart|gb-eng|MCI
-Lorenzo González|es|MCI
-Ian Storey-Moore|gb-eng|MUN
-Russell Beardsmore|gb-eng|MUN
-John Cofie|de,gb-eng|MUN
-Ernie Ackerley|gb-eng|MUN
-Jack Barmby|gb-eng|MUN
-Ben Williams|gb-eng|MUN
-Olivier Renard|be|NAP
-Giuseppe Taglialatela|it|NAP
-Raffaele Di Fusco|it|NAP
-Francesco Mancini|it|NAP
-Raffaele Pucino|it|NAP
-Andrea Agostinelli|it|NAP
-Davide Bariti|it|NAP
-Fabio Gatti|it|NAP
-Salvatore Matrecano|it|NAP
-Attilio Tesser|it|NAP
-Mauro Bonomi|it|NAP
-Igor Łasicki|pl|NAP
-Nicola Mora|it|NAP
-Nicola Caccia|it|NAP
-Pierre Vermeulen|nl|PSG
-Mathyas Randriamamy|fr|PSG
-Youness Bengelloun|fr|PSG
-Pierre Ducrocq|fr|PSG
-Martín Cardetti|ar|PSG
-Gaëtan Robail|fr|PSG
-Jean-Claude Bras|fr|PSG
-Jean-François Beltramini|fr|PSG
-Jean-Pierre Destrumelle|fr|PSG|||PSG
-Pascal Borel|de|RBL,SVW
-Christopher Gäng|de|RBL
-Erik Majetschak|de|RBL
-Umut Koçin|de,tr|RBL
-Gino Fechner|de|RBL
-Pablo Gil|es|RMA
-Manuel Canabal|es|RMA
-Roberto Rojas|es|RMA
-Andrés Mendieta|es|RMA
-Sergio Díaz|es|RMA
-Luis Costa Juan|es|RMA
-Juan José Jiménez Collar|es|RMA
-César Gómez|es|RMA,ROM
-Manuel Tena López|es|RMA|Manuel Tena
-Manu Sánchez|es|RMA
-Maximiliano Estévez|ar|RMA
-Miguel Palencia|es|RMA
-Juan Quero|es|RMA
-Andrés Imperiale|ar|RMA
-Irurzun|es|RMA
-Grégory Thil|fr|RMA
-Javier Velayos|es|RMA
-Mino|es|RMA
-Juan Planelles|es|RMA
-Krzysztof Król|pl|RMA
-Jaime Seoane Valenciano|es|RMA
-Jack Harper|es|RMA
-Yeray Hernández|es|RMA
-Moha Moukhliss|es|RMA
-Francesco Statuto|it|ROM
-Ednilson|pt|ROM
-Simone Farina|it|ROM
-Fabio Petruzzi|it|ROM
-Silvano Benedetti|it|ROM
-Andrea Campagnolo|it|ROM
-Stefano Cugurra Teco|br|ROM
-Giovanni Cervone|it|ROM
-Francesco Di Mariano|it|ROM
-Enrico Annoni|it|ROM
-Mirko Pigliacelli|it|ROM
-Edoardo Soleri|it|ROM
-Gustavo Bartelt|ar|ROM
-Filipe Gomes|br|ROM
-Antonio Arena|it|ROM
-Hermann Eppenhoff|de|S04|||BVB,VFB
-Thorsten Legat|de|S04,SGE,SVW,VFB||DFB
-İlyas Tüfekçi|tr|S04,VFB
-Markus Heppke|de|S04
-Sebastian Ernst|de|S04
-Martin Wasinski|be|S04
-Pascal Testroet|de|S04,SVW
-Volkan Ünlü|de|S04
-Stiven Rivić|hr|S04
-Marco van Hoogdalem|nl|S04||DFB
-Uwe Weidemann|de|S04
-Kristijan Đorđević||S04,VFB
-Filip Tapalović|hr|S04|||HSV
-Yusuf Kabadayı|de,tr|S04
-Michaël Goossens|be|S04
-Martin Hess|de|SGE,VFB
-Daniyel Cimen|de|SGE
-Ralf Weber|de|SGE
-Wolfgang Solz|de|SGE
-Ansgar Brinkmann|de|SGE
-Egon Coordes|de|SVW,VFB|||HSV,VFB
-Erhan Albayrak|de|SVW
-Johannes Wurtz|de|SVW
-Adrian Kunz||SVW||DFB
-Julian von Haacke|de|SVW
-Jérôme Polenz|de|SVW|Jérome Polenz||SGE,WOB
-Jonny Otten|de|SVW||DFB
-Charlie Sheringham|gb-eng|TOT
-Garry Brooke|gb-eng|TOT
-Darren Caskey|gb-eng|TOT
-Grant Hall|gb-eng|TOT
-Chris Day|gb-eng|TOT
-Vinny Samways|gb-eng|TOT
-Shwan Jalal|gb-eng|TOT
-Arthur Rowe|gb-eng|TOT|||TOT
-Hans Segers|nl|TOT
-Timothy Eyoma|gb-eng|TOT|TJ Eyoma
-Connor Ogilvie|gb-eng|TOT
-Shaquile Coulthirst|gb-eng|TOT|Shaq Coulthirst
-Rory Allen|gb-eng|TOT
-Ashley Phillips|gb-eng|TOT
-Andy Barcham|gb-eng|TOT
-Rúben Lameiras|pt|TOT
-Marco Pischorn|de|VFB
-Martin Stoll|de|VFB
-Alessandro Riedle|de|VFB|||BMG
-Sebastian Hofmann|de|VFB
-Günther Schäfer|de|VFB|||VFB
-Cristian Fiél|de|VFB|||RBL
-Peter Krieger|de|VFB||DFB
-Maxime Awoudja|de|VFB
-Marijo Marić|hr|VFB
-Lilian Egloff|de|VFB
-Clinton Mola|gb-eng|VFB
-Sebastião Pereira do Nascimento|br|VFB
-Peter Perchtold|de|VFB|||VFB
-Sergiu Radu||VFB,WOB
-Manuel Schwenk|de|VFB
-Hakan Aslantaş|de,tr|VFB
-Kenneth Kronholm|de|WOB
-Justin Eilers|de|WOB
-Patrick Platins|de|WOB
-Juan Carlos Menseguez|ar|WOB
-Willi Evseev|de|WOB
-Michael Schulze|de|WOB
-Jens Wemmer|de|WOB
-Klaus Gerwien|de|WOB
-Pere Romeu|es||||BAR
-Konrad Fünfstück|de||||SVW
-Michael Kraft|de||||SGE,SVW
-David Pleat|gb-eng||||TOT
-Bryn Gunn|gb-eng|||CL
-Merlin Polzin|de||||HSV
-Christian Titz|de||||HSV
-Daniel Bauer|de||||WOB
-Karl-Heinz Marotzke|de||||S04
-Uli Maslo|de||||BVB,S04
-Rolf Schafstall|de||||S04
-Dietmar Schwager|de||||S04
 Gustav Wieser|||||S04,SGE
-Oronzo Pugliese|it||||ROM
-Lothar Buchmann|de||||SGE,VFB
-Reinhold Fanz|de|||DFB|SGE,VFB
-Tomislav Stipić|de||||SGE
-Farid Benstiti|fr||||PSG
-Laurent Huard|fr||||PSG
-Fritz Pott|de|||DFB
-Toni Schumacher|de||Anton Schumacher|DFB
+Dietmar Schwager|de||||S04
+Markus Karl|de|HSV
+Björn Schlicke|de|HSV
+Rolf Schafstall|de||||S04
 Wolfgang Seel|de|||DFB
-Diego De Ascentis|it|ACM
-Matteo Ardemagni|it|ACM
-Vinicio Verza|it|ACM,JUV
-Akande Ajide||ACM,ROM
-Amedeo Mangone|it|ACM,ROM
-Giulio Zignoli|it|ACM
-Antonio Rigamonti|it|ACM
-Riccardo Allegretti|it|ACM
-Matteo Serafini|it|ACM
-Davide Gavazzi|it|ACM
-Gianluca Sordo|it|ACM
-José Germano de Sales|br|ACM
-Luciano Gaudino|it|ACM
-Riccardo Sogliano|it|ACM
-Stefano Salvatori|it|ACM
-Urano Navarrini|it|ACM
-Rufo Emiliano Verga|it|ACM
-Massimo Silva|it|ACM,INT
-Maurizio Turone|it|ACM,ROM
-Nello Santin|it|ACM||CL
-Riccardo Piscitelli|it|ACM
-Marcos Ariel de Paula|br|ACM|Marcos de Paula
-Gian Filippo Felicioli|it|ACM
-Alessio Innocenti|ar,it|ACM
-Andrea De Vito|it|ACM
-Filippo De Col|it|ACM
-Marco Esposito|it|ACM
-Giovanni Crociata|it|ACM
-Stefano Gori|it|ACM
-Alex Forsyth||ARS,MUN
-Abu Ogogo|gb-eng|ARS
-Anton Blackwood||ARS,TOT
-Mark Flatts|gb-eng|ARS
-Jason Banton|gb-eng|ARS,LIV,TOT
-David Cork|gb-eng|ARS
-Vincent van den Berg|nl|ARS
-Alberto Méndez|de|ARS|Alberto Mendez
-Chris Whyte|gb-eng|ARS
-Martin Hayes|gb-eng|ARS
-Brian Marwood|gb-eng|ARS
-Steve Gatting|gb-eng|ARS
-Paul Shaw|gb-eng|ARS
-Jason Crowe|gb-eng|ARS
-Gary Goodchild|gb-eng|ARS
-Gastón Rodríguez|uy|ARS|Gastón Rodríguez Maeso
-Bernard Gardon|fr|ASM
-Bruno Irles|fr|ASM
-Gary Coulibaly|fr|ASM
-Laurent Viaud|fr|ASM
-Luc Sonor|fr|ASM
-Sébastien Chabbert|fr|ASM
-Pascal Janin|fr|ASM
-Patrick Delamontagne|fr|ASM
-Abel Thermeus|fr|ASM
-Yves Chauveau|fr|ASM
-Éric Guérit|fr|ASM
-Torben Joneleit|de|ASM
-Sébastien Carole|fr|ASM
-Éric Cubilier|fr|ASM,PSG
-Marko Muslin|fr|ASM
-Yannick Quesnel|fr|ASM
-Axel Maraval|fr|ASM
-Victor Chou|es|ATM
-Pablo Sicilia|es|ATM
-Mário Tilico|br|ATM
-Raúl Cámara|es|ATM
-Ricardo Pérez de Zabalza|es|ATM|Ricardo Pérez de Zabalza Goytre
-Julián Vara|es|ATM
-Antonio Rivas|es|ATM
-Fernando Llorente Mañas|es|ATM
-Juan Carlos Gómez Diaz|es|ATM
-Rafael Fernández Martínez|es|ATM
-Ramón González Expósito|es|ATM
-Joaquín Parra|es|ATM,RMA
-Francisco Manuel Ruano Bausán|es|ATM
-José María Quevedo|es|ATM
-Francisco Javier Mori Cuesta|es|ATM|Pirri Mori
-Jesús Muñoz Calonge|es|ATM
-Andrei Frascarelli|br|ATM
-Eugenio Bustingorri|es|ATM
-Enrique Vicente Hernández|es|ATM
-Jesús María Zubiarraín Arguiñano|es|ATM
-Fran Sánchez|es|ATM|Fran Rodríguez
-Juan Moreno Fernández|es|ATM
-Antonio Campillo|es|ATM
-Jony López|es|BAR
-Rafael Zuviría|ar|BAR
-Albert Puigdollers|es|BAR
-Goran Marić|es|BAR
-Jaume Sobregrau|es|BAR
-Miguel Martínez de Corta|es|BAR
-Canito|es|BAR
-Fali|es|BAR|Rafael Romero
-Felipe Sanchón|es|BAR
-Bio|br|BAR|Williams Silvio Modesto Verísimo
-Ramón Masó|es|BAR
-David García Haro|es|BAR
-Manolo Hierro|es|BAR
-Ismael Santiago López|es|BAR
-Julio José Iglesias Rouget|es|BAR
-José Francisco Mora|es|BAR
-Emilio Gutiérrez González|es|BAR
-Jiménez|es|BAR
-Marc Fernández Gracia|es|BAR
-Ramón Montesinos|es|BAR
-Francisco Javier Sánchez Jara|es|BAR
-Pablo Sanz Iniesta|es|BAR
-Xavier Escaich i Ferrer|es|BAR
-Mark Angel|gb-eng|BAR
-Sergio Cirio|es|BAR
-Jordi Masó Ribas|es|BAR
-José Pablo García Castany|es|BAR
-Juanan Entrena|es|BAR
-Unai Hernández|es|BAR
-Claus Reitmaier|de|BMG,WOB
-Sebastian Schachten|de|BMG
-Ulrich Surau|de|BMG
-Bekim Kastrati|de|BMG
+Klaus Gerwien|de|WOB
+Hermann Eppenhoff|de|S04|||BVB,VFB
+Stewart Robson|gb-eng|ARS
+Mino|es|RMA
+Thorsten Legat|de|S04,SGE,SVW,VFB||DFB
+Joe Keenan|gb-eng|CHE
+Jesús Rodríguez Tato|es|BAR
+Krzysztof Król|pl|||||RMA
+Günther Schäfer|de|VFB|||VFB
+Egon Coordes|de|SVW,VFB|||HSV,VFB
+Andrea Papetti|it|INT
+Torben Rhein|de|FCB
+Nico Frommer|de|BMG,RBL,SGE,VFB
+Salvatore Lanna|it|ACM
+Peter Krieger|de|VFB||DFB
+Manuel Schwenk|de|||||VFB
+Enrico Annoni|it|ROM
+Erhan Albayrak|de,tr|SVW||||HSV
+Bryn Gunn|gb-eng|||CL
+Theodor Hoffmann|de|VFB
+Hans-Peter Makan|de|VFB
+Fernando Orsi|it|ROM
+Nils Schmäler|de|VFB
 Kurt Pinkall|de|BMG
-Alexander Dercho|de|BMG,SGE|Alexander Krük
-Christoph Budde|de|BMG
-Norbert Ringels|de|BMG
-Hans-Jörg Criens|de|BMG
-Franz Brungs|de|BMG,BVB||DFB
-Peter van Houdt|be|BMG|Peter Van Houdt
-Michael Melka|de|BMG
-Macchambes Younga-Mouhani|de|BMG
-Moses Lamidi|de|BMG
-Tobias Raschl|de|BMG
-Quido Lanzaat|nl|BMG
-Bajram Sadrijaj|de|BVB
-Bernd Klotz|de|BVB,VFB
-Lothar Sippel|de|BVB,SGE
-Damir Vrančić|de|BVB
-Jürgen Wegmann|de|BVB,FCB,S04
-Norbert Dickel|de|BVB||DFB
-Lothar Huber|de|BVB|||BVB
-Emmanuel Krontiris|de|BVB
-Lars Müller|de|BVB,RBL
-Steffen Karl|de|BVB,MCI
-Thomas Hengen|de|BVB,WOB||DFB
-Carsten Wolters|de|BVB
-Marcel Höttecke|de|BVB
-Laurent Charvet|fr|CHE,MCI
-Bert Murray|gb-eng|CHE
-Jimmy Smith|gb-eng|CHE
-Mike Fillery|gb-eng|CHE
-Kevin Hitchcock|gb-eng|CHE
-Alex Kiwomya|gb-eng|CHE
-Bernard Lambourde|fr|CHE
-Ben Gordon|gb-eng|CHE
-Gustavo Lazzaretti|br|CHE
-Ian Hutchinson|gb-eng|CHE
-David Speedie||CHE,LIV
-Mark Falco||CHE,TOT
-Mark Stein|gb-eng|CHE
-Gordon Davies||CHE,MCI
-Jim Barron|gb-eng|CHE
-Ray Lewington|gb-eng|CHE
-Billy Clifford|gb-eng|CHE
-Charlie Brown|gb-eng|CHE
-Erwin Hadewicz|de|FCB,VFB
-Dieter Frey|de|FCB,SVW
-Adolf Kunstwadl|de|FCB||DFB
-Barbaros Barut|de,tr|FCB
-Sven Scheuer|de|FCB||DFB
-Phillipp Steinhart|de|FCB
-Dieter Danzberg|de|FCB
-Saër Sène|fr|FCB
-Manfred Bender|de|FCB
-Manuel Wintzheimer|de|FCB
-Raphael Obermair|de|FCB
-Erdal Öztürk|de|FCB
-Marcel Żyłła|pl|FCB|Marcel Zylla
-Markus Schupp|de|FCB,HSV,SGE||DFB
-Mladen Pralija|hr|HSV
-Jochen Seitz|de|HSV,S04,VFB
-Peter Lux|de|HSV||DFB
-Stefan Wächter|de|HSV
-Uwe Hain|de|HSV,WOB
-Mattia Maggio|de|HSV,VFB
-Moritz Heyer|de|HSV
-Andreas Sassen|de|HSV
-Sebastian Jakubiak|de|HSV
-Mario Fillinger|de|HSV
-Alexander Laas|de|HSV,RBL,WOB
-Heinz Gründel|de|HSV,SGE
-Jonas David|de|HSV
-Alexander Laukart|de|HSV
-Andrea Zanchetta|it|INT
-Marco Achilli|it|INT
-Paulo Costa|pt|INT
-Renato Cipollini|it|INT
-Dario Passoni|it|INT,NAP
-Mirko Conte|it|INT,NAP
-Beniamino Abate|it|INT,NAP
 Lorenzo Tassi|it|INT
-Felice Natalino|it|INT
-Giorgio Dellagiovanna|it|INT||CL
-Mario Facco|it|INT
-Francesco Forte|it|INT
-Mirko Taccola|it|INT,NAP
-Daniel Bessa|br|INT
-Giuseppe De Feudis|it|INT
-Giuseppe Massa|it|INT,NAP
-Stefano Vecchi|it|INT
-Enrico Baldini|it|INT
-Marco Sala|it|INT
-Alberto Coramini|it|JUV
-Paolo Viganò|it|JUV,ROM
-Vincent Péricard|fr|JUV
-Riccardo Maniero|it|JUV
+Erwin Hadewicz|de|FCB,VFB
+Steffen Lang|de|VFB
+Mark Angel|gb-eng|BAR
+José Antonio Ríos Reina|es|RMA
+Ray Lewington|gb-eng|CHE
+Sidney Raebiger|de|RBL||DFB
+Enrico Maaßen|de||||BVB
+Danny Röhl|de||||FCB,RBL
+Chris Fairclough|gb-eng|TOT
+Chris Whyte|gb-eng|ARS
+Christian Brand|de|SVW,WOB|||SVW
+Jonatan Giráldez|es||||BAR
+Gennaro Scarlato|it|NAP
+Vinicio Verza|it|ACM,JUV
+Robert Schlienz|de|VFB||DFB
 Giuseppe Zaniboni|it|JUV
 Alessandro Dal Canto|it|JUV
-Franco Carrera|it|JUV
-Marco De Marchi|it|JUV,ROM
-Rej Volpato|it|JUV
-Marco Zamboni|it|JUV,NAP
-Filippo Boniperti|it|JUV
-Corrado Grabbi|it|JUV
-Massimo Paci|it|JUV
-Bruno Limido|it|JUV
-Carlo Osti|it|JUV
-Francesco Margiotta|it|JUV
-Fabrizio Caligara|it|JUV
-Markus Happe|de|LEV,S04||DFB
-Markus Daun|de|LEV,SVW
-Markus von Ahlen|de|LEV
 Claus-Dieter Wollitz|de|LEV,S04,WOB||DFB
-Lucas dos Santos Rocha da Silva|br|LEV|Lucas Dos Santos Rocha Da Silva
-Marquinhos|br|LEV|Marcos Vicente dos Santos
-Rodrigo José Queiroz das Chagas|br|LEV|Rodrigo José Queiroz Chagas
-Alexander Meyer|de|LEV
-Jürgen Gelsdorf|de|LEV|||BMG,LEV
-Kevin Bukusu|de|LEV
-Maximilian Wagener|de|LEV
-Timo Röttger|de|LEV,RBL
-Benjamin Kirsten|de|LEV
-René Rydlewicz|de|LEV
-Peter McDonnell|gb-eng|LIV
-Ian Armstrong|gb-eng|LIV
-Vincent Weijl|nl|LIV
-Ryan Crowther|gb-eng|LIV
-Robbie Threlfall|gb-eng|LIV
-Peter Wall|gb-eng|LIV
-Calum Woods|gb-eng|LIV
-Charlie Barnett|gb-eng|LIV
-Willie Carlin|gb-eng|LIV
-Phil Boersma|gb-eng|LIV
-Tyrell Belford|gb-eng|LIV
-Joe Maguire|gb-eng|LIV
-Tommy Tynan|gb-eng|LIV
-James Norris|gb-eng|LIV
-Adam Phillips|gb-eng|LIV
-Michael Branch|gb-eng|MCI
-Jon Macken|gb-eng|MCI,MUN
-Peter Beagrie|gb-eng|MCI
-Tony Coton||MCI,MUN
-Kevin Bond|gb-eng|MCI
-Lee Crooks|gb-eng|MCI
-Paul Aimson|gb-eng|MCI
-Carl Bradshaw|gb-eng|MCI
-Fred Hill|gb-eng|MCI
-Johnny Gorman||MCI,MUN
-Gerard Wiekens|nl|MCI
-James Horsfield|gb-eng|MCI
-Paul Lake|gb-eng|MCI
-Paul Power|gb-eng|MCI
-Kaden Braithwaite|gb-eng|MCI
-Miguel Ángel Morro|es|MCI
-Les Sealey|gb-eng|MUN
-Steve James|gb-eng|MUN
-Carlo Sartori|it|MUN
-Gary Walsh|gb-eng|MUN
 Colin Gibson|gb-eng|MUN||CL
-Mark Howard|gb-eng|MUN
-Ronnie Wallwork|gb-eng|MUN
-John Connaughton|gb-eng|MUN
-Andy Kellett|gb-eng|MUN
-Luke Hendrie|gb-eng|MUN
-Gennaro Scarlato|it|NAP
-Andrea Orlandini|it|NAP
-Antonio Carannante|it|NAP
-Giuseppe Volpecina|it|NAP
+Mirko Conte|it|INT,NAP
+Miguel Martínez de Corta|es|BAR
+Marco De Marchi|it|JUV,ROM
+Michael Wimmer|de||||VFB
+Justin Diehl|de|VFB||DFB
+Daniele Corvia|it|ROM
+Jon Macken|gb-eng|MCI,MUN
+Pablo Niño|es|RMA
+Unai Hernández|es|BAR
+David Needham|gb-eng|||CL
+David Speedie||CHE,LIV
+Francisco Javier Mori Cuesta|es|ATM|Pirri Mori
+Jesús Muñoz Calonge|es|ATM
+Franz Brungs|de|BMG,BVB||DFB
+Dieter Danzberg|de|FCB
+Lee Crooks|gb-eng|MCI
+Paul Shaw|gb-eng|ARS
+Hermann Ohlicher|de|VFB
+Olaf Schmäler|de|VFB
+Julián Vara|es|ATM
+Kaden Braithwaite|gb-eng|MCI
+Matteo Serafini|it|ACM
+Emmanuel Krontiris|de|BVB
+Emre Öztürk|de,tr|||||WOB
+Ernst Kalwitzki|de|S04||DFB
+Peter van Houdt|be|BMG|Peter Van Houdt
 Ferdinando Sforzini|it|NAP
+Daniele Berretta|it|ROM
+Bruno Limido|it|JUV
+Paulo Costa|pt|INT
+Robert Gebhardt|de||||SVW
+Rafael Wellington|es|RMA
+Tomas Oral|de||||RBL
+Stefano Vecchi|it|INT
+Daniel Bessa|br|INT
+Benjamin Bellot|de|RBL
+Maximilian Wagener|de|LEV
+Heiner Baltes|de|||DFB
+Enrique Vicente Hernández|es|ATM
+Jesús María Zubiarraín Arguiñano|es|ATM
+Mattia Maggio|de,it|HSV||||VFB
+Jean-Michel Badiane|fr|PSG
+Gustavo Lazzaretti|br|CHE
+Rodrigo José Queiroz das Chagas|br|LEV|Rodrigo José Queiroz Chagas
+Renato Cipollini|it|INT
+Tyrell Belford|gb-eng|LIV
+Sergio Cirio|es|BAR
+Antonio Martínez Felipe|es|RMA
+Jordi Masó Ribas|es|BAR
+Filippo De Col|it|ACM
+Francesco Forte|it|INT
+Gastón Rodríguez|uy|ARS|Gastón Rodríguez Maeso
+Ryan Crowther|gb-eng|LIV
+José Pablo García Castany|es|BAR
+Vincent Fernandez|fr|PSG
+Juan Carlos Gómez Diaz|es|ATM
+Ian Hutchinson|gb-eng|CHE
+Andy Kellett|gb-eng|MUN
+Fran Sánchez|es||Fran Rodríguez|||ATM
+Alexander Riemann|de|||||VFB
+Enis Bunjaki|de|SGE
+Pierre Bourdin|fr|PSG
+Paolo Viganò|it|JUV,ROM
+Michael Gardawski|de|||||VFB
+Mark Flatts|gb-eng|ARS
+Lars Müller|de|BVB,RBL
+Albert Puigdollers|es|BAR
+Jony López|es|BAR
+Marcos Ariel de Paula|br|ACM|Marcos de Paula
+David Kinsombi|de|HSV,SGE
+Enrico Baldini|it|INT
+Lucas dos Santos Rocha da Silva|br|LEV|Lucas Dos Santos Rocha Da Silva
+Manfred Wagner|de|||DFB
+Tiago Casasola|ar|ROM
+Rafael Zuviría|ar|BAR
+Jaume Sobregrau|es|BAR
+Alex Kiwomya|gb-eng|CHE
+Ramón Masó|es|BAR
+Nicolas Abdat|de|||||WOB
+Johnny Gorman||MCI,MUN
+Diego De Ascentis|it|ACM
+Gian Filippo Felicioli|it|ACM
+Canito|es|BAR
+Gennaro Tutino|it|NAP
+Axel Maraval|fr|ASM
+Ferran Ortuño i Blasco|es|RMA|Fernando Ortuño Blasco
+Marko Muslin|fr|ASM
+Juan José García Granero|es|RMA
+Patrick Falk|de|SGE||||LEV
+Riccardo Maniero|it|JUV
+Kamil Wojtkowski|pl|RBL
+Mart Ristl|de|VFB
+Phil Boersma|gb-eng|LIV
+Antonio Campillo|es|ATM
+Phillipp Steinhart|de|FCB
+Joe Maguire|gb-eng|LIV
+Jonatan Lucca|br|ROM
+Fali|es|BAR|Rafael Romero
+Roberto Pinto|de|VFB
+Luke Hendrie|gb-eng|MUN
+James Horsfield|gb-eng|MCI
+Francesco Margiotta|it|JUV
+Maurice Multhaup|de|S04
+Marcel Hilßner|de|SVW
+Saër Sène|fr|FCB
+Gerard Wiekens|nl|MCI
+Rej Volpato|it|JUV
+Éric Cubilier|fr|ASM,PSG
+Sébastien Carole|fr|ASM
+Stefan Schwoch|it|NAP
+Jonathan Pérez Olivero|es|RMA
+Stefano Fanucci|it|ROM
+Thomas Gerstner|de|WOB
+Pablo Sicilia|es|ATM
+Patrick Colleter|fr|PSG
+Angelo Vier|de|SVW
+Alassane També|fr,it|PSG
+Walter Rodekamp|de|S04
+Massimo Paci|it|JUV
+Carl Bradshaw|gb-eng|MCI
+Alfredo Bifulco|it|NAP
+Amara Condé|de|WOB|Amara Conde|||LEV
+Moritz Heyer|de|HSV
+Herbert Lütkebohmert|de|S04||DFB
+Giammario Piscitella|it|ROM
+Felice Natalino|it|INT
+Juan Moreno Fernández|es|ATM
+Juanan Entrena|es|BAR
+Giovanni Crociata|it|ACM
+Ricardo-Horacio Neumann|ar||Horacio Neumann|DFB
+David García Haro|es|BAR
+Bernard Gardon|fr|ASM
+Joaquín Parra|es|ATM,RMA
+Kevin Hitchcock|gb-eng|CHE
+José María López de Silva|es|RMA
+Bruno Irles|fr|ASM
+Francis Llacer|fr|PSG
+Gary Coulibaly|fr|ASM
+Andreas Sassen|de|HSV
+Jürgen Gelsdorf|de|LEV|||BMG,LEV
+Jason Crowe|gb-eng|ARS
+Timo Röttger|de|LEV,RBL
+Steffen Karl|de|BVB,MCI
+Carsten Wolters|de|BVB
+Stefan Reisch|de|||DFB
+Thomas Hengen|de|BVB,WOB||DFB
+Michael Melka|de|BMG
+Alexander Meyer|de|LEV
+Otto Tibulski|de|S04|Otto Tibulsky|DFB
+Franz Islacker|de|||DFB
+René Rydlewicz|de|LEV
+Mario Fillinger|de|HSV
+Alexander Laas|de|HSV,RBL,WOB
+Macchambes Younga-Mouhani|de|BMG
+Dieter Frey|de|FCB,SVW
+Laurent Viaud|fr|ASM
+Christian Mikolajczak|de|S04
+Domingos Alexandre Martins da Costa|pt|WOB|Domingos Alexandre Martins Costa/Alex
+Moses Lamidi|de|BMG
+Marcel Höttecke|de|BVB
+Quido Lanzaat|nl|BMG
+Luc Sonor|fr|ASM
+Pietro Pipolo|it|ROM
+José-Alex Ikeng|de|SVW||||VFB
+Bajram Sadrijaj|de|BVB
+Liazid Sandjak|fr|PSG
+Roger Lutz|de|||DFB
+Marco Zamboni|it|JUV,NAP
+Sreto Ristić|de|VFB
+Tommy Tynan|gb-eng|LIV
 Vittorio Tosto|it|NAP
-Alfredo Aglietti|it|NAP
+Mladen Pralija|hr|HSV
+Pascal Itter|de|S04
+Pascal Janin|fr|ASM
+Patrick Delamontagne|fr|ASM
+Heinz van Haaren|nl|S04||DFB
+Les Sealey|gb-eng|MUN
+Filippo Boniperti|it|JUV
+Tashan Oakley-Boothe|gb-eng|TOT
+Dario Passoni|it|NAP||||INT
+Stéphane Mahé|fr|PSG
+Thierry Tinmar|fr|PSG
+Agustín Torassa|ar|RMA
+Yves Chauveau|fr|ASM
+Éric Guérit|fr|ASM
+Akande Ajide||ACM,ROM
+Alberto Ginulfi|it|ROM
+Amedeo Mangone|it|ACM,ROM
+Andrea Orlandini|it|NAP
+Andrei Frascarelli|br|ATM
+Antonio Rigamonti|it|ACM
+Adolf Kunstwadl|de|FCB||DFB
+Alexander Laukart|de|HSV
+Carlo Osti|it|JUV
+Carlo Sartori|it|MUN
+Juan Martínez Martínez|es|RMA
+Riccardo Allegretti|it|ACM
+Corrado Grabbi|it|JUV
+Davide Gavazzi|it|ACM
+Abel Thermeus|fr|ASM
+Edmilson Gonçalves Pimenta|br|PSG
+Franco Superchi|it|ROM
+Eugenio Bustingorri|es|ATM
+Gary Goodchild|gb-eng|ARS
+Gary Walsh|gb-eng|MUN
+Gianluca Sordo|it|ACM
+Giorgio Dellagiovanna|it|INT||CL
+Giuseppe De Feudis|it|INT
+Giuseppe Massa|it|INT,NAP
+Giuseppe Volpecina|it|NAP
+José Germano de Sales|br|ACM
+Manolo Hierro|es|BAR
+Raúl Cámara|es|ATM
+Ismael Santiago López|es|BAR
+Julio José Iglesias Rouget|es|BAR
+Andrea Zanchetta|it|INT
 Leandro Guerreiro|br|NAP
 Luca Luzardi|it|NAP
-Gennaro Tutino|it|NAP
-Camillo Ciano|it|NAP
-Stefan Schwoch|it|NAP
-Alfredo Bifulco|it|NAP
-Thierry Tinmar|fr|PSG
-Edmilson Gonçalves Pimenta|br|PSG
-Liazid Sandjak|fr|PSG
-Jean-Michel Badiane|fr|PSG
-Stéphane Mahé|fr|PSG
-Vincent Fernandez|fr|PSG
-Moisés Matias de Andrade|br|PSG
-Hélder Baptista|pt|PSG
-Patrick Colleter|fr|PSG
-Pierre Bourdin|fr|PSG
-Alassane També|fr,it|PSG
-Francis Llacer|fr|PSG
-Everson Pereira da Silva|br|PSG
-Dominik Franke|de|RBL
-Matthias Hamrol|de|RBL
-Fabrice Hartmann|de|RBL
-Sidney Raebiger|de|RBL||DFB
-Lukas Krüger|de|RBL
-Matthias Morys|de|RBL,VFB
-Benjamin Bellot|de|RBL
-Kamil Wojtkowski|pl|RBL
-Agustín Torassa|ar|RMA
-Juan Martínez Martínez|es|RMA
-Jonathan Pérez Olivero|es|RMA
-Sandro|es|RMA
-Juan José García Granero|es|RMA
-José María López de Silva|es|RMA
-José Antonio Ríos Reina|es|RMA
-César Jiménez Jiménez|es|RMA
-Jesús Enrique Velasco|es|RMA
-Rafael Wellington|es|RMA
-Juan José Maqueda|es|RMA
-Pablo Niño|es|RMA
-Antonio Martínez Felipe|es|RMA
-Ferran Ortuño i Blasco|es|RMA
-Pietro Pipolo|it|ROM
-Franco Superchi|it|ROM
-Alberto Ginulfi|it|ROM
-Daniele Berretta|it|ROM
+Luciano Gaudino|it|ACM
+Mario Facco|it|INT
+Mark Falco|gb-eng|CHE,TOT
+Mark Stein|gb-eng|CHE
+Massimo Silva|it|ACM,INT
+Maurizio Turone|it|ACM,ROM
+Mirko Taccola|it|INT,NAP
+Mário Tilico|br|ATM
+Nello Santin|it|ACM||CL
 Paolo Poggi|it|ROM
-Fabio Lopez|it|ROM
-Alessandro Zamperini|it|ROM
-Tiago Casasola|ar|ROM
-Massimo Bonanni|it|ROM
-Stefano Fanucci|it|ROM
-Fernando Orsi|it|ROM
-Giammario Piscitella|it|ROM
-Jonatan Lucca|br|ROM
-Daniele Corvia|it|ROM
-Alessio Riccardi|it|ROM
-Heinz van Haaren|nl|S04||DFB
-Maurice Multhaup|de|S04
-Herbert Lütkebohmert|de|S04||DFB
-Predrag Stevanović|de|S04,SVW
-Fabian Lamotte|de|S04
-Markus Kauczinski|de|S04
-Ernst Kalwitzki|de|S04||DFB
-Walter Rodekamp|de|S04
-Christian Mikolajczak|de|S04
-Otto Tibulski|de|S04|Otto Tibulsky|DFB
-Pascal Itter|de|S04
-Axel Kruse|de|SGE,VFB
-Dieter Stinka|de|SGE|||SGE
-Semih Aydilek|de|SGE
-Thomas Sobotzik|de|SGE,VFB
-Enis Bunjaki|de|SGE
-David Kinsombi|de|SGE
-Patrick Falk|de|SGE
+Paul Aimson|gb-eng|MCI
+Peter McDonnell|gb-eng|LIV
+Riccardo Sogliano|it|ACM
+Rufo Emiliano Verga|it|ACM
+Stefano Salvatori|it|ACM
+Steve James|gb-eng|MUN
+Fabrizio Caligara|it|JUV
+Urano Navarrini|it|ACM
+Victor Chou|es|ATM
+Andrea De Vito|it|ACM
+Charlie Gilmour|gb-eng|ARS
+Stefano Gori|it|ACM
 Jakub Wierzchowski|pl|SVW
-Christian Brand|de|SVW,WOB|||SVW
-José-Alex Ikeng|de|SVW,VFB
-Angelo Vier|de|SVW
-Onur Ayık|de|SVW
-Marcel Hilßner|de|SVW
+Sebastian Jakubiak|de|HSV
+Alex Forsyth||ARS,MUN
+Alessandro Zamperini|it|ROM
+Vincent Weijl|nl|LIV
+Massimo Bonanni|it|ROM
+Thomas Ritter|de|||DFB
+Claus Reitmaier|de|BMG,WOB
+Uwe Möhrle|de|WOB
+Abu Ogogo|gb-eng|ARS
+Stefan Wächter|de|HSV
+Sebastian Schachten|de|BMG
+Erdal Öztürk|de|||||FCB
+Andy Booth|gb-eng|TOT
+Alexander Dercho|de|SGE|Alexander Krük/Alexander Wulf|||BMG
+Anton Blackwood||ARS,TOT
+Antonio Rivas|es|ATM
+Semih Aydilek|de|SGE
+Florian Lechner|de|||||VFB
+Predrag Stevanović|de|SVW||||S04
+Christoph Budde|de|BMG
+Sandro|es|RMA
+José Francisco Mora|es|BAR
+Billy Clifford|gb-eng|CHE
+Calum Woods|gb-eng|LIV
+Camillo Ciano|it|NAP
+Charlie Barnett|gb-eng|LIV
+Charlie Griffiths|fr||Charles Griffiths||BMG,FCB
+Mark Howard|gb-eng|MUN
+Ronnie Wallwork|gb-eng|MUN
+Raphael Obermair|de|FCB
 Danny Thomas|gb-eng|TOT
+David Cork|gb-eng|ARS
+Beniamino Abate|it|INT,NAP
+Emilio Gutiérrez González|es|BAR
+Vincent Péricard|fr|JUV
+Fabio Lopez|it|ROM
+Daniel Klewer|de|||DFB
+Martin Hayes|gb-eng|ARS
+Fernando Llorente Mañas|es|ATM
+Brian Marwood|gb-eng|ARS
+Thomas Sobotzik|de|SGE,VFB
+Albino Carraro|it||||INT
+Fred Hill|gb-eng|MCI
+Garry Flitcroft|gb-eng|MCI
+Torben Joneleit|de|ASM
+Adam Phillips|gb-eng|LIV
+Fabrice Hartmann|de|RBL
+Gordon Davies||CHE,MCI
+Lukas Krüger|de|RBL
+Jonas David|de|HSV
+Oliver Barth|de||||VFB
+Daniel Reiche|de|WOB
+Matthias Hamrol|de|RBL
+Alessio Innocenti|ar,it|ACM
+Heinz Gründel|de|HSV,SGE
+David Kopacz|de,pl|VFB||||BVB
+Franco Carrera|it|JUV
+Ian Armstrong|gb-eng|LIV
+Bio|br|BAR|Williams Silvio Modesto Verísimo
+Hélder Baptista|pt|PSG
+Ben Gordon|gb-eng|CHE
+Miguel Ángel Morro|es|MCI
+Jiménez|es|BAR
+Manuel Wintzheimer|de|HSV||||FCB
+Antonio Carannante|it|NAP
+Alessio Riccardi|it|ROM
+Felipe Sanchón|es|BAR
+Marquinhos|br|LEV|Marcos Vicente dos Santos
+Marco Sala|it|INT
+Jason Banton|gb-eng|ARS,LIV,TOT
 Jason Dozzell|gb-eng|TOT
-Tashan Oakley-Boothe|gb-eng|TOT
-Chris Fairclough|gb-eng|TOT
-Malachi Fagan-Walcott|gb-eng|TOT
-Robert Schlienz|de|VFB||DFB
-Olaf Schmäler|de|VFB
-Hermann Ohlicher|de|VFB
-Florian Lechner|de|VFB
-Andreas Buck|de|VFB
+Jesús Enrique Velasco|es|RMA
+Jim Barron|gb-eng|CHE
+Markus Schupp|de|FCB,HSV,SGE||DFB
+John Connaughton|gb-eng|MUN
+Johnny Morrissey|gb-eng|LIV
+Giulio Zignoli|it|ACM
+Marcel Żyłła|de,pl||Marcel Zylla|||FCB
+Paul Lake|gb-eng|MCI
+Dominik Franke|de|RBL,WOB
+Tobias Raschl|de|BMG
+Yannick Quesnel|fr|ASM
+José María Quevedo|es|ATM
+Marc Fernández Gracia|es|BAR
+Michael Branch|gb-eng|MCI
+Paul Power|gb-eng|MCI
+Damir Vrančić|de|||||BVB,SGE
+Peter Beagrie|gb-eng|MCI
+Peter Wall|gb-eng|LIV
+Jan-Moritz Lichte|de||||BMG,LEV
+Mike Fillery|gb-eng|CHE
+Rafael Fernández Martínez|es|ATM
+Ramón González Expósito|es|ATM
+Ramón Montesinos|es|BAR
+Riccardo Piscitelli|it|ACM
+Bernard Lambourde|fr|CHE
 Willi Entenmann|de|VFB|||VFB
+Ricardo Pérez de Zabalza|es|ATM|Ricardo Pérez de Zabalza Goytre
+Andreas Buck|de|VFB
+Jimmy Smith|gb-eng|CHE
+Laurent Charvet|fr|CHE,MCI
+Horst Buhtz|de||||BVB
+Onur Ayık|de,tr|SVW
+José Orlando Semedo|pt||José Semedo|CL
+Tony Coton||MCI,MUN
+James Norris|gb-eng|LIV
+Willie Carlin|gb-eng|LIV
+Barbaros Barut|de,tr|FCB
+Bekim Kastrati|de|BMG
+Benjamin Kirsten|de|LEV
+Kevin Pannewitz|de|WOB
+Bert Murray|gb-eng|CHE
+Ulrich Surau|de|BMG
+Peter Lux|de|HSV||DFB
+Norbert Ringels|de|BMG
+Matthias Morys|de|RBL||||VFB
+Vincent van den Berg|nl|ARS
+Robbie Threlfall|gb-eng|LIV
+Goran Marić|es|BAR
+Charlie Brown|gb-eng|CHE
+Marco Achilli|it|INT
+Alfredo Aglietti|it|NAP
+Timo Wenzel|de|VFB
+Dieter Stinka|de|SGE|||SGE
+Lothar Sippel|de|BVB,SGE
+Alberto Méndez|de,es|ARS|Alberto Mendez
+Lothar Huber|de|BVB|||BVB
+Malachi Fagan-Walcott|gb-eng|TOT
+Sven Scheuer|de|FCB||DFB
+Uwe Hain|de|HSV,WOB
+Markus Happe|de|LEV,S04||DFB
+Uwe Wegmann|de|||DFB
+Markus Daun|de|LEV,SVW
+Fabian Lamotte|de|S04
+Patrick Weiser|de|WOB
+Manfred Bender|de|FCB
+Markus Schroth|de|||DFB
+Hans-Jörg Criens|de|BMG
+Kevin Bond|gb-eng|MCI
+Jürgen Wegmann|de|BVB,FCB,S04
+Norbert Dickel|de|BVB||DFB
+Francisco Javier Sánchez Jara|es|BAR
+Francisco Manuel Ruano Bausán|es|ATM
+Axel Kruse|de|SGE,VFB
+Juan José Maqueda|es|RMA
+Pablo Sanz Iniesta|es|BAR
+Xavier Escaich i Ferrer|es|BAR
 Erich Retter|de|VFB||DFB
 Gunther Baumann|de|VFB|||VFB
-Mart Ristl|de|VFB
+Bernd Klotz|de|BVB,VFB
+Everson Pereira da Silva|br|PSG
 Peter Reichert|de|VFB
-Timo Wenzel|de|VFB
-Theodor Hoffmann|de|VFB
-David Kopacz|pl|VFB
-Roberto Pinto|de|VFB
-Michael Gardawski|de|VFB
-Nils Schmäler|de|VFB
-Hans-Peter Makan|de|VFB
-Alexander Riemann|de|VFB
-Justin Diehl|de|VFB||DFB
-Steffen Lang|de|VFB
-Sreto Ristić|de|VFB
-Daniel Reiche|de|WOB
-Thomas Gerstner|de|WOB
-Nicolas Abdat|de|WOB
-Amara Condé|de|WOB|Amara Conde
-Domingos Alexandre Martins da Costa|pt|WOB|Domingos Alexandre Martins Costa
-Kevin Pannewitz|de|WOB
-Patrick Weiser|de|WOB
-Uwe Möhrle|de|WOB
-Emre Öztürk|de|WOB
-Jonatan Giráldez|es||||BAR
-Robert Gebhardt|de||||SVW
-Tomas Oral|de||||RBL
-Danny Röhl|de||||FCB,RBL
-Albino Carraro|it||||INT
-David Needham|gb-eng|||CL
-José Orlando Semedo|pt||José Semedo|CL
-Charlie Griffiths|fr||Charles Griffiths||BMG,FCB
-Jan-Moritz Lichte|de||||BMG,LEV
-Michael Wimmer|de||||VFB
-Oliver Barth|de||||VFB
-Horst Buhtz|de||||BVB
-Enrico Maaßen|de||||BVB
+Moisés Matias de Andrade|br|PSG
+César Jiménez Jiménez|es|RMA
+Steve Gatting|gb-eng|ARS
+Alberto Coramini|it|JUV
+Jochen Seitz|de|HSV,S04,VFB
+Marco Esposito|it|ACM
 Hans-Dieter Tippenhauer|de||||BVB
-Heiner Baltes|de|||DFB
-Roger Lutz|de|||DFB
-Ricardo-Horacio Neumann|ar||Horacio Neumann|DFB
-Stefan Reisch|de|||DFB
-Thomas Ritter|de|||DFB
-Franz Islacker|de|||DFB
-Daniel Klewer|de|||DFB
-Markus Schroth|de|||DFB
-Manfred Wagner|de|||DFB
-Uwe Wegmann|de|||DFB
-Mirco Gasparetto|it|ACM
-Alessandro Lambrughi|it|ACM
-Roberto Antonelli|it|ACM,ROM
-Luca Saudati|it|ACM
-Romano Perticone|it|ACM
-Carlo Petrini|it|ACM,ROM
-Davide Dionigi|it|ACM,NAP
-Angelo Paina|it|ACM
-Giuliano Fortunato|it|ACM
-Andrea Icardi|it|ACM
-Andrea Manzo|it|ACM
-Christian Lantignotti|it|ACM
-Massimo Orlando|it|ACM,JUV
-Harvey Esajas|nl|ACM
-Gabriele Aldegani|it|ACM
-Luigi Maldera|it|ACM
-Mario Bortolazzi|it|ACM
-Walter De Vecchi|it|ACM,NAP
-Giorgio Braglia|it|ACM,NAP,ROM
-Omar Torri|it|ACM
-Iván Peñaranda|es|ACM
-Alessandro Budel|it|ACM
-Manuel Iori|it|ACM
-Enrico Lanzi|it|ACM
-Juan Mauri|ar|ACM
-Marco Pinato|it|ACM
-Adrian Clarke|gb-eng|ARS
-David Price|gb-eng|ARS
-Brian Chambers|gb-eng|ARS
-Brian Sparrow|gb-eng|ARS
-Alex Bailey|gb-eng|ARS
-Brendon Batson|gb-eng|ARS
-Graham Horn|gb-eng|ARS
-Stefan Malz|de|ARS
-James Dunne|gb-eng|ARS
-Paul Rodgers|gb-eng|ARS
-Steve Williams|gb-eng|ARS
-Jeffrey Monakana|gb-eng|ARS
-Sam Oji|gb-eng|ARS
-Moses Barnett|gb-eng|ARS
-Steve Ball|gb-eng|ARS
-Stuart Young|gb-eng|ARS
-Michael Black|gb-eng|ARS
-Philip Roberts|gb-eng|ARS
-Terry Burton|gb-eng|ARS
-Tommy Black|gb-eng|ARS
-Mike Everitt|gb-eng|ARS
-Tommy Caton|gb-eng|ARS,MCI
-Gordon Ferry|gb-eng|ARS
-Christophe Robert|fr|ASM
-Djibril Diawara|fr|ASM
-Maboula Ali Lukunku|fr|ASM|Ali Lukunku
-Steve Pinau|fr|ASM
-Benjamin Clément|fr|ASM
-Kévin Diaz|fr|ASM
-Yannick Baret|fr|ASM
-Éric Marester|fr|ASM|Eric Marester
-Raúl Nogués|ar|ASM
-Jimmy Algerino|fr|ASM,PSG
-Philippe Raschke|fr|ASM
-Yvan Erichot|fr|ASM
-Raphaël Diarra|fr|ASM
-Zvonko Kurbos|de,fr|ASM|Tony Kurbos
-Aadil Assana|fr|ASM
-Jérôme Phojo|fr|ASM
-Sékou Berthé|fr|ASM
-Alexis Allart|fr|ASM
-Uwe Krause|de|ASM
-Álvaro Baigorri|es|ATM
-Aitor Núñez|es|ATM
-Vitor Huvos|br|ATM
-Paco Casal|uy|ATM
-Antonio Moreno|es|ATM
-Tomás González Rivera|es|ATM
-Alberto Sansimena Chamorro|es|ATM|Alberto 'Tete' Sansimena Chamorro
-Paulino Martínez Soria|es|ATM
-Juan José Rubio|es|ATM
-Marcos Márquez|es|ATM
-Francisco Regalón|es|ATM
-David Fernández Cortázar|es|ATM
-Enrique Morán|es|ATM,BAR
-Júlio Regufe Alves|pt|ATM
-Pizo Gómez|es|ATM
-Carlos Llorens|es|ATM
-Luís Filipe|pt|ATM
-José Ignacio Soler|es|ATM
-Francisco Aguilar Fernández|es|ATM
-Sebastián Gallegos|uy|ATM
-Elías Molina|es|ATM
-Joaquín|es|ATM
-Triguinho|br|BAR
-Elvis Onyema|es|BAR
-Joan Josep Estella Salas|es|BAR|Juan José Estella
-Manuel Pérez Rodrigo|es|BAR
-Santiago Castro|es|BAR
-Genís García Junyent|es|BAR
-Alejandro Sánchez Benítez|es|BAR
-Seyit Cem Unsal|tr|BAR|Seyit Cem Ünsal
-Javier Oliete|es|BAR
-Juan José Carricondo|es|BAR
-Severino Vasconcelos|br|BAR
-Josep Setvalls i Morera|es|BAR
-Ramon ALFONSEDA|es|BAR|Ramon Alfonseda
-José María Cela|es|BAR
-Carlos Pellicer Vázquez|es|BAR
-Sergio Ayala|es|BAR
-Francis Cagigao|es|BAR
-Frederic Löhe|de|BMG
-Matthias Hagner|de|BMG,SGE,VFB||DFB
-Taifour Diane||BMG,LEV|Taifour Diané
-Benjamin Baltes|de|BMG
-Marcel Ketelaer|de|BMG,HSV
-Tim Heubach|de|BMG
-Lars Leese|de|BMG,LEV
-Fritz Pliska|de|BMG,S04|||BMG,LEV
-Joachim Stadler|de|BMG||DFB
-Rudi Gores|de|BMG
-Manfred Ritschel|de|BVB,S04
-Robert Nikolic|de|BVB
-Thomas Franck|de|BVB
-Michael Lusch|de|BVB||DFB
-Leandro de Deus Santos|br|BVB
-Berkant Güner|de|BVB
-Luca Unbehaun|de|BVB
-Christopher Kullmann|de|BVB
-Sead Kapetanović||BVB,WOB
-Gerd Roggensack|de|BVB|||WOB
-Fred Schaub|de|BVB,SGE
-Martin Driller|de|BVB
-Michael Ratajczak|de|BVB
-Werner Weist|de|BVB,SVW
-Reinhold Wosab|de|BVB||DFB
-Malte Metzelder|de|BVB
-Bodo Schmidt|de|BVB
-Daniel Simmes|de|BVB
-Theo Schneider|de|BVB
-Johannes Focher|de|BVB
-Tony Godden|gb-eng|CHE
-George Adams|gb-eng|CHE
-Colin Viljoen|gb-eng|CHE,MCI
-Bobby Brown|gb-eng|CHE
-Jimmy Aggrey|gb-eng|CHE
-Dion Conroy|gb-eng|CHE
-Chris Hutchings|gb-eng|CHE
-Marco Ambrosio|it|CHE
-Gabriele Ambrosetti|it|CHE
-Fábio Ferreira|pt|CHE
-Valerio Di Cesare|it|CHE
-Micky Hazard|gb-eng|CHE,TOT
-Paul Furlong|gb-eng|CHE
-Ryan Kavuma-McQueen|gb-eng|CHE
-Bertram Beierlorzer|de|FCB,VFB||DFB
-Paul Thomik|de|FCB|Paweł Thomik
+Sébastien Chabbert|fr|ASM
+Markus von Ahlen|de|LEV
+Daniel Philliskirk|gb-eng|CHE|Danny Philliskirk
+Matteo Ardemagni|it|ACM
+Markus Kauczinski|de|S04
+Kevin Bukusu|de|LEV
 Marco Grimm|de|FCB,VFB||DFB
-Robert Dekeyser|de|FCB
-Franz Gerber|de|FCB
-Matthias Hamann|de|FCB
-Jonas Hummels|de|FCB
-Ferdinand Oswald|de|FCB
-Georg Bayerer|de|FCB|||FCB
-Uğur Tütüneker|tr|FCB
-Jörg Bode|de|HSV
-Michael Schröder|de|HSV,VFB
-Manfred Kastl|de|HSV,LEV,VFB||DFB
-Jürgen Hartmann|de|HSV,VFB
-Manfred Pohlschmidt|de|HSV,S04
-Soner Uysal|de,tr|HSV|||HSV
-Sören Bertram|de|HSV
-Ole Bjørnmose||HSV,SVW||DFB
-Andreas Zeyer|de|HSV
-Klaus Zaczyk|de|HSV||DFB
-Detlev Dammeier|de|HSV,WOB
-Hans Lang|de|HSV|||HSV
-Törles Knöll|de|HSV
-Mahmut Yılmaz|de|HSV
-Steven Lewerenz|de|HSV,RBL
-Matthias Holst|de|HSV
-Morten Behrens|de|HSV
-Marcus Marin|de|HSV
-Giovanni Bia|it|INT,NAP
-Giorgio Mariani|it|INT,NAP
-Renan Wagner|br|INT
-Massimo Ciocci|it|INT
-Corrado Colombo|it|INT
+Sebastian Enderle|de|VFB
+Marvin Braun|de|VFB
 Simone Pasa|it|INT
-Alessandro Sgrigna|it|INT
-Marco Fortin|it|INT
-Sergio Girardi|it|INT
-Damiano Quintieri|it|INT
-Fausto Pizzi|it|INT,NAP
-Adriano Fedele|it|INT
-Angelo Orlando|it|INT
-Alberto Quadri|it|INT
-Antonio Tempestilli|it|INT,ROM
-Enrico Cucchi|it|INT
-Corrado Verdelli|it|INT
-Silvano Fontolan|it|INT
-Rosario Di Vincenzo|it|INT
-Roberto Floriano|it|INT
-Giovanni Ferretti|it|INT
-Mauro Milanese|it|INT,NAP
-Marco Modolo|it|INT
-Marcello Montanari|it|INT
-Maximiliano Uggè|it|INT
-Michele Rocca|it|INT
-Andrea Rossi|it|JUV
-Giorgio Mastropasqua|it|JUV
-Fabio Bonci|it|JUV
-Domenico Maggiora|it|JUV,ROM
-Matteo Liviero|it|JUV
-Manuel Fischnaller|it|JUV
-Adriano Bonaiuti|it|JUV
-Guido Onor|it|JUV
-Luigi Lavecchia|it|JUV
-Fausto Landini|it|JUV,ROM
-Giovanni Bartolucci|it|JUV
-Carlo Volpi|it|JUV
-Giuliano Musiello|it|JUV,ROM
-Alessandro Frara|it|JUV
-Giovanni Koetting|it|JUV
-Marco Pacione|it|JUV
-César Pellegrín|uy|JUV
-Fabio Marangon|it|JUV
-Salvatore D'Elia|it|JUV
-Eric Lanini|it|JUV
-Sergio Buenacasa|es|JUV
-Kévin Monzialo|fr|JUV
-Mattia Del Favero|it|JUV
-Sebastian Helbig|de|LEV
-Hüzeyfe Doğan|de|LEV
-Dirk Lottner|de|LEV
-Torben Hoffmann|de|LEV,SGE
-Stephan Hanke|de|LEV||DFB
-Özkan Koçtürk|de|LEV
-Marcus Feinbier|de|LEV
-Werner Görts|de|LEV,SVW
-Abdullah Keseroğlu|de|LEV
-Julian Riedel|de|LEV
-Kolja Pusch|de|LEV
-Berkay Dabanlı|de|LEV
-Rudolf Wojtowicz|pl|LEV
-Lukas Boeder|de|LEV
-Jakub Bednarczyk|pl|LEV
-Harald Klose|de|LEV,S04
-Ray Putterill|gb-eng|LIV
-Steven Irwin|gb-eng|LIV
-Hughie McAuley|gb-eng|LIV
-Nick Tanner|gb-eng|LIV
-Jamie Cassidy|gb-eng|LIV
-Neil Edwards|gb-eng|LIV
-James Smith|gb-eng|LIV
-Frankie Lane|gb-eng|LIV
-Ian Foster|gb-eng|LIV
-Alan Harper|gb-eng|LIV,MCI
-Adam Lewis|gb-eng|LIV
-Thomas Hill|gb-eng|LIV
-Matty Virtue|gb-eng|LIV
-Herbie Kane|gb-eng|LIV
-Yusuf Mersin|tr|LIV
-Kevin Reeves|gb-eng|MCI
-Mick Docherty|gb-eng|MCI
-Alioune Touré|fr|MCI,PSG
-Ian Mellor|gb-eng|MCI
-Richard Dryden|gb-eng|MCI
-Danny Hoekman|nl|MCI
-Richard Edghill|gb-eng|MCI
-Tony Towers|gb-eng|MCI
+Martin Spanring|de|S04,VFB
+Ferdinand Fabra|de||||BVB
+Matthias Becker|de|SGE,VFB
+Heinz Stickel|de|VFB
 Paul Simpson|gb-eng|MCI
-Antoni Sarcevic|gb-eng|MCI
-Trevor Morley|gb-eng|MCI
-Dave Wagstaffe|gb-eng|MCI
-David Oldfield|gb-eng|MCI
-George Evans|gb-eng|MCI
-Wallyson Mallmann|de|MCI
-Imre Varadi|gb-eng|MCI
-Curtis Obeng|gb-eng|MCI
-Christian Negouai|fr|MCI
-Michel Vonk|nl|MCI
-Barney Daniels|gb-eng|MCI,MUN
-Ged Brannan|gb-eng|MCI
-George Heslop|gb-eng|MCI
-Mathias Bossaerts|be|MCI
-Demeaco Duhaney|gb-eng|MCI
-Ashley Smith-Brown|gb-eng|MCI
-John Cunliffe|gb-eng|MUN
-Floribert N'Galula|be|MUN
-Chris McGrath||MUN,TOT
-David Bradley|gb-eng|MUN
-Arnie Sidebottom|gb-eng|MUN
-Gary Woods|gb-eng|MUN
-Bobby Noble|gb-eng|MUN
-Ken Ayres|gb-eng|MUN
-Neil Wood|gb-eng|MUN
-Paul Bielby|gb-eng|MUN
-Ashley Westwood|gb-eng|MUN
-Michele Fornasier|it|MUN
-Alan Foggon|gb-eng|MUN
-Gaetano Fontana|it|NAP
-Tebaldo Bigliardi|it|NAP
-Carmelo Imbriani|it|NAP
-Emanuele Pesaresi|it|NAP
-Gaetano Troja|it|NAP
-Andrea Mazzarani|it|NAP
-Fabio Enzo|it|NAP,ROM
-Luca Palmiero|it|NAP
-Roberto Filippi|it|NAP
-Vincenzo Montefusco|it|NAP
-Francesco Montervino|it|NAP
-Pierluigi Brivio|it|NAP
-Emanuele Manitta|it|NAP
-Roberto Policano|it|NAP,ROM
-Maurizio D’Angelo|it|NAP|Maurizio D'Angelo
-Giorgio Bresciani|it|NAP
-Costanzo Celestini|it|NAP
-Florian Makhedjouf|fr|PSG
-Nicolas Laspalles|fr|PSG
-Manuel Abreu|fr,pt|PSG
-Kévin Rimane|fr|PSG
-Samir Amirèche|fr|PSG
-Didier Martel|fr|PSG
-Jean-Hugues Ateba|fr|PSG
-Jean-Yves M'voto|fr|PSG|Jean-Yves Mvoto
-Roli Pereira de Sa|fr|PSG
-Claude Arribas|fr|PSG
-Gustavo Hebling|br|PSG
-Emmanuel Dorado|fr|PSG
-Stéphane Pichot|fr|PSG
-Joscha Wosz|de|RBL
-Jürgen Rische|de|RBL,WOB||DFB
-Robert Wulnikowski|de|RBL,S04
-Adrian Mrowiec|pl|RBL
-Clemens Fandrich|de|RBL
-Jeremy Karikari|de|RBL,VFB
-Sebastian Heidinger|de|RBL|||RBL
-Alexander Sorge|de|RBL
-Esteban Gutiérrez Fernández|es|RMA
-Melinho|br|RMA
-Raúl Valbuena|es|RMA
-Carlos Manuel da Silva Cunha|pt|RMA
-Joaquín Enrique Valerio|es|RMA
-José Luis Borja Alarcón|es|RMA
-Borja Pérez|es|RMA
-José Luis Morales|es|RMA|Kaleb Morales Gonzalez
-Ángel Herrero Morales|es|RMA
-José María Salmerón|es|RMA
-Pascual Babiloni|es|RMA
-Francisco José Rodríguez Gaitán|es|RMA
-Daniel Suárez García-Osorio|es|RMA
-Mink Peeters|nl|RMA
-Daniele Magliocchetti|it|ROM
-Ezio Sella|it|ROM
-Davide Bombardini|it|ROM
-Luigi Garzja|it|ROM
-Sergio Ferrari|it|ROM
-Lorenzo Stovini|it|ROM
-Giuliano Taccola|it|ROM
-Sandro Tovalieri|it|ROM
-Raffaele De Martino|it|ROM
-Mauro Sandreani|it|ROM
-Michele Nappi|it|ROM
-Buru|br|ROM
-Simone Sini|it|ROM
-Daniele De Vezze|it|ROM
-Walter Sabatini|it|ROM
-Raffaele De Vita|it|ROM
-Francesco Carpenetti|it|ROM
-Stefano Pellegrini|it|ROM
-Umberto Eusepi|it|ROM
+Carl Magnay|gb-eng|CHE
+Michael Black|gb-eng|ARS
+Ian Foster|gb-eng|LIV
+Mike Everitt|gb-eng|ARS
+Hermann Lindemann|de|SGE|||BVB
+Wolf Werner|de||||BMG,FCB,SVW
+Tobias Rathgeb|de|VFB|||VFB
+Chris Perry|gb-eng|TOT
+Christian Haas|de|||||VFB
 Gianluca Galasso|it|ROM
-Antonio Comi|it|ROM
-Andrea Conti|it|ROM
-Babù|br|ROM
-Fabrizio Grillo|it|ROM
-Alexsandro da Silva Batista|br|ROM
+Ashley Westwood|gb-eng|MUN
+Alessandro Sgrigna|it|INT
+Günter Seibold|de|VFB||DFB
+Carlo Petrini|it|ACM,ROM
+Gianluca Freddi|it|ROM
+Clemens Fandrich|de|RBL
+Frankie Lane|gb-eng|LIV
+Domenico Maggiora|it|JUV,ROM
+Manfred Kastl|de|HSV,LEV,VFB||DFB
+Colin Barrett|gb-eng|MCI
+Bertram Beierlorzer|de|FCB,VFB||DFB
+Dirk Lottner|de|LEV
 Andrea Giallombardo|it|ROM
 Saliou Lassissi|fr|ROM
-Marciel Silva da Silva|br|ROM|Marciel
-Matías Nani|ar|ROM
-Vicente Besuijen|nl|ROM
-Gianluca Freddi|it|ROM
-Ünal Alpuğan|de|S04
-Stefan Blank|de|S04,SVW,VFB
-Karl Barufka|de|S04,VFB||DFB
-Andreas Wiegel|de|S04
-Martin Spanring|de|S04,VFB
-Felix Schröter|de|S04
-Willi Landgraf|de|S04
-Kai Hesse|de|S04
-Frank Hartmann|de|S04||DFB
-Jonas Carls|de|S04
-Marc Lorenz|de|S04
-Klaus Scheer|de|S04||DFB
-Josef Elting|de|S04
-Ernst Poertgen|de|S04||DFB
-Matthias Becker|de|SGE,VFB
-Hermann Lindemann|de|SGE|||BVB
-Bakary Diakité|de|SGE
-Dieter Schlindwein|de|SGE,SVW||DFB
-Thomas Ernst|de|SGE,VFB
-Joel Gerezgiher|de|SGE
-Heribert Bruchhagen|de|SGE
-Yanni Regäsel|de|SGE
+Adriano Bonaiuti|it|JUV
+Georg Köhl|de|||DFB
+Damiano Quintieri|it|INT
+Danny Galm|de||||FCB|SGE,VFB
+Danny Hoekman|nl|MCI
+Aaron Zehnter|de|WOB
+Elías Molina|es|ATM
+José María Salmerón|es|RMA
+Guido Onor|it|JUV
+Fausto Landini|it|JUV,ROM
+Steve Williams|gb-eng|ARS
+Jarzinho Malanga|de|VFB||DFB
+Dennis Kempe|de|||||BMG,WOB
+José Ignacio Soler|es|ATM
+José María Cela|es|BAR
+Eberhard Trautner|de|VFB
+Jürgen Hartmann|de|HSV,VFB
+Detlev Dammeier|de|HSV,WOB
+Jörg Bode|de|HSV
+Frederic Löhe|de|BMG
+Rainer Schütterle|de|VFB
+Josef Kaczor|de|SGE|Jupp Kaczor
+Carlos Pellicer Vázquez|es|BAR
+Ray Putterill|gb-eng|LIV
+Roland Gerber|de|||DFB
+Oscar Corrochano|de,es|SGE|||SGE
+Steven Irwin|gb-eng|LIV
 Harald Karger|de|SGE
 István Sztani||SGE|István Sztáni||VFB
-Josef Kaczor|de|SGE|Jupp Kaczor
-Gert Trinklein|de|SGE||DFB
-Yannick Stark|de|SGE
-Maximilian Heidenreich|de|SGE,WOB
-Oscar Corrochano|de|SGE|||SGE
-Franciel Hengemühle|br|SGE
-Marco Gebhardt|de|SGE
-Markus Kreuz|de|SGE
-Bernd Schmidt|de|SVW
-Florian Mohr|de|SVW
-Francis Banecki|de|SVW
-Patrice Čović|hr|SVW
-Karim Coulibaly|de|SVW
-Josef Müller|de|SVW|||SVW
-Willi Schröder|de|SVW||DFB
-Lars Unger|de|SVW
-Theo Klöckner|de|SVW||DFB
-Lukas Fröde|de|SVW
-Uwe Erkenbrecher|de|SVW|||WOB
-Nico-Stéphàno Pellatz|de|SVW|Nico Pellatz
-Dieter Zembski|de|SVW
-Cimo Röcker|de|SVW
-Dennis Bond|gb-eng|TOT
-Dean Parrett|gb-eng|TOT
-Joe Martin|gb-eng|TOT
-Richard Cooke|gb-eng|TOT
-Phil Beal|gb-eng|TOT
-Troy Archibald-Henville|gb-eng|TOT
-Mark Wright|gb-eng|TOT
-Wayne Cegielski||TOT,VFB
-Andy Gray|gb-eng|TOT
-Cameron Lancaster|gb-eng|TOT
-George Marsh|gb-eng|TOT
-Günter Seibold|de|VFB||DFB
-Walter Kelsch|de|VFB
-Rainer Schütterle|de|VFB
-Eberhard Trautner|de|VFB
-Andreas Ivan|de|VFB
-Berkan Afşarlı|de|VFB
-Angelo Vaccaro|de|VFB
-Mete Çelik|tr|VFB
-Dieter Schwemmle|de|VFB
-Kağan Söylemezgiller|de,tr|VFB
-Thomas Kempe|de|VFB
-Sebastian Enderle|de|VFB
-Christian Haas|de|VFB
-Sascha Maier|de|VFB
-Heinz Stickel|de|VFB
-Marvin Braun|de|VFB
-Moritz Kuhn|de|VFB
-Tobias Rathgeb|de|VFB|||VFB
-Antonis Aidonis|de|VFB
-Danny Galm|de|VFB|||FCB
-Mike Könnecke|de|WOB
-Noah Korczowski|de|WOB
-Pablo Quatrocchi|ar|WOB
-Sergej Evljuskin|de|WOB
-Bjarne Thoelke|de|WOB
-Vitus Nagorny|de|WOB
-Marino Biliškov|hr|WOB
-Waldemar Kryger|pl|WOB
-Hendrik Hansen|de|WOB
-Dennis Kempe|de|WOB
-Frank Greiner|de|WOB||DFB
-Kevin Wolze|de|WOB
-Aaron Zehnter|de|WOB
-Karl Höger|de||||HSV,SVW
-Fritz Langner|de||||BMG,S04,SVW
-Wolf Werner|de||||BMG,FCB,SVW
-Richard Girulatis|de||||HSV
-Peter Knäbel|de||||HSV
-Gerd-Volker Schock|de||||HSV
-Horst Franz|de||||BVB,S04
-Hans Schmidt|de||||BVB,S04
-Helmut Schulte|de||||S04
-Fritz Fuchs|de||||BMG
-Bernhard Lippert|de||||SGE
-Klaus Schmidt|||||ASM,SGE
-Max Schäfer|de||||FCB
-Rainer Ulrich|de||||FCB,VFB
-Ilija Aračić|hr||||VFB
-Roland Koch|de||||VFB
-Chima Onyeike|nl||||VFB
-Bertrand Reuzeau|fr||||PSG
-Manfred Rummel|de|||DFB|LEV
-Ferdinand Fabra|de||||BVB
-August Gottschalk|de|||DFB
-Helmut Hilpert|de|||DFB
-Roland Gerber|de|||DFB
-Otto Luttrop|de|||DFB
-Jarzinho Malanga|de|||DFB
-Herbert Pohl|de|||DFB
-Georg Köhl|de|||DFB
-Markus Kranz|de|||DFB
+Frank Hartmann|de|S04||DFB
+Giovanni Bartolucci|it|JUV
+Josef Schmitt|de|||DFB
+Jonas Hummels|de|FCB
+Patrice Čović|de,hr|SVW
+Karim Coulibaly|de|SVW||||HSV
+Ernst Poertgen|de|S04||DFB
+Ryan Kavuma-McQueen|gb-eng|CHE
+Luís Filipe|pt|||||ATM
+Giovanni Bia|it|INT,NAP
+Ferdinand Oswald|de|FCB
 Ferdinand Wenauer|de|||DFB
+Harvey Esajas|nl|ACM
+Leandro de Deus Santos|br|BVB
+Florian Makhedjouf|fr|||||PSG
+Marcus Feinbier|de|LEV
+Franciel Hengemühle|br|SGE
+Frank Greiner|de|WOB||DFB
+Fabio Bonci|it|JUV
+Fred Schaub|de|BVB,SGE
+Mario Bortolazzi|it|ACM
+Giorgio Braglia|it|ACM,NAP,ROM
+Fritz Fuchs|de||||BMG
+Giorgio Bresciani|it|NAP
+Fritz Langner|de||||BMG,S04,SVW
+Fritz Pliska|de|BMG,S04|||BMG,LEV
+Kolja Pusch|de|LEV
+Pierluigi Brivio|it|NAP
+Alessandro Budel|it|ACM
+Gerd Roggensack|de|BVB|||WOB
+Josef Elting|de|S04
+Gert Trinklein|de|SGE||DFB
+Karl Höger|de||||HSV,SVW
+Giorgio Mariani|it|INT,NAP
+Renan Wagner|br|INT
+Jeremy Karikari|de|RBL||||HSV,VFB
+Ángel Herrero Morales|es|RMA
+Andreas Ivan|de|S04||||VFB
+Theo Schneider|de|BVB
+Mahmut Yılmaz|de,tr|HSV|Mahmut Yilmaz
+Michele Fornasier|it|MUN
+Hans Lang|de|HSV|||HSV
+Berkan Afşarlı|de,tr|||||VFB
+Antoni Sarcevic|gb-eng|MCI
+Helmut Hilpert|de|||DFB
+Francesco Carpenetti|it|ROM
+Werner Weist|de|BVB,SVW
+George Adams|gb-eng|CHE
+Costanzo Celestini|it|NAP
+Richard Cooke|gb-eng|TOT
+Massimo Ciocci|it|INT
+Marco Modolo|it|INT
+George Evans|gb-eng|MCI
+Wallyson Mallmann|de|MCI
+Markus Kranz|de|||DFB
+Hughie McAuley|gb-eng|LIV
+Chris Hutchings|gb-eng|CHE
+Manuel Iori|it|ACM
+Ilija Aračić|hr||||VFB
+Imre Varadi|gb-eng|MCI
+Lorenzo Stovini|it|ROM
+Steven Lewerenz|de|HSV,RBL
+Joachim Stadler|de|BMG||DFB
+Julian Riedel|de|LEV
+Júlio Regufe Alves|pt|ATM
+Marcel Ketelaer|de|BMG,HSV
+Sergio Ayala|es|BAR
+Marc Lorenz|de|||||S04
+Tim Heubach|de|BMG
+Klaus Schmidt|||||ASM,SGE
+Kevin Wolze|de|||||WOB
+Klaus Scheer|de|S04||DFB
+Pizo Gómez|es|ATM
+Enrico Lanzi|it|ACM
+Manuel Fischnaller|it|JUV
+Matthias Holst|de|HSV
+Christian Negouai|fr|MCI
+Lars Leese|de|BMG,LEV
+Marco Pinato|it|ACM
+Lars Unger|de|SVW
+Michel Vonk|nl|MCI
+Éric Marester|fr|ASM|Eric Marester
+Corrado Colombo|it|INT
+Antonio Comi|it|ROM
+Andrea Conti|it|ROM
+Manfred Rummel|de|||DFB|LEV
+Marco Fortin|it|INT
+Marco Gebhardt|de|SGE
+Marcus Marin|de|HSV
+Markus Kreuz|de|SGE
+Martin Driller|de|BVB
+Matteo Liviero|it|JUV
+Matthias Hamann|de|FCB
+Maximilian Heidenreich|de|SGE,WOB
+Michael Ratajczak|de|BVB
+Gordon Ferry|gb-eng|ARS
+Marciel Silva da Silva|br|ROM|Marciel
+Yusuf Mersin|tr|LIV
+Mathias Bossaerts|be|MCI
+Nick Tanner|gb-eng|LIV
+Lukas Fröde|de|SVW
+Noah Korczowski|de|||||S04,WOB
+Tomás González Rivera|es|ATM
+Eric Lanini|it|JUV
+Taifour Diane||BMG,LEV|Taifour Diané
+Alessandro Lambrughi|it|ACM
+Juan Mauri|ar|ACM
+Peter Knäbel|de||||HSV
+Felix Schröter|de|||||S04,VFB
+Joel Gerezgiher|de|SGE
+Bodo Schmidt|de|BVB,FCB
+Gustavo Hebling|br|PSG|Gustavo Hebling de Aguiar
+Mete Çelik|de,tr|||||VFB
+Daniel Suárez García-Osorio|es|RMA
+Michele Rocca|it|INT
+Yanni Regäsel|de|SGE
+Rainer Ulrich|de||||FCB,VFB
+Reinhold Wosab|de|BVB||DFB
+Sebastian Heidinger|de|RBL|||RBL
+Sergio Buenacasa|es|JUV
+Raphaël Diarra|fr|ASM
+Didier Martel|fr|PSG
+Herbert Pohl|de|||DFB
+Luca Saudati|it|ACM
+Luigi Lavecchia|it|JUV
+Mirco Gasparetto|it|ACM
+Sergej Evljuskin|de|WOB
+Jimmy Algerino|fr|ASM,PSG
+Maximiliano Uggè|it|INT
+Zvonko Kurbos|de,fr|ASM|Tony Kurbos
+Alan Foggon|gb-eng|MUN
+Stephan Hanke|de|LEV||DFB
+Roli Pereira de Sa|fr|PSG
+James Smith|gb-eng|LIV
+Lukas Boeder|de|LEV||||S04
+Francisco José Rodríguez Gaitán|es|RMA
+Benjamin Baltes|de|||||BMG
+Jean-Hugues Ateba|fr|PSG
+Triguinho|br|BAR
+Sékou Berthé|fr|ASM
+Theo Klöckner|de|SVW||DFB
+Alberto Quadri|it|INT
+Alexander Sorge|de|||||RBL
+Floribert N'Galula|be|MUN
+Uwe Erkenbrecher|de|SVW|||WOB
+Werner Görts|de|LEV,SVW
+Romano Perticone|it|ACM
+Yannick Stark|de|SGE
+Angelo Vaccaro|de,it|VFB||||SGE
+Luca Palmiero|it|NAP
+Ashley Smith-Brown|gb-eng|MCI
+Alan Harper|gb-eng|LIV,MCI
+Borja Pérez|es|RMA
+Emmanuel Dorado|fr|PSG
+Dion Conroy|gb-eng|CHE
+Hendrik Hansen|de|WOB
+Klaus Zaczyk|de|HSV||DFB
+Alioune Touré|fr|MCI,PSG
+Chima Onyeike|nl||||VFB
+Babù|br|ROM
+Antonio Tempestilli|it|INT,ROM
+Elvis Onyema|es|BAR
+Benjamin Clément|fr|ASM
+Bertrand Reuzeau|fr||||PSG
+Francis Cagigao|es|BAR
+Bobby Brown|gb-eng|CHE
+Carlo Volpi|it|JUV
+Törles Knöll|de|HSV
+Christophe Robert|fr|ASM
+Claude Arribas|fr|PSG
+Colin Viljoen|gb-eng|CHE,MCI
+Davide Dionigi|it|ACM,NAP
+Djibril Diawara|fr|ASM
+Özkan Koçtürk|de|LEV
+Gaetano Fontana|it|NAP
+Gary Woods|gb-eng|MUN
+Giuliano Musiello|it|JUV,ROM
+Daniel Simmes|de|BVB
+Paul Thomik|de,pl||Paweł Thomik|||FCB
+Jürgen Rische|de|WOB||DFB||RBL
+Abdullah Keseroğlu|de,tr|||||BMG,LEV
+Dieter Zembski|de|SVW
+Kévin Diaz|fr|ASM
+Kévin Rimane|fr|PSG
+Rudolf Wojtowicz|pl|LEV
+Roland Koch|de||||VFB
+Manuel Abreu|fr,pt|PSG
+Nico-Stéphàno Pellatz|de|SVW|Nico Pellatz
+Marco Pacione|it|JUV
+Carlos Llorens|es|ATM
+Nicolas Laspalles|fr|PSG
+Ünal Alpuğan|de|S04
+Philippe Raschke|fr|ASM
+Raúl Nogués|ar|ASM
+Samir Amirèche|fr|PSG
+Daniele De Vezze|it|ROM
+Yannick Baret|fr|ASM
+Adriano Fedele|it|INT
+Alessandro Frara|it|JUV
+Andrea Icardi|it|ACM
+Andrea Manzo|it|ACM
+Andrea Mazzarani|it|NAP
+Angelo Orlando|it|INT
+Angelo Paina|it|ACM
+Carmelo Imbriani|it|NAP
+Christian Lantignotti|it|ACM
+Waldemar Kryger|pl|WOB
+Sergio Girardi|it|INT
+Corrado Verdelli|it|INT
+César Pellegrín|uy|JUV
+Daniele Magliocchetti|it|ROM
+Emanuele Pesaresi|it|NAP
+Rudi Gores|de|BMG
+Esteban Gutiérrez Fernández|es|RMA
+Adrian Mrowiec|pl|RBL
+Ezio Sella|it|ROM
+Fabio Enzo|it|NAP,ROM
+Fabio Marangon|it|JUV
+Fausto Pizzi|it|INT,NAP
+Steve Pinau|fr|ASM
+Francisco Aguilar Fernández|es|ATM
+Gaetano Troja|it|NAP
+Giovanni Ferretti|it|INT
+Giovanni Koetting|it|JUV
+Giuliano Fortunato|it|ACM
+Giuliano Taccola|it|ROM
+Jimmy Aggrey|gb-eng|CHE
+Joan Josep Estella Salas|es|BAR|Juan José Estella
+Antonio Moreno|es|ATM
+Luigi Garzja|it|ROM
+Luigi Maldera|it|ACM
+Marcello Montanari|it|INT
+Massimo Orlando|it|ACM,JUV
+Maurizio D’Angelo|it|NAP|Maurizio D'Angelo
+Mauro Milanese|it|INT,NAP
+Mauro Sandreani|it|ROM
+Michele Nappi|it|ROM
+Manfred Ritschel|de|BVB,S04
+Omar Torri|it|ACM
+Vitor Huvos|br|ATM
+Pablo Quatrocchi|ar|WOB|Pablo Quattrocchi
+Paco Casal|uy|ATM
+Raffaele De Martino|it|ROM
+Raúl Valbuena|es|RMA
+Roberto Filippi|it|NAP
+Roberto Policano|it|NAP,ROM
+Rosario Di Vincenzo|it|INT
+Sandro Tovalieri|it|ROM
+Sergio Ferrari|it|ROM
+Silvano Fontolan|it|INT
+Stefano Pellegrini|it|ROM
+Trevor Morley|gb-eng|MCI
+Valerio Di Cesare|it|CHE
+Vincenzo Montefusco|it|NAP
+Walter De Vecchi|it|ACM,NAP
+Walter Sabatini|it|ROM
+Álvaro Baigorri|es|ATM
+Mink Peeters|nl|||||RMA
+Aitor Núñez|es|ATM
+Cameron Lancaster|gb-eng|TOT
+Buru|br|ROM
+Aadil Assana|fr|ASM
+Fabrizio Grillo|it|ROM
+Adrian Clarke|gb-eng|ARS
+Alex Bailey|gb-eng|ARS
+Matty Virtue|gb-eng|LIV
+Arnie Sidebottom|gb-eng|MUN
+Barney Daniels|gb-eng|MCI,MUN
+Alexsandro da Silva Batista|br|ROM
+Joaquín Enrique Valerio|es|RMA
+Manuel Pérez Rodrigo|es|BAR
+Bobby Noble|gb-eng|MUN
+Andrea Rossi|it|JUV
+Brendon Batson|gb-eng|ARS
+Brian Chambers|gb-eng|ARS
+Brian Sparrow|gb-eng|ARS
+Mike Könnecke|de|||||WOB
+Andreas Wiegel|de|S04
+Andreas Zeyer|de|HSV
+Carlos Manuel da Silva Cunha|pt|RMA
+Sead Kapetanović||BVB,WOB
+Christopher Kullmann|de|BVB
+Chris McGrath||MUN,TOT
+Tebaldo Bigliardi|it|NAP
+Curtis Obeng|gb-eng|MCI
+Dave Wagstaffe|gb-eng|MCI
+David Bradley|gb-eng|MUN
+David Fernández Cortázar|es|ATM
+David Oldfield|gb-eng|MCI
+David Price|gb-eng|ARS
+Matías Nani|ar|ROM
+Dean Parrett|gb-eng|TOT
+Dennis Bond|gb-eng|TOT
+Andy Gray|gb-eng|TOT
+Santiago Castro|es|BAR
+Francisco Regalón|es|ATM
+Torben Hoffmann|de|LEV,SGE
+Berkant Güner|de|BVB
+Fábio Ferreira|pt|CHE
+Ged Brannan|gb-eng|MCI
+Genís García Junyent|es|BAR
+Georg Bayerer|de|FCB|||FCB
+George Heslop|gb-eng|MCI
+Graham Horn|gb-eng|ARS
+Herbie Kane|gb-eng|LIV
+Alberto Sansimena Chamorro|es|ATM|Alberto 'Tete' Sansimena Chamorro
+Alejandro Sánchez Benítez|es|BAR
+Mattia Del Favero|it|JUV
+Morten Behrens|de|HSV
+Jakub Bednarczyk|de,pl|LEV
+Uğur Tütüneker|tr|FCB
+Davide Bombardini|it|ROM
+Enrique Morán|es|ATM,BAR
+Antonis Aidonis|de|VFB||||BVB
+Gerd-Volker Schock|de||||HSV
+José Luis Borja Alarcón|es|RMA
+Juan José Rubio|es|ATM
+Ian Brightwell|gb-eng|MCI
+Ian Mellor|gb-eng|MCI
+Joaquín|es|ATM
+Otto Luttrop|de|||DFB
+Bjarne Thoelke|de|HSV,WOB
+George Marsh|gb-eng|TOT
+Seyit Cem Unsal|tr|BAR|Seyit Cem Ünsal
+Simone Sini|it|ROM
+Enrico Cucchi|it|INT
+James Dunne|gb-eng|ARS
+Jamie Cassidy|gb-eng|LIV
+Javier Oliete|es|BAR
+Luca Unbehaun|de|BVB
+Jean-Yves M'voto|fr|PSG|Jean-Yves Mvoto
+Jeffrey Monakana|gb-eng|ARS
+Demeaco Duhaney|gb-eng|MCI
+Joe Martin|gb-eng|TOT
+José Luis Morales|es|RMA|Kaleb Morales Gonzalez
+Juan José Carricondo|es|BAR
+Vicente Besuijen|nl|ROM
+Malte Metzelder|de|BVB
+Jérôme Phojo|fr|ASM
+Jonas Carls|de|S04||||LEV
+Ken Ayres|gb-eng|MUN
+Kevin Reeves|gb-eng|MCI
+Emanuele Manitta|it|NAP
+Melinho|br|RMA
+Francesco Montervino|it|NAP
+Marcos Márquez|es|ATM
+Mark Wright|gb-eng|TOT
+Johannes Focher|de|BVB
+Mick Docherty|gb-eng|MCI
+Micky Hazard|gb-eng|CHE,TOT
+Max Schäfer|de||||FCB
+Moses Barnett|gb-eng|ARS
+Kévin Monzialo|fr|||||JUV
+Neil Edwards|gb-eng|LIV
+Robert Dekeyser|de|FCB
+Neil Wood|gb-eng|MUN
+Marino Biliškov|hr|WOB
+Ole Bjørnmose||HSV,SVW||DFB
+Pascual Babiloni|es|RMA
+Paul Bielby|gb-eng|MUN
+Paul Furlong|gb-eng|CHE
+Phil Beal|gb-eng|TOT
+Philip Roberts|gb-eng|ARS
+Paul Rodgers|gb-eng|ARS
+Raffaele De Vita|it|ROM
+Richard Dryden|gb-eng|MCI
+Richard Edghill|gb-eng|MCI
+Walter Kelsch|de|VFB
+Roberto Floriano|it|INT
+Alexis Allart|fr|ASM
+Salvatore D'Elia|it|JUV
+Sam Oji|gb-eng|ARS
+Sebastián Gallegos|uy|ATM
+Severino Vasconcelos|br|BAR
+Stefan Malz|de|ARS
+Steve Ball|gb-eng|ARS
+August Gottschalk|de|||DFB
+Terry Burton|gb-eng|ARS
+Tommy Black|gb-eng|ARS
+Tommy Caton|gb-eng|ARS,MCI
+Tony Godden|gb-eng|CHE
+Tony Towers|gb-eng|MCI
+Troy Archibald-Henville|gb-eng|TOT
+Thomas Hill|gb-eng|LIV
+Bakary Diakité|de|SGE
+Yvan Erichot|fr|ASM
+Cimo Röcker|de|SVW
+Berkay Dabanlı|de,tr|||||LEV
+Harald Klose|de|LEV,S04
+Kağan Söylemezgiller|de,tr|||||VFB
+Bernd Schmidt|de|SVW
+Soner Uysal|de,tr|HSV|||HSV
+Bernhard Lippert|de||||SGE
+Uwe Krause|de|ASM
+Sören Bertram|de|HSV
+Dieter Schlindwein|de|SGE,SVW||DFB
+Robert Wulnikowski|de|RBL,S04
+Kai Hesse|de|||||S04
+Adam Lewis|gb-eng|LIV
+Gabriele Aldegani|it|ACM
+Manfred Pohlschmidt|de|HSV,S04
+Horst Franz|de||||BVB,S04
+Michael Lusch|de|BVB||DFB
+Josef Müller|de|SVW|||SVW
+Robert Nikolic|de|BVB
+Vitus Nagorny|de|WOB
+Thomas Franck|de|BVB
+Franz Gerber|de|FCB
+Hüzeyfe Doğan|de,tr|LEV
+Sebastian Helbig|de|LEV
+Willi Schröder|de|SVW||DFB
+Francis Banecki|de|SVW
+Florian Mohr|de|SVW
+Helmut Schulte|de||||S04
+Hans Schmidt|de||||BVB,S04
+Heribert Bruchhagen|de|SGE
+Willi Landgraf|de|S04
+Stuart Young|gb-eng|ARS
+Iván Peñaranda|es|ACM
+Thomas Kempe|de|VFB
+Josep Setvalls i Morera|es|BAR
+Ramon ALFONSEDA|es|BAR|Ramon Alfonseda
+John Cunliffe|gb-eng|MUN
+Dieter Schwemmle|de|VFB
+Michael Schröder|de|HSV,VFB
+Stefan Blank|de|S04,SVW,VFB
+Wayne Cegielski||TOT,VFB
+Maboula Ali Lukunku|fr|ASM|Ali Lukunku
+Umberto Eusepi|it|ROM
+Giorgio Mastropasqua|it|JUV
 Tasso Wild|de|||DFB
-Josef Schmitt|de|||DFB`.split('\n').map((l,i)=>{const sp=x=>x?x.split(','):[],[n,na,cl,al,po,tr]=l.split('|');return{id:1e5+i,n,nats:sp(na),cl:sp(cl),po:sp(po),tr:sp(tr),al:[...nameAlts(n),...(al?al.split('/').flatMap(nameAlts):[])]}});
+Moritz Kuhn|de|||||VFB
+Richard Girulatis|de||||HSV
+Paulino Martínez Soria|es|ATM
+Karl Barufka|de|S04,VFB||DFB
+Marco Ambrosio|it|CHE
+Gabriele Ambrosetti|it|CHE
+Matthias Hagner|de|BMG,SGE,VFB||DFB
+Thomas Ernst|de|SGE,VFB
+Stéphane Pichot|fr|PSG
+Roberto Antonelli|it|ACM,ROM
+Sascha Maier|de|VFB
+Joscha Wosz|de|RBL
+Dieter Winter|de|WOB|||WOB
+Hans Arnold|de|VFB|||VFB
+Marijan Kovačević|de,hr|HSV,VFB,WOB|||VFB
+Kai Oswald|de|VFB|||VFB
+Herwart Koppenhöfer|de|FCB,VFB|Herward Koppenhöfer|DFB
+Dietmar Roth|de|S04,SGE||DFB
+Alexander Strehmel|de|VFB|||WOB
+Gerhard Cyliax|de|BVB||DFB
+Helmut Jagielski|de|S04||DFB
+Karsten Bäron|de|HSV|||HSV
+Karl-Heinz Kamp|de|SVW|||SVW
+Peter Pumm||FCB||DFB
+Günter Breitzke|de|BVB||DFB||LEV
+Horst Bertl|de|BVB,HSV||DFB
+Lothar Geisler|de|BVB||DFB
+Oliver Freund|de|SVW||DFB
+Alexander Schur|de|SGE|||SGE
+Markus Krösche|de||||LEV|SVW
+Michael Sziedat|de|SGE||DFB
+Peter Velhorn|de|FCB||DFB
+Adrian Spyrka|de|BVB|||BMG
+Andreas Fischer|de|HSV,LEV||DFB
+Maurice Parry||LIV|||SGE
+Bernhard Trares|de|SVW||DFB|HSV,S04,VFB|SGE
+Eren Şen|de|HSV|||HSV
+Helmut Bracht|de|BVB|||BVB
+Michael Klinkert|de|BMG,S04||DFB
+Paul Oßwald|de||||SGE
+Peter Wynhoff|de|BMG||DFB
+Gerhard Kentschke|de|LEV|||LEV
+Günter Güttler|de|FCB,S04||DFB
+Horst Ehrmantraut|de|SGE|||SGE
+Jan Zimmermann|de||||BVB,RBL|BMG,LEV
+Ludwig Hinterstocker|de|VFB||DFB
+Gustav Jung|de|FCB||DFB
+Karl-Heinz Mrosko|de|FCB||DFB
+Jörg Neun|de|BMG||DFB
+Giuseppe Gola|it|JUV|||JUV
+Frank Hartmann|de|FCB||DFB
+Frank Schulz|de|BMG,SGE||DFB|SGE
+Hans Rigotti|de|FCB||DFB
+Georg Gawliczek|de|S04|||HSV,S04
+Georg Schneider|de|FCB|||FCB
+Paweł Wojtala|pl|HSV,SVW||DFB
+Gerrit Müller|de||||VFB|VFB
+Manfred Stefes|de|BMG|||BMG,BVB
+Marc Kienle|de|VFB|||VFB
+Matthias Hönerbach|de|LEV|Mathias Hönerbach||SVW
+Marinus Bester|de|HSV,S04,SVW||DFB
+Markus Feldhoff|de|BMG,LEV,WOB|||SVW
+Jörg Kretzschmar|de|BMG,WOB||DFB
+André Kilian|de||||HSV|S04
+Armin Kraaz|de|SGE|||SGE
+Arrigo Morselli|it|ACM|||ACM
+Günter Brocker|de|S04|||S04,SVW
+Matthias Ruländer|de|BVB,SVW,WOB||DFB
+Demir Hotić||VFB||DFB
+Marco Grote|de||||SVW|HSV,SVW
+Daniel Jungwirth|de||||VFB|BMG,FCB
+Dennis Grassow|de|FCB||DFB
+Frank Schmöller|de|HSV||DFB
+Davide Corti|it|ACM|||ACM
+Hubert Schieth|de|SGE||DFB
+Erwin Spinnler|de|BMG|||BMG
+Heinz Michallik|de|BMG||DFB
+Michael Kostner|de|HSV,SGE||DFB||FCB
+Jürgen Kalb|de|||DFB
+Helmut Schimeczek|de|SVW||DFB
+Helmut Schmidt|de|BVB,FCB||DFB
+Holger Seitz|de||||FCB|FCB
+Ramon Berndroth|de||||SGE|SGE
+Janusz Turowski|de,pl|SGE||DFB
+Josef Nehl|de|LEV||DFB
+Jürgen Luginger|de|LEV,S04|||LEV,S04
+Kurt Eigl|de|HSV,LEV||DFB
+Michael Koch|de|HSV||DFB
+Adolf Riebe||FCB|||HSV
+Horst Trimhold|de|BVB,SGE||DFB
+Otto Knefler|de||||BVB,SGE
+Gerhard Krug|de|HSV||DFB
+Hartmut Huhse|de|||DFB
+Herbert Moll|de|FCB|||FCB
+Klaus Hänel|de|SVW||DFB
+Matthias Hemmersbach|de|||DFB
+Dieter Seeler|de|HSV||DFB
+Alexander Ende|de||||BMG|LEV
+Franz Dietl|de|FCB|||FCB
+Friedhelm Groppe|de|BVB||DFB
+Hans-Jürgen Sperlich|de|HSV||DFB
+Helmut Müller|de|SGE||DFB
+Peter Wulf|de|HSV||DFB
+Fritz Thelen|de|S04|||BVB
+Klaus Beverungen|de|||DFB
+Lothar Weise|de|VFB||DFB
+Ludwig Landerer|de|FCB,SGE||DFB
+Otto Baitinger|de|VFB||DFB
+Friedhelm Frontzeck|de|BMG||DFB
+Hans Göbbels|de|BMG||DFB
+Heinz de Lange|de|BMG||DFB
+Benedetto Muzzicato|de,it||||SVW
+Deji Beyreuther|de|SGE||DFB
+Dieter Praxl|de|VFB||DFB
+Dietmar Rompel|de|SGE|||SGE
+Gustav Carstens|de|HSV||DFB
+Olaf Ansorge|de||||WOB
+Ernst Kreuz|de|HSV,SGE||DFB
+Helmut Nerlinger|de|BVB,FCB||DFB
+Franz Seybold|de|VFB|||VFB
+Oskar Hartl|de|VFB||DFB
+Helmut Fendel|de|||DFB
+Gerd Schommen|de|BMG|||BMG
+Günter Wilmovius|de|S04,SVW||DFB
+Günther Nasdalla|de|FCB||DFB
+Hermann Straschitz|de|BVB||DFB
+Hans Bornemann|de|S04||DFB
+Dirk Hofmann|de|BVB|||SVW
+Heinz Lettl|de|FCB|||FCB
+Herbert Briem|de|VFB|||VFB
+Holger Friz|de|||DFB
+Horst Barth|de|SVW||DFB
+Hubert Stapelfeldt|de|HSV||DFB
+Karl Becker|de|VFB|||VFB
+Karl-Heinz Borutta|de|FCB,S04||DFB
+Josef Weilbächer|de|SGE||DFB
+Karl-Heinz Mülhausen|de|BMG||DFB
+Klaus Winkler|de|BMG,HSV||DFB
+Detlef Spincke|de|HSV||DFB
+Manfred Pfeiffer|de|BVB||DFB
+Paul Jahnel|de|||DFB
+Peter Loontiens|de|||DFB
+Albert Jansen|de|BMG||DFB
+Lambert Pfeiffer|de|BMG||DFB
+Ernst Sontow|de|HSV,S04||DFB
+Heinz Papenhoff|de|LEV|||LEV
+Julian Klamt|de|WOB|||WOB
+Bernd Heemsoth|de|SVW||DFB
+Kerim Çalhanoğlu|de,tr|S04
+Nick Bätzner|de|||||VFB
+Armindo Sieb|de|FCB||||RBL
+Felix Irorere|de|SGE||||BVB
+Hans Anapak|de|||||LEV,S04
+Gillian Jurcher|de|||||HSV
+Lenn Jastremski|de|||||FCB,WOB
+Klaus-Willi Baumanns|de|BMG
+Jamie Lawrence|de|FCB
+Julian Hettwer|de|||||BVB,S04
+Burkhard Segler|de|BVB,FCB,LEV
+Enzo Barrenechea|ar|JUV
+Eric Martel|de|RBL
+Johan Bakayoko|be|RBL
+Emrehan Gedikli|de,tr|LEV
+Lorenzo Balestro|it|JUV
+Harvey White|gb-eng|TOT
+Luca Schuler|de|S04
+Lorenz Hilkes|de|BMG,VFB||||FCB
+Nicky Summerbee|gb-eng|MCI
+Leo Bunk|de|VFB
+Noel Knothe|de|SGE
+Kevin Lewis|gb-eng|LIV
+Carlo Vecchione|it|JUV
+Christopher Scott|de|FCB||||LEV
+Carsten Baumann|de|SVW
+Carsten Kammlott|de|RBL
+Carsten Lakies|de|FCB
+Carsten Marquardt|de|S04
+Marvin Pieringer|de|S04
+Bastian Strietzel|de|||||BMG,RBL
+John McLaughlin|gb-eng|LIV
+Harry Clarke|gb-eng|ARS
+Cataldo Cozza|de,it|||||LEV
+Noah Ohio|gb-eng,nl|RBL||||MCI,MUN
+Irene Paredes|es|BAR,PSG
+Egbert Zimmermann|de|||||VFB
+Patrick Göbel|de|||||BVB
+Marcel Kaffenberger|de|||||SGE
+Haymenn Bah-Traoré|de|||||BVB
+Jayden Braaf|nl|||||BVB,MCI
+Massih Wassey||||||BVB,S04,WOB
+Julian Rijkhoff|nl|||||BVB
+Joselpho Barnes|de|||||S04
+Cezary Tobollik|pl|SGE
+Julián Malatini|ar|SVW
+Andrey Santos|br|CHE,MUN
+Mehmet Can Aydin|tr|S04||||BMG
+Nemanja Motika|de|FCB
+Nnamdi Collins|de|SGE||||BVB
+Matteo Anzolin|it|||||JUV
+Lasse Günther|de|||||FCB
+Kenny Nagera|fr|PSG
+Konstantin Fring|de|||||BVB
+Matthis Abline|fr|ASM
+Dejan Galjen|de|SVW||||VFB
+Brooklyn Ezeh|de|S04||||HSV
+Jimmy Kaparos||S04||||VFB
+Castello Lukeba|fr|RBL
+Edoardo Bove|it|ROM
+Andy Diouf|fr|INT||||PSG
+Mario Šuver|de,hr|||||BVB,VFB
+Henning Matriciani|de|S04
+Ernest Poku|nl|LEV
+Lovro Zvonarek|hr|FCB
+Matías Soulé|ar|JUV,ROM
+Julian Ulbricht|de|||||HSV
+Bleron Krasniqi|de|S04
+Jonas Sonnenberg|de|||||WOB
+Kamal Bafounta|es,fr|||||BVB
+Ole Pohlmann|de|BVB||||WOB
+Marco Pašalić|hr|BVB||||VFB
+Emanuel Mirchev|de|||||HSV
+Lukas Pinckert|de|||||HSV
+Beyhan Ametov|de|||||BVB
+Jason Çeka|de|||||S04
+Jesaja Herrmann|de|||||WOB
+Albin Thaqi|de|||||BVB,S04
+Christiaan Pförtner|de|FCB
+Achim Glückler|de|VFB
+Christian Brucia|de|||||SGE
+Christian Claaßen|de|HSV
+Christian Eggert|de|BVB||||S04
+Christian Endler|de|||||FCB,VFB
+Christian Erwig|de|S04
+Florian Kleinhansl|de|||||VFB
+Davide Itter|de|||||SGE,WOB
+Paul Glatzel|de,gb-eng|||||LIV
+Abdenego Nankishi|de|SVW||||VFB
+Maxime Estève|fr|RBL
+Christian Hausmann|de|LEV
+Christian Hauser|de|||||FCB
+Julian Niehues|de|||||BMG
+Christian Knappmann|de|||||BMG,BVB
+Abdoulaye Kamara|fr|BVB,PSG
+Christian Müller|de|RBL
+Christian Reimann|de|RBL
+Christian Sauter|de|||||VFB
+Martín Satriano|uy|INT
+Lorenz Assignon|fr|VFB
+Nathan Bitumazala|fr|PSG
+Eyüp Aydın|de,tr|||||FCB
+Carla Camacho||RMA||||ATM
+Kempes Tekiela|de,pl|||||BVB
+Marcel Stutter|de|||||WOB
+Leonhard Münst|de|||||VFB
+David Blacha|pl|||||BVB
+Ilyes Hamache|fr|S04
+James McAtee|gb-eng|MCI
+CJ Egan-Riley|gb-eng|MCI
+Casey Stoney|gb-eng|LIV
+Christopher Lamprecht|de|WOB
+Marcel Beifus|de|WOB
+Rachel Yankey|gb-eng|ARS
+Fara Williams|gb-eng|CHE
+Lukas Griebsch|de|||||VFB
+Jerôme Gondorf|de|SVW
+Faride Alidou|de|HSV,SGE
+Félix Lemaréchal|fr|ASM
+Jill Scott|gb-eng|MCI
+Anita Asante|gb-eng|CHE
+Paul Linz|de|SVW
+Eniola Aluko|gb-eng|JUV
+Dilan Markanday|gb-eng|TOT
+Katie Chapman|gb-eng|CHE
+Dieter Fern|de|LEV
+Iker Bravo|es|LEV||||BAR,RMA
+Guille Bueno|es|BVB
+Matej Maglica|hr|VFB
+Alexis Tibidi|fr|VFB||||MCI
+Flávio Nazinho|pt|ASM
+Claudio Marasa|it|||||LEV
+Keke Topp|de|S04,SVW
+Fabio Chiarodia|it|BMG,SVW
+Mattia Zanotti|it|INT
+Martin Adeline|fr|HSV||||PSG
+Peter González|es|RMA
+Fabio Blanco|es|||||BAR,SGE
+Estanis Pedrola|es|BAR
+Björn Hardley|nl|MUN
+Lucas Copado|de|FCB
+Melkamu Frauendorf|de|||||LIV
+Luca Stanga|it|ACM
+Jahn Herrmann|de|||||FCB
+Justin Njinmah|de|BVB,SVW
+Oliver Wähling|de,gb-eng|||||VFB
+Jason Mbock|fr|||||ASM
+Elijah Krahn|de|HSV
+Cleiton|br|WOB
+Dariusz Stalmach|pl|SVW||||ACM
+Mitch Kniat|de|||||BMG
+Fally Mayulu|fr|||||WOB
+Jeanuël Belocian|fr|LEV,WOB
+Angel Chibozo||||||INT,JUV
+Antonio Tikvić|de,hr|||||FCB,HSV,SGE
+Antonio Foti||SGE||||BVB
+Henning Bürger|de|S04,SGE
+Giovane|br|NAP
+Enzo Leopold|de|BMG
+Norbert Siegmann|de|SVW,VFB
+Mika Mármol|es|BAR
+Cesare Casadei|it|CHE,INT
+Julien Duranville|be|BVB
+Lotte Keukelaar|nl|RMA
+Danique Tolhoek|nl|SGE
+Christian Mawissa|fr|ASM
+Noël Aséko|de|FCB,SGE
+Jannis Lang|de|WOB
+Marcel Podszus|de|BMG||||LEV
+Heinz Godyla|de|LEV
+Norbert Heßling|de|S04
+Manfred Weidmann|de|VFB
+Facundo Buonanotte|ar|CHE
+Manfred Mattes|de|||||SGE
+Jovan Milošević||SVW,VFB
+Maxwell Gyamfi|de|||||BVB,HSV,S04
+Anselmo García MacNulty|es|WOB
+Leonardo Scienza|br|||||S04
+Mika Biereth||ARS,ASM
+Fabio Di Michele Sánchez|de,it|WOB
+Muhammed Damar|de,tr|WOB||||SGE
+Edan Diop|fr|ASM
+Eliesse Ben Seghir||ASM,LEV
+Nikos Zografakis|de|||||VFB
+Prince Aning|nl|||||BVB
+Davide Ancelotti|it|ACM
+Göktan Gürpüz|de,tr|BVB||||S04
+Joseph Nonge|be|JUV
+Giacomo Faticanti|it|ROM
+Rafael Brand|de|||||HSV,SVW
+Madjid Albry|de|||||SVW
+Burak Çoban|de,tr|||||VFB
+Rafa Marín|es|NAP||||RMA
+Aday Ercan|de,tr|||||BVB
+Leroy Lita|gb-eng|||||CHE
+Calvin Brackelmann|de|||||HSV,S04
+Ilyes Housni|fr|PSG
+Bjarne Pudel|de|||||BVB
+Edmund Kaczor|de|FCB
+Marcel Wenig|de|SGE||||FCB
+Baran Moğultay|de,tr|||||BVB
+Ayman Kari|fr|PSG
+Charles Herrmann|de|BMG||||BVB
+Dženan Pejčinović|de|VFB,WOB||||FCB
+Paris Brunner|de|ASM,BVB
+Cédric Stoll|fr|ASM
+Bent Andresen|de|HSV
+Laurin Ulrich|de|VFB
+Falko Michel|de|||||BVB,VFB
+Davino Knappe|de|||||VFB
+Edwin Schwarz|de|||||FCB
+Klaus Santanius|de|S04
+José-Enrique Ríos Alonso|de,es|||||VFB
+Leon Deichmann|de|||||HSV
+Jakob Bookjans|de|||||SGE
+Dale Jennings|gb-eng|||||FCB,LIV
+Fabian Hürzeler|de|||||FCB
+Daniel Alabi|de|||||VFB
+Daniel Cartus|de|LEV
+Daniel Dziwniel|pl|||||SGE
+Daniel Embers|de|BMG
+Daniel Ernemann|de|||||FCB
+George Ilenikhena|fr|ASM
+Daniel Felgenhauer|de|BMG
+Daniel Gunkel|de|||||SGE
+Mehmet Ibrahimi|de|RBL
+Daniel Mingrone|de|||||SVW
+Daniel Sager|de|||||HSV
+Pierre Ekwah|fr|||||CHE
+Daniel Schumann|de|LEV
+Daniel Vier|br,de|||||SGE,VFB
+Daniel Ziebig|de|||||HSV
+Daniel von der Bracke|de|||||LEV
+Danijel Prskalo|hr|||||S04
+Danko Bošković|de|||||WOB
+Franz Grigutsch|de|SGE
+Moses Otuali|de|||||BVB,HSV,SGE,WOB
+Dario Venitucci|it|JUV
+Coli Saco|fr|NAP||||ACM
+Jermain Nischalke|de|||||BVB
+David Herold|de|BMG||||FCB
+Adedire Mebude||HSV||||MCI
+Arnau Ortiz|es|ATM
+Mamin Sanyang|de|||||FCB
+Felix Schiller|de|||||SVW
+Jordan Majchrzak|pl|ROM||||VFB
+Beatriz García|es|BAR
+Francesco Camarda|it|ACM
+Grant-Leon Ranos||BMG||||BVB,FCB
+Javi Fernández|es|FCB||||ATM
+Fabian Ewertz|de|||||LEV
+Christian Heide|de|SGE
+David Montero|de|SGE
+David Müller|de|||||LEV,S04
+David Müller|de|||||S04,VFB
+David Solga|de|||||BVB
+Maxi Oyedele|pl|MUN
+Peter Langer|de|LEV
+Dario Gebuhr|de|SGE
+Nicolai Remberg|de|HSV
+Nacho Ferri|es|SGE
+Niccolò Pisilli|it|ROM
+Mehdi Loune|de|||||SGE
+Dejan Janjatović|de|||||FCB
+Kassoum Ouattara|fr|ASM
+Michael Spies|de|BMG,HSV,VFB,WOB
+Joane Gadou|fr|BVB,PSG
+Almugera Kabar|de|BVB
+Luca Stephenson|gb-eng|||||LIV
+Oludare Olufunwa|gb-eng|||||LIV
+Kjell Wätjen|de|BVB
+Denis Lapaczinski|de|||||S04,VFB
+Denis Omerbegović|de|||||BVB
+Denis Tahirović|hr|||||S04
+Deniz Vural|de,tr|||||SGE
+Gonzalo García|es|RMA
+David Odogu|de|ACM,WOB
+Joan Tincrès|fr|ASM
+Dennis Chessa|de|||||FCB
+Dennis Riemer|de|WOB
+Dennis Schmidt|de|||||LEV
+Dennis Vogt|de|BVB||||S04
+Denny Herzig|de|||||LEV
+Pio Esposito|it|INT
+Daniele Ghilardi|it|ROM
+Felix Allgaier|de|||||S04
+Manuel Ángel|es|RMA
+Mikey Moore|gb-eng|TOT
+Harry Amass|gb-eng|MUN
+Detlev Szymanek|de|S04
+Nikolaos Chatzis|de|||||VFB
+Felipe Sánchez|ar|S04
+David Jiménez|es|RMA
+Nicolò Turco|it|||||JUV
+Petar Sučić|hr|INT
+Ivan Mihaljević|hr|||||FCB
+Nicolas Oliveira|de,es|HSV
+Angelo Brückner|de|||||FCB
+Max Scholze|de|||||FCB
+Bryan Hein|de|HSV
+Lasse Rosenboom|de|||||SVW
+Daouda Beleme|de|||||HSV
+Leon Fust|de|||||FCB
+Lorenzo Aguado|es|RMA
+Afonso Moreira|pt|LEV
+Leon Opitz|de|||||HSV,SVW
+Max Finkgräfe|de|RBL||||BMG,BVB
+Karl-Heinz Handschuh|de|VFB
+Mattia Liberali|it|ACM
+Benjamin Dibrani|de|||||FCB
+Gideon Guzy|de|||||S04
+Daniel Kyerewaa|de|S04
+Joey Müller|de|S04
+Michael Vitzthum|de|||||FCB,VFB
+Jan Ziółkowski|pl|ROM
+Heinz Libuda|de|HSV
+Dieter Agatha|de|||||FCB
+Dieter Allig|de|SGE
+Dieter Bernhardt|de|||||FCB
+Dieter Brefort|de|HSV
+Brian Fariñas|es|BAR
+Dieter Götz|de|S04
+Dieter Kitzmann|de|SGE
+Dieter Weinkauff|de|BVB
+Dietmar Demuth|de|LEV
+Dietmar Erler|de|BVB
+Dietmar Grabotin|de|VFB
+Dietmar Hirsch|de|BMG
+Nathaniel Brown|de|FCB,SGE
+Dietmar Schacht|de|S04
+Martin Dausch|de|||||VFB
+Dirk Bakalorz|de|BMG,SGE
+Dirk Caspers|de|||||BMG,S04
+Dirk Flock|de|SVW
+Dirk Hielscher|de|LEV
+Davide Bartesaghi|it|ACM
+Dirk Hupe|de|BVB
+Dirk Schlegel|de|LEV,VFB
+Bilal Nadir|fr|HSV
+Dirk Wolf|de|BMG,SGE
+Marcus Ziegler|de|VFB
+Lou Bogaert|fr|WOB
+Noah Ganaus|de|||||VFB
+Hendry Blank|de|BVB||||LEV
+Oliver Held|de|S04
+Lukas Nottbeck|de|||||BVB,S04
+Luca Raimund|de|VFB
+Alfie Dorrington|gb-eng|TOT
+Elias Baum|de|SGE
+Enrique Lofolomo|de|||||BMG
+Marco Wolf|de|||||LEV,VFB
+Bilal Yalçınkaya|de,tr|||||HSV
+Per Lockl|de|||||BMG,VFB
+Jakob Sachse|de|||||RBL,S04
+Daniel Yáñez|es|RMA
+Maximilian Hennig|de|||||FCB
+Kurt Rüger|de|||||FCB
+Jan-Carlo Simić||ACM||||VFB
+Maximilian Herwerth|de|VFB
+Julian Kudala|de|||||VFB
+Dennis Lütke-Frie|de|||||BVB,SVW
+Jonas Bauer|de|||||SGE
+Franz Roggow|de|||||BVB
+Domenico Sbordone|de,it|SGE||||FCB
+Dominic Peitz|de|||||SVW
+Mattis Daube|de|||||SVW
+Dominik Jansen|de|||||BMG,S04
+Micah Hamilton|gb-eng|MCI
+Leon Sommer-Deiss|de|||||HSV,WOB
+Dominik Rohracker|de|||||FCB
+Ken Izekor|de|LEV
+Fran Sol|es|||||RMA
+Kofi Amoako|de|HSV,WOB
+Luca Bazzoli|de,it|VFB
+Maurice Krattenmacher|de|FCB
+Max Lamby|de|||||S04
+Christoph Siefkes|de|||||LEV
+Andrea Natali|it|LEV||||ACM,BAR
+Moritz Flotho|de|||||S04
+Niklas Castelle|de|S04
+Antonin Cartillier|fr|ASM
+Madi Monamay|be|LEV
+Jannik Hofmann|de|||||VFB
+Ingo Schlösser|de|SGE||||LEV
+Michael Okeke|gb-eng|||||MCI
+Carlos Espí|es|RMA
+Hans-Joachim Wagner|de|BVB||||S04
+João Souza|br|TOT
+Gentrit Limani|de|||||HSV,SGE
+Amara Nallo|gb-eng|LIV
+Filippo Mane|it|BVB
+Gibson Adu|de|||||FCB
+Noel Futkeu|de|SGE
+Gabriel Marušić|hr|FCB
+Alphadjo Cisse|it|ACM
+Ingo Pickenäcker|de|BMG
+Michael Guht|de|SGE
+Manfred Bär|de|S04
+Alexander Lorenz|de|SGE
+Joel Imasuen||SVW||||S04
+Marko Mladenović|de|SGE
+Mamadou Coulibaly|fr|ASM
+Peter Assion|de|VFB
+Alejo Sarco|ar,it|BMG,LEV
+Jesse Bisiwu|be|BAR
+Mathys Angély|fr|WOB
+Nuha Jatta|de|RBL||||VFB
+Lucas Michal|fr|ASM
+Kurt Kremm|de|FCB
+Bennit Bröger|de|WOB
+Dubravko Kolinger|de,hr|||||VFB
+Markus Mohren|de|BMG
+Marcel Rozgonyi|de|S04
+Marek Trejgis|pl|HSV
+Abdoul Koné|fr|RBL
+Oliver Otto|de|VFB
+Guido Della Rovere|it|||||FCB
+Michael Zepek|de|||||LEV
+Nosa Edward Obaretin|it|NAP||||ACM
+Adin Ličina|de|||||FCB,JUV
+Noah Codjo-Evora|fr,pt|FCB
+Eckhard Deterding|de|SVW
+Eckhard Müller|de|VFB
+Fabio Baldé|de,pt|HSV
+Kaden Amaniampong|de|||||VFB
+Lukas Laupheimer|de|||||VFB
+Benjamin Boakye|de|VFB
+Leon Reichardt|de|||||VFB
+Jakov Šuver|de,hr|||||VFB
+Felix Paschke|de|HSV||||BVB
+Elijah Scott|de|||||VFB
+David Tritschler|de|||||VFB
+Frederik Schumann|de|||||VFB
+Karl-Heinz Borutta|de|WOB
+Felix Meyer|de|||||RBL,S04
+Edson Rolando Silva Sousa|pt|TOT
+Niklas Jessen|de|BVB||||FCB
+Ben Hüning|de|||||BVB
+David Lelle|de|BVB,RBL||||S04
+Paul Pöpperl|de|||||S04
+Emmanuel Gyamfi|de|S04
+Mika Hanraths|de|||||BMG,S04
+Moussa Cissé|fr|||||PSG,VFB
+Michael Parensen|de|||||BVB
+Florencia Quiñones|ar|BAR
+Aboubaka Soumahoro|fr|HSV||||PSG
+Lukas Frenkert|de|||||S04
+Klaus-Dieter Jank|de|SVW,VFB
+Edwin Westenberger|de|SGE
+Jack Fletcher|gb-eng|MUN||||MCI
+Alexandre Azevedo|de,pt|||||VFB
+Egon Flad|de|S04||||VFB
+Egwin Wolf|de|BVB
+Judit Pujols||BAR,WOB
+Ismail Harnafi|de|||||BMG
+Chuki|es|SVW
+Kelsey Owusu|de|||||HSV,S04
+Ousmane Diallo|es|||||BVB
+Costantino Favasuli|it|NAP
+Kaan İnanoğlu|tr|||||SGE
+Max Grüger|de|S04
+Hans Jörg|de|FCB
+Jürgen Radschuweit|de|LEV
+Ndriqim Halili|de|||||HSV,VFB
+Massimo Filardi|it|NAP
+Filimon Gerezgiher|de|||||VFB
+Ayodele Thomas|nl|RBL
+Marcus Rabenhorst|de|||||HSV
+Francis Onyeka|de|LEV
+Mauro Zalazar|es,uy|S04
+Jahmai Simpson-Pusey|gb-eng|MCI
+Alberto Costa|pt|JUV
+Jakob Zickler|de|||||BMG,BVB
+Otto Stange|de|HSV
+Michael Böhnke|de|SVW
+David Preu|de|||||VFB
+Maurice Boakye|de|||||HSV,VFB
+Farid Alfa-Ruprecht|de|LEV,MCI||||HSV
+Faik Sakar|de,fr|RBL
+Efe Korkut|tr|||||VFB
+Jonah Husseck|de|||||BVB
+Mirza Ćatović|de|VFB||||BAR
+Manuel Braun|de|WOB
+Kurt Ritter|de|SGE
+Nick Cherny|de|||||BVB
+Niklas Swider|de|||||BMG
+Emre Aydınel|de,tr|||||BVB
+Behar Neziri|de|||||FCB
+Mario Pokar|de|||||SGE
+Ebu İş|de,tr|SGE
+Luca Erlein|de|LEV
+Irune Dorado||RMA||||ATM
+Aljoscha Hyde|de|||||SVW
+Landon Emenalo|gb-eng|CHE||||ASM
+Joel Agyekum|de|HSV
+Rainer Behrends|de|WOB
+Patrick Schorr|de|||||SGE
+Ekrem Engin|de,tr|||||BMG
+Elard Ostermann|de|HSV
+Karl Berger|de|VFB
+Peter Remmert|de|S04
+Elia Soriano|de,it|||||SGE
+Emanuel Centurión|ar|VFB
+Harald Krämer|de|SGE
+Noah Pesch|de,hr|BMG||||LEV
+Ilies Belmokhtar|fr|ASM
+Frank Nouble|gb-eng|||||CHE
+Ender Konca|tr|SGE
+Alisson Santos|br|NAP
+Kauã Prates|br|BVB
+Alessandro Romano|it|ROM
+Enrico Gaede|de|BMG
+Raphael Ott|de|||||S04
+Karim Affo|de|||||BMG
+Cassiano Kiala|de|FCB
+Mathys Detourbet|fr|ASM,MCI
+Luca Reggiani|it|BVB
+Jannik Sommer|de|||||SGE
+David Santos Daiber|de,pt|FCB
+Florian Pflügler|de|||||FCB
+Erdal Akdarı|de,tr|||||HSV
+Guido Erhard|de|WOB
+Erich Seckler|de|LEV
+Antonio Vergara|it|NAP
+Mick Schmetgens|de|SVW
+Joyeux Masanka Bungi|be|RBL||||VFB
+Mertcan Ayhan|de,tr|S04
+Julian Lüers|de|||||VFB
+Kenny Freßle|de|||||VFB
+Phil Beckhoff|de|||||BMG,S04
+David Hummel|de|||||VFB
+Pol Calvet|es|||||BAR
+Lauri Penna|de|||||VFB
+Ernst Abbé|de|SGE
+Maycon Cardozo|br|FCB
+Oskar Wójcik|pl|SVW
+Joshua Eze|de|LEV
+Destiny Elimoghale|it|||||JUV
+Ernst Savkovic|de|BVB
+Persis Oteng||RBL||||TOT
+Mudaser Sadat|de|||||FCB
+Pape Cabral|fr|ASM
+Mathis Jangéal|fr|PSG
+André Luiz|br|NAP
+Jorge Cestero|es|RMA
+Magnus Dalpiaz||ACM||||FCB
+Dennis Duah|de|||||HSV
+Dimitrie Deumi-Nappi|de|||||BMG
+Jan Urbich|de|BMG
+Mark Müller|de|||||SGE
+Jeremiah Mensah|de|LEV
+Paul Scholl|de|||||FCB
+Mika Wallentowitz|de|S04||||SVW
+Jannic Ehlers|de|||||SVW
+Marc Schnier|de|||||BVB
+Jan Bürger|de|WOB
+Marvin Dills|de|SGE
+Joshua Endres|de|||||RBL
+Jesse Derry|gb-eng|CHE
+Alexander Staff|de|SGE
+Deniz Ofli|de,tr|FCB
+Filip Pavić|de,hr|FCB
+Montrell Culbreath|de|LEV
+Naiara Sanmartín||RMA||||ATM
+Jacob Devaney|gb-eng|||||MUN
+Queran Verset|fr|||||PSG
+Daniel Mesonero|es|RMA
+Konstantin Gerhardt|de|||||BMG
+Davis Asante|de|||||SVW
+Otávio|br|SGE
+Louis Lemke|de|HSV
+Evangelos Nessos|de|||||LEV
+Kushtrim Asallari|de|||||BMG
+Karl-Heinz Brücken|de|BVB,LEV
+Jascha Brandt|de|||||SVW
+Francis Bugri|de|BVB
+Fousseny Doumbia|de|SGE
+Max Mergner|de|||||FCB
+Eryk Grzywacz|pl|WOB
+Fabian Aupperle|de|||||VFB
+Fabian Broghammer|de|||||SGE,VFB
+Fabian Bröcker|de|||||HSV
+Fabian Hergesell|de|||||LEV
+Fabian Weiß|de|||||VFB
+Jannik Löhden|de|||||SVW
+Fahri Akyol|de,tr|||||HSV
+Paulo Fritschi|de|||||VFB
+Falk Schindler|de|||||HSV
+Phil Halbauer|de|||||S04
+Niko Iličević|de,hr|SGE
+Fatih Candan|de,tr|||||S04
+Ilane Touré|fr|ASM
+Floyd Samba|de,gb-eng|MCI
+Kevin Manthey|de|||||SVW
+Antonijo Janjić|de,hr|||||VFB
+Max Dombrowka|de|||||FCB
+Felice Vecchione|de,it|||||VFB
+Mattis Hoppe|de|||||VFB
+Jan Leszczyński|pl|BMG
+Ferdinand Heidkamp|de|BVB
+Raif Adam|de|||||HSV
+Jonas Feddersen|de|||||BVB
+Florian Hinterberger|de|LEV
+Luca Vozar|de|S04
+Ertuğrul Yiğit|de,tr|VFB
+Paul Erevbenagie|de|SVW
+Louis Kolbe|de|||||SGE
+Oliver Rölke|de|||||VFB
+Luca Berreth|de|||||VFB
+Ouassim Karada|de|||||SGE
+Alex Watson|gb-eng|LIV
+Justin Janitzek|de|||||FCB,VFB
+Jung In-gyom||||||BMG,LEV,S04
+Jannis Boziaris|de|||||VFB
+Emanuele Lulli|it|ROM
+Jeremiaha Maluze|de|SGE
+Marius Duhnke|de|||||FCB
+Mathieu Nguefack|de|BMG
+Fritz Fleck|de|BMG||||BVB
+Enis Redzepi|de|||||VFB
+Manfred Dubski|de|S04
+Omar Sillah|de|||||HSV
+Anis Soubeir|fr|ASM
+Alexander Guiddir|de|||||S04
+Kian Speidel|de|||||VFB
+Noelia Llamas||RMA||||ATM
+Claudia de la Cuerda||RMA||||ATM
+Collin Schramm|de|||||VFB
+Candela Rodríguez||RMA||||ATM
+Bojan Potnar|de|||||S04
+Peter Reinhardt|de|||||VFB
+Finn Holsing|de|||||SVW
+Hubert Windsperger|de|FCB
+Holger Wehlage|de|SVW
+Jason Bissi Mouelle|de|HSV
+Kenny Schmidt|de|||||SVW
+Deli Hajdini|de|||||VFB
+Manfred Burghartswieser|de|FCB
+Kilian Sauck|de|||||BMG
+Michael Hecht|de|FCB
+Niko Horvat|be,hr|||||BMG
+Jan-Luca Riedl|de|BVB||||BMG
+Anas Slimani|de|||||BMG
+Janina Haye|de|HSV
+Jannes von Diczelski|de|HSV
+Lukas Bornschein|de|||||HSV
+Melvin Gomes|fr|ASM
+Florian Brügmann|de|||||HSV
+Florian Müller|de|||||FCB
+Florian Weichert|de|HSV
+Herbert Stöckl|de|FCB
+Julian Leist|de|||||FCB
+Paul Holz||BVB,S04
+Francesco Volpe|it|JUV
+Frank Elser|de|VFB
+Frank Gerster|de|FCB,SGE
+Frank Klobke|de|SVW
+Frank Löning|de|||||SVW
+Frank Posch|de|VFB
+Frank Saborowski|de|LEV
+Frank Schön|de|S04
+Frank Wiblishauser|de|FCB
+Frank Würzburger|de|SGE
+Franz Hiller|de|SVW
+Franz Krauthausen|de|FCB,S04
+Rainer Rühle|de|VFB
+Irsen Latifovic|de|VFB
+Fred Klaus|de|HSV
+Muhittin Bastürk|de,tr|||||BMG
+Friedhelm Schütte|de|S04
+Marco Calamita|it|||||VFB
+Mona Lohmann||BMG,SVW
+Maximilian Güll|de|||||BVB
+Friedrich Wagner|de|S04
+Marius Müller|de|||||SGE
+Horst Schauß|de|FCB
+Michael Molata|de|HSV
+Klaus Hopfstock|de|BMG
+Matthias Örüm|de|||||SGE
+Lucas Gafarot|es|||||BAR
+David Costas|es|BAR
+Dennis Wegner|de|||||SVW
+Fabian Franke|de|RBL||||HSV
+Holger Ballwanz|de|HSV,WOB
+Michael Stuckmann|de|||||BMG
+Burak Altıparmak|de,tr|||||WOB
+Danilo Dittrich|de|||||WOB
+Guido Kopp|de|BMG
+Josipa Bokanović|hr|||||LEV
+Dominik Nothnagel|de|||||BVB,VFB
+Hauke Wahl|de|WOB
+Ralf Haub|de|SGE
+Holger Brügmann|de|WOB
+Norbert Hönnscheidt|de|SGE
+Georg Bogeschdorfer|de|FCB
+Peter Kleeschätzky|de|WOB
+Georg Metzger|de|||||FCB
+Christian Hofmeister|de|HSV
+Helmut Heeren|de|BVB
+Julius Biada|de|||||LEV,S04
+Jörg Bach|de|HSV
+Gerald Klews|de|||||HSV
+Gerd Kasperski|de|BVB,S04
+Gerd Klier|de|HSV
+Gerd Peehs|de|BVB
+Manfred Kempers|de|BMG
+Erik Zenga|de|||||LEV
+Horst Freund|de|BVB
+Gerhard Wörn|de|VFB
+Alexander Caspary|de|SGE
+Franck Honorat|fr|BMG
+Gerrit Wegkamp|de|||||FCB,S04
+Alexander Thamm|de|||||S04
+Helmut Huttary|de|VFB
+Gianluca Marzullo|de,it|||||LEV
+Claus-Dieter Kröger|de|HSV
+Erwin Jung|de|SVW
+Markus Lösch|de|SGE
+Giovanni Cannata|it|||||LEV
+Giovanni Speranza|it|SGE
+Fritz Kress|de|FCB
+Nick Weber|de|||||BVB
+Giuseppe Catizone|de,it|VFB
+Javier Noblejas|es|||||RMA
+Gökan Lekesiz|de,tr|||||BMG
+Giuseppe Pisano|de,it|||||BMG,S04
+Mike Barten|de|SVW
+Günther Weiß|de|FCB
+John Thöle|de|||||SVW
+Julian Derstroff|de|||||BVB
+Günter Schlipper|de|S04
+Marco Weißhaupt|de|HSV
+Marco Capparella|it|NAP
+Marcel Schuon|de|||||VFB
+Ralf Augustin|de|BVB
+Marcel Großkreutz|de|||||BVB
+Guido Hoffmann|de|BMG,LEV
+Gunnar Weiß|de|VFB
+Jürgen Weber|de|BVB,SVW
+Günter Drews|de|LEV
+Günter Eisele|de|VFB
+Günter Pangerl|de|LEV
+Günther Michl|de|FCB
+Günther Rybarczyk|de|FCB
+Manuel Bölstler|de|||||VFB
+Michael Kroninger|de|S04
+Josef Hofmeister|de|BVB,SGE
+Eren Taskin|de|||||S04
+Florent Mollet|fr|S04
+Karsten Oswald|de|||||FCB
+Gerhard Schrader|de|WOB
+Manfred Schnalke|de|VFB
+Manuela Zinsberger||BVB,FCB
+Philipp Serrek|de|||||BVB
+Otis Breustedt|de|||||SVW
+Erich Schmeil|de|||||FCB
+Fabian Burdenski|de|||||SVW
+Hans-Gerd Schildt|de|BVB,SVW
+Hans-Heinrich Pahl|de|WOB
+Hans-Joachim Andree|de|BVB,SGE
+Hans-Joachim Weller|de|VFB
+Hans-Jürgen Bargfrede|de|SVW
+Hans-Jürgen Brunner|de|WOB
+Hans-Jürgen Wittfoht|de|VFB
+Hans-Peter Boy|de|SGE
+Hans-Werner Grünwald|de|FCB
+Bernd Bressem|de|HSV,WOB
+Alban Wüst|de|S04
+Bernd Krumbein|de|WOB
+Christian Mauersberger|de|||||S04
+Dieter Strauß|de|HSV
+Dirk Klinge|de|||||VFB
+Dirk Lellek|de|SVW
+Nando|br|HSV
+Frank-Michael Schonert|de|LEV
+Frank Ockert|de|WOB
+Friedhelm Frenken|de|BMG
+Friedhelm Strzelczyk|de|LEV
+Hans Lindemann|de|SGE
+Georg Lechner|de|SGE
+Hans Meisel|de|FCB
+Helmut Gabriel|de|S04
+Horst Blechinger|de|S04
+Kevin Langley|gb-eng|MCI
+Hans-Jürgen Offermanns|de|BMG,SVW
+Hans-Jürgen Scheinert|de|LEV
+Hans-Werner Kremer|de|HSV
+Julian Schauerte|de|||||LEV
+Jan Hammes|de|||||BMG
+Jens Bochert|de|HSV
+Jörg Nowotny|de|LEV
+Jürgen Boduszek|de|BVB
+Jürgen Dringelstein|de|HSV
+Jürgen Dudda|de|WOB
+Jürgen Papies|de|LEV,SGE
+Jürgen Suchanek|de|WOB
+Karl-Friedrich Wessel|de|SVW
+Karl-Heinz Henke|de|BVB
+Klaus Brakelmann|de|BVB
+Klaus Fock|de|HSV
+Klaus Rütten|de|SVW
+Kodjovi Koussou|de|||||FCB
+Hans Schulz||HSV,SVW
+Marcel Kandziora|de|||||BVB
+Hans Werner Moser|de|HSV
+Lothar Böhm|de|SVW
+Lothar Dittmer|de|HSV
+Manfred Wasner|de|HSV
+Ralf Becker|de|LEV||||VFB
+Marko Schröder|de|LEV
+Marvin Stefaniak|de|WOB
+Maximilian Oesterhelweg|de|||||SGE
+Michel Feuillerat|fr|ASM
+Mike Kahlhofen|de|SGE
+Niklas Dams|de|||||BMG,BVB
+Norbert Starzak|de|SVW
+Oswald Semlits|de|BVB
+Patrick Mainka|de|||||BVB,SVW
+Rainer Borgmeier|de|S04
+Rainer Dörr|de|SGE
+Harald Beck|de|VFB
+Harald Kohr|de|VFB
+Harald Preuß|de|VFB
+Harry Gniech|de|LEV
+Hartmut Konschal|de|SVW
+Kylian Hazard|be|||||CHE
+Kenan Karaman|tr|S04||||VFB
+Marianela Szymanowski|ar|ATM
+Kai Bruckmann|de|S04
+Daniel Ripic|hr|||||VFB
+Patrick Schmidt|de|||||S04,VFB
+André Mandt|de|||||LEV
+Markus Schwiderowski|de|BVB,S04
+Dawid Kownacki|pl|SVW
+Oliver Dittberner|de|||||HSV
+Ralf Bulang|de|||||SVW
+Heinz-Dieter Lömm|de|S04
+Heinz-Werner Eggeling|de|BVB
+Heinz Tochtermann|de|VFB
+Heinz Wittmann|de|BMG
+Daley Sinkgraven|nl|LEV
+Helmut Gulich|de|SGE
+Hendrik Liebers|de|||||LEV
+Herbert Demange|de|S04
+Herbert Meyer|de|BVB,SVW
+Herbert Schröder|de|FCB,SVW
+Hermann-Dieter Bellut|de|SGE,WOB
+Hermann Lindner|de|VFB
+Hervenogi Unzola|de|||||BVB,LEV
+Jörn Neumeister|de|||||BVB
+Johannes Rahn|de|||||VFB
+Markus Kullig|de|WOB
+Michael Wenczel|de|SGE
+Jörg Wolff|de|VFB
+Hayley Raso||MCI,RMA,SGE
+Demi Stokes|gb-eng|MCI
+Gorka Unda|es|||||RMA
+Ellis Plummer|gb-eng|||||MCI
+Holger Aden|de|LEV
+Holger Anthes|de|SGE
+Holger Stein|de|HSV
+Horst-Werner Schlierer|de|VFB
+Horst Haug|de|VFB
+Horst Knauf|de|LEV
+Raphael Schaschko|de|VFB
+Dieter Tippelt|de|HSV,SVW
+Heribert Dittrich|de|S04
+Hubert Clute-Simon|de|S04
+Hubert Schöll|de|HSV
+Hugo Dausmann|de|SVW
+Michael Bochtler|de|VFB
+Alessandro Caruso|de|||||VFB
+Michael Habryka|de,pl|WOB||||SVW
+Kevin Schulze|de|||||WOB
+Nahikari García|es|RMA
+Joachim Trautmann|de|WOB
+Marco Küntzel|de|BMG
+Michael Wollitz|de|S04
+Ivan Paurević|de,hr|||||BVB
+Ingo Peter|de|BVB
+Lars Schlichting|de|||||HSV
+Ralf Obermüller|de|VFB
+Gerrit Nauber|de|||||LEV
+Jürgen-Michael Galbierz|de|S04
+Norbert Ivangean|de|FCB
+Isabelle Linden|de|LEV
+Issam Aledrissi||||||BVB,S04
+Ivan Ćosić|hr|||||FCB,SGE,VFB
+Mario Klinger|de|S04
+Jacek Dembiński|pl|HSV
+Marc Beckers|de|BMG
+Jakob Dallevedove|de|||||S04
+Ralf Schmitt|de|SGE
+Jan-André Sievers|de|||||HSV
+Jan Fießer|de|||||S04,SGE
+Jan Mauersberger|de|FCB
+Jan Schanda|de|WOB
+Claus Vogler|de|HSV
+Markus Beierle|de|SGE||||VFB
+Jean-Pierre de Keyser|de|LEV
+Jens-Peter Fischer|de|HSV
+Jens Bäumer|de|BMG
+Jens Rasiejewski|de|SGE||||VFB
+Michael Künast|de|SGE
+Jerome Assauer|de|||||BMG
+Pierre Dell’Oste|fr|ASM
+Jesús Brenes|es|||||ATM
+Matías Cenci|ar,it|||||ATM
+Joachim Benfeld|de|FCB
+Joachim Gehrmann|de|BMG
+Joachim Schwabe|de|||||VFB
+Joachim Weber|de|SGE
+Jonas Erwig-Drüppel|de|||||S04
+Jonas Grüter|de|||||SGE
+Jonas Strifler|de|||||S04
+Markus Elmer|de|LEV,VFB
+Marcus Hoffmann|de|RBL
+Julian Grundt|de|||||SVW
+Julian Loose|de|||||S04
+Christoph Hanses|de|SVW
+Raffael Tonello|it|||||SGE
+Jörg Bergen|de|||||FCB
+Jörg Jung|de|BMG
+Jörg Sauerland|de|BVB
+Markus Oberleitner|de|FCB
+Jörn Schmiedel|de|||||VFB
+Jörn Wemmer|de|||||WOB
+Jürgen Ey|de|FCB||||SVW
+Jürgen Fleer|de|BMG
+Jürgen Friedrich|de|SGE
+Jürgen Marek|de|FCB
+Jürgen Mössmer|de|||||SGE
+Jürgen Prange|de|VFB
+Jürgen Schmid|de|||||FCB
+Jürgen Täuber|de|S04
+Klaus Beckfeld|de|BVB
+Kai-Bastian Evers|de|||||BVB
+Kai Achilles|de|||||SVW
+Kai Gehring|de|||||VFB
+Kai Steffen|de|HSV
+Chioma Ubogagu|gb-eng|ARS,RMA,TOT
+Karin Danner|de|FCB
+Karl-Heinz Lappe|de|||||FCB
+Karl-Heinz Wohland|de|FCB
+Karl Deuerling|de|FCB
+Christian Derflinger||||||FCB,HSV
+Abner Felipe|br|||||RMA
+Laurynas Kulikas|de|||||HSV
+George Kelbel|de|||||HSV
+Marcel Deelen|de|||||BVB
+Philip Hauck|de|||||WOB
+Karl Schneider|de|FCB
+Karlheinz Meininger|de|SVW
+Karsten Fischer|de|WOB
+Ralf Faber|de|SVW
+Peter Woldmann|de|HSV
+Kathleen Radtke|de|MCI
+Kevin Artmann|de|||||FCB,SVW
+Kevin Möhwald|de|SVW
+Kevin Scheidhauer|de|WOB||||S04
+Kim Falkenberg|de|||||LEV
+Bernd Eufinger|de|SGE
+Andreas Fehse|de|LEV
+Pascal Reinhardt|de|||||FCB
+Christoph Zimmermann|de|||||BMG,BVB
+Fabian Eisele|de|||||VFB
+Klaus-Dieter Bone|de|||||FCB,S04
+Klaus Amrath|de|BMG
+Klaus Basten|de|||||BMG
+Klaus Berge|de|S04
+Klaus Klein|de|FCB
+Klaus Mirwald|de|VFB
+Klaus Perfetto|de|VFB
+Klaus Senger|de|S04
+Klaus Walleitner|de|FCB
+Luca Dürholtz|de|||||LEV
+Dennis Erdmann|de|||||S04
+Jean-Luc Dompé|fr|HSV
+Erik Wille|de|||||SGE
+Daniel Wein|de|||||FCB
+Matt Crooks|gb-eng|||||MUN
+Alexander Mühling|de|||||BMG,LEV
+Bentley Baxter Bahn|de|||||HSV
+Markus Osthoff|de|BMG
+Denis Streker|de|||||SGE
+Michael Kessel|de|||||BMG
+Philip Türpitz|de|||||S04
+Mohamed El-Bouazzati|de|||||BVB
+Nico Knystock|de|||||BVB
+Olivier Caillas|de,fr|||||S04
+Maximilian Mehring|de|||||SGE
+Alex Greenwood|gb-eng|MCI
+Cihan Kaptan|de,tr|||||BVB,LEV
+Norman Theuerkauf|de|||||SGE,SVW
+Christian Pospischil|de|||||BMG,SGE
+Kristin Demann|de|FCB,WOB
+Kristoffer Andersen|be|||||BMG
+Norbert Ziegler|de|LEV
+Markus Reiter|de|BMG
+Antonio Barreca|it|ASM
+Markus Gröger|de|||||SGE
+Markus Kurth|de|LEV
+Michele Rizzi|de,it|||||VFB,WOB
+Patrick Pflücke|de|||||BVB
+Peter Stichler|de|S04
+Leah Williamson|gb-eng|ARS
+Lena Petermann|de|HSV,SVW
+Marinko Miletić|de,hr|||||BMG
+Leonhard Haas|de|||||FCB,HSV
+Hans-Peter Gummlich|de|HSV
+Holger Haltenhof|de|HSV
+Heiko Racky|de|SGE
+Lucas Scholl|de|FCB
+Franz Pfanne|de|||||BVB
+Björn Pistauer|de|SGE
+Dieter Ungewitter|de|SGE||||VFB
+Benjamin Kirchhoff|de|||||SGE,VFB
+Boubacar Barry|de|||||SVW
+Melike Pekel|tr|FCB,PSG
+Dimitrios Ferfelis|de|||||SVW
+Lothar Schämer|de|SGE
+Lothar Skala|de|SGE
+Nicolas Jüllich|de|||||FCB
+Luka Tankulic|de|||||BVB,WOB
+Lukas Kiefer|de|||||VFB
+Lutz Schwerinski|de|WOB
+Alicilio Pinto Silva Junior|br|||||RMA
+Mahir Savranlıoğlu|tr|||||S04
+Malte Beermann|de|||||SVW
+Manfred Günther|de|VFB
+Manfred Wirth|de|SGE
+Manuel Hegen|de|||||VFB
+László Bénes||BMG,HSV
+Manfred Pomp|de|LEV
+Marc Heider|de|||||SVW
+Marc Heitmeier|de|||||BVB
+Marc Pfitzner|de|||||SVW
+Marc Rzatkowski|de|S04
+Marcel Reichwein|de|||||LEV,WOB
+Marcel Sökler|de|||||VFB
+Marco Grüttner|de|||||VFB
+Marco Höferth|de|||||FCB
+Marco Löring|de|||||BVB
+Marco Neppe|de|||||SGE
+Marco Quotschalla|de|S04||||LEV
+Marcus Mlynikowski|de|||||SVW
+Marcus Piossek|de,pl|||||BVB
+Marcus Steegmann|de|BVB||||HSV
+Marie-Louise Eta||HSV,SVW
+Mario Erb|de|||||FCB
+Mario Hohn|de|||||VFB
+Mario Kontny|de|SVW
+Mario Neunaber|de|||||SVW
+Mario Tolkmitt|de|LEV
+Mario Wildmann|de|VFB
+Marion Wilmes|de|HSV
+Mark Römer|de|||||VFB
+Marko Kück|de|HSV
+Markus Hausweiler|de|BMG
+Markus Hayer|de|||||LEV
+Markus Kaya|de|S04
+Markus Pazurek|de|||||BMG,VFB
+Marta Corredera|es|ATM,BAR,RMA
+Martin Fritz|de|VFB
+Martin Groth|de|HSV
+Martin Przondziono|de|SVW
+Martin Stahlberg|de|||||HSV
+Martin Wildgruber|de|FCB
+Massimo Cannizzaro|de|||||HSV
+Massimo Ornatelli|it|||||BVB
+Mathias Schipper|de|S04
+Matthias Brücken|de|LEV
+Matthias Dworschak|de|SGE
+Matthias Zimmermann|de|||||FCB
+Michaël Murcy|fr|||||PSG
+Maurice Müller|de|||||S04
+Max Wegner|de|||||SVW
+Maximilian Watzka|de|RBL
+Axel Noruschat|de|SVW
+Michael Aničić|de|SGE
+Michael Blättel|de|SGE
+Michael Dahms|de|HSV
+Claus-Peter Zick|de|SGE
+Dennis Engelman|de|||||LEV
+Michael Hertwig|de|FCB
+Frank Glaß|de|LEV
+Michael Jakobs|de|S04
+Burak Çamoğlu|de,tr|||||BVB
+Michael Klauß|de|||||VFB
+Michael König|de|SGE
+Michael Lerchl|de|RBL||||FCB
+Hans-Peter Kirchwehm|de|S04
+Michael Oelkuch|de|VFB||||FCB,SVW
+Michael Ohnesorge|de|||||S04
+Michael Opitz|de|S04
+Michael Oscislawski|de,pl|||||BVB
+Michael Prus|de|S04
+Michael Rundio|de|VFB
+Andaç Güleryüz|de,tr|||||WOB
+Michael Schmidt|de|HSV
+Michael Stegmayer|de|FCB,WOB
+Mark Schierenberg|de|S04
+Nico Granatowski|de|||||WOB
+Michał Janicki|pl|WOB||||BVB
+Mike Möllensiep|de|S04
+Mirko Dickhaut|de|SGE
+Mirosław Spiżak|pl|LEV
+Dan-Patrick Poggenberg|de|||||WOB
+Marvin Weiss|de|||||VFB
+Ludwig Sklarski|de|FCB
+Marvin Büyüksakarya|de,tr|||||VFB
+Katie Zelem|gb-eng|JUV||||MUN
+Maik Odenthal|de|||||BMG
+Nedim Hasanbegović|de|||||BVB,S04
+Neşat Gülünoğlu|tr|ROM
+Nicky Wood|gb-eng|MUN
+Nico Däbritz|de|WOB
+Nico Hillenbrand|de|BVB
+Nico Klotz|de|||||VFB
+Oskar Gasecki|pl|||||BVB
+Dries Wouters|be|S04
+Niklas Hörber|de|||||SVW
+Nikolaos Nakas|de|||||VFB
+Nils Teixeira|de|||||LEV
+Florijon Belegu|de|||||SGE
+Paterson Chato|de|||||BVB,LEV,S04
+Marco Hober|de|||||BVB
+Odsonne Édouard|fr|PSG
+Norbert Elgert|de|S04
+Norbert Eilenfeldt|de|S04
+Norbert Lücke|de|LEV
+Norbert Runge|de|BVB
+Jorge Marco de Oliveira Moraes|br|ASM
+Axel Borgmann|de|||||S04
+Kusi Kwame|de|||||HSV
+Maurice Pluntke|de|||||BMG
+Monica Hickmann Alves|br|ATM
+Oliver Beer|de|||||FCB
+Oliver Pagé|de|LEV
+Oliver Petersch|de|||||LEV
+Oliver Roth|de|BVB
+Oliver Stang|de|||||BMG
+Oliver Stierle|de|||||FCB
+Oliver Straube|de|HSV
+Osman Köse|de|||||S04
+Alexander Siebeck|de|RBL
+Karl-Heinz Emig|de|WOB
+Giuliano Modica|ar|||||SGE
+Pascal Breier|de|VFB
+Pascal Schmidt|de|||||S04
+Patrice M’Bock|fr|||||FCB
+Patrick Bick|de|RBL
+Patrick Mayer|de|||||SGE,VFB
+Patrick Wolf|de|||||WOB
+Patrick Würll|de|||||FCB
+Onur Cenik|de,tr|||||BVB
+Beth Mead|gb-eng|ARS,MCI
+Alessandro Abruscia|it|||||VFB
+Peter Barfuß|de|HSV
+Peter Bengsch|de|WOB
+Michel Niemeyer|de|||||RBL
+Peter Czernotzky|de|BVB
+Onur Capin|de,tr|||||SVW
+Manuel Farrona Pulido|de,es|||||HSV
+Peter Deißenberger|de|SGE
+Nikita Parris|gb-eng|MCI
+Daniele Gabriele|de,it|||||VFB
+Peter Gruber|de|FCB
+Maik Łukowicz|de,pl|SVW
+Peter Grünberger|de|FCB
+Peter Hobday|gb-eng|SGE
+Peter Klimke|de|LEV
+Peter Quallo|de|BVB
+Peter Rübenach|de|LEV
+Peter Salisch|de|S04
+Peter Sichmann|de|LEV
+Peter Southey|gb-eng|TOT
+Peter Szech|de|LEV
+Peter Werner|de|FCB
+Peter Zanter|de|LEV
+Jordan Brown|de|||||HSV
+John Clay|gb-eng|MCI
+Philip Albrecht|de|||||HSV
+Ivana Andrés|es|INT,RMA
+Michaela Specht||||||FCB,SGE
+Jérémie Boga||CHE,JUV
+Piotr Tyszkiewicz|pl|WOB
+Josef Röckenwagner|de|FCB
+Christopher Mandiangu|de|||||BMG
+Dieter Suchanek|de|WOB
+Dirk Spannuth|de|||||SVW
+Manfred Balcerzak|de|BVB
+Harry Sieber|de|FCB
+Joaquín Zeballos|uy|||||BAR
+Marc Brašnić|de,hr|LEV
+Hans-Dieter Mangold|de|S04
+Otto Jaworski|de|FCB
+Andreas Hahn|de|BVB
+Frank Möller|de|SGE
+Hans-Dieter Wacker|de|SGE
+Evans Nyarko|de|||||BVB,HSV
+Pedro Aguilar|es|S04
+Ole Käuper|de|SVW
+Rachid Belarbi|de|S04
+Rainer Aigner|de|FCB
+Rainer Budde|de|S04
+Dodi Lukébakio|be|WOB
+Ralf Allgöwer|de|VFB
+Ralf Balzis|de|HSV,SGE
+Ralf Brunnecker|de|HSV
+Ralf Ewen|de|WOB||||LEV
+Ken Gipson|de|RBL||||VFB
+Ralf Regenbogen|de|S04
+Ralf Schneider|de|||||SGE
+Oliver Gensch|de|||||FCB
+Jesper Verlaat|nl|SVW||||BVB
+Meryem Yamak|tr|FCB
+Ahmet Arslan|de,tr|HSV
+Laura Coombs|gb-eng|MCI
+Philipp Eggersglüß|de|||||SVW,WOB
+Paul Grischok|de,pl|||||LEV
+Dren Hodja|de|||||S04
+Nico Rinderknecht|de|SGE
+Joachim Krug|de|WOB
+Lorenzo Di Livio|it|ROM
+Patrick Erras|de|SVW
+Hans-Peter Alt|de|||||FCB
+Peter Crhak|de|||||FCB
+Harald Greifenegger|de|||||FCB
+Günter Haslbeck|de|||||FCB
+Jörg Horn|de|BVB
+Norbert Hoyer|de|SVW
+Anton Huber|de|FCB
+Georg Hutsteiner|de|FCB
+Jürgen Kiefert|de|SVW
+Fritz Kienzler|de|FCB
+Manuel Mirbach|de|S04
+Edgar Nobs|de|HSV,WOB
+Dieter Regh|de|LEV
+Ludwig Reitter|de|FCB
+Björn Rother|de|||||LEV,SVW
+Franz-Josef Schmedding|de|BVB
+Josef Staudner|de|||||FCB
+Gerhard Wagner|de|SGE
+Martin Wiercimok|de|BVB
+Ludger Winkel|de|S04
+Dirk Wojewsky|de|HSV
+Otto Ziegler|de|FCB
+Josef Bader|de|FCB
+Louis Samson|de|||||S04
+Matthias Stammann|de|LEV,WOB
+Kiko Femenía|es|||||BAR,RMA
+Ilyes Chaïbi|fr|ASM
+Berkan Algan|de,tr|||||HSV
+Eric Schaaf|de|||||BMG,SGE
+Nicolai Rapp|de|SVW
+Paul Francke|de|FCB
+Erik Willaarts|nl|BMG
+Hugo Maradona|ar|NAP
+Christos Albanis||||||SGE,SVW
+Enis Bytyqi|de|||||SVW
+Malte Karbstein|de|||||SVW
+Marc Wachs|de|||||SGE
+Abdullah Dogan|de,tr|||||SVW
+Lion Schweers|de|BMG
+Benedict dos Santos|de|||||VFB
+Alexander Groiß|de|||||VFB
+Georgia Stanway|gb-eng|ARS,FCB
+Keira Walsh|gb-eng|BAR,MCI
+Gabi Nunes|br|ATM
+Dani Fernández|es|||||RMA
+Hermann Lindemann|de|FCB
+Maurice Hehne|de|||||SVW
+Guillermo Burdisso|ar|ROM
+Mel Lawley|gb-eng|MCI
+Filip Faletar|hr|||||S04
+Beth England|gb-eng|CHE,LIV,TOT
+Felix Beiersdorf|de|RBL
+Fırat Suçsuz|de,tr|||||RBL
+Lars Toborg|de|||||SVW
+Alexander Sieghart|de|||||FCB
+Joshua Bitter|de|S04||||SVW
+Florian Valot|fr|||||ASM,PSG
+Davinia Vanmechelen|be|PSG
+Daniel Engelbrecht|de|||||LEV
+Chloe Kelly|gb-eng|ARS,MCI
+Frank Plagge|de|WOB
+Fernando Abreu|br,it|||||ATM
+Matthias Strohmaier|de|||||FCB
+Moritz Sprenger|de|||||WOB
+Maximilian Rossmann|de|||||WOB
+David Sauerland|de|||||BVB
+Janni Serra|de|||||BVB
+Damir Bektić|de|||||SVW
+Patrik Džalto|hr|LEV||||RBL,VFB
+Philipp Müller|de|HSV||||WOB
+Klaus Meul|de|LEV
+Karl-Heinz Kuzmierz|de|S04
+Heinz-Willi Raßmanns|de|BMG
+Manfred Walz|de|BVB
+Maurice Neubauer|de|||||S04
+Heinz Pier|de|LEV
+Gerd Simons|de|SGE
+Gaëtan Charbonnier|fr|||||PSG
+Cagatay Kader|de|||||BMG,LEV,S04
+Aurélio Buta|pt|SGE
+Guilherme Ramos|pt|HSV
+Jules Schwadorf|de|||||LEV
+Gedson Fernandes|pt|TOT
+Friedrich Lehmann|de|BVB
+Fabian Graudenz|de|||||HSV
+Alain Vandeputte|fr|PSG
+Albrecht Wachsmann|de|FCB,SGE
+Miles Müller|de|||||S04
+Adama Diakhaby|fr|ASM
+Alexander Benede|de|||||FCB
+Alexander Buch|de|||||FCB
+Alexander Conrad|de|BVB,SGE
+Alexander Hessel|de|||||SVW
+Alexander Langlitz|de|||||S04
+Alexander Ziolkewitz|de|SVW
+Chiquinho|br,de|BMG
+Alexis Nicolas|gb-eng|CHE
+Alfons Sikora|de|BVB
+Alfred Brecht|de|FCB
+Ali Pala|de|||||VFB
+Ali Çamdalı|de|||||BMG,LEV
+Andrine Hegerberg||PSG,ROM
+Antonio Pangallo|de,it|||||FCB
+Andrea Sánchez|es|ATM,BAR
+Christian Beer|de|LEV
+Dario Schumacher|de|||||S04
+Mapi León|es|ATM,BAR
+Fabian Gmeiner||||||HSV,VFB
+Florentino|pt|ASM
+Dominic Volkmer|de|||||SVW
+Nazım Sangaré|tr|||||BMG
+Rasmus Kristensen||ROM,SGE
+Kevin Rodrigues Pires|de,pt|||||LEV,S04
+Jesse Weißenfels|de|||||BMG,S04
+Michael Schlicht|de|||||RBL
+Kristijan Jakić|hr|SGE
+Jann Bangert|de|||||SGE
+Britta Carlson|de|HSV,WOB
+Alessia Russo|gb-eng|ARS,CHE,MUN
+Amalie Vangsgaard||JUV,PSG
+Benito Raman|be|S04
+Dennis Rosin|de|||||HSV,SVW
+Justin Möbius|de|WOB
+Alexander Hettich|de|||||LEV
+Manfred Bergfeld|de|BMG
+Markus Falkenstein|de|LEV
+Frederikke Thøgersen||INT,ROM
+Leon Jensen|de|||||SVW
+Mariona Caldentey|es|ARS,BAR
+Patricia Guijarro|es|BAR
+Pascal Schmidt|de|||||VFB
+Iván Márquez|es|||||ATM
+Martin Terrier|fr|LEV
+Aitana Bonmatí|es|BAR
+Meinolf Koch|de|BVB
+Facundo Medina|ar|LEV
+Mateo Panadić|hr|||||S04
+Alberto Poli|it|PSG
+Patrick Cutrone|it|ACM
+Ba-Muaka Simakala|de|BMG
+Jarosław Biernat|pl|SGE
+Kaylen Hinds|gb-eng|WOB||||ARS
+David Roesler|de|||||SGE
+Greg Allen|gb-eng|ARS
+Kurt Roder|de|SVW
+Jonathan Schmude|de|||||SVW
+Henri Weigelt|de|||||BVB
+Abbie McManus|gb-eng|MCI,MUN,TOT
+Ajdin Hrustić||SGE||||S04
+Matheus Fernandes|br|BAR
+Carlos Ruiter de Oliveira Santos|br|ASM
+Mario Kallnik|de|||||VFB
+Niamh Charles|gb-eng|LIV,MCI
+Dirk Rehbein|de|LEV
+David Prats|es|||||BAR
+Carl Shutt|gb-eng|MCI
+Malcolm Badu|de|||||WOB
+Abdenour Amachaibou|de|||||BVB,LEV
+Franck Tanasi|fr|PSG
+Rafael Czichos|de|||||WOB
+Georges Polny|fr|ASM
+Patrick van Aanholt|nl|CHE
+Jacques Laposte|fr|PSG
+Gerald Schröder|de|WOB||||SVW
+Malte Grashoff|de|||||SVW
+Florian Nagel|de|||||SVW
+Clemens Schoppenhauer|de|||||SVW
+Friedhelm Schwarze|de|BVB
+Günter Selke|de|HSV
+Jens Lellek|de|SVW
+Jörg Mielers|de|S04
+Jürgen Seifert|de|HSV
+Klaus Müller|de|SVW
+Klaus Schulze|de|LEV
+Matthias Rose|de|HSV
+Norbert Otto|de|SGE
+Oliver Lüttkenhaus||HSV,WOB
+Oliver Möller|de|HSV
+Peter Zerr|de|WOB
+Kleber Rogerio do Carmo Silva|br|||||S04
+Otto Gratzmüller|de|FCB
+Mehmet Boztepe|tr|||||BMG,BVB
+Franz Wagner|de|FCB
+Cédric Kipré|fr|||||PSG
+Mahamadou Dembélé|fr|||||PSG
+Furkan Zorba|de,tr|SGE
+Merveille Biankadi|de|||||FCB
+Dominik Ernst|de|||||S04
+Jannes Vollert|de|||||SVW
+Lars Bünning|de|||||BVB,HSV,SVW
+Florian Dietz|de|||||SVW
+Nico Brandenburger|de|||||BMG
+Benjamin Girth|de|||||RBL
+Marvin Kleihs|de|||||WOB
+Max Huiberts|nl|BMG
+Jota|es|||||RMA
+Daniel Brückner|de|||||SVW
+Lianne Sanderson|gb-eng|JUV
+Achim Feyl|de|VFB
+Patrick Glöckner|de|SGE
+Joy-Slayd Mickels|de|||||BMG
+Omar Richards|gb-eng|FCB
+Fridolin Wagner|de|||||RBL,SVW
+Admir Terzić|de|||||BVB
+Anthony Barylla|de|||||RBL
+Lotte Wubben-Moy|gb-eng|ARS
+Przemysław Płacheta|pl|||||RBL
+Florian Pick|de|||||S04
+José Luis Cabrera Cava|es|||||RMA
+Carmine Gautieri|it|NAP,ROM
+Nelson Mandela Mbouhom||SGE||||BAR
+Damir Stojak||NAP,SGE
+Moritz Fritz|de|||||BVB,S04
+Ewerton|br|HSV
+Gaetano Salvemini|it|INT||||ACM
+Giuseppe Carnevale|it|||||VFB
+Christian Demirtas|de|||||SGE
+Helmut Lausen|de|BMG
+Matteo Gabbia|it|ACM
+Jairo|es|HSV
+Juan Alberto Acosta|uy|RMA
+Myron Boadu|nl|ASM
+Agus García|es|||||RMA
+Patrick Mölzl|de|FCB
+Leon Henze|de|||||SVW,WOB
+Caroline Møller||INT,RMA
+Melvin Krol|de|||||HSV,SVW
+Leon Fesser|de|||||FCB,SGE
+Aaron Nemane|gb-eng|MCI
+Matthias Stingl|de|||||FCB
+Janik Bachmann|de|S04||||SGE
+Giuseppe Leo|de,it|||||FCB
+Ella Toone|gb-eng|MCI||||MUN
+Esme Morgan|gb-eng|MCI
+Ajara Nchout||ATM,INT
+Luke Hemmerich|de|S04||||LEV
+Athanasios Noutsos|de|||||LEV
+Justin Steinkötter|de|||||BMG
+Antonios Papadopoulos|de|BVB
+Lauren James|gb-eng|MUN
+Ahmet Canbaz|de,tr|||||SVW
+Michael Schuhmacher|de|BMG
+Linda Sembrant||FCB,JUV
+Alexandra Popp|de|BVB,WOB
+Nicolas Cozza|fr,it|WOB
+Boubakary Soumaré|fr|||||PSG
+Pasquale Mazzocchi|it|NAP
+Jeffrey Hoogervorst|nl|||||BAR,RMA
+Ramona Bachmann||CHE,PSG,WOB
+Camille Abily|fr|PSG
+Bryan Lasme|fr|S04
+Oumar Touré||JUV||||INT
+Amand Theis|de|BVB
+Antonia Göransson||HSV,LEV
+Nicola Sansone|it|FCB
+Marcel Benger|de|BMG
+Kosovare Asllani||ACM,MCI,PSG,RMA
+Bartosz Bereszyński|pl|NAP
+Monchu|es|BAR
+Hasan Kuruçay|tr|S04
+Marco Antwerpen|de|||||S04
+Denis Epstein|de|||||LEV
+Michael Olczyk|de,pl|||||S04
+Alessandro da Silva|br|SGE
+Mario Vrančić||||||BVB,SGE
+Claudia Pina|es|BAR
+Luis Milla Manzanares|es|||||ATM,RMA
+Oliver Steurer|de|||||BVB,S04
+Björn Kopplin|de|||||FCB
+Hartmuth Hahn|de|||||VFB
+Henrik Ernst|de|RBL
+Ana-Maria Crnogorčević||ATM,BAR,HSV
+Lauren Hemp|gb-eng|MCI
+Benjamin Kruse|de|HSV
+Bernhard Weis|de|||||BMG,FCB
+Marc Stein|de|||||VFB
+Björn Dreyer|de|||||SVW
+André Fliess|de|||||SGE
+Andrea Cupi|it|NAP,ROM
+Andreas Brandts|de|BMG
+Andreas Gaber|de|S04
+Andreas Hindelang|de|||||VFB
+Andreas Karow|de|HSV
+Andreas Lambertz|de|||||BMG
+Andreas Mayer|de|FCB
+Andreas Merkle|de|HSV,VFB
+Andreas Müller|de|||||BVB
+Can Özkan|de|||||BVB
+Andreas Schön|de|||||SVW
+Andreas Spann|de|BMG
+Andreas Voglsammer|de|||||FCB
+Andreas Voss||LEV,WOB
+Andreas Winkler|de|FCB,WOB
+Carsten Hennig|de|SGE
+Carsten Kober|de|HSV
+Alejandro Marqués||||||BAR,JUV
+Nicolas Kühn|de|BMG||||FCB,RBL
+Maëlle Lakrar|fr|RMA
+Peter Haack|de|HSV
+Maciej Zięba|pl|||||LEV
+Chris Jones|gb-eng|MCI
+Christian Ritter|de|WOB
+Mohammed Lartey|de|||||LEV
+Claudia Zornoza|es|ATM,RMA
+Clive Wilson|gb-eng|CHE,MCI,TOT
+Cláudia Neto|pt|WOB
+Florian Mayer|de|BMG||||S04
+Nataša Andonova||BAR,PSG
+Jessica Clarke|gb-eng|LIV
+André Bistram|de|S04
+Cyrill Akono|de|||||BVB,S04
+Gaël N’Lundulu|fr|||||PSG
+André Köhler|de|SGE
+André Luge|de|RBL||||SVW
+Danny Fütterer|de|SVW
+Dave Connor|gb-eng|MCI
+André Wiwerink|de|||||S04
+André Winkhold|de|BMG
+David Howells|gb-eng|TOT
+Dominik Martinović|de,hr|||||FCB,RBL,VFB
+Marco Kaffenberger|de|||||SVW
+David Lee|gb-eng|CHE
+Davor Krznarić|hr|BMG
+Jean Lucas Oliveira|br|ASM
+Anduele Pryor|nl|||||FCB
+Dennis Dowidat|de|||||BMG
+Diego Bortolozzo|br,it|TOT
+Dietmar Wuttke|de|||||FCB
+Josephine Henning|de|PSG,WOB
+Nadia Nadim||ACM,MCI,PSG
+Enrico Catuzzi|it|NAP
+Jucinara Thais Soares Paz|br|ATM
+Ersan Doğu|de|SVW
+Paul Jaeckel|de|WOB
+Dieter Schönberger|de|||||FCB
+Colin Pates|gb-eng|ARS,CHE
+David Vržogić|de|||||BVB,FCB
+Frank Riethmann|de|BVB
+Frank Saul|gb-eng|TOT
+Fridolina Rolfö||BAR,FCB,MUN,WOB
+Ludmila da Silva|br|ATM
+Horst Hayer|de|||||VFB
+Noah Okafor||ACM,NAP
+Patrick Kapp|de|||||VFB
+Gonzalo Villar|es|ROM
+Niclas Stierlin|de|RBL
+Korbinian Burger|de|||||FCB
+Marco Hingerl|de|||||FCB
+Michael Eberwein|de|||||BVB,FCB
+Niclas Fiedler|de|||||S04
+Connor Krempicki|de|||||BVB,S04
+Anton Donkor|de|S04||||WOB
+Lasse Schlüter|de|||||HSV
+Marco Komenda|de,hr|||||BMG
+Graham Stuart|gb-eng|CHE
+Jonas Hildebrandt|de|||||RBL
+Marius Bülter|de|S04
+Felix Brügmann|de|||||HSV
+Janik Mäder|de|||||RBL
+Abdoulaye Dabo|fr|||||JUV
+Atakan Akkaynak|de,tr|LEV
+Ante Palaversa|hr|MCI
+Malik Batmaz|de,tr|||||VFB
+Kristian Böhnlein|de|||||HSV
+Herbert Paul|de|||||FCB
+Nicolás Sessa|ar,de|||||VFB
+Jordan Beyer|de|BMG,HSV
+Jonas Hofmann|de|S04
+Hakan Cengiz|tr|SGE
+Moritz Broschinski|de|||||BVB
+Lars Dietz|de|||||BVB
+Luca Pfeiffer|de|VFB
+Javairô Dilrosun|nl|||||MCI
+Hans-Jürgen Kurrat|de|BVB
+Hans-Jürgen Salewski|de|S04
+Hans-Werner Hartl|de|BVB
+Enes Küç|de,tr|||||HSV
+Noah Awassi|de|||||S04
+Jack Clarke|gb-eng|TOT
+Gianluca Frabotta|it|JUV
+Allyson Swaby||ACM,PSG,ROM
+Ceyhun Gülselam|tr|||||FCB
+Kevin Vogt|de|SVW
+Paul-Werner Hofmann|de|SGE
+Arnold Budimbu|de|||||S04
+Philipp Sander|de|BMG
+Moritz Kwarteng|de|HSV||||RBL,VFB
+Paul Will|de|||||FCB
+Luis Coordes||||||HSV,VFB
+Patrick Koronkiewicz|de|RBL||||LEV
+Maximilian Hippe|de|||||BVB
+Kevin Holzweiler|de|||||BMG
+Nils Winter|de|||||WOB
+Norbert Janzon|de|FCB,S04
+Egon Milder|de|BMG
+Ana Vitória Angélica Kliemaschewsk de Araújo|br|ATM,PSG
+Hans Nicolussi Caviglia|it|JUV
+Cameron Puertas|es|SVW
+Lena Lattwein|de|WOB
+Jordi Quintillà|es|||||BAR
+Cyril Ngonge|be|NAP
+Michael Butrej|de|WOB
+Benjamin Goller|de|S04,SVW
+Alexander Dürr|de|||||FCB
+Ian Culverhouse|gb-eng|TOT
+Khalil Mohammad|de|||||BMG
+Ali Akman|tr|SGE
+Daiane Limeira|br|PSG,RMA
+Ki-Jana Hoever|nl|LIV
+Christian Hock|de|BMG
+Henning Grieneisen|de|||||SVW
+Joshua Holtby|de|||||BMG
+João Mário|pt|JUV
+Bartol Franjić|hr|WOB
+Juan Manuel Sanabria|uy|ATM
+Nicolás Capaldo|ar|HSV
+Isobel Christiansen|gb-eng|MCI
+Jonathan Meier|de|FCB
+Ivica Jozić||WOB||||S04
+Jannis Kübler|de|||||S04
+Mohamed Ihattaren|nl|JUV
+Mike Feigenspan|de|||||BMG
+Jaden Brown|gb-eng|||||TOT
+Jade Moore|gb-eng|ATM
+Amos Pieper|de|SVW||||BVB
+Jan Boller|de|LEV
+Nils Rütten|de|BMG
+Kevin Koffi|it|NAP,ROM
+Jens Tschiedel|de|LEV
+Niklas-Wilson Sommer|de|||||VFB
+Herbert Bockhorn|de|||||BVB,SVW
+José María Relucio|es|||||ATM,BVB
+Nabil Alioui|fr|||||ASM
+John Moncur|gb-eng|TOT
+John Polston|gb-eng|TOT
+Bert Hallows|gb-eng|MCI
+Jonas Nietfeld|de|||||S04
+Murat Sağlam|tr|||||WOB
+Marco Brescianini|it|ACM
+Metehan Güçlü|fr,tr|PSG
+Marta Cardona|es|ATM,RMA
+Jürgen Gredig|de|S04
+Anthony Musaba|nl|ASM
+Kathellen Sousa|br|INT,RMA
+Kenti Robles||ATM,BAR,RMA
+Enzo Le Fée|fr|ROM
+Emre Demir|tr|||||BAR
+Jurica Puljiz|hr|SGE
+Lara Marti||LEV,RBL
+Moussa Ndiaye||S04,SVW||||BAR
+Maik Nawrocki|de,pl|||||SVW
+Marcos Paulo|br,pt|ATM
+Hrvoje Smolčić|hr|SGE
+Nathan Ngoumou|fr|BMG
+Lee Briscoe|gb-eng|MCI
+Ludwig Schuster|de|FCB
+Karl-Heinz Wirth|de|SGE
+Manuel Polster||||||VFB,WOB
+Holger Stanislawski|de|||||HSV
+Kilian Senkbeil|de|FCB||||RBL
+Oliver Batista-Meier|br,de|FCB
+Jannik Rochelt|de|||||FCB
+Angelo Mayer|de|||||FCB
+Jonas Behounek|de|HSV
+Eric Hottmann|de|||||VFB
+Aster Vranckx|be|ACM,WOB
+Flavius Daniliuc||||||FCB,RMA
+Junior Dina Ebimbe||PSG,S04,SGE
+Alexander Nollenberger|de|||||FCB
+Félix Correia|pt|JUV||||MCI
+Leroy Kwadwo|de|||||BVB,S04
+Jan-Pelle Hoppe|de|||||SVW
+Filip Bilbija|de|HSV
+Maximilian Rohr|de|HSV
+Paul Grauschopf|de|||||RBL
+Migel-Max Schmeling|de|||||BVB,S04
+Marley Aké|fr|JUV
+Patrick Osterhage|de|||||BVB,SVW
+Frederik Jäkel|de|RBL
+Malik Talabidi|de|S04||||RBL
+Luca Kilian|de|||||BVB
+David Philipp|de|||||SVW
+Luc Ihorst|de|SVW
+Niklas Tarnat|de|||||FCB
+Ekin Çelebi|de,tr|||||VFB
+Paul-Philipp Besong|de|||||BVB
+Luca Mack|de|VFB
+Lee Buchanan|gb-eng|SVW
+Daniel Jelisic|de|||||FCB
+Nikola Jelisić|hr|||||FCB
+DJ Buffonge|gb-eng|||||ARS,MUN
+Jannis Heuer|de|||||WOB
+Anton Stach|de|||||SVW,WOB
+Luca Horn|de|WOB||||SVW
+Julian Justvan|de|||||WOB
+Phillip König|de|||||WOB
+Julian Rieckmann|de|SVW
+Niklas Wiemann|de|S04||||HSV,SVW
+Dominik Becker|de|SVW
+Henry Rorig|de|||||SVW,WOB
+Kebba Badjie|de|SVW
+Kevin Schumacher|de|||||SVW
+Frank Ronstadt|de|HSV||||SVW
+Justin Plautz|de|||||SVW
+Norbert Dörmann|de|BVB,S04
+Jan Paul van Hecke|nl|TOT
+Maximilian Franzke|de|||||FCB
+Lucy Bronze|gb-eng|BAR,CHE,LIV,MCI
+Lucy Staniforth|gb-eng|LIV,MUN
+Daniel Hanslik|de|||||WOB
+Manfred Wuttich|de|WOB
+Ignace Van der Brempt|be|HSV
+Maximilian Welzmüller|de|||||FCB
+Daniel Rosin|de|RBL||||FCB
+Florian Flick|de|S04
+Mike Sheron|gb-eng|MCI
+Armin Eck|de|FCB,HSV
+Kevin Pezzoni|de|||||SGE
+Moritz Göttel|de|||||BMG,WOB
+Murat Salar|de,tr|||||SVW
+Arno Schäfer|de|VFB
+Arnold Dybek|de|S04
+Andrea Cambiaso|it|JUV
+Noah Katterbach|de|HSV
+Niklas Tauer|de|S04
+Nico Neidhart|de|||||S04
+Niko Opper|de|||||LEV
+Noyan Öz|de,tr|||||SGE
+Arthur Jeske|de|VFB
+Patricio Margetic|ar|BVB
+Paul Hince|gb-eng|MCI
+Peter Kracke|de|BMG
+Peter Sprung|de|||||SGE
+Philipp Kreuels|de|||||WOB
+Lino Tempelmann|de|S04||||FCB
+Bilal Aziz|tr|||||S04
+Jakub Kamiński|pl|WOB
+Chrislain Matsima|fr|ASM
+Brandon Soppy|fr|S04
+Naouirou Ahamada|fr|VFB||||JUV
+Damian Rączka|pl|||||BMG,S04
+Nicolò Rovella|it|JUV
+Mohamed Sankoh|nl|VFB
+Florian Thorwart|de|BVB||||S04
+Nelson Amadin|nl|S04
+Nadine Keßler|de|WOB
+Jan Sandmann|de|HSV
+Manuel Duhnke|de|||||FCB
+Largie Ramazani|be|MUN
+Jérémy Serwy|be|||||BVB
+Katharina Baunach|de|FCB,WOB
+Maximilian Ahlschwede|de|||||WOB
+Ian Joy||||||HSV,MUN
+Axel Thoma|de|VFB
+Bartosz Białek|pl|WOB
+Hans-Peter Mentzel|de|S04
+Bahadir Incilli|de|||||S04
+Baldo Di Gregorio|de,it|SGE
+Bartosz Broniszewski|de|||||FCB
+Bastian Müller|de|||||FCB
+Benjamin Adrion|de|||||VFB
+Benjamin Baier|de|RBL
+Benjamin Barg|de|||||BMG
+Loïc Badé|fr|LEV
+Benjamin Gorka|de|||||HSV
+Benjamin Knoche|de|BVB||||BMG
+Benjamin Pintol|de|||||SGE
+Benjamin Schöckel|de|||||FCB
+Benjamin Schüßler|de|BMG
+Benjamin Siegert|de|WOB
+Benjamin Wingerter|de|||||S04
+Benjamín Martínez|es|||||BAR
+Felix Klaus|de|WOB
+Nurettin Kayaoğlu|tr|||||S04
+Gerrit Pressel|de|||||HSV
+Kai-Fabian Schulz|de|HSV
+Bernard Schuiteman|nl|LEV
+Ensar Baykan|tr|||||BVB
+Alexander Hahn|de|||||SVW
+Florian Hübner|de|||||BVB
+Paul Ehmann|de|||||BVB
+Kiyan Soltanpour|de|||||BVB
+Bernd Dierßen|de|S04
+Bernd Frick|de|VFB
+Bernd Gerdes|de|||||SVW
+Bernd Gorski|de|HSV
+Peter Geyer|de|BVB
+Bernd Grabosch|de|S04
+Burhanettin Kaymak|de,tr
+Bernd Schmider|de|BMG,VFB
+Bernd Thiele|de|S04
+Oğuzhan Kefkir|de,tr|||||BVB
+Bernd Windhausen|de|SVW
+Fabian Bäcker|de|BMG
+Fabian Götze|de|||||BVB
+Michael Görlitz|de|||||FCB
+Alexander Kutschera|de|SGE||||FCB
+Marco Villa|de,it|BMG
+Berthil ter Avest|nl|BMG
+Matthias Schwarz|de|||||FCB,VFB
+Bertul Kocabaş|de,tr|||||BVB,HSV
+Preston Zimmerman|de|||||HSV
+Alexander Rosen|de|SGE
+Michael Kokocinski|de|||||FCB
+Jens Grembowietz|de|||||S04
+Kevin Maek|de|||||SVW,WOB
+Deniz Dogan|de,tr|||||HSV
+Durmuş Bayram|tr|||||S04
+Betsy Hassett||MCI,SVW
+Eduard Kirschner|de|FCB
+Rafael Kazior|de,pl|||||HSV,SVW
+Kolja Afriyie|de|||||HSV
+Oliver Hampel|de|||||HSV
+Marc Hornschuh|de|BVB||||HSV
+Kenan Şahin|de,tr|LEV
+Berk Çetin|de,tr|||||BMG
+Bernd Winter|de|WOB
+Marcel Langer|de|S04
+Luis Henrique|br|INT
+Charalambos Makridis|de|BMG
+Lucas Rosa|br|||||JUV
+Franz Michelberger|de|FCB
+Peter Közle|de|||||FCB
+Ersin Demir|de,tr|LEV
+Fred Arbinger|de|FCB
+Christian Sackewitz|de|LEV
+Nicolas Feldhahn|de|FCB||||SVW
+Johann Ettmayer||HSV,VFB
+Henrietta Csiszár||INT,LEV
+Franz-Josef Hönig|de|HSV
+Michael Kügler|de|||||BVB
+Martin Schneider|de|BMG||||FCB
+Dennis Weiland|de|||||BVB
+Felix Luz|de|||||VFB
+Michael Sternkopf|de|BMG,FCB
+Jörg Reeb|de|LEV
+Jochen Kientz|de|HSV,SGE
+Jens Truckenbrod|de|||||BMG
+Karl-Heinz Geils|de|SVW
+Oihane Hernández|es|RMA
+Franz-Josef Tenhagen|de|BVB
+Marco Stier|de|SVW||||FCB
+Björn Kluft|de|||||LEV
+Björn Mehnert|de|BVB
+Björn Schierenbeck|de|SVW
+Christian Lenze|de|SGE||||SVW
+Rainer Eisenhardt|de|||||VFB
+Blaise Mamoum||||||HSV,SVW
+Christof Babatz|de|HSV
+Hans-Joachim Abel|de|S04
+Mirko Casper|de|||||LEV
+Bogdan Müller|de|S04
+Boné Uaferro|de|||||S04
+Boris Kolb|de|||||SGE
+Michael Kutzop|de|SVW
+Boy Deul|nl|||||FCB
+Bianca Rech|de|FCB
+Görkem Can|de,tr|||||S04
+Brian Kettle|gb-eng|LIV
+Joseph Laumann|de|S04
+Klaus Ondera|de|BVB
+Kay Wenschlag|de|SVW
+Kevin Kratz|de|||||LEV
+Lindsay Johnson|gb-eng|LIV
+Jessic Ngankam|de|SGE
+Neil Pointon|gb-eng|MCI
+Dennis Brinkmann|de|||||BVB
+Iba May|de|WOB
+Mike Rietpietsch|de|LEV
+Florian Krebs|de|||||BVB
+Christian Viet|de|||||BVB
+Charlotte Wardlaw||CHE,LIV
+Immanuël Pherai||BVB,HSV
+Dennis Waidner|de|||||FCB
+Daniela Sabatino|it|ACM
+Can Bozdoğan|de,tr|S04
+Maximilian Zaiser|de|FCB
+Jonas Weik|de|||||VFB
+Justin Butler||||||BVB,FCB
+Aaron Herzog|de|BMG
+Ayman Azhil|de|BVB,LEV
+Conor Noß|de|BMG
+Kaan Kurt|de|BMG||||S04
+Luca Netz|de|BMG
+Marco Rente|de|||||BVB
+Dennis Borkowski|de|RBL
+Maximilian Großer|de|||||HSV
+Alexander Höck|de|||||LEV,SVW
+Niels Nkounkou|fr|SGE
+Isak Hansen-Aarøen||SVW||||MUN
+Fynn Otto|de|SGE
+Jabez Makanda|de|SGE
+Oscar Schönfelder|de|SVW
+Lucas Gourna-Douath|fr|ROM
+Klaus Bruckmann|de|LEV
+Amira Arfaoui||LEV,SVW
+Lucía Rodríguez|es|ATM,RMA
+Nuria Rábano|es|BAR,WOB
+Hanna Hamdi||BMG,S04
+Merle Kirschstein||ACM,HSV
+Camilla Küver|de|SGE,WOB
+Paulina Krumbiegel|de|JUV,SGE
+Julia Magerl||RBL,SVW
+Michela Croatto||HSV,RBL
+Justin Che|de|||||FCB
+Axel Jüptner|de|VFB
+Jarne Teulings|be|SGE
+Ariana Arias||BAR,RMA,WOB
+Luna Vanzeir|be|SVW
+Rainer Zietsch|de|VFB
+Elena Mühlemann||SVW||||SGE
+Louis Poznański|de,pl|||||FCB,SVW
+Eren Dinkçi|de,tr|SVW
+Markus Husterer|de|SGE,VFB||||FCB
+Mika Schroers|de|BMG
+Kurtulus Öztürk|de,tr|||||BVB
+Hans Eisele|de|VFB
+Marco Rapp|de|||||VFB
+Klaus Bachlechner|it|INT
+Miguel Baeza|es|||||RMA
+Momo Cissé|fr|VFB
+Michael Zeyer|de|VFB
+Günter Thiele|de|BMG
+Michael Mayer|de|VFB
+Joseph Boyamba|de|||||BVB,S04
+Emanuel Emegha|nl|CHE
+Bright Arrey-Mbi|de|FCB||||CHE
+David Tomić|de|||||VFB
+Kilian Fischer|de|WOB
+Julian Schwermann|de|||||BVB
+Marvin Park|es|RMA
+Cem Türkmen|de,tr|LEV
+Maxen Kapo|fr|PSG
+Alexander Lungwitz|de|FCB
+Lenny Borges|de|ACM||||FCB,HSV
+Christian Gomis|fr|||||PSG`.split('\n').map((l,i)=>{const sp=x=>x?x.split(','):[],[n,na,cl,al,po,tr,ju]=l.split('|');return{id:1e5+i,n,nats:sp(na),cl:sp(cl),po:sp(po),tr:sp(tr),ju:sp(ju),al:[...nameAlts(n),...(al?al.split('/').flatMap(nameAlts):[])]}});

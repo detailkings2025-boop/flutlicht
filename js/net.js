@@ -4,7 +4,7 @@
 //  - auf eigenem Webspace: über öffentliche MQTT-Vermittler, mehrere gleichzeitig, und parallel dazu
 //    direkt von Gerät zu Gerät (PeerJS). Es zählt, was zuerst ankommt. Das klappt auch bei getrennten Netzen,
 //    auch WLAN gegen Mobilfunk. Inhalte sind mit einem Schlüssel aus dem Raumcode verschlüsselt.
-const Net={room:null,mine:{},peers:[],cb:()=>{},mode:null,
+const Net={woke:0,age(id){const o=this.others[id];return o&&this.mode==='relay'?Date.now()-o.t:0},room:null,mine:{},peers:[],cb:()=>{},mode:null,
   async init(){
     if(window.claude?.use){this.mode='claude';this.lobby=await claude.use('room');return !!this.lobby}
     this.mode='relay';return !!(window.WebSocket&&window.crypto?.subtle);
@@ -55,7 +55,7 @@ const Net={room:null,mine:{},peers:[],cb:()=>{},mode:null,
     if(now-this.last>5000)this.wake();       // Handy war gesperrt oder in einer anderen App
     this.last=now;let ch=false;for(const k in this.others)if(now-this.others[k].t>9000){delete this.others[k];ch=true}
     this.push();if(ch)this.show()},
-  wake(){if(!this.links)return;this.last=Date.now();for(const k in this.others)this.others[k].t=Date.now();for(const l of this.links)l.again();this.push()}
+  wake(){if(!this.links)return;this.last=this.woke=Date.now();for(const k in this.others)this.others[k].t=Date.now();for(const l of this.links)l.again();this.push()}
 };
 const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 // Kleiner MQTT-3.1.1-Anschluss: ein Thema abonnieren, dorthin senden, bei Abbruch neu verbinden

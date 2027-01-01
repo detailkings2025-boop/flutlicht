@@ -7,7 +7,7 @@ G.hagel={rot:g=>g.i,name:'Fragenhagel',tag:'Alle antworten gleichzeitig',
  act(g,p,t,v){if(t!=='ans'||g.ph!=='q'||g.in[p])return false;const s=String(v||'').slice(0,40).trim();secret.h[p]=s;g.in[p]=1;fx(g,'pop');if(LOCAL&&g.in)g.t=mk(120000);if(Object.keys(g.in).length>=N())this.rev(g)},
  rev(g){const a=HAGEL[g.q[g.i]].a;g.ans=PT().map((_,i)=>secret.h[i]||'');g.ok=g.ans.map(x=>x&&match(x,a)?1:0);g.ok.forEach((o,i)=>g.sc[i]+=o);g.ph='rev';g.r=mk(8000);fx(g,g.ok.some(Boolean)?'ok':'no')},
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
- tick(g){if(g.ph==='q'&&(due(g.t)||PT().every((p,i)=>g.in[i]||(!p.on&&i)))){this.rev(g);return true}},
+ tick(g){if(g.ph==='q'&&(due(g.t)||PT().every((p,i)=>g.in[i]||!p.on))){this.rev(g);return true}},
  right:g=>`Frage ${g.i+1} / ${g.q.length}`,
  view(g){const q=HAGEL[g.q[g.i]];markSeen('h',q.id);
   const top=`<div class="dots">${g.q.map((_,i)=>`<i class="${i<g.i?'d':i===g.i?'n':''}"></i>`).join('')}</div>`;
@@ -76,6 +76,8 @@ G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einso
 // ===== Fußball-TicTacToe =====
 // Passt die Person zum Feld? n Land, c Verein (als Spieler oder Trainer), p Titel (als Spieler oder Trainer)
 const has=(p,c)=>{const k=c.slice(2);return c[0]==='n'?(p.nats?p.nats.includes(k):p.nat===k):c[0]==='p'?!!p.po?.includes(k):p.cl.includes(k)||!!p.tr?.includes(k)};
+// Beim Prüfen zählt auch die Jugend (Kimmich und Stuttgart). Für Spielfeld und Tipps zählen nur Stationen im Profikader.
+const hasJ=(p,c)=>has(p,c)||(c[0]==='c'&&!!p.ju?.includes(c.slice(2)));
 const POK={WM:['Weltmeister','#f3cf5a'],EM:['Europameister','#dfe4ea'],CL:['Champions League','#cfd6e0'],DFB:['DFB-Pokal','#e0b64a']};
 const tttName=c=>c[0]==='n'?NAT[c.slice(2)]:c[0]==='p'?POK[c.slice(2)][0]:CLUB[c.slice(2)];
 // Gehört die Person nur als Trainer in dieses Feld?
@@ -84,17 +86,18 @@ const cup=k=>{const c=POK[k][1];return `<svg class="cup" viewBox="0 0 40 44" ari
 const tp=id=>PLAYERS[id]||MORE[id-1e5];
 const eq=(a,b)=>flat(norm(a))===flat(norm(b));
 // Welcher Spieler ist gemeint? Genaue Treffer zuerst, Tippfehler nur, wenn es den Namen so nicht gibt.
-function tttFind(txt,x,y){const fit=q=>has(q,x)&&has(q,y),ok=PLAYERS.filter(fit),ok2=MORE.filter(fit),ex=q=>q.al.some(a=>eq(a,txt));
-  const f=ok.find(ex)||ok2.find(ex);if(f)return f;if(PLAYERS.some(ex))return 0;
-  return ok.find(q=>match(txt,q.al))||ok2.find(q=>match(txt,q.al))||(MORE.some(ex)||PLAYERS.some(q=>match(txt,q.al))?0:null)}
+// Passen mehrere (Ronaldo), zählt zuerst der volle Name, dann wer noch frei ist.
+function tttFind(txt,x,y,used=[]){const fr=q=>!used.includes(norm(q.n)),fit=q=>hasJ(q,x)&&hasJ(q,y),ok=PLAYERS.filter(fit),ok2=MORE.filter(fit),ex=q=>q.al.some(a=>eq(a,txt));
+  const e1=[...ok,...ok2].filter(ex),f=e1.find(q=>eq(q.n,txt)&&fr(q))||e1.find(fr)||e1[0];if(f)return f;if(PLAYERS.some(ex))return 0;
+  return ok.find(q=>fr(q)&&match(txt,q.al))||ok2.find(q=>fr(q)&&match(txt,q.al))||ok.find(q=>match(txt,q.al))||ok2.find(q=>match(txt,q.al))||(MORE.some(ex)||PLAYERS.some(q=>match(txt,q.al))?0:null)}
 const TC=['FCB','BVB','LEV','RBL','S04','SGE','BMG','SVW','HSV','VFB','WOB','RMA','BAR','ATM','MCI','MUN','LIV','CHE','ARS','TOT','JUV','INT','ACM','ROM','NAP','PSG','ASM'].map(c=>'c:'+c),TN=['de','fr','es','br','nl','it','ar','pt','gb-eng','hr','be','tr','pl','uy'].map(c=>'n:'+c);
 // Vereine mit genug bekannten Spielern, um in Leicht und Mittel eine Zeile zu tragen
 let bigC;const BIG=x=>(bigC??=TC.filter(c=>PLAYERS.filter(p=>p.r>=84&&has(p,c)).length>=12)).includes(x);
 G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Drei in einer Reihe',
- rules:['Wähle ein Feld und nenne einen Spieler oder Trainer, der zu Zeile und Spalte passt. Beispiel: Spanien und Manchester City, da geht Pep Guardiola.','Vereine zählen für die ganze Karriere, auch bei Leihen und als Trainer. Bei Titeln zählt, wer ihn als Spieler oder Trainer gewonnen hat, egal mit welchem Team. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Leicht: große Vereine, viele bekannte Lösungen, drei Tipps. Mittel: zwei Tipps. Schwer: auch knifflige Felder, ein Tipp.','Der zweite Tipp für ein Feld zeigt dir vier Namen, einer davon passt. Liegst du zwei Felder zurück oder findet reihum keiner etwas, gibt es einen Tipp mehr.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
+ rules:['Wähle ein Feld und nenne einen Spieler oder Trainer, der zu Zeile und Spalte passt. Beispiel: Spanien und Manchester City, da geht Pep Guardiola.','Vereine zählen für die ganze Karriere, auch bei Leihen, in der Jugend und als Trainer. Bei Titeln zählt, wer ihn als Spieler oder Trainer gewonnen hat, egal mit welchem Team. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Leicht: große Vereine, viele bekannte Lösungen, zwei Tipps. Mittel: ein Tipp. Schwer: auch knifflige Felder, ein Tipp.','Der zweite Tipp für ein Feld zeigt dir vier Namen, einer davon passt. Liegst du zwei Felder zurück oder findet reihum keiner etwas, gibt es einmal einen Tipp mehr. Deine Tipps bleiben stehen, bis das Feld belegt ist, und nur du siehst sie.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
  opts:[['n','Runden',[[1,'1'],[3,'3'],[5,'5']],1],['d','Schwierigkeit',[[1,'Leicht'],[2,'Mittel'],[3,'Schwer']],0]],
  // Je Stufe: bekannte Spieler je Kästchen, ab welcher Stärke sie zählen, Länder-Spalten von/bis, Tipps, Bedenkzeit
- lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:3,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:2,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000}})[g.d||1],
+ lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:2,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:1,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000}})[g.d||1],
  team:i=>i,teams:()=>N(),
  start(g,o){g.rn=o.n;g.d=o.d||1;g.ri=0;g.st=firstP('ttt');this.go(g)},
  go(g){const n=g.n=N()>=3?4:3;let best=null;
@@ -110,28 +113,31 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
    let f=fit(kk);if(f.length<n)continue;f=shuffle(f).sort((x,y)=>hit(x)-hit(y));const nn=side?0:V.a+rnd(V.b-V.a+1),na=f.filter(y=>y[0]==='n'),pp=f.filter(y=>y[0]==='p').slice(0,rnd(4)?side&&n===4?2:1:0),b=shuffle([...pp,...na.slice(0,Math.min(nn,n-pp.length)),...f.filter(y=>y[0]==='c'),...na.slice(nn)].slice(0,n));if(b.length<n||new Set(b).size<n)continue;
    let mi=99,su=0;for(const x of A)for(const y of b){const k=q(x,y);mi=Math.min(mi,k);su+=Math.min(k,5)}
    const s=Math.min(mi,V.k)*100+(g.d===3?0:Math.min(su/n/n,3.5)*25)-A.concat(b).reduce((z,x)=>z+hit(x),0)*8+rnd(110);if(!best||s>best[0])best=[s,A,b];if(++got>11)break}
-  g.R=best[1];g.C=best[2];store.set('tcl',[[...g.R,...g.C],b1]);g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.ph='q';g.c=mk(this.lv(g).c)},
+  g.R=best[1];g.C=best[2];store.set('tcl',[[...g.R,...g.C],b1]);g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.tx={};g.ph='q';g.c=mk(this.lv(g).c)},
  tipsLeft(g,p){const c=t=>g.ce.filter(x=>x&&x[0]===t).length,m=this.team(p),back=Math.max(...range(this.teams()).map(c))-c(m);
-  // Tipps je nach Stufe, einer mehr bei Rückstand und einer je Durchgang, in dem keiner etwas gefunden hat
-  return this.lv(g).t+(back>=2?1:0)+Math.floor(g.ms/N())-g.tu[p]},
+  // Tipps je nach Stufe, dazu höchstens einer: bei Rückstand oder wenn reihum keiner etwas gefunden hat
+  if(back>=2||g.ms>=N())(g.tx||={})[p]=1;return this.lv(g).t+(g.tx?.[p]||0)-g.tu[p]},
  // Tipp: der bekannteste passende Spieler, der noch frei ist
- tip(g,p,k){const key=p+'.'+k,old=g.tips[key],lv=g.mi[p]>=2||old?2:1;if(!(k>=0&&k<g.ce.length)||g.ce[k]||this.tipsLeft(g,p)<1||old?.[1]===2)return false;
+ tip(g,p,k){const key=p+'.'+k,old=g.tips[key],lv=g.mi[p]>=2||old?2:1;if(!(k>=0&&k<g.ce.length)||g.ce[k]||this.tipsLeft(g,p)<1||old?.[1]===2||!this.mkTip(g,p,k,lv,old))return false;g.tu[p]++;fx(g,'pop')},
+ mkTip(g,p,k,lv,old){
   const x=g.R[Math.floor(k/g.n)],y=g.C[k%g.n],used=g.ce.filter(Boolean).map(c=>norm(tp(c[1]).n)),fit=q=>has(q,x)&&has(q,y)&&!used.includes(norm(q.n));
   const q=old?tp(old[0]):PLAYERS.filter(fit).sort((a,b)=>b.r-a.r)[0]||MORE.find(fit);if(!q)return false;
   const tr=asTr(q,x,y),cl=q.cl.filter(c=>'c:'+c!==x&&'c:'+c!==y).slice(0,2).map(c=>CLUB[c]),n=q.nat&&y!=='n:'+q.nat?NAT[q.nat]:'';
   let s=[tr?'Trainer':q.pos?POSN[q.pos[0]]:'',n&&'aus '+n,cl.length?'auch bei '+cl.join(' und '):''].filter(Boolean).join(', ');
   // Zweite Stufe: vier Namen zur Auswahl, die falschen passen nur zu einer der beiden Seiten
   let o=null;if(lv===2||!s){const z=shuffle(PLAYERS.filter(p=>p.r>=84&&p.id!==q.id&&has(p,x)!==has(p,y)&&!used.includes(norm(p.n))));o=shuffle([q.n,...z.slice(0,3).map(p=>p.n)])}
-  g.tips[key]=[q.id,o?2:1,s,o];g.tu[p]++;fx(g,'pop')},
+  g.tips[p+'.'+k]=[q.id,o?2:1,s,o];return true},
  act(g,p,t,v){if(g.ph!=='q'||p!==g.turn)return false;if(t==='tip')return this.tip(g,p,v);if(t==='pass'){this.miss(g,-1,'gepasst');return}
   if(t!=='try')return false;const [k,s]=v||[];if(!(k>=0&&k<g.ce.length)||g.ce[k])return false;const txt=String(s||'').trim().slice(0,40);if(!txt)return false;
   const x=g.R[Math.floor(k/g.n)],y=g.C[k%g.n],used=g.ce.filter(Boolean).map(c=>norm(tp(c[1]).n));
-  const f=tttFind(txt,x,y);
+  const f=tttFind(txt,x,y,used);
   if(f&&used.includes(norm(f.n))){g.last=[p,f.n,2];fx(g,'tick');return}
   if(f===null){g.last=[p,txt,3];fx(g,'tick');return}
   if(!f)return this.miss(g,k,txt);
-  for(const t in g.tips){const [i,c]=t.split('.');if(+c!==k&&norm(tp(g.tips[t][0]).n)===norm(f.n)){delete g.tips[t];if(g.tu[i])g.tu[i]--}} // verratener Spieler ist weg: Tipp zurück
-  g.ce[k]=[this.team(p),f.id];g.last=[p,f.n,1];g.ms=0;fx(g,'ok');
+  g.ce[k]=[this.team(p),f.id];
+  // Verratener Spieler ist jetzt woanders vergeben: Der Tipp wird kostenlos durch einen neuen ersetzt
+  for(const t in g.tips){const [i,c]=t.split('.').map(Number);if(c===k)delete g.tips[t];else if(norm(tp(g.tips[t][0]).n)===norm(f.n)){const l=g.tips[t][1];delete g.tips[t];if(!this.mkTip(g,i,c,l)&&g.tu[i])g.tu[i]--}}
+  g.last=[p,f.n,1];g.ms=0;fx(g,'ok');
   const w=this.won(g);if(w){g.win=w;PT().forEach((_,i)=>{if(this.team(i)===this.team(p))g.sc[i]+=3});return this.end(g,this.team(p))}
   if(g.ce.every(Boolean))return this.full(g);this.adv(g)},
  miss(g,k,s){const nm=tttName;g.last=[g.turn,s,0,k<0?'':nm(g.R[Math.floor(k/g.n)])+' und '+nm(g.C[k%g.n])];fx(g,'no');g.ms++;g.mi[g.turn]++;if(g.ms>=N()*4)return this.full(g);this.adv(g)},
@@ -145,10 +151,14 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
  next(g){g.ri++;if(g.ri>=g.rn)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,-1,'Zeit abgelaufen');return true}},
  right:g=>`${['Leicht','Mittel','Schwer'][(g.d||1)-1]} · ${g.ri+1} / ${g.rn}`,
- tipBox(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return `${t?`${t[2]?`<p class="tip"><b>Tipp</b> ${esc(t[2])}</p>`:''}${t[3]?`<div class="t4">${t[3].map(n=>`<button class="btn line" data-a="try" data-v="${j([k,n])}" data-p="${p}">${esc(n)}</button>`).join('')}</div>`:''}`:''}${l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Vier Namen zeigen':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''}`},
+ // Knopf für einen neuen Tipp zum gewählten Feld
+ tipBtn(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Vier Namen zeigen':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''},
+ // Alle freigeschalteten Tipps eines Spielers. Sie stehen dauerhaft da, aber nur auf seinem eigenen Gerät
+ tipList(g,p,my){const nm=k=>tttName(g.R[Math.floor(k/g.n)])+' und '+tttName(g.C[k%g.n]),L=Object.keys(g.tips).filter(t=>t.split('.')[0]==p).map(t=>+t.split('.')[1]).filter(k=>!g.ce[k]).sort((a,b)=>(b===UI.sel)-(a===UI.sel)||a-b);
+  return L.length?`<div class="tips"><h3>${LOCAL?'Tipps für '+pn(p):'Deine Tipps'}</h3>${L.map(k=>{const t=g.tips[p+'.'+k];return `<div class="${UI.sel===k?'on':''}"><b>${nm(k)}</b>${t[2]?`<p class="tip">${esc(t[2])}</p>`:''}${t[3]?`<div class="t4">${t[3].map(n=>`<button class="btn line" data-a="try" data-v="${j([k,n])}" data-p="${p}" ${my?'':'disabled'}>${esc(n)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`:''},
  view(g){const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const hd=c=>c[0]==='p'?`${cup(c.slice(2))}<span>${tttName(c)}</span>`:c[0]==='n'?`${flag(c.slice(2))}<span>${NAT[c.slice(2)]}</span>`:`${crest(CLUB[c.slice(2)])}<span>${CLUB[c.slice(2)]}</span>`;
-  const so=rev?this.sols(g):{};if(UI.sel!=null&&(g.ce[UI.sel]||!my))UI.sel=null;const tc=t=>t===undefined?'':pc(t),tn=pn;const l=g.last;
-  return `<div class="ttt" style="--n:${g.n}"><div class="co">${icon('ttt')}</div>${g.C.map(c=>`<div class="h">${hd(c)}</div>`).join('')}${range(g.n).map(r=>`<div class="h">${hd(g.R[r])}</div>`+range(g.n).map(c=>{const k=r*g.n+c,x=g.ce[k];return x?`<div class="cell on ${g.win?.includes(k)?'w':''}" style="--c:${tc(x[0])}">${face(tp(x[1]).n,'sm')}<b>${esc(tp(x[1]).n)}</b>${asTr(tp(x[1]),g.R[r],g.C[c])?'<small>Trainer</small>':''}</div>`:rev?`<div class="cell so">${so[k]?`${face(so[k].n,'sm')}<b>${esc(so[k].n)}</b>${asTr(so[k],g.R[r],g.C[c])?'<small>Trainer</small>':''}`:''}</div>`:`<button class="cell ${UI.sel===k?'sel':''}" data-u="sel" data-v="${k}" ${my?'':'disabled'} aria-label="Feld ${k+1}"></button>`}).join('')).join('')}</div>
+  const so=rev?this.sols(g):{};if(UI.sel!=null&&(g.ce[UI.sel]||!my))UI.sel=null;const tc=t=>t===undefined?'':pc(t),tn=pn;const l=g.last,tm=LOCAL?g.turn:myU();
+  return `<div class="ttt" style="--n:${g.n}"><div class="co">${icon('ttt')}</div>${g.C.map(c=>`<div class="h">${hd(c)}</div>`).join('')}${range(g.n).map(r=>`<div class="h">${hd(g.R[r])}</div>`+range(g.n).map(c=>{const k=r*g.n+c,x=g.ce[k];return x?`<div class="cell on ${g.win?.includes(k)?'w':''}" style="--c:${tc(x[0])}">${face(tp(x[1]).n,'sm')}<b>${esc(tp(x[1]).n)}</b>${asTr(tp(x[1]),g.R[r],g.C[c])?'<small>Trainer</small>':''}</div>`:rev?`<div class="cell so">${so[k]?`${face(so[k].n,'sm')}<b>${esc(so[k].n)}</b>${asTr(so[k],g.R[r],g.C[c])?'<small>Trainer</small>':''}`:''}</div>`:`<button class="cell ${UI.sel===k?'sel':''} ${g.tips[tm+'.'+k]?'tp':''}" data-u="sel" data-v="${k}" ${my?'':'disabled'} aria-label="Feld ${k+1}"></button>`}).join('')).join('')}</div>
    ${rev?`<p class="say">${g.wt<0?'Unentschieden':`<b>${tn(g.wt)}</b> gewinnt die Runde`}</p>${g.ce.every(Boolean)?'':'<p class="hint">Blass: Das hätte zum Beispiel gepasst.</p>'}${waitRev(g)}`:`${l?`<p class="say">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} wurde schon genommen. Nochmal!`:l[2]===3?`Kenne ich nicht: ${esc(l[1])}. Nimm einen anderen!`:l[3]?`<b class="no">Passt nicht:</b> ${esc(l[1])} zu ${esc(l[3])}`:`${pn(l[0])}: ${esc(l[1])}`}</p>`:''}
-   <div class="answer" style="--c:${pc(g.turn)}"><div class="who"><b>${pn(g.turn)}</b> ist am Zug ${secs(g.c)}</div>${bar(g.c)}${my?UI.sel==null?'<p class="hint">Tippe auf ein freies Feld</p>':`<form data-f="try" data-p="${g.turn}" data-k="x${g.c.i}.${UI.sel}"><input id="x${g.c.i}-${UI.sel}" class="auto" maxlength="40" placeholder="Spieler oder Trainer" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Setzen</button></form>${this.tipBox(g,g.turn,UI.sel)}`:''}${my?`<button class="link" data-a="pass" data-v="null" data-p="${g.turn}">Passen</button>`:''}</div>`}
+   <div class="answer" style="--c:${pc(g.turn)}"><div class="who"><b>${pn(g.turn)}</b> ist am Zug ${secs(g.c)}</div>${bar(g.c)}${my?UI.sel==null?'<p class="hint">Tippe auf ein freies Feld</p>':`<form data-f="try" data-p="${g.turn}" data-k="x${g.c.i}.${UI.sel}"><input id="x${g.c.i}-${UI.sel}" class="auto" maxlength="40" placeholder="Spieler oder Trainer" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Setzen</button></form>${this.tipBtn(g,g.turn,UI.sel)}`:''}${my?`<button class="link" data-a="pass" data-v="null" data-p="${g.turn}">Passen</button>`:''}</div>${(p=>p>=0?this.tipList(g,p,my):'')(LOCAL?g.turn:myU())}`}
    ${tiles(i=>({score:g.sc[i],hl:!rev&&g.turn===i}))}`}};

@@ -2,8 +2,8 @@
 const UI={sel:null,ready:null,lost:false,menu:false,home:'start',err:'',pin:null,busy:false};
 const j=v=>esc(JSON.stringify(v));
 const btn=(t,a,v,cls='',p)=>`<button class="btn ${cls}" data-a="${a}" data-v="${j(v??null)}"${p!=null?` data-p="${p}"`:''}>${t}</button>`;
-const bar=(c,cls='')=>c?`<div class="bar ${cls}" data-bar="${c.i}|${c.a}|${c.r}|${c.d}"><i></i></div>`:'';
-const secs=c=>c?`<b class="secs" data-secs="${c.i}|${c.a}|${c.r}|${c.d}">${Math.ceil(left(c)/1000)}</b>`:'';
+const bar=(c,cls='')=>c?`<div class="bar ${cls}" data-bar="${tk(c)}|${c.a}|${c.r}|${c.d}"><i></i></div>`:'';
+const secs=c=>c?`<b class="secs" data-secs="${tk(c)}|${c.a}|${c.r}|${c.d}">${Math.ceil(left(c)/1000)}</b>`:'';
 const FLAGS={};
 fetch('packs/flags.json').then(r=>r.json()).then(a=>{for(const [k,v] of a)FLAGS[k]=URL.createObjectURL(new Blob([v],{type:'image/svg+xml'}));window.render?.()}).catch(e=>console.warn('Flaggen',e));
 const flag=(n,cls='')=>`<img class="flag ${cls}" ${FLAGS[n]?`src="${FLAGS[n]}"`:''} alt="${esc(NAT[n]||'')}">`;

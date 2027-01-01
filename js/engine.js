@@ -10,7 +10,9 @@ let MYID=store.sget('id')||(()=>{const i=Math.random().toString(36).slice(2,10);
 // Uhren: {i:Kennung,a:bereits gelaufen,r:läuft,d:Dauer}. Jedes Gerät misst ab dem Moment, in dem es die Uhr sieht.
 const T0={};
 const mk=(d,a=0)=>({i:S.cid=(S.cid||0)+1,a,r:1,d});
-const el=c=>{if(!c)return 0;if(!c.r)return c.a;T0[c.i]??=performance.now();return c.a+performance.now()-T0[c.i]};
+// s = Abgleich: Kommt jemand aus einer anderen App zurück, bekommen alle die Uhr noch einmal mit dem echten Stand
+const tk=c=>c.s||c.i,el=c=>{if(!c)return 0;if(!c.r)return c.a;const k=tk(c);T0[k]??=performance.now();return c.a+performance.now()-T0[k]};
+const sync=()=>{const g=S?.g;if(g)for(const c of [g.c,g.t,g.r,g.b?.c])if(c?.r&&c.d){c.a=Math.round(el(c));c.s=S.cid=(S.cid||0)+1}};
 const left=c=>c?Math.max(0,c.d-el(c)):0;
 // Frist wirklich vorbei? Übers Netz etwas Nachlauf, damit Klicks der anderen nicht zu spät ankommen.
 const due=c=>!c||el(c)>=c.d+(LOCAL?0:700);
@@ -44,20 +46,45 @@ const firstP=k=>{const f=store.get('first',{n:0,g:{},a:{}}),key=i=>String(PT()[i
 const nextP=(i,ok=()=>true)=>{for(let k=1;k<=N();k++){const j=(i+k)%N();if(ok(j))return j}return -1};
 
 function newState(code){return{v:1,code,ph:'lobby',pl:[],tot:[],hist:[],cid:rnd(9e5),opt:{},g:null}}
-let HT=0;  // Startzeit dieses Gastgebers: nach dem Aktualisieren zählt der neuere
+let HT=0;  // Stand der Spielleitung: Wer die höhere Zahl hat, führt das Spiel
+// ---- Übergabe der Spielleitung ----
+// Handys halten eine Seite an, sobald man in eine andere App geht. Damit das Spiel weiterläuft, übernimmt dann sofort
+// das nächste offene Gerät. Der Spielstand samt verdeckter Antworten liegt dafür (verschlüsselt) bei allen bereit.
+// BOSS = darf Spiele auswählen: der Gastgeber und das Gerät, das gerade führt.
+const BOSS=()=>HOST||(!LOCAL&&ME===0);
+let hold=0,lastTick=Date.now(),lostAt=0,HD=null,frz=0,hq=[];  // hq = Eingaben, während noch geklärt wird, wer führt
+const pub=()=>({h:1,t:HT,id:MYID,s:JSON.parse(JSON.stringify(S)),q:{...sq},x:JSON.parse(JSON.stringify(secret))});
+// Meine Angaben als Mitspieler
+const mine=()=>{const p=S?.pl[ME];return{id:MYID,n:p?.n||store_me.n.trim(),num:p?.num||store_me.num,pat:p?p.pat:store_me.pat,dk:dkp(),c:p?.c??(store_me.c||0)}};
+// Ein anderes Gerät führt schon: einreihen und dessen Spielstand nehmen
+function yieldTo(){HOST=false;store.set('host',null);outQ=[];cand=[];clearTimeout(candT);candT=null;Net.set({h:null,t:null,s:null,q:null,x:null,a:null,...mine()});here('G',S.code);hold=0;const w=hq;hq=[];for(const x of w)send(...x)}
+// Führung übernehmen
+function takeOver(d){HT=Math.max(Date.now(),(d.t||0)+1);sq={...(d.q||{})};for(const k of Object.keys(secret))secret[k]={...(d.x?.[k]||{})};
+  const old=d.id,rest=outQ.filter(x=>x[0]>(sq[MYID]||0));outQ=[];HOST=true;hold=0;UI.lost=false;cand=[];
+  const i=S.pl.findIndex(x=>x.id===old);if(i>=0&&i!==ME)S.pl[i].on=0;if(S.pl[ME])S.pl[ME].on=1;
+  Net.set({a:null,n:null,num:null,pat:null,dk:null,c:null});here('H',S.code);commit();for(const x of rest)act(ME,String(x[1]),x[2])}
+// Wer ist dran? Der Erste in der Reihenfolge, der da ist und die Seite offen hat
+function deputy(){const ok={};for(const p of Net.peers)if(!p.self&&p.d?.id&&!p.d.aw&&!p.d.h&&Net.age(p.id)<5000)ok[p.d.id]=1;return S.pl.findIndex(x=>x.id===MYID||ok[x.id])===ME}
+function watch(){const now=Date.now();
+  if(HOST||LOCAL||!S||ME<0||document.hidden||!HD||now-Net.woke<5000)return;
+  const p=Net.peers.find(p=>p.d?.h&&p.d.t===HD.t),gone=!p||Net.age(p.id)>5000;
+  if(!gone)lostAt=0;else lostAt||=now;
+  if((p?.d.aw||(gone&&now-lostAt>(p?0:2500)))&&deputy())takeOver(HD)}
+// Beim Verlassen der App Bescheid geben, bei der Rückkehr wieder melden
+document.addEventListener('visibilitychange',()=>{if(!S||LOCAL)return;if(document.hidden){Net.set({aw:1});if(HOST)commit();Net.push?.()}else{Net.set({aw:null});if(HOST&&S.pl.some((x,i)=>i!==ME&&x.on))hold=Date.now()+3000}});
 function commit(){
   if(!HOST)return;
   const g0=S.g;if(g0&&g0.turn!=null&&g0.turn!==g0.lt){g0.tc=(g0.tc??-1)+1;g0.lt=g0.turn}
   S.un?.forEach(u=>u.on=u.m.some(i=>S.pl[i].on)?1:0);
-  store.set('host',{t:Date.now(),S,sq,LOCAL});
-  if(!LOCAL)Net.set({t:HT,s:JSON.parse(JSON.stringify(S))});
+  store.set('host',{t:Date.now(),S,sq,LOCAL,HT,x:secret,id:MYID});
+  if(!LOCAL)Net.set(pub());
   render();
 }
 
 // ---- Aktionen ----
 let sq={},outQ=[],outN=Date.now();
 function send(type,val,p){
-  if(HOST)return act(LOCAL?(p??ME):0,type,val);
+  if(HOST)return hold>Date.now()&&!LOCAL?void hq.push([type,val]):act(LOCAL?(p??ME):ME,type,val);
   // schnelle Trikot- und Namensänderungen zu einer zusammenfassen, sonst verdrängen sie andere aus der Schlange
   const l=outQ.at(-1);if(type==='look'&&l?.[1]==='look'){val=range(5).map(i=>val[i]??l[2][i]??null);outQ=outQ.slice(0,-1)}
   outN=Math.max(outN+1,Date.now());outQ=[...outQ,[outN,type,val]].slice(-6);Net.set({a:outQ});
@@ -65,8 +92,8 @@ function send(type,val,p){
 function act(p,type,val){
   if(!S||p<0||p>=Math.max(1,PL()))return;
   if(type==='chat')return LOCAL?undefined:say(p,val);
-  const host=p===0||LOCAL;
-  if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0){S.pl.splice(val,1);S.tot.splice(val,1);leaveTeam();return commit()}
+  const host=p===0||LOCAL||(HOST&&p===ME);
+  if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0&&val!==ME){S.pl.splice(val,1);S.tot.splice(val,1);ME=LOCAL?ME:S.pl.findIndex(x=>x.id===MYID);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
   if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(+val[1]===DK&&dkOk(val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===DK))q.pat=DK;if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
     S.un?.forEach(u=>{const k=S.pl[u.m[0]];u.n='Team '+COLN[k.c];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
@@ -144,7 +171,11 @@ function answer(g,ok,txt,free){
 
 // ---- Takt des Gastgebers ----
 setInterval(()=>{
-  if(!HOST||!S)return;
+  const now=Date.now(),gap=now-lastTick;lastTick=now;
+  // Das Gerät war angehalten: Uhren nicht weiterlaufen lassen und erst hören, ob inzwischen jemand anders führt
+  if(gap>2500&&S){frz||=now-gap;if(HOST&&!LOCAL&&S.pl.some((x,i)=>i!==ME&&x.on))hold=now+3000;Net.woke=now}
+  watch();
+  if(!HOST||!S){frz=0;return}if(hold>now)return;if(hq.length){const w=hq;hq=[];for(const x of w)send(...x)}if(frz){for(const k in T0)T0[k]+=now-frz;frz=0;sync();return commit()}
   if(S.wh&&!left(S.wh.c)){const k=S.wh.k;S.wh=null;S.ph='intro';S.g={k};return commit()}
   if(S.ph!=='game'||!S.g)return;const g=S.g;
   if(!LOCAL&&solveChk(g))return commit();
@@ -157,24 +188,27 @@ setInterval(()=>{
 let rejoinT;
 function onPeers(peers){
   if(HOST){
+    if(peers.some(p=>!p.self&&p.d?.h&&p.d.s&&(p.d.t>HT||(p.d.t===HT&&p.d.id!==MYID&&p.d.id<MYID))))yieldTo();
+  }
+  if(HOST){
     let ch=false;const on={};
-    for(const p of peers){const d=p.d;if(p.self||!d||!d.id||d.h)continue;on[d.id]=1;
+    for(const p of peers){const d=p.d;if(p.self||!d||!d.id||d.id===MYID)continue;if(!d.aw)on[d.id]=1;if(d.h)continue;
       let i=S.pl.findIndex(x=>x.id===d.id);
       const n=String(d.n||'Gast').slice(0,14);
-      if(i<0){const off=S.pl.findIndex((x,j)=>j&&!x.on&&x.n===n);
-        if(off>0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat===DK&&!dkOk(d.dk))S.pl[i].pat=0;ch=true}
+      if(i<0){const off=S.pl.findIndex((x,j)=>j!==ME&&!x.on&&x.n===n);
+        if(off>=0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat===DK&&!dkOk(d.dk))S.pl[i].pat=0;ch=true}
         else if((S.ph==='lobby'||S.ph==='hub')&&PL()<MAXP){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat===DK?dkOk(d.dk)&&!S.pl.some(x=>x.pat===DK)?DK:0:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);ch=true;snd.pop()}
         else continue}
-      const pl=S.pl[i];if(!pl.on){pl.on=1;ch=true}
+      const pl=S.pl[i];if(!pl.on&&!d.aw){pl.on=1;ch=true;sync()}
       if(S.ph==='lobby'){const nn=clamp(+d.num||10,1,99);if(pl.n!==n||pl.num!==nn){pl.n=n;pl.num=nn;ch=true}}
       if(Array.isArray(d.a))for(const x of d.a)if(Array.isArray(x)&&x[0]>(sq[d.id]||0)){sq[d.id]=x[0];if(ch){commit();ch=false}act(i,String(x[1]),x[2])}
     }
-    S.pl.forEach((x,i)=>{if(i&&!!x.on!==!!on[x.id]){x.on=on[x.id]?1:0;ch=true}});
+    S.pl.forEach((x,i)=>{if(i!==ME&&!!x.on!==!!on[x.id]){x.on=on[x.id]?1:0;ch=true;if(x.on)sync()}});
     if(ch)commit();
     return}
   const h=peers.filter(p=>p.d?.h&&p.d.s).sort((a,b)=>(b.d.t||0)-(a.d.t||0))[0];
   UI.lost=!h;
-  if(h){const old=S;S=h.d.s;ME=S.pl.findIndex(x=>x.id===MYID);if(!old||JSON.stringify(old)!==JSON.stringify(S))sounds(old,S);else return}
+  if(h){const old=S;if(old&&h.d.t<(UI.ht||0))return;HD=h.d;UI.ht=HD.t;S=h.d.s;ME=S.pl.findIndex(x=>x.id===MYID);if(!old||JSON.stringify(old)!==JSON.stringify(S))sounds(old,S);else return}
   render();
 }
 // Töne auf den Geräten der Mitspieler aus dem Zustandswechsel ableiten

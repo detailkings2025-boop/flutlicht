@@ -1,4 +1,4 @@
-// Titel und Trainerstationen der Spieler (nach de.wikipedia.org und Wikidata): Name|Titel|Vereine als Trainer
+// Titel und Trainerstationen der Spieler (nach de.wikipedia.org und Wikidata): Name|Titel|Vereine als Trainer|weitere Vereine|Jugend und zweite Mannschaft
 `Manuel Neuer|CL,DFB,WM
 Marc-André ter Stegen|CL
 Alexander Nübel|DFB
@@ -15,7 +15,7 @@ Jonas Urbig|DFB
 Sven Ulreich|CL,DFB
 Jonathan Tah|DFB
 Dayot Upamecano|DFB
-Antonio Rüdiger|CL
+Antonio Rüdiger|CL|||BVB
 Virgil van Dijk|CL
 Rúben Dias|CL
 Pau Cubarsí|WM
@@ -25,12 +25,13 @@ Marquinhos|CL
 Éder Militão|CL
 Cristian Romero|WM
 Matthias Ginter|DFB,WM
-Niklas Süle|CL,DFB
+Niklas Süle|CL,DFB|||SGE
 Willi Orbán|DFB
 Edmond Tapsoba|DFB
+Marvin Friedrich|||S04
 Alphonso Davies|CL,DFB
 Nuno Mendes|CL
-Alejandro Grimaldo|DFB,EM,WM
+Alejandro Grimaldo|DFB,EM,WM|||BAR
 David Raum|DFB
 Maximilian Mittelstädt|DFB
 Theo Hernández|CL
@@ -38,21 +39,24 @@ Marc Cucurella|EM,WM
 Josko Gvardiol|DFB
 Andrew Robertson|CL
 Maximilian Arnold|DFB
-Joshua Kimmich|CL,DFB
+Miloš Veljković|||TOT
+Joshua Kimmich|CL,DFB|||VFB
 Achraf Hakimi|CL
 Trent Alexander-Arnold|CL
 Dani Carvajal|CL,EM
 Reece James|CL
 Konrad Laimer|DFB
 Benjamin Henrichs|DFB
+Rasmus Kristensen|||ROM
 Kyle Walker|CL
 Josha Vagnoman|DFB
-Jeremie Frimpong|DFB
+Jeremie Frimpong|DFB|||MCI
 Rodri|CL,EM,WM
 Pedri|EM,WM
 Vitinha|CL
 João Neves|CL
 Jude Bellingham|CL,DFB
+Declan Rice||||CHE
 Federico Valverde|CL
 Aurélien Tchouaméni|CL
 Enzo Fernández|WM
@@ -65,11 +69,12 @@ Leon Goretzka|CL,DFB
 Angelo Stiller|DFB
 Granit Xhaka|DFB
 Robert Andrich|DFB
-Atakan Karazor|DFB
+Atakan Karazor|DFB|||BVB
 Tom Bischof|DFB
 Exequiel Palacios|DFB,WM
 Martín Zubimendi|EM,WM
-Jamal Musiala|DFB
+Adrien Rabiot||||MCI
+Jamal Musiala|DFB|||CHE
 Florian Wirtz|DFB
 Cole Palmer|CL
 Phil Foden|CL
@@ -78,52 +83,60 @@ Bernardo Silva|CL
 Fermín López|EM
 Dani Olmo|DFB,EM,WM
 Arda Güler|CL
-Julian Brandt|DFB
+Julian Brandt|DFB|||WOB
 Kai Havertz|CL
 Paulo Dybala|WM
 Marco Reus|DFB
 Jonas Hofmann|DFB
 Mario Götze|DFB,WM
-Lennart Karl|DFB
+Lennart Karl|DFB|||SGE
 Vinícius Júnior|CL
 Khvicha Kvaratskhelia|CL
 Luis Díaz|DFB
 Nico Williams|EM,WM
 Bradley Barcola|CL
 Désiré Doué|CL
+Leroy Sané||||LEV
 Serge Gnabry|CL,DFB
+Karim Adeyemi||||FCB
+Jamie Gittens||||MCI
 Jamie Leweling|DFB
 Philippe Coutinho|CL,DFB
 Neymar|CL
 Eden Hazard|CL
 Lamine Yamal|EM,WM
-Michael Olise|DFB
+Michael Olise|DFB|||CHE,MCI
 Mohamed Salah|CL
 Ousmane Dembélé|CL,DFB,WM
 Rodrygo|CL
 Lionel Messi|CL,WM
 Riyad Mahrez|CL
 Ángel Di María|CL,WM
-Jadon Sancho|DFB
-Harry Kane|DFB
+Jadon Sancho|DFB|||MCI
+Noni Madueke||||TOT
+Harry Kane|DFB|||ARS
 Erling Haaland|CL,DFB
 Kylian Mbappé|WM
 Lautaro Martínez|WM
 Julián Álvarez|CL,WM
 Alexander Isak|DFB
 Robert Lewandowski|CL,DFB
-Deniz Undav|DFB
+Deniz Undav|DFB|||SVW
 Nick Woltemade|DFB
 Gonçalo Ramos|CL
 Nicolas Jackson|DFB
 Patrik Schick|DFB
-Ermedin Demirović|DFB
+Ermedin Demirović|DFB|||HSV,RBL
 Álvaro Morata|CL,EM
 Antoine Griezmann|WM
 Karim Benzema|CL
 Cristiano Ronaldo|CL,EM
 Timo Werner|CL,DFB
 Ferran Torres|EM,WM
+Kenan Karaman||||VFB
+Hauke Wahl|||WOB
+Patrick Mainka||||BVB,SVW
+Marlon Ritter||||S04
 Branimir Hrgota|DFB
 Mats Hummels|DFB,WM
 Philipp Lahm|CL,DFB,WM
@@ -243,7 +256,7 @@ Ricardo Quaresma|EM
 Renato Sanches|EM
 Raphaël Guerreiro|DFB,EM
 Wayne Rooney|CL
-David Beckham|CL
+David Beckham|CL|||TOT
 Gareth Bale|CL
 Ryan Giggs|CL|MUN
 Kevin Keegan|CL|MCI
@@ -262,7 +275,7 @@ Javi Martínez|CL,DFB,EM,WM
 Thiago Alcántara|CL,DFB|BAR
 Isco|CL
 Marco Asensio|CL
-Juan Mata|CL,EM,WM
+Juan Mata|CL,EM,WM|||RMA
 Christo Stoitschkow|CL
 Andrij Schewtschenko|CL
 Jakub Błaszczykowski|DFB
@@ -271,6 +284,7 @@ Peter Schmeichel|CL,EM
 Pierre-Emile Højbjerg|DFB
 Thomas Delaney|DFB
 Yussuf Poulsen|DFB
+Joshua King|||BMG
 Xherdan Shaqiri|CL,DFB
 Manuel Akanji|CL,DFB
 Jaap Stam|CL
@@ -283,6 +297,7 @@ Mark van Bommel|CL,DFB|WOB
 Clarence Seedorf|CL|ACM
 Edgar Davids|CL
 Georginio Wijnaldum|CL
+Donyell Malen||||ARS
 Kevin Kampl|DFB
 Vincent Kompany|DFB|FCB
 Thomas Vermaelen|CL
@@ -294,10 +309,11 @@ Tyler Adams|DFB
 Amine Adli|DFB
 Hakim Ziyech|CL
 Mehdi Benatia|DFB
-Emre Can|DFB
+Emre Can|DFB|||SGE
 Shkodran Mustafi|WM
 Mario Gómez|CL,DFB
 Marcell Jansen|DFB
+Lewis Holtby||||BMG
 Torsten Frings|DFB
 Gerald Asamoah|DFB|S04
 Oliver Bierhoff|EM
@@ -305,13 +321,16 @@ Thomas Häßler|EM,WM
 Andreas Möller|CL,DFB,EM,WM
 Matthias Sammer|CL,EM|BVB,VFB
 Karl-Heinz Rummenigge|CL,DFB,EM
+Marko Marin||||SGE
 Lukas Klostermann|DFB
 Mahmoud Dahoud|DFB
+Maximilian Philipp|||SVW
 Emil Forsberg|DFB
 Dejan Lovren|CL
 Luka Jović|CL,DFB
 Dejan Stanković|CL
 Nuri Şahin|DFB|BVB
+Kenan Yıldız||||FCB
 Hamit Altıntop|DFB
 Claude Makélélé|CL
 Nicolas Anelka|CL,EM
@@ -324,8 +343,8 @@ Christophe Dugarry|EM,WM
 Laurent Blanc|EM,WM|PSG
 Youri Djorkaeff|EM,WM
 Willy Sagnol|CL,DFB|FCB
-Bixente Lizarazu|CL,DFB,EM,WM
-Patrice Evra|CL
+Bixente Lizarazu|CL,DFB,EM,WM|||PSG
+Patrice Evra|CL|||PSG
 Louis Saha|CL
 Florent Malouda|CL
 Éric Abidal|CL
@@ -335,6 +354,7 @@ Thomas Lemar|WM
 Benjamin Mendy|WM
 Aymeric Laporte|CL,EM,WM
 Presnel Kimpembe|CL,WM
+Moussa Dembélé||||PSG
 Adil Rami|WM
 Salomon Kalou|CL
 Keylor Navas|CL
@@ -347,6 +367,7 @@ Walter Samuel|CL
 Martín Demichelis|DFB|FCB,RBL
 Fernando Redondo|CL
 Santiago Solari|CL|RMA
+Mauro Icardi||||BAR
 Leandro Paredes|WM
 Nicolás Otamendi|WM
 Rodrigo De Paul|WM
@@ -354,6 +375,7 @@ Willy Caballero|CL
 Paulo Sérgio|CL,DFB,WM
 Émerson Palmieri|CL,EM
 Jorginho|CL,EM
+Gabriel Jesus|||BAR
 Roberto Firmino|CL
 Ramires|CL
 David Luiz|CL
@@ -370,12 +392,13 @@ Rafinha|CL,DFB
 Rafinha Alcántara|CL
 Douglas Costa|DFB
 Ailton|DFB
+Ewerthon|||VFB
 Luizão|WM
 Gilberto Silva|WM
 Kléberson|WM
 Anderson|CL
 Danilo|CL
-Filipe Luís||ASM
+Filipe Luís||ASM||RMA
 Alessandro Nesta|CL,WM
 Alessandro Costacurta|CL
 Franco Baresi|CL,WM
@@ -394,8 +417,10 @@ Lorenzo Insigne|EM
 Gianfranco Zola||CHE
 Gianluca Vialli|CL|CHE
 Fabrizio Ravanelli|CL
+Matteo Darmian|||ACM
 Angelo Peruzzi|CL,WM
 Andrea Belotti|EM
+Nicolò Zaniolo|||INT
 Thiago Motta|CL|JUV
 Lukas Hradecky|DFB
 Jari Litmanen|CL
@@ -419,21 +444,25 @@ Giovanni van Bronckhorst|CL|LIV
 Bas Dost|DFB
 Nathan Aké|CL
 Joshua Zirkzee|CL,DFB
+Marten de Roon|||ROM
 Daniel Van Buyten|CL,DFB
 Divock Origi|CL
 Simon Mignolet|CL
+Orel Mangala|||HSV|BVB
 Steve McManaman|CL
 Daniel Sturridge|CL
+Danny Welbeck|||CHE
 Gary Cahill|CL
 James Milner|CL
-Jordan Henderson|CL
-Andy Cole|CL
+Jordan Henderson|CL||CHE
+Andy Cole|CL||ARS
 Teddy Sheringham|CL
 Michael Carrick|CL|MUN
 Tammy Abraham|CL
+Kieran Trippier|||MCI
 Mason Mount|CL
 Jack Grealish|CL
-John Stones|CL
+John Stones|CL||INT
 Kalvin Phillips|CL
 Ian Rush|CL
 Mark Hughes||MCI
@@ -461,7 +490,7 @@ Juan Bernat|DFB
 Mikel Merino|DFB,EM,WM
 Kepa Arrizabalaga|CL
 Mikel Oyarzabal|EM,WM
-Mikel Arteta||ARS,MCI
+Mikel Arteta||ARS,MCI||BAR
 José María Gutiérrez|CL
 Gavi|WM
 Sergi Roberto|CL
@@ -490,7 +519,7 @@ Christian Ziege|DFB,EM|BMG
 Jörg Heinrich|CL
 Dietmar Hamann|CL,DFB
 Markus Babbel|DFB,EM|VFB
-Moritz Volz||FCB,RBL
+Moritz Volz||FCB,RBL||S04
 Fredi Bobic|DFB,EM
 Fabian Ernst|DFB
 Tim Borowski|DFB
@@ -517,11 +546,15 @@ Julian Weigl|DFB
 Serdar Tasci|DFB
 Christian Träsch|DFB
 Mitchell Weiser|DFB
-Pierre-Michel Lasogga||S04
+Pierre-Michel Lasogga||S04|LEV,S04|WOB
 Alexander Baumjohann|DFB
+Dennis Diekmeier|||SVW
+Kerem Demirbay||||BVB,S04
 Marius Wolf|DFB
 Danny da Costa|DFB
-Jan Kirchhoff||VFB
+Jan Kirchhoff||VFB||SGE
+Philipp Max||||FCB
+Mychajlo Mudryk|||TOT
 Anatolij Tymoschtschuk|CL,DFB
 Sokratis|DFB
 Angelos Charisteas|DFB,EM
@@ -543,7 +576,9 @@ Milan Baroš|CL
 Vladimír Šmicer|CL
 Marek Jankulovski|CL
 Jerzy Dudek|CL
+Milos Kerkez|||ACM
 Halil Altıntop||FCB,VFB
+Cenk Tosun|||SGE
 Tayfun Korkut||VFB
 Ümit Davala|DFB
 Michael Essien|CL
@@ -552,21 +587,28 @@ Samuel Kuffour|CL,DFB
 Hans Sarpei|DFB
 Nwankwo Kanu|CL
 John Obi Mikel|CL
+Ademola Lookman|||ATM
 Victor Boniface|DFB
 Joël Matip|CL,DFB
 Édouard Mendy|CL
+Keita Baldé||||BAR
 Abdou Diallo|DFB
 Seydou Keita|CL
 Amadou Haidara|DFB
-Mohamed Zidan|DFB
+Ismaël Bennacer|||ARS
+Amine Harit||||PSG
+Omar Marmoush|||TOT
+Mohamed Zidan|DFB|||BAR
 Jermaine Jones|DFB
 Timothy Chandler|DFB
 Rafael Márquez|CL
+Marco Fabián|DFB
+Carlos Salcedo|DFB
 Atsuto Uchida|DFB
 Daichi Kamada|DFB
 Hiroki Itō|DFB
-Hwang Hee-chan|DFB
-Lee Kang-in|CL
+Hwang Hee-chan|DFB||S04
+Lee Kang-in|CL||ATM
 Harry Kewell|CL
 Mark Schwarzer|DFB
 Luis García|CL
@@ -590,4 +632,4 @@ Tomáš Galásek|DFB
 Kakha Kaladze|CL
 Vahid Hashemian|DFB
 Ali Karimi|DFB
-Danilo Pereira|EM`.split('\n').forEach(l=>{const [n,po,tr]=l.split('|'),p=PLAYERS.filter(q=>q.n===n);if(p.length===1){p[0].po=po?po.split(','):[];p[0].tr=tr?tr.split(','):[]}});
+Danilo Pereira|EM`.split('\n').forEach(l=>{const [n,po,tr,xc,ju]=l.split('|'),p=PLAYERS.filter(q=>q.n===n);if(p.length===1){p[0].po=po?po.split(','):[];p[0].tr=tr?tr.split(','):[];p[0].ju=ju?ju.split(','):[];if(xc)p[0].cl.push(...xc.split(','))}});
