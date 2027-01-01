@@ -39,7 +39,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  setz(g,b){(g.bn||=[]).push(b.c||b.n);if(b.c)this.club(g,b.c);else{this.foe(b.n);g.fo[1]=b.f;g.sq[1]=b.q.map(x=>[...x])}},
  foe(n){const c=range(COL.length).filter(x=>x!==S.pl[0].c);S.pl[1]={id:'bot',n,num:10,pat:rnd(5),c:c[rnd(c.length)],on:1}},
  // Liga: echte Vereine mit ihren aktuellen Spielern
- club(g,key){this.foe(CLUB[key]);const b=S.pl[1];b.pat=kitFuer(key,S.pl[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==S.pl[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)-d(y))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
+ club(g,key){this.foe(CLUB[key]);const b=PT()[1];b.pat=kitFuer(key,PT()[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==PT()[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)-d(y))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
  act(g,p,t,v){
   if(p)return false;const q=g.sq[0];
   if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);return}
@@ -70,10 +70,10 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   g.vl=g.hf===2;
   // Elfmeterschießen: fünf Schützen, danach einer gegen einen. Gute Schützen und Torhüter sind etwas besser
   if(a===b&&g.m!=='l'){const d=(this.str(g,0).f-this.str(g,1).f)*.008,s=[[],[]];let i=0,w=-1;while(w<0){for(const k of [0,1]){s[k].push(Math.random()<.76+(k?-d:d)?1:0);const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0)),r0=Math.max(0,5-s[0].length),r1=Math.max(0,5-s[1].length);if(i<5?(x>y+r1||y>x+r0):k&&x!==y){w=x>y?0:1;break}}i++;if(i===5&&w<0){const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0));if(x!==y)w=x>y?0:1}}g.pn=s;g.win=w===0}
-  else g.win=a>b;statPlus(g,0,0,g.m==='l'?[K.t[g.ti]?.st,K.li.st]:g.m==='b'?[K.t[g.ti]?.st]:[g.sta??={}],1);zaehlSpiel(g);g.ph='erg';g.c=null;fx(g,'schluss')},
+  else g.win=a>b;statPlus(g,0,0,g.m==='l'?[K.t[g.ti]?.st,K.li.st]:g.m==='b'?[K.t[g.ti]?.st]:[g.sta??={}],1);if(!S.un)zaehlSpiel(g);g.ph='erg';g.c=null;fx(g,'schluss')},
  on(g){if(g.m==='l'){ligaSpiel(g.er2);setTimeout(()=>{zumKlub('liga');render()});return}
   if(g.m==='b'){bossEnde(g);setTimeout(()=>{zumKlub('boss');render()});return}
-  g.old.push([S.pl[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);
+  g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);
   if(g.win){g.wn++;g.rd++}
   if(g.mo==='tag'&&K.td?.d===g.td){K.td.w=g.wn;K.td.e=g.old.map(([n,a,b,p])=>[n,a,b,p]);saveK()}
   if(!g.win||g.rd>3&&g.mo!=='ueb'){if(g.wn===4)fx(g,'titel');return this.ende(g)}

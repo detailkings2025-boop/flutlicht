@@ -173,5 +173,5 @@ G.duell={name:'Kopf an Kopf',tag:'Zwei Spieler, eine Frage, sofort entscheiden',
   const s=(id,k)=>{const p=PLAYERS[id];return `<button class="due ${rev?r===k?'ja':'nein':''} ${!rev&&UI.du?.[1]===k?'wa':''}" data-u="du" data-v="${k}" data-k="d${g.i}.${k}" ${my?'':'disabled'}>${face(p)}<b>${esc(p.n)}</b>${rev?`<strong>${duW(q[0],duV(q[0],id))}</strong>`:''}${rev?`<span>${g.vo.map((x,i)=>x===k?`<i style="background:${pc(i)}" title="${pn(i)}"></i>`:'').join('')}</span>`:''}</button>`};
   return `<h2 class="duq">${duT(q[0]).startsWith('mehr')?'Wer hat ':'Wer ist '}${duT(q[0])}?</h2><div class="gbz">${rev?'':bar(g.t)}</div><div class="dup">${s(q[1],0)}<em>oder</em>${s(q[2],1)}</div>${LOCAL?`<p class="say"><b style="color:${pc(dr)}">${pn(dr)}</b> ist dran</p>`:''}${waitRev(g)}${tiles(i=>({score:g.sc[i],hl:rev?g.pk[i]>0:!LOCAL?!!g.in[i]:i===dr,tag:g.se[i]>1?g.se[i]+' in Folge':''}))}`}};
 
-const DUU={du:v=>{const g=S?.g;if(g?.k!=='duell'||g.ph!=='q')return;UI.du=[g.i+'.'+g.t.i,+v];send('wahl',+v,LOCAL?(g.an+g.i)%N():undefined)}};
+const DUU={du:v=>{const g=S?.g;if(!['duell','bossk'].includes(g?.k)||g.ph!=='q')return;UI.du=[g.i+'.'+g.t.i,+v];send('wahl',+v,LOCAL?(g.an+g.i)%N():undefined)}};
 for(const k of ['bombe','gebot','flaggen','bluff','duell','schaetz'])G[k].opts.push([LVL[0],LVL[1],LVL[2],0]);

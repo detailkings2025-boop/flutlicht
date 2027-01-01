@@ -105,7 +105,7 @@ const dEnde=()=>{const r=dLauf();if(!r)return '';const w=r.g.wn+(r.g.ph==='erg'&
 function dWeg(lohn){const r=dLauf();if(r&&lohn){begin('');S=r;LOCAL=true;ME=0;const g=S.g;if(g.ph==='erg'&&g.win)g.wn++;if(g.mo==='ueb'&&(g.ph==='topf'||g.ph==='erg'&&g.win))g.si=1;const l=draftLohn(g);g.ph='ende';toastK(l.length+' Packs liegen bereit')}else if(r&&S===r)S.g.ph='ende';if(S)zumKlub('draft');store.set('krun',null);saveK();UI.kt='draft'}
 function zumKlub(t){if(S?.solo&&S.g?.m==='d'&&S.g.ph!=='ende'&&S.g.fo[0]){uhrHalt();store.set('krun',S)}HOST=false;store.set('host',null);S=null;LOCAL=false;ME=-1;UI.ds=null;UI.old=null;UI.menu=false;UI.home='klub';UI.kt=t||'heim';here('');setTimeout(()=>scrollTo(0,0))}
 // Online gespielt? Dann gibt es am Ende auch ein Pack, einmal je Spiel
-function onlineLohn(){if(!S||LOCAL||S.ph!=='end'||ME<0||!['draft','traum','kader'].includes(S.res?.k))return '';const id=[S.code,S.hist.length,S.res.k].join('.');let x=K.on.find(o=>o[0]===id);
+function onlineLohn(){if(!S||LOCAL||S.ph!=='end'||ME<0||S.to||!['draft','traum','kader','raub'].includes(S.res?.k))return '';const id=[S.code,S.hist.length,S.res.k].join('.');let x=K.on.find(o=>o[0]===id);
  if(!x){const u=S.un?S.un.findIndex(t=>t.m.includes(ME)):ME,top=S.res.add[u]===Math.max(...S.res.add);x=[id,top?'premium':'gold'];K.on=[...K.on,x].slice(-30);gibPack([x[1]])}
  return `<div class="onl">${vPack(x[1])}<p>Ein ${PKS[x[1]].n} liegt in deinem Klub bereit.</p></div>`}
 

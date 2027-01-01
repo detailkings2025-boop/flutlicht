@@ -1,6 +1,6 @@
 const CREDITS='<p>'+Object.entries(PHOTO).map(([k,p])=>esc(k.replace('st:',''))+': '+esc(p.c.replace(/^Foto: |, via Wikimedia Commons$/g,''))).join('<br>')+'</p>';
 // Bildschirme, Eingaben, Zeichentakt
-const ORDER=['kader','draft','traum','bombe','gebot','flaggen','quiz','ttt','bluff','duell','elfer','blick','karussell','schaetz','hagel','wo','liste','hl','wer','imp'];
+const ORDER=['kader','draft','duo','raub','bossk','traum','bombe','gebot','flaggen','quiz','ttt','bluff','duell','elfer','blick','karussell','schaetz','hagel','wo','liste','hl','wer','imp'];
 const hn=i=>esc(S.pl[i]?.n||'?'),hc=i=>COL[S.pl[i]?.c??0];
 const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#94701f"/></linearGradient></defs><g fill="url(#gd)"><path d="M10 5h28l3 17H7z"/><path d="M21 22h6l3 22H18z"/></g><g fill="#0c0a09"><circle cx="16" cy="10.500" r="2.700"/><circle cx="24" cy="10.500" r="2.700"/><circle cx="32" cy="10.500" r="2.700"/><circle cx="15" cy="17.500" r="2.700"/><circle cx="24" cy="17.500" r="2.700"/><circle cx="33" cy="17.500" r="2.700"/></g></svg>';
 const canCtl=()=>BOSS();
@@ -35,7 +35,7 @@ function vTeams(){const ed=!S||(BOSS()&&S.ph!=='game'&&S.ph!=='end'),a=S?'data-a
   ${z>1&&P<3?'<p class="hint">Teams gibt es, sobald ihr mindestens zu dritt seid.</p>':z>2&&P<2*z-1?`<p class="hint">Für volle ${TSZ[z]}s braucht ihr ${2*z} Spieler. Bis dahin sind die Teams kleiner.</p>`:''}
   ${n?`<div class="tcs">${G2.map(g=>`<div style="--c:${hc(g[0])}"><b>Team ${COLN[ci(S.pl[g[0]])]}</b>${g.map(i=>`<button data-a="team" data-v="${i}" ${m==='self'&&(ed||(i===ME&&S.ph!=='game'&&S.ph!=='end'))?'':'disabled'}>${jersey(hc(i),S.pl[i].num,S.pl[i].pat)}<span>${hn(i)}</span></button>`).join('')}</div>`).join('')}</div>${m==='self'?`<p class="hint">${BOSS()?'Tippe einen Namen an, dann wechselt er das Team. Jeder kann das auch bei sich selbst machen.':'Tippe deinen Namen an, um das Team zu wechseln.'}</p>`:ed?btn('Nochmal mischen','mix',null,'line wide'):''}`:''}</div>`}
 // Im Spiel wird nicht mehr gefragt, nur gezeigt, wer zusammen spielt
-function vTline(k){const n=teamsFor(k);if(G[k].solo&&S.tn)return '<p class="hint">Hier spielt jeder allein. Die Punkte zählen trotzdem für euer Team.</p>';if(!n)return '';
+function vTline(k){const n=teamsFor(k);if(G[k].koop)return PL()>1?`<p class="hint">${range(PL()).map(hn).join(', ')} spielen zusammen.</p>`:'';if(G[k].solo&&S.tn)return '<p class="hint">Hier spielt jeder allein. Die Punkte zählen trotzdem für euer Team.</p>';if(!n)return '';
   return `<div class="tln">${groups(n).map(g=>`<p style="--c:${hc(g[0])}"><b>Team ${COLN[ci(S.pl[g[0]])]}</b><span>${g.map(hn).join(', ')}</span></p>`).join('')}</div>${S.tn?'':`<p class="hint">Mit ${PL()} Spielern geht das nur in zwei Teams.</p>`}`}
 
 // Vorab ausgewähltes Spiel
@@ -77,21 +77,21 @@ function vHub(){
   const all=ORDER.filter(k=>DA()>=(G[k].min||2)).every(k=>S.hist.includes(k));const mx=Math.max(...S.tot),tm=S.tn?groups(S.tn).filter((_,i)=>(S.tt?.[i]||0)===Math.max(...(S.tt||[0]))).map(g=>'Team '+COLN[ci(S.pl[g[0]])]):null,w=tm||range(PL()).filter(i=>S.tot[i]===mx).map(hn);
   return `<section class="hub"><div class="side"><h2>Hauptmenü</h2>${vNda()}${vStand()}${S.hist.length?`<p class="hint">${all?`Alle Spiele gespielt. ${w.join(' & ')} ${w.length>1?'gewinnen':'gewinnt'} den Abend!`:`${S.hist.length} ${S.hist.length===1?'Spiel':'Spiele'} gespielt`}</p>`:`<p class="hint">Pro Spiel gibt es Punkte nach Platzierung</p>`}
    <div class="hm"><button data-u="pg" data-v="teams" ${PL()<3?'disabled':''}><b>Teams</b><span>${PL()<3?'ab 3 Spielern':S.tn?TSZ[tsize()]+', ändern':'Duo, Trio …'}</span></button><button data-u="pg" data-v="kit"><b>${LOCAL?'Trikots':'Trikot'}</b><span>${LOCAL?'und Spieler':'bearbeiten'}</span></button>${LOCAL?'<button data-u="ask" data-v="leave"><b>Zurück</b><span>zur Startseite</span></button>':BOSS()?'<button data-a="room"><b>Zurück</b><span>zum Warteraum</span></button>':'<button data-u="inv"><b>Einladen</b><span>Link schicken</span></button>'}</div>${vMode()}${BOSS()?`${S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide'):''}${S.hist.length?`<button class="link" data-u="ask" data-v="lobby">Neuer Abend</button>`:''}`:`<p class="say">${hn(0)} wählt das nächste Spiel</p>`}</div>
-  <div class="spw ${S.md==='wheel'?'dim':''}"><h2>${S.md==='wheel'?'Diese Spiele sind im Rad':BOSS()?'Spiel auswählen':'Alle Spiele'}</h2><div class="games">${ORDER.map(k=>`<button data-a="pick" data-v="${j(k)}" ${BOSS()&&DA()>=(G[k].min||2)?'':'disabled'} class="${S.hist.includes(k)?'played':''}">${icon(k)}<b>${G[k].name}</b><span>${S.hist.includes(k)?'gespielt':DA()<(G[k].min||2)&&G[k].min>2?'ab 3 Spielern':G[k].tag}</span></button>`).join('')}</div></div></section>`}
+  <div class="spw ${S.md==='wheel'?'dim':''}"><h2>${S.md==='wheel'?'Diese Spiele sind im Rad':BOSS()?'Spiel auswählen':'Alle Spiele'}</h2>${vTurnHub()}<div class="games">${ORDER.map(k=>`<button data-a="pick" data-v="${j(k)}" ${BOSS()&&DA()>=(G[k].min||2)?'':'disabled'} class="${S.hist.includes(k)?'played':''}">${icon(k)}<b>${G[k].name}</b><span>${S.hist.includes(k)?'gespielt':DA()<(G[k].min||2)&&G[k].min>2?'ab 3 Spielern':G[k].tag}</span></button>`).join('')}</div></div></section>`}
 
 function vIntro(){const k=S.g.k,g=G[k],o={...defaults(k),...S.opt[k]};
   return `<section class="intro"><div class="panel"><div class="ttl">${icon(k)}<div><h2>${g.name}</h2><p>${g.tag}</p></div></div><ol>${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol>
-  ${(g.opts||[]).map(([id,l,vs])=>`<div class="opt"><span>${l}</span><div>${vs.map(([v,t])=>`<button data-a="opt" data-v="${j([k,id,v])}" class="${o[id]===v?'on':''}" ${BOSS()?'':'disabled'}>${t}</button>`).join('')}</div></div>`).join('')}
+  ${S.to?vTurnP():''}${(g.opts||[]).filter(o=>!S.to||o[0]==='d').map(([id,l,vs])=>`<div class="opt"><span>${l}</span><div>${vs.map(([v,t])=>`<button data-a="opt" data-v="${j([k,id,v])}" class="${o[id]===v?'on':''}" ${BOSS()?'':'disabled'}>${t}</button>`).join('')}</div></div>`).join('')}
   ${vTline(k)}
-  ${BOSS()?btn('Anpfiff','begin',null,'gold wide')+(S.md==='wheel'?btn('Nochmal drehen','wheel',null,'link'):'')+btn('Anderes Spiel','hub',null,'link'):`<p class="say">Warte auf den Anpfiff von ${hn(0)}</p>`}</div></section>`}
+  ${BOSS()?btn('Anpfiff','begin',null,'gold wide')+(S.md==='wheel'&&!S.to?btn('Nochmal drehen','wheel',null,'link'):'')+btn(S.to?'Turnier abbrechen':'Anderes Spiel','hub',null,'link'):`<p class="say">Warte auf den Anpfiff von ${hn(0)}</p>`}</div></section>`}
 
-function vEnd(){const r=S.res,g=G[r.k],f=v=>g.fin?g.fin(null,v):v,o=range(N()).sort((a,b)=>r.sc[b]-r.sc[a]),w=o.filter(i=>r.sc[i]===r.sc[o[0]]);
+function vEnd(){if(S.res.koop)return vKoopEnd();if(turnEnd())return `<section class="end">${vTurnEnd()}</section>`;const r=S.res,g=G[r.k],f=v=>g.fin?g.fin(null,v):v,o=range(N()).sort((a,b)=>r.sc[b]-r.sc[a]),w=o.filter(i=>r.sc[i]===r.sc[o[0]]);
   return `<section class="end"><small>${g.name}</small><h1>${w.length===N()?'Unentschieden':w.map(pn).join(' & ')+(w.length>1?' gewinnen':' gewinnt')}</h1>
   <div class="pod">${o.slice(0,4).map(i=>{const p=1+r.sc.filter(x=>x>r.sc[i]).length;return `<div class="p${p}" style="--c:${pc(i)}">${jersey(pc(i),S.pl[i].num,S.pl[i].pat)}<b>${pn(i)}</b>${PT()[i].m?`<small>${PT()[i].m.map(k=>esc(S.pl[k].n)).join(', ')}</small>`:''}<div class="bl"><i>${p}</i><span>${f(r.sc[i])}</span><em>+${r.add[i]} Gesamt</em></div></div>`}).join('')}</div>
-  ${onlineLohn()}<h2>Gesamtwertung</h2>${vStand()}${BOSS()?(S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide')+btn('Zum Hauptmenü','hub',null,'dark wide'):btn('Zum Hauptmenü','hub',null,'gold wide'))+btn(`${g.name} nochmal`,'pick',r.k,'line wide'):`<p class="say">Gleich geht’s weiter</p>`}</section>`}
+  ${S.to?vTurnEnd():`${onlineLohn()}<h2>Gesamtwertung</h2>${vStand()}${BOSS()?(S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide')+btn('Zum Hauptmenü','hub',null,'dark wide'):btn('Zum Hauptmenü','hub',null,'gold wide'))+btn(`${g.name} nochmal`,'pick',r.k,'line wide'):`<p class="say">Gleich geht’s weiter</p>`}`}</section>`}
 
 function vGame(){const g=S.g,rot=S.un&&G[g.k].rot&&g.ph!=='rev';const sp=rot?(g.turn!=null?[g.turn]:g.or?g.or[g.i]:range(N())).map(u=>[u,speaker(u)]):[];
-  return `<section class="game g-${g.k}${g.k==='cup'||g.k==='traum'?' g-draft':''}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
+  return `<section class="game g-${g.k}${g.k==='cup'||KMS.includes(g.k)?' g-draft':''}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
 function vSolve(g){if(!canSolve(g)||(!LOCAL&&ME<0))return '';const k=solveKey(g);
   if(LOCAL)return `<div class="slv"><button class="btn line ${UI.sv===k?'on':''}" data-u="solve" data-v="null">${UI.sv===k?'Wirklich auflösen? Nochmal tippen':'Auflösen'}</button></div>`;
   const v=g.so?.k===k?g.so.v.filter(i=>S.pl[i]?.on):[],me=v.includes(ME),n=voters().length,o=v.filter(i=>i!==ME);
@@ -126,7 +126,7 @@ function vMenu(){if(UI.kit13)return vDK();if(UI.ask){const t={stop:['Spiel beend
 
 function render(){if(!S)UI.vor=false;else if(UI.vor){const z=S.ph+(S.g?.k||'');if(UI.vph!==z){if((S.ph==='intro'||S.ph==='game')&&ME>=0&&!UI.po){UI.vor=false;UI.home='start'}UI.vph=z}}
   const kl=!!(S&&!HOST&&!LOCAL&&UI.vor&&UI.home==='klub');if(kl!==!!UI.klx){UI.klx=kl;Net.set({kl:kl?1:null})}
-  const R=S&&!UI.vor;document.documentElement.classList.toggle('km',R?!!S.solo||S.g?.k==='traum'&&S.ph==='game':UI.home==='klub');
+  const R=S&&!UI.vor;document.documentElement.classList.toggle('km',R?!!S.solo||S.ph==='game'&&KMS.includes(S.g?.k)||S.ph==='end'&&!!S.res?.koop:UI.home==='klub');
   statOnline();zaehlRunde();chatSync();const ml=CH.log.at(-1)?.[0];
   let h='',r='';
   if(!R){h=UI.home==='klub'?vKlub():UI.home==='local'?vLocal():UI.home==='back'?`<section class="home"><div class="panel me"><h2>Zurück in deine Runde …</h2><button class="btn dark wide" data-u="quit">Abbrechen</button></div></section>`:UI.home==='wait'?`<section class="home"><div class="panel me"><h2>Raum ${esc(UI.code)}</h2><p class="hint">${UI.err?esc(UI.err):'Suche den Gastgeber …'}</p><button class="btn dark wide" data-u="home">Zurück</button></div></section>`:S?vRunde():vHome()}

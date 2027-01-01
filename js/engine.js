@@ -1,5 +1,6 @@
 // Spielleitung. S ist der komplette Spielstand; nur der Gastgeber ändert ihn.
 let S=null,HOST=false,LOCAL=false,ME=-1;
+let WER=-1;                    // wer gerade getippt hat, auch wenn er für sein Team spielt
 const G={};                    // Spiele tragen sich hier ein
 const COL=['#ee7b3c','#55a8ea','#5fc47d','#c986dd','#ea5559','#f0d24a','#3fc9c0','#f58ac0'];
 const COLN=['Orange','Blau','Grün','Lila','Rot','Gelb','Türkis','Pink'];
@@ -35,7 +36,7 @@ const myU=()=>unitOf(ME);
 // Spiele mit Reihenfolge: im Team ist immer einer dran, das wechselt durch
 function speaker(u){const t=S.un?.[u],r=t&&G[S.g.k].rot;if(!r)return -1;const on=t.m.filter(i=>S.pl[i].on||LOCAL),m=on.length?on:t.m;return m[r(S.g)%m.length]}
 const MU=()=>{const u=myU();return S.un&&u>=0&&G[S.g?.k]?.rot&&speaker(u)!==ME?-1:u};
-const teamsFor=k=>G[k].solo||PL()<3?0:S.tn&&S.tn<PL()?S.tn:G[k].max&&PL()>G[k].max?2:0;
+const teamsFor=k=>G[k].solo||G[k].koop||PL()<3?0:S.tn&&S.tn<PL()?S.tn:G[k].max&&PL()>G[k].max?2:0;
 // Teams: S.ts = Größe (1 Solo … 4), S.tm = 'auto' (gemischt) oder 'self', S.tn = Anzahl der Teams, S.tt = Teampunkte
 const tsize=()=>S.ts||(S.tn?clamp(Math.ceil(PL()/S.tn),2,4):1);
 const tcount=()=>{const n=PL(),s=tsize();return s<2||n<3?0:Math.min(4,n-1,Math.max(2,Math.ceil(n/s)))};
@@ -82,7 +83,7 @@ document.addEventListener('visibilitychange',()=>{if(!S||LOCAL)return;if(documen
 function commit(){
   if(!HOST)return;
   const g0=S.g;if(g0&&g0.turn!=null&&g0.turn!==g0.lt){g0.tc=(g0.tc??-1)+1;g0.lt=g0.turn}
-  S.un?.forEach(u=>u.on=u.m.some(i=>S.pl[i].on)?1:0);
+  S.un?.forEach(u=>u.on=!u.m.length||u.m.some(i=>S.pl[i]?.on)?1:0);
   store.set('host',{t:Date.now(),S,sq,LOCAL,HT,x:secret,id:MYID});
   if(!LOCAL)Net.set(pub());
   render();
@@ -112,8 +113,8 @@ function act(p,type,val){
   if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0&&val!==ME){S.pl.splice(val,1);S.tot.splice(val,1);ME=LOCAL?ME:S.pl.findIndex(x=>x.id===MYID);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
   if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if((+val[1]===DK||+val[1]===GO)&&spOk(+val[1],val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===+val[1]))q.pat=+val[1];if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
-    S.un?.forEach(u=>{const k=S.pl[u.m[0]];u.n='Team '+COLN[ci(k)];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
-  if(host&&type==='room'&&!LOCAL){S.ph='lobby';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
+    S.un?.forEach(u=>{const k=S.pl[u.m[0]];if(!k)return;u.n=G[S.g?.k||S.res?.k]?.koop?wirN():'Team '+COLN[ci(k)];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
+  if(host&&type==='room'&&!LOCAL){S.ph='lobby';S.to=null;S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
   if(host&&type==='md'){S.md=val==='wheel'?'wheel':'free';return commit()}
   if(host&&S.ph!=='game'&&S.ph!=='end'){
     if(type==='ts'&&[1,2,3,4].includes(val)){S.ts=UI.ts=val;store.set('ts',val);newTeams();return commit()}
@@ -122,13 +123,14 @@ function act(p,type,val){
   // Selbst einteilen: der Gastgeber jeden, alle anderen nur sich selbst
   if(type==='team'&&S.tn&&S.tm==='self'&&S.pl[val]&&(host||val===p)&&S.ph!=='game'&&S.ph!=='end'){const x=S.pl[val];if(S.pl.filter(q=>q.t===x.t).length>1)x.t=(x.t+1)%S.tn;return commit()}
   if(host&&type==='opt'){S.opt[val[0]]={...S.opt[val[0]],[val[1]]:val[2]};return commit()}
-  if(host&&type==='hub'){S.ph='hub';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
-  if(host&&type==='lobby'){S.tt=null;S.ph='lobby';S.un=null;S.g=null;S.res=null;S.tot=S.pl.map(()=>0);S.hist=[];S.weg={};S.tw=null;return commit()}
-  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.ph='hub';S.un=null;S.g=null;S.res=null;const all=Object.keys(G).filter(k=>DA()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;if(!po.length)return commit();S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
-  if(host&&type==='pick'&&G[val]&&DA()>=(G[val].min||2)){if(!LOCAL)raeum(i=>!da(i));S.ph='intro';S.un=null;S.g={k:val};S.wh=null;return commit()}
-  if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;if(!LOCAL&&raeum(fort)&&PL()<(G[k].min||2)){S.ph='hub';S.g=null;return commit()}S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k]});return commit()}
+  if(host&&type==='hub'){S.to=null;S.ph='hub';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
+  if(host&&type==='lobby'){S.to=null;S.tt=null;S.ph='lobby';S.un=null;S.g=null;S.res=null;S.tot=S.pl.map(()=>0);S.hist=[];S.weg={};S.tw=null;return commit()}
+  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.to=null;S.ph='hub';S.un=null;S.g=null;S.res=null;const all=ORDER.filter(k=>DA()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;if(!po.length)return commit();S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
+  if(host&&type==='turn'&&S.ph!=='game'&&DA()>1){S.to=turnNeu(val);return act(p,'pick',S.to.l[0])}
+  if(host&&type==='pick'&&G[val]&&DA()>=(G[val].min||2)){if(!LOCAL)raeum(i=>!da(i));if(S.to&&S.to.l[S.to.i]!==val)S.to=null;S.ph='intro';S.un=null;S.g={k:val};S.wh=null;return commit()}
+  if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;if(!LOCAL&&raeum(fort)&&PL()<(G[k].min||2)){S.ph='hub';S.g=null;return commit()}S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k],...turnOpt(k)});return commit()}
   if(host&&type==='stop'&&S.ph==='game'){return finish(S.g)}
-  if(S.ph==='game'&&S.g){const g=S.g;
+  if(S.ph==='game'&&S.g){const g=S.g;WER=p;
     if(type==='solve'){if(!canSolve(g)||candT)return;if(LOCAL)solveIt(g);else{if(!S.pl[p])return;const k=solveKey(g),v=g.so?.k===k?g.so.v:[];g.so={k,v:v.includes(p)?v.filter(x=>x!==p):[...v,p]};snd.pop();solveChk(g)}return commit()}
     if(type==='again'||type==='skip'){if(!host)return;p=0}
     else if(S.un&&!LOCAL&&type!=='next'){const u=unitOf(p);if(u<0||(G[g.k].rot&&speaker(u)!==p))return;p=u}
@@ -144,12 +146,14 @@ function say(p,v){const t=String(v??'').replace(/\s+/g,' ').trim().slice(0,140),
 function defaults(k){const o={};for(const [id,,vals,d] of G[k].opts||[])o[id]=vals[d][0];return o}
 
 function finish(g){S.tw=null;
+  // Zusammen gespielt: alle bekommen dieselben Punkte
+  if(G[g.k].koop){const r=G[g.k].erg(g);S.tot=S.tot.map(x=>x+r.w);if(S.tn&&S.tt)S.tt=S.tt.map(x=>x+r.w);S.hist.push(g.k);S.un=null;S.res={k:g.k,koop:1,...r};S.ph='end';S.g=null;r.z?snd.ok():snd.pop();return commit()}
   const sc=G[g.k].final?G[g.k].final(g):g.sc;
   const add=sc.map(s=>N()-sc.filter(x=>x>s).length);
   add.forEach((a,i)=>(S.un?S.un[i].m:[i]).forEach(q=>S.tot[q]=(S.tot[q]||0)+a));
   // Teampunkte. Spielt jeder allein (Imposter), zählt der Schnitt der Mitglieder.
   if(S.tn&&(!S.un||S.un.length===S.tn)){let ta=add;if(!S.un){const av=groups(S.tn).map(m=>m.reduce((a,i)=>a+add[i],0)/m.length);ta=av.map(x=>S.tn-av.filter(y=>y>x+1e-9).length)}S.tt||=Array(S.tn).fill(0);ta.forEach((a,i)=>S.tt[i]+=a)}
-  S.hist.push(g.k);S.res={k:g.k,sc,add};S.ph='end';S.g=null;snd.ok();commit();
+  turnPlus(add);S.hist.push(g.k);S.res={k:g.k,sc,add};S.ph='end';S.g=null;snd.ok();commit();
 }
 
 // ---- Auflösen: Alle im Raum müssen zustimmen, an einem Gerät genügt eine Bestätigung ----
