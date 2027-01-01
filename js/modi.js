@@ -36,9 +36,9 @@ const rdN=g=>g.mo==='ueb'?`Runde ${g.rd+1}`:RUNDE[g.rd];
 function modiLohn(g){const w=g.wn;return g.mo==='ueb'?g.si?topf(w):['silber']:[...(MODI[g.mo||''].l||DLOHN[g.st])[Math.min(4,w)]]}
 // --- Gegner ---
 // Tages-Gegner: feste Stärke auf dem Platz, für alle gleich
-const TAGT=[87.5,89,90.5,92],TGC={};
-const tagGegner=(d=tagK())=>TGC[d]||=fest('tag'+d,()=>{const bn=[];return TAGT.map(T=>{const b=G.cup.bau(T,bn);bn.push(b.c||b.n);return b})});
-const MSTU={ueb:r=>-4.1+.85*r,klau:r=>[-3,-1,.9,2.5][r],regel:r=>[-2.6,-1.2,0,1][r]};
+const TAGT=[88.3,89.9,91.5,93],TGC={};
+const tagGegner=(d=tagK())=>TGC[d]||=fest('tag'+d,()=>{const bn=[];return (d==='2027-1-1'?[87.5,89,90.5,92]:TAGT).map(T=>{const b=G.cup.bau(T,bn);bn.push(b.c||b.n);return b})});
+const MSTU={ueb:r=>-3.4+.85*r,klau:r=>[-2.9,-1.1,.7,1.7][r],regel:r=>[-1.9,-.5,.6,1.6][r]};
 function modiOpp(g){const C=G.cup;if(g.mo==='tag'){C.setz(g,tagGegner(g.td)[g.rd]);return}
  const me=C.str(g,0);let b=me.f+(28-me.ch)/11;
  // Klau-Draft: Maßstab bleibt dein Team vom Anfang, sonst würde Klauen nichts bringen

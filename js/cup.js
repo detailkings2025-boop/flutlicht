@@ -4,7 +4,7 @@
 const BOTN=['FC Nordkurve','Ascheplatz United','SV Flankengott','Real Bolzplatz','Dynamo Kreisliga','Atlético Abseits','Eintracht Eckfahne','Inter Grätsche','Sporting Hackentrick','Borussia Latte','Lok Langholz','Juventus Jogabonito','Olympique Ohnepass','AC Außenrist','Racing Rückpass','FC Tunnelblick'];
 const RUNDE=['Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 // Wie stark sind die Gegner je Runde, im Vergleich zum eigenen Team
-const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-3.6,-2.4,-1.2,0],['Schwer',-.8,0,.8,1.7],['Profi',-.3,.7,1.7,2.7]];
+const STUFE=[['Leicht',-4.8,-3.4,-2,-.4],['Mittel',-2.4,-1.3,-.2,.9],['Schwer',-.5,.4,1.2,2.1],['Profi',.3,1.3,2.3,3.2]];
 const MUELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9.500 6V3.500h5V6M6 6.500l1 14h10l1-14M10 10.500v6.500M14 10.500v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
  // m: 'd' Draft, 'l' Liga, 't' Aufstellung der Dream-Teams bearbeiten

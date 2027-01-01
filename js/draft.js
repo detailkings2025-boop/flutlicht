@@ -21,6 +21,8 @@ const nahe=(l,z)=>{for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w)
 const Live={key:'',n:[],
  // Aufstellung der laufenden Halbzeit
  L(g,m){const l=g.mt[g.mi][4];return l[hz(m,l.length)]},
+ // Rückennummern nach Position. Messi trägt immer die 10, Ronaldo immer die 7, wer sie sonst hätte, bekommt dafür ihre
+ nos(no,ids){let r=no;for(const [n,z] of NRF){const q=ids.findIndex(x=>PLAYERS[x]?.n===n);if(q<0||r[q]===z)continue;r=[...r];const k=r.indexOf(z);if(k>=0)r[k]=r[q];r[q]=z}return r},
  nm(g,s,q,m){const p=PLAYERS[this.L(g,m).i[s][q]];return p?short(p.n):'Jugend'},
  build(g){const M=g.mt[g.mi];this.T=M[4].map(l=>[0,1].map(s=>G.kader.line(g,l,s)));
   this.H=M[4].map((l,h)=>Sim.half(this.T[h][0],this.T[h][1],M[3][h],h*45,(g.mi+h)%2,1));this.n=this.H.flatMap(q=>[...q]);
@@ -52,7 +54,7 @@ const Live={key:'',n:[],
  note(s,q,m){let v=6;const h=m>=45&&this.t2?1:0,a=h&&this.t2[s][q]?45:0;for(const [t,x,b,d] of this.ev)if(t<=m&&t>=a&&x===s&&b===q)v+=d;this.rt.forEach((R,k)=>{if(k*45>=a)for(const [t,d] of R[s][q])if(t<=m)v+=d});return clamp(v,3.5,10)},
  stats(m){const sh=[0,0],ps=[0,0],ok=[0,0],h=hz(m,this.H.length),t=this.po[clamp(this.H.slice(0,h).reduce((a,q)=>a+q.n,0)+Math.floor((m-h*45)/45*this.H[h].n),0,this.po.length-1)];for(const x of this.n){if(x.m>m)break;if(x.t==='shot')sh[x.s]++;if(x.t==='pass')ps[x.s]++;if(x.t==='rcv')ok[x.s]++}const p=Math.round((t[0]+60)/(t[0]+t[1]+120)*100);return[[p,100-p],sh,ps,ok]},
  // Aufstellung einer Seite und Statistikzeile
- side(g,s){this.lt=0;const t=g.mt[g.mi][s],m=(g.hf||0)*45,l=this.L(g,m),o=G.kader.fr(g,0,l.f[s]||'-');return `<ol class="lu ${s?'r':''}" style="--c:${pc(t)}">${range(g.n).map(q=>`<li data-s="${s}" data-q="${q}"><i>${o.no[q]}</i><b>${l.fr[s].includes(q)?'<s>▲</s>':''}${esc(this.nm(g,s,q,m))}</b><u></u><em>6,0</em></li>`).join('')}</ol>`},
+ side(g,s){this.lt=0;const t=g.mt[g.mi][s],m=(g.hf||0)*45,l=this.L(g,m),o=G.kader.fr(g,0,l.f[s]||'-'),no=this.nos(o.no,l.i[s]);return `<ol class="lu ${s?'r':''}" style="--c:${pc(t)}">${range(g.n).map(q=>`<li data-s="${s}" data-q="${q}"><i>${no[q]}</i><b>${l.fr[s].includes(q)?'<s>▲</s>':''}${esc(this.nm(g,s,q,m))}</b><u></u><em>6,0</em></li>`).join('')}</ol>`},
  panel(){return `<div class="stt">${['Ballbesitz','Schüsse','Pässe'].map((x,i)=>`<div><b data-t="${i}.0">0</b><span>${x}</span><b data-t="${i}.1">0</b></div>`).join('')}</div>`},
  dom(g,m,cur){const now=performance.now();if(now-(this.lt||0)<250)return;this.lt=now;const gl={};for(const [t,s,q] of g.mt[g.mi][2])if(t<=m)gl[s+'.'+q]=(gl[s+'.'+q]||0)+1;
   document.querySelectorAll('.lu li').forEach(l=>{const s=+l.dataset.s,q=+l.dataset.q,v=this.note(s,q,m),e=l.lastChild;e.textContent=num(v.toFixed(1));e.className=v>=7.5?'ng':v>=5.7?'ny':'nx';l.classList.toggle('on',cur.s===s&&cur.q===q);l.children[2].textContent='⚽'.repeat(Math.min(3,gl[s+'.'+q]||0))});
@@ -72,11 +74,11 @@ const Live={key:'',n:[],
   const km=document.documentElement.classList.contains('km'),bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,km?'#1f7a45':'#1d1810');bg.addColorStop(1,km?'#0f4a2a':'#0e0c0a');c.fillStyle=bg;c.fillRect(0,0,w,h);for(let i=0;i<14;i+=2){c.fillStyle='#ffffff07';c.fillRect(X(i*100/14),Y(0),(w-2*P)/14,h-2*P)}
   c.strokeStyle=km?'#ffffff8c':'#d4af37a0';c.lineWidth=1.3;c.strokeRect(X(0),Y(0),X(100)-X(0),Y(100)-Y(0));c.beginPath();c.moveTo(X(50),Y(0));c.lineTo(X(50),Y(100));c.stroke();c.beginPath();c.arc(X(50),Y(50),h*.15,0,7);c.stroke();
   for(const t of [0,1]){c.strokeRect(X(t?84:0),Y(20),X(16)-X(0),Y(80)-Y(20));c.strokeRect(X(t?94:0),Y(36),X(6)-X(0),Y(64)-Y(36));c.fillStyle=km?'#ffffff55':'#d4af3755';c.fillRect(t?X(100):X(0)-7,Y(41),7,Y(59)-Y(41));c.fillStyle=km?'#fff':'#d4af37';c.beginPath();c.arc(X(t?89:11),Y(50),1.6,0,7);c.fill()}
-  const now=this.pos(m),P2=now.P,[bx,by,bh]=now.b,[a,b]=g.mt[g.mi],R=clamp(w*.024,8,14),j=now.j,cur=j>=0?{s:j<g.n?0:1,q:j%g.n}:{s:-1,q:-1},T=this.T[hz(m,this.T.length)];
+  const now=this.pos(m),P2=now.P,[bx,by,bh]=now.b,[a,b]=g.mt[g.mi],R=clamp(w*.024,8,14),j=now.j,cur=j>=0?{s:j<g.n?0:1,q:j%g.n}:{s:-1,q:-1},T=this.T[hz(m,this.T.length)],NO=[0,1].map(s=>this.nos(T[s].no,this.L(g,m).i[s]));
   c.textAlign='center';c.textBaseline='middle';
   let tag=null;for(const s of [0,1]){const t=s?b:a;range(g.n).forEach(q=>{const [x,y]=P2[s][q];const px=X(100-y),py=Y(x),has=cur.s===s&&cur.q===q;
     c.fillStyle='#0006';c.beginPath();c.ellipse(px,py+R*.75,R*.95,R*.45,0,0,7);c.fill();const dk=+PT()[t].pat===DK,go=+PT()[t].pat===GO,vt=vtOf(PT()[t]);let zf='';if(vt)zf=vtKreis(c,vt,px,py,R,!q);else{c.fillStyle=dk?'#0b0907':go?'#fbf9f3':pc(t);c.beginPath();c.arc(px,py,R,0,7);c.fill()}c.strokeStyle=has?'#fff':dk||go?q?DKC:'#fff3c4':q?'#14110d':'#f3df9a';c.lineWidth=has?2.5:dk?2.2:q?1.5:2.5;c.stroke();
-    c.fillStyle=zf||(dk?'#f3d77c':go?'#8f6a12':'#14110d');c.font=`800 ${R*1.05}px "Barlow Condensed",sans-serif`;if(vt&&q&&/[sm]/.test(vt[2])){c.strokeStyle='#0d0c0bcc';c.lineWidth=2.6;c.lineJoin='round';c.strokeText(T[s].no[q],px,py+.5)}c.fillText(T[s].no[q],px,py+.5);if(has)tag=[px,py,s,q]})}
+    c.fillStyle=zf||(dk?'#f3d77c':go?'#8f6a12':'#14110d');c.font=`800 ${R*1.05}px "Barlow Condensed",sans-serif`;if(vt&&q&&/[sm]/.test(vt[2])){c.strokeStyle='#0d0c0bcc';c.lineWidth=2.6;c.lineJoin='round';c.strokeText(NO[s][q],px,py+.5)}c.fillText(NO[s][q],px,py+.5);if(has)tag=[px,py,s,q]})}
   if(tag){const s=this.nm(g,tag[2],tag[3],m);c.font='700 13px "Barlow Condensed",sans-serif';const tw=c.measureText(s).width+10,ty=tag[1]>h-40?tag[1]-R-12:tag[1]+R+11,tx=clamp(tag[0],tw/2+2,w-tw/2-2);c.fillStyle='#0c0a08cc';c.fillRect(tx-tw/2,ty-9,tw,18);c.fillStyle='#fff';c.fillText(s,tx,ty)}
   for(let i=5;i>0;i--){const [x,y,z]=this.pos(m,i*.8).b,d=Math.abs(x-bx)+Math.abs(y-by);if(d>1.5&&d<16){c.fillStyle=`rgba(255,255,255,${.22-i*.035})`;c.beginPath();c.arc(X(100-y),Y(x)-z*R*1.1,R*.36,0,7);c.fill()}}
   const by2=Y(bx),bx2=X(100-by);if(bh>.05){c.fillStyle='#0007';c.beginPath();c.ellipse(bx2,by2+2,R*.4,R*.22,0,0,7);c.fill()}c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();c.arc(bx2,by2-bh*R*1.1,R*(.42+bh*.16),0,7);c.fill();c.stroke();
