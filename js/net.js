@@ -48,6 +48,7 @@ const Net={woke:0,age(id){const o=this.others[id];return o&&this.mode==='relay'?
   async recv(b){let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},this.key,b.slice(12))))}catch{return}
     if(!this.links||!m?.i||m.i===this.cid)return;if(this.fremd)m.d=sauber(m.d);const o=this.others[m.i];if(o&&m.n<=o.n)return;
     if(!m.d){if(o){if(!o.d)return;this.tsch=o.d.id;delete this.others[m.i];this.show()}return}
+    if(this.tsch&&m.d.id===this.tsch)this.tsch=null;
     const same=o&&JSON.stringify(o.d)===JSON.stringify(m.d);this.others[m.i]={n:m.n,d:m.d,t:Date.now()};
     if(!o)this.push();                       // Neuling sofort begrüßen
     if(!same)this.show()},

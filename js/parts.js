@@ -78,9 +78,11 @@ const pn=i=>esc(TP(i)?.n||'?');
 const DKC='#e2b94e';COL.dk=DKC;COLN.dk='Schwarz-Gold';COL.go='#f3ead2';COLN.go='Weiß-Gold';const ci=q=>+q?.pat===DK?'dk':+q?.pat===GO?'go':q?.c??0,tc=q=>vtOf(q)?.[5]||COL[ci(q)];
 const pc=i=>tc(TP(i));
 const heart=on=>`<svg class="heart ${on?'on':''}" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 11 2.5C23 11 19 15 12 21z"/></svg>`;
+// p = Spieler oder Team
+const wegT=p=>(p.m?p.m.every(k=>!S.pl[k]||S.pl[k].w):p.w)?'offline':'kurz weg';
 function tiles(f){return `<div class="tiles n${N()} ${N()>4?'many':''}">${PT().map((p,i)=>{const o=f(i)||{};
   return `<div class="tile ${o.hl?'hl':''} ${o.out?'out':''} ${o.win?'win':''}" style="--c:${tc(p)}" data-k="t${i}">
-   <div class="pic">${jersey(tc(p),p.num,p.pat)}${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.card?'<span class="red"></span>':''}${o.lives!=null?`<span class="lives">${range(o.max||2).map(k=>heart(k<o.lives)).join('')}</span>`:''}${!p.on&&i?'<span class="off">offline</span>':''}</div>
+   <div class="pic">${jersey(tc(p),p.num,p.pat)}${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.card?'<span class="red"></span>':''}${o.lives!=null?`<span class="lives">${range(o.max||2).map(k=>heart(k<o.lives)).join('')}</span>`:''}${!p.on&&(i||!LOCAL)?`<span class="off">${wegT(p)}</span>`:''}</div>
    <div class="nm"><span>${esc(p.n)}${i===myU()&&!LOCAL?' <small>du</small>':''}</span>${o.score!=null?`<b>${o.score}</b>`:''}</div>${p.m?`<div class="mem">${p.m.map(k=>esc(S.pl[k]?.n||'?')).join(', ')}</div>`:''}${o.sub?`<div class="sub">${o.sub}</div>`:''}</div>`}).join('')}</div>`}
 const waitRev=g=>g.r?`<div class="nextrow">${btn('Weiter','next',g.r.i,'gold')}${bar(g.r)}</div>`:'';
 
