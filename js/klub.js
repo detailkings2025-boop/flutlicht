@@ -12,18 +12,19 @@ const teamWert=t=>G.cup.str(teamG(t),0);
 const PKS={
  start:{n:'Starter-Pack',s:'18 Karten, eine komplette Elf samt Bank',d:'he'},
  silber:{n:'Silber-Pack',s:'5 Karten von 65 bis 78',d:'si',z:[[65,74,4],[74,78,1]]},
- gold:{n:'Gold-Pack',s:'5 Karten ab 75, eine ab 80',d:'go',z:[[75,79,4],[80,89,1]],b:.04},
- premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.16},
+ gold:{n:'Gold-Pack',s:'5 Karten ab 75, eine ab 80',d:'go',z:[[75,79,4],[80,89,1]],b:.02},
+ premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.08},
  spez:{n:'Spezial-Pack',s:'4 Karten, eine Event-Karte sicher',d:'blitz',z:[[80,88,3],['sp']]},
  event:{n:'Event-Pack',s:'3 Karten, eine aus einem laufenden Event',d:'riot',z:[[82,89,2],['ev']]},
  legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]}};
 const zieh=(l,w)=>{const s=l.map(w),t=s.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<l.length;i++)if((x-=s[i])<=0)return l[i];return l.at(-1)};
-function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),std=p=>!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
+function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),std=p=>p.lg&&!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
  const sel=(a,b)=>{const l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=a&&p.r<=b);return l.length?zieh(l,p=>Math.exp(-(p.r-a)/2.6)):null},
-  sp=a=>{let l=KARTE.filter(p=>p.ev&&frei(p)&&(a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&frei(p));return zieh(l,p=>Math.exp(-(p.r-86)/2.4)*(now.includes(p.ev)?3:1))},
+  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p)&&(a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&frei(p));return zieh(l,p=>Math.exp(-(p.r-86)/2.4)*(now.includes(p.ev)?3:1))},
   le=()=>zieh(KARTE.filter(p=>!p.ev&&(p.ik||p.he)&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
  if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=72&&p.r<=83);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-78)/3)))}return o}
  for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='le')nimm(le());else for(let i=0;i<n;i++)nimm(Math.random()<(P.b||0)/n?(Math.random()<.5?sp(1):le()):sel(a,b))}
+ if(goatJa(t)){const p=goatP();o.splice(Math.max(0,o.findIndex(x=>x.n===p.n)),1,p)}
  return o}
 const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.splice(i,1);const neu=c.map(p=>{const x=!K.c[p.key];K.c[p.key]=(K.c[p.key]||0)+1;if(x)K.nu[p.key]=1;return x});saveK();
  const o=c.map((p,k)=>({id:p.id,neu:neu[k]})).sort((a,b)=>PLAYERS[b.id].r-PLAYERS[a.id].r);UI.po={t,c:o,s:0}};
@@ -35,13 +36,12 @@ function draftLohn(g){const w=g.wn,l=[['silber','gold','gold'],['gold','gold','g
 // --- Liga ---
 const LIGEN=['FCB','BVB','BAR','RMA','MCI','LIV','ARS','PSG','RBL','ACM','CHE','JUV'],LHC=[-9,-5,-1,2];
 const EV={};
-function elfVon(key){if(EV[key])return EV[key];const A=KARTE.filter(p=>!p.ev&&!p.ik&&!p.he&&!p.w&&p.cl.at(-1)===key),L=KARTE.filter(p=>!p.ev&&(p.ik||p.he)&&p.cl.includes(key));let best=null;
+function elfVon(key){if(EV[key])return EV[key];const A=KARTE.filter(p=>!p.ev&&!p.ik&&!p.he&&!p.w&&p.lg&&p.cl.at(-1)===key);let best=null;
  for(const f of Object.keys(FORM[11])){const F=FORM[11][f].f,us=new Set(),q=[];let s=0;const ord=range(11).sort((a,b)=>A.filter(p=>kann(p,F[a])).length-A.filter(p=>kann(p,F[b])).length);
   for(const k of ord){let b=null;for(const p of A)if(!us.has(p.n)){const e=effR(p,F[k]);if(!b||e>b.e)b={p,e}}
-   if(!b||b.e<72)for(const p of L)if(!us.has(p.n)){const e=effR(p,F[k])-6;if(!b||e>b.e)b={p,e}}
    us.add(b.p.n);q[k]=b.p.id;s+=b.e}
   if(!best||s>best.s)best={s,f,q,us}}
- const bk=[...A,...L].filter(p=>!best.us.has(p.n)),tw=bk.find(p=>p.pos[0]==='TW')||KARTE.find(p=>p.n!==PLAYERS[best.q[0]].n&&p.pos[0]==='TW'&&p.r<=80&&!p.ev),r=bk.filter(p=>p!==tw&&p.pos[0]!=='TW').slice(0,6);
+ const bk=A.filter(p=>!best.us.has(p.n)),tw=bk.find(p=>p.pos[0]==='TW')||KARTE.find(p=>p.n!==PLAYERS[best.q[0]].n&&p.pos[0]==='TW'&&p.r<=80&&!p.ev),r=bk.filter(p=>p!==tw&&p.pos[0]!=='TW').slice(0,6);
  return EV[key]={f:best.f,q:[...best.q,tw.id,...r.map(p=>p.id)],s:best.s/11}}
 function ligaNeu(lv){K.li={lv,d:0,c:shuffle(LIGEN).slice(0,7),tb:range(8).map(()=>[0,0,0,0]),r:[]};saveK()}
 // Spielplan: jeder gegen jeden, Platz 0 bin ich
@@ -95,7 +95,10 @@ function onlineLohn(){if(!S||LOCAL||S.ph!=='end'||ME<0||!['draft','traum','kader
  return `<div class="onl">${vPack(x[1])}<p>Ein ${PKS[x[1]].n} liegt in deinem Klub bereit.</p></div>`}
 
 // ===== Anzeige =====
-const vPack=(t,n)=>{const d=PKS[t].d,D=DES[d],hell=['go','si','ik'].includes(d);return `<span class="pw"><span class="pk" style="--pm:var(--m-${d});--b:${D.f[2]};--pt:${hell?D.t:'#fff'};--ps:${hell?'0 1px 0 #fff8':'0 2px 6px #000'}"><span class="shi">${LOGO_()}</span><b>${PKS[t].n.replace('-Pack','')}</b></span>${n>1?`<i>${n}</i>`:''}</span>`};
+const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],premium:['Premium','Zwei ab 83'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
+// Event-Pack: trägt Farben und Zeichen des Events, das gerade am längsten läuft
+const pkD=t=>t==='event'?evNow().filter(e=>e.d!=='tw').sort((a,b)=>b.bis<a.bis?-1:1)[0]?.d||'riot':PKS[t].d,pkArt=t=>['bronze','silber','gold'].includes(t)?1:t==='premium'||t==='start'?2:3;
+const vPack=(t,n)=>{const d=pkD(t),D=DES[d],hell=['go','si','ik','br'].includes(d),e=t==='event'&&evNow().find(e=>e.d===d),A=pkArt(t);return `<span class="pw a${A}" style="--pg:${D.f[2]}"><span class="pk p-${d}" style="--pm:var(--m-${d});--b:${D.f[2]};--b2:${D.f[1]};--pt:${hell?D.t:'#fff'};--ps:${hell?'0 1px 0 #fff8':'0 2px 6px #000'}"><span class="pfo"></span><span class="pme">${A>2?'<span class="pst"></span>':''}${zei(d)}</span><b>${e?EVK[e.id]||e.n:PKN[t][0]}</b>${PKN[t][1]?`<em>${PKN[t][1]}</em>`:''}<span class="psh"></span></span>${n>1?`<i>${n}</i>`:''}</span>`};
 const LOGO_=()=>LOGO.replaceAll('gd"','gp"').replaceAll('#gd','#gp');
 const mini=(t)=>{const o=FORM[11][t.f];return `<div class="pitch kf">${o.f.map((pos,k)=>{const p=PLAYERS[KKEY[t.q[k]]];return `<span style="left:${o.xy[k][0]}%;top:${o.xy[k][1]}%">${p?karte(p,'m',pos):`<span class="pl">+</span><b>${pos}</b>`}</span>`}).join('')}</div>`};
 const vArea=()=>`<div class="area"><button data-u="home" class="on"><b>Minispiele</b><span>Quiz, Auktion, TicTacToe und mehr</span></button><button data-u="klub"><b>Draft und Klub</b><span>Karten ziehen, Team bauen, Titel holen${K.p.length?` · ${K.p.length} Packs offen`:''}</span></button></div>`;
@@ -126,10 +129,10 @@ function vKPacks(){const c={};K.p.forEach((t,i)=>(c[t]||=[]).push(i));const d=do
  return `${K.p.length?`<div class="kpg">${Object.keys(PKS).filter(t=>c[t]).reverse().map(t=>`<button data-u="kauf" data-v="${c[t][0]}" data-k="p${t}">${vPack(t,c[t].length)}<span class="s">${PKS[t].s}</span></button>`).join('')}</div>`:'<div class="kds"><h1>Alle Packs offen</h1><p>Neue gewinnst du im Draft, in der Liga und gegen Freunde. Oder du kaufst dir welche.</p><button class="btn gold wide" data-u="kt" data-v="draft">Zum Draft</button></div>'}
  ${vLaden()}`}
 function vPackAuf(){const o=UI.po;if(!o)return '';const b=PLAYERS[o.c[0].id],gr=b.ev||b.ik||b.r>=86;
- return `<div class="ov pov ${gr?'gr':''}" style="${o.s>1||o.f?kvar(b):`--h1:${DES[PKS[o.t].d].h[0]}`}">${o.s===0?`<button class="pop" data-u="kpo" data-k="po0">${vPack(o.t)}<p>Tippen zum Öffnen</p></button>`:o.s===1?vWalk(o):`<div class="panel" data-stop data-k="po2"><h2>${PKS[o.t].n}</h2><div class="kgr">${o.c.map((x,i)=>`<span style="animation-delay:${i*.07}s">${vKarte(PLAYERS[x.id],x.neu?'<span class="neu">Neu</span>':'Doppelt')}</span>`).join('')}</div>${K.p.length?`<button class="btn gold wide" data-u="kauf" data-v="0">Nächstes: ${PKS[K.p[0]].n}</button>`:''}<button class="btn dark wide" data-u="kpox">Fertig</button></div>`}</div>`}
+ return `<div class="ov pov ${gr?'gr':''}" style="${o.s>1||o.f?kvar(b):`--h1:${DES[pkD(o.t)].h[0]}`}">${o.s===0?`<button class="pop" data-u="kpo" data-k="po0">${vPack(o.t)}<p>Tippen zum Öffnen</p></button>`:o.s===1?vWalk(o):`<div class="panel" data-stop data-k="po2"><h2>${PKS[o.t].n}</h2><div class="kgr">${o.c.map((x,i)=>`<span style="animation-delay:${i*.07}s">${vKarte(PLAYERS[x.id],x.neu?'<span class="neu">Neu</span>':'Doppelt')}</span>`).join('')}</div>${K.p.length?`<button class="btn gold wide" data-u="kauf" data-v="0">Nächstes: ${PKS[K.p[0]].n}</button>`:''}<button class="btn dark wide" data-u="kpox">Fertig</button></div>`}</div>`}
 function vKTeam(){const i=K.at||0,t=K.t[i],v=teamVoll(t),w=teamWert(t);return `<div class="tsl">${K.t.map((x,k)=>`<button data-u="takt" data-v="${k}" class="${k===i?'on':''}" aria-label="${esc(x.n)}">${k+1}<small>${teamVoll(x)?teamWert(x).avg:'leer'}</small></button>`).join('')}</div>
  <div class="tkf"><input data-i="tn" data-n="${i}" id="tn${i}" data-k="tn${i}" maxlength="18" value="${esc(t.n)}" aria-label="Name des Teams">${v?`<span class="wsh"><b>${w.avg}</b><span>Rating</span></span><span class="wsh"><b>${w.ch}</b><span>Chemie</span></span>`:''}</div>${mini(t)}<button class="btn gold wide" data-u="tedit" data-v="${i}">${v?'Team bearbeiten':'Team aufstellen'}</button>${vBeste(t.st,'Beste Spieler in diesem Team',1)}`}
-const KFIL=[['alle','Alle'],['ev','Events'],['ik','Icons'],['he','Heroes'],['go','Gold'],['si','Silber'],['br','Bronze']];
+const KFIL=[['alle','Alle'],['goat','The GOATs'],['ev','Events'],['ik','Icons'],['he','Heroes'],['go','Gold'],['si','Silber'],['br','Bronze']];
 // Name ohne Akzente, damit die Suche auch ohne Sonderzeichen trifft
 const platt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/ł/gi,'l').replace(/ı/g,'i').toLowerCase();
 let KSORT=null;
@@ -152,3 +155,4 @@ const KU={
  takt(v){K.at=v;saveK()},tedit(v){const t=K.t[v];soloStart({m:'t',ti:v,f:t.f,q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null)})},
  tsave(){const g=S.g;K.t[g.ti]={...K.t[g.ti],f:g.fo[0],q:g.sq[0].map(x=>x?PLAYERS[x[0]].key:null)};if(!teamVoll(K.t[K.at||0]))K.at=g.ti;saveK();snd.ok();zumKlub('team')},
  lneu(){ligaNeu(UI.llv??0)},lsp(){const t=K.t[K.at||0],L=K.li;if(!teamVoll(t)||!L||L.d>6)return;soloStart({m:'l',ti:K.at||0,f:t.f,q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null),li:{c:L.c[plan(L.d)[0][1]-1],d:L.d,hc:LHC[L.lv]}})}};
+Object.assign(KU,DUU);

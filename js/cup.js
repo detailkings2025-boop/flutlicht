@@ -5,6 +5,7 @@ const BOTN=['FC Nordkurve','Ascheplatz United','SV Flankengott','Real Bolzplatz'
 const RUNDE=['Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 // Wie stark sind die Gegner je Runde, im Vergleich zum eigenen Team
 const STUFE=[['Leicht',-6.5,-5,-3.5,-1.7],['Mittel',-5,-3.3,-1.8,-.2],['Schwer',-3.3,-1.7,-.3,1],['Profi',-1.5,0,1.3,2.5]];
+const MUELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9.500 6V3.500h5V6M6 6.500l1 14h10l1-14M10 10.500v6.500M14 10.500v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, entscheidet das Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
  // m: 'd' Draft, 'l' Liga, 't' Aufstellung der Dream-Teams bearbeiten
  top(g){return g.m==='d'?G.draft.top.call(this,g):g.n+BANK[g.n][0]},
@@ -14,19 +15,20 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   if(o.m==='l'){g.li=o.li;g.ti=o.ti;this.club(g,o.li.c);g.ph='tree'}},
  may(g,p){return p===0&&!g.rdy[0]&&(g.ph==='build'||g.ph==='edit'||g.ph==='brk')},
  deal5(g,i,k){const F=this.fr(g,i).f,o=[],nm=new Set([...g.sq[i].filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),now=new Set(evNow().map(e=>e.id)),fr=K.fr!==0;let wd=0; // höchstens eine Spielerin je Auswahl, sonst bestehen hohe Ratings fast nur aus ihnen
-  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],c=nahe(kpos(pos).filter(p=>!nm.has(p.n)&&(!p.w||fr&&!wd)&&(!p.ev||Math.random()<(now.has(p.ev)?.8:.2))),z);
+  for(const z of glueck()){const so=Math.random()<.4,pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],c=nahe(kpos(pos).filter(p=>!nm.has(p.n)&&(so||!p.ev&&!p.ik&&!p.he)&&(!p.w||fr&&!wd)&&(!p.ev||Math.random()<(now.has(p.ev)?.8:.2))),z);
    if(c.length){const l=draw('ka',aktiv(c,.35).map(p=>p.id),8),id=l[rnd(l.length)];o.push(id);nm.add(PLAYERS[id].n);wd|=PLAYERS[id].w?1:0}}
+  if(goatJa('draft')){const p=goatP();if(!nm.has(p.n)||!g.sq[i].some(x=>x&&PLAYERS[x[0]]?.n===p.n)){const d=o.findIndex(x=>PLAYERS[x].n===p.n);if(d>=0||k>=g.n||kann(p,F[k]))o[d<0?0:d]=p.id}}
   o.forEach(id=>markSeen('ka',id));return shuffle(o)},
  // Bot-Mannschaft: Ziel ist eine bestimmte Stärke auf dem Platz, samt Chemie
  bot(g,d){const me=this.str(g,0).f,T=clamp(me+d,72,97),K=Object.keys(FORM[11]);let best=null;
   for(let v=0;v<14;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%5)-3.5;
-   for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=(w>20?KARTE:kpos(pos)).filter(p=>!p.w&&!nm.has(p.n)&&(isMain(p,pos)||w>8&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-(T+sh))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
+   for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=(w>20?KARTE:kpos(pos)).filter(p=>!p.w&&p.ev!=='goat'&&!nm.has(p.n)&&(isMain(p,pos)||w>8&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-(T+sh))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
    g.fo[1]=f;g.sq[1]=q;const x=Math.abs(this.str(g,1).f-T);if(!best||x<best.x)best={x,f,q}}
   g.fo[1]=best.f;g.sq[1]=best.q},
  opp(g){const u=S.pl.map(p=>p.n).concat(g.bn||[]),n=shuffle(BOTN.filter(x=>!u.includes(x)))[0];(g.bn||=[]).push(n);this.foe(n);this.bot(g,STUFE[g.st][g.rd+1])},
  foe(n){const c=range(COL.length).filter(x=>x!==S.pl[0].c);S.pl[1]={id:'bot',n,num:10,pat:rnd(5),c:c[rnd(c.length)],on:1}},
  // Liga: echte Vereine mit ihren aktuellen Spielern
- club(g,key){this.foe(CLUB[key]);const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
+ club(g,key){this.foe(CLUB[key]);S.pl[1].pat=kitFuer(key,S.pl[0]);const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
  act(g,p,t,v){
   if(p)return false;const q=g.sq[0];
   if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);return}
@@ -37,7 +39,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
    if(g.ph==='brk'){if(g.bk==='m'){g.ph='tree';return}g.hf=1;this.half(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle');return}return false}
   if(g.ph==='edit'){
    if(t==='form'&&FORM[11][v]){g.fo[0]=v;g.fw=0;return}if(t==='fw'){g.fw=g.fw?0:1;return}
-   if(t==='open'){g.pick=v;return}if(t==='px'){g.pick=null;return}
+   if(t==='open'){g.pick=v;UI.ds=null;return}if(t==='px'){g.pick=null;return}
    if(t==='wahl'&&g.pick!=null&&K.c[PLAYERS[v]?.key]){const n=PLAYERS[v].n,j=q.findIndex(x=>x&&PLAYERS[x[0]].n===n);if(j>=0)q[j]=null;q[g.pick]=[v,0];g.pick=null;fx(g,'bid');return}
    if(t==='raus'&&q[v]){q[v]=null;UI.ds=null;return}
    if(t==='auto'){const b=besteElf(g.fo[0]);g.sq[0]=b.map(x=>x==null?null:[x,0]);fx(g,'ok');return}}
@@ -75,7 +77,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
    const l=meine().filter(p=>!im.has(p.n)&&(pos?effR(p,pos)>=p.r-7:p.pos[0]!=='TW')).sort((a,b)=>me(b)-me(a)||b.r-a.r).slice(0,60);
    pk=`<div class="ov ofr"><div class="panel"><div class="ofh"><div><small>${k<11?'Startelf':'Bank'}</small><h2>${pos?POSN[pos]:'Freie Position'}</h2></div><button class="btn dark" data-a="px" data-v="null">Zu</button></div><div class="kgr">${l.length?l.map(p=>{let up=0;if(k<11){const n=[...ids];n[k]=p.id;up=this.chem(g,n,F)-c0}return `<button data-a="wahl" data-v="${p.id}" data-k="w${p.id}">${vKarte(p,pos&&pos!==p.pos[0]?`${pos} ${effR(p,pos)}`:'')}<span class="${up>0?'g':''}">Chemie ${up>0?'+':''}${up}</span></button>`}).join(''):'<p class="hint">Dafür hast du noch keine Karte. Öffne Packs oder spiel einen Draft.</p>'}</div></div></div>`}
   const d=UI.ds,sel=d!=null&&q[d];
-  return `<div class="bdt"><b>${q.filter(Boolean).length} / 18</b><p>Tippe auf einen freien Platz oder zieh Spieler hin und her.</p></div><div class="two">${btn('Formation: '+g.fo[0],'fw',null,'line',0)}${btn('Beste Elf','auto',null,'line',0)}</div>${g.fw?`<div class="fml">${Object.keys(FORM[11]).map(f=>`<button data-a="form" data-v="${f}" data-p="0" class="${g.fo[0]===f?'on':''}">${f}</button>`).join('')}</div>`:''}${sel?btn(`${esc(short(PLAYERS[sel[0]].n))} aus dem Team nehmen`,'raus',d,'dark wide',0):''}${this.board(g,0)}<button class="btn gold wide" data-u="tsave">Speichern</button>${pk}`}
+  return `<div class="bdt"><b>${q.filter(Boolean).length} / 18</b><p>Antippen: ersetzen oder rausnehmen. Ziehen: tauschen.</p></div><div class="two">${btn('Formation: '+g.fo[0],'fw',null,'line',0)}${btn('Beste Elf','auto',null,'line',0)}</div>${g.fw?`<div class="fml">${Object.keys(FORM[11]).map(f=>`<button data-a="form" data-v="${f}" data-p="0" class="${g.fo[0]===f?'on':''}">${f}</button>`).join('')}</div>`:''}${this.board(g,0)}<button class="btn gold wide" data-u="tsave">Speichern</button>${UI.dr?`<div class="tbar bin" data-k="bin">${MUELL}<b>Hier loslassen zum Rausnehmen</b></div>`:''}${pk}`}
 };
 const pnr=i=>PT()[i]?.n||'';
 // ===== Online: jeder bringt sein eigenes Team mit =====

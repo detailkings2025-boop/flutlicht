@@ -9,7 +9,7 @@ const zt=n=>Math.round(n).toLocaleString('de-DE'),muz=(n,c='')=>`<span class="mu
 // Kaufpreis und Verkaufswert einer Karte
 const STU=[[65,60],[75,150],[80,400],[83,900],[85,1800],[87,3500],[89,7000],[91,14000],[99,25000]];
 const kPreis=p=>{const v=STU.find(s=>p.r<s[0])?.[1]||25000;return Math.round(v*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10},kWert=p=>Math.max(10,Math.round(kPreis(p)/6.5/5)*5);
-const kaufbar=p=>!p.ev||evNow().some(e=>e.id===p.ev);
+const kaufbar=p=>p.ev!=='goat'&&!p.ev||evNow().some(e=>e.id===p.ev);
 const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
 const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
 // Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen
@@ -22,7 +22,7 @@ function album(){if(ALB)return ALB;const L={};for(const p of KSO()){if(p.ik||p.h
  const ev={};for(const p of KSO())if(p.ev&&!p.ik&&!p.he){const v=p.cl.at(-1);(ev[pliga(p)+v]??=[]).push(p)}
  return ALB={L,ks,ev,nat:Object.fromEntries(FC_LIGA.map(x=>[x[0],x[2]])),x:{ik:KSO().filter(p=>p.ik&&!p.ev),he:KSO().filter(p=>p.he&&!p.ev),...Object.fromEntries(EVENTS.map(e=>[e.id,KSO().filter(p=>p.ev===e.id)]))}}}
 const hatZ=l=>l.reduce((a,p)=>a+(K.c[p.key]?1:0),0);
-const albK=()=>{const A=album();return[...A.ks,'ik','he',...EVENTS.map(e=>e.id)]},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
+const albK=()=>{const A=album();return[...A.ks,'goat','ik','he',...EVENTS.filter(e=>!e.im).map(e=>e.id)]},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
 const vereine=k=>Object.keys(album().L[k]||{}).sort((a,b)=>CLUB[a].localeCompare(CLUB[b],'de'));
 const fort2=(h,n)=>`<span class="afo"><i style="width:${h?Math.max(3,h/n*100):0}%"></i></span>`;
 const ALOHN=3000;
@@ -50,7 +50,7 @@ function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
  <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div></div>`}
 // Kaufen und verkaufen auf der großen Karte
 function kHandel(p){const c=K.c[p.key]||0;if(c>1)return `<button class="btn line wide" data-u="kverk" data-v="${p.id}">Doppelte verkaufen ${muz(kWert(p),'pl')}</button>`;if(c)return '';
- if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
+ if(p.ev==='goat')return `<p class="hint">Nicht zu kaufen. Chance im Legenden-Pack 1 zu ${GOATC.legende}, im Spezial-Pack 1 zu ${GOATC.spez}, im Gold-Pack 1 zu ${zt(GOATC.gold)}.</p>`;if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
 Object.assign(KU,{sas(v){UI.sa=v;albHin(v?1:-1)},al(v){const l=albK();albHin(l.indexOf(v)-l.indexOf(UI.al||'de'));UI.al=v;UI.av=null},av(v){const vs=vereine(UI.al||'de');albHin(UI.av?(vs.indexOf(v)-vs.indexOf(UI.av)):1);UI.av=v;scrollTo(0,0)},avx(){UI.av=null;albHin(-1);scrollTo(0,0)},
  lkauf(t){if(!PREIS[t])return;if(K.mu<PREIS[t]){toastK(`Dir fehlen ${zt(PREIS[t]-K.mu)} Münzen`);return}K.mu-=PREIS[t];K.p.unshift(t);saveK();snd.muenz?.();KU.kauf(0)},
  dverk(){const w=mfWert();if(!w)return;for(const [p] of mehrfach())K.c[p.key]=1;plusMu(w);snd.muenz?.();toastK(`+${zt(w)} Münzen`)},

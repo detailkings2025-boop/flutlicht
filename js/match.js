@@ -83,7 +83,7 @@ function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includ
 // Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
 const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
 // Karten nach Position, einmal sortiert
-const kpos=pos=>KPOS[pos]??=KARTE.filter(p=>kann(p,pos));
+const kpos=pos=>KPOS[pos]??=KARTE.filter(p=>p.ev!=='goat'&&kann(p,pos));
 const sideList=p=>[p.pos[0],...['LV','LAV','ZIV','RAV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','MS','ST'].filter(x=>x!==p.pos[0]&&effR(p,x)>p.r-7).sort((a,b)=>effR(p,b)-effR(p,a)).slice(0,4)].map(x=>[x,effR(p,x)]);
 
 // ===== Taktik je Formation =====

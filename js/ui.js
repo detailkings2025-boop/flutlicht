@@ -1,6 +1,6 @@
 const CREDITS='<p>'+Object.entries(PHOTO).map(([k,p])=>esc(k.replace('st:',''))+': '+esc(p.c.replace(/^Foto: |, via Wikimedia Commons$/g,''))).join('<br>')+'</p>';
 // Bildschirme, Eingaben, Zeichentakt
-const ORDER=['kader','draft','traum','quiz','ttt','elfer','blick','karussell','hagel','wo','liste','hl','wer','imp'];
+const ORDER=['kader','draft','traum','bombe','gebot','flaggen','quiz','ttt','bluff','duell','elfer','blick','karussell','schaetz','hagel','wo','liste','hl','wer','imp'];
 const hn=i=>esc(S.pl[i]?.n||'?'),hc=i=>COL[S.pl[i]?.c??0];
 const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#94701f"/></linearGradient></defs><g fill="url(#gd)"><path d="M10 5h28l3 17H7z"/><path d="M21 22h6l3 22H18z"/></g><g fill="#0c0a09"><circle cx="16" cy="10.500" r="2.700"/><circle cx="24" cy="10.500" r="2.700"/><circle cx="32" cy="10.500" r="2.700"/><circle cx="15" cy="17.500" r="2.700"/><circle cx="24" cy="17.500" r="2.700"/><circle cx="33" cy="17.500" r="2.700"/></g></svg>';
 const canCtl=()=>BOSS();
@@ -20,10 +20,10 @@ function vHome(){
 
 // Trikotfarbe und Muster
 const vKit=(c,pat,used)=>`<div class="cols">${COL.map((x,i)=>`<button data-u="col" data-v="${i}" style="--c:${x}" class="${c===i?'on':''}" ${used.includes(i)?'disabled':''} aria-label="Farbe ${COLN[i]}"></button>`).join('')}</div>
-   <div class="pats">${PATS.map((p,i)=>`<button data-u="pat" data-v="${i}" class="${pat===i?'on':''}" aria-label="${p}">${jersey(COL[c],'',i)}</button>`).join('')}${dkMine()?`<button data-u="pat" data-v="${DK}" class="${pat===DK?'on':''}" aria-label="Detail Kings">${jersey('','',DK)}</button>`:''}</div>${S||dkMine()?'':UI.cd?`<form data-f="code" class="jn cdf"><input id="kc" maxlength="24" placeholder="Trikot-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn line">Einlösen</button></form>${UI.cde?'<p class="err">Dieser Code passt nicht.</p>':''}`:'<button class="link" data-u="cd">Trikot-Code einlösen</button>'}`;
+   <div class="pats">${PATS.map((p,i)=>`<button data-u="pat" data-v="${i}" class="${pat===i?'on':''}" aria-label="${p}">${jersey(COL[c],'',i)}</button>`).join('')}${[DK,GO].filter(spMine).map(k=>`<button data-u="pat" data-v="${k}" class="${pat===k?'on':''}" aria-label="${k===DK?'Detail Kings':'GOTY'}">${jersey('','',k)}</button>`).join('')}</div>${S||spMine(DK)||spMine(GO)?'':UI.cd?`<form data-f="code" class="jn cdf"><input id="kc" maxlength="24" placeholder="Trikot-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn line">Einlösen</button></form>${UI.cde?'<p class="err">Dieser Code passt nicht.</p>':''}`:'<button class="link" data-u="cd">Trikot-Code einlösen</button>'}`;
 // Großes Bild nach dem Freischalten
-const vDK=()=>UI.kit13?`<div class="ov" data-u="dkx"><div class="panel dkp" data-stop>${jersey('','',DK)}<h2>Detail Kings 13</h2><p>Dein eigenes Trikot ist freigeschaltet.</p><button class="btn gold wide" data-u="dkx">Anziehen</button></div></div>`:'';
-function unlock(c){if(!dkCode(c))return false;UI.cd=false;UI.cde=false;UI.kit13=true;store_me.pat=DK;saveMe();return true}
+const vDK=()=>UI.kit13?`<div class="ov" data-u="dkx"><div class="panel dkp" data-stop>${jersey('','',UI.kit13)}<h2>${UI.kit13===GO?'GOTY 7':'Detail Kings 13'}</h2><p>Dein eigenes Trikot ist freigeschaltet.</p><button class="btn gold wide" data-u="dkx">Anziehen</button></div></div>`:'';
+function unlock(c){const k=dkCode(c);if(!k)return false;UI.cd=false;UI.cde=false;UI.kit13=k;store_me.pat=k;saveMe();return true}
 // Glücksrad oder selbst aussuchen
 const vMode=()=>{const m=S?S.md||'free':UI.md,a=S?'data-a':'data-u';return `<div class="mode">${[['free','Selbst aussuchen','Stöbert durch alle Spiele'],['wheel','Glücksrad','Das Rad entscheidet']].map(([v,t,d])=>`<button ${a}="md" data-v="${S?j(v).replace(/"/g,'&quot;'):v}" class="${m===v?'on':''}" ${!S||BOSS()?'':'disabled'} aria-pressed="${m===v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`};
 // Jeder für sich oder Teams. Der Gastgeber tippt einen Namen an, um ihn ins nächste Team zu schieben.
@@ -170,7 +170,7 @@ addEventListener('hashchange',()=>{const c=hashCode();if(c&&!S&&UI.net==='ok'&&U
 setInterval(()=>{const h=store.get('here');if(S&&h&&h.id===MYID)store.set('here',{...h,t:Date.now()})},20000);
 
 // ---- Eingaben ----
-if(store_me.pat===DK&&!dkMine())store_me.pat=0;
+if(store_me.pat>=DK&&!spMine(store_me.pat))store_me.pat=0;
 const saveMe=()=>store.set('me',store_me);
 function begin(code){UHR=null;HOST=true;S=newState(code);S.md=UI.md;S.ts=UI.ts;S.tm=UI.tm;sq={};UI.err=''}
 async function openRoom(){if(UI.busy)return;if(!store_me.n.trim()){UI.err='Gib zuerst deinen Namen ein.';return render()}
@@ -189,9 +189,9 @@ function secretClear(){for(const k in secret)secret[k]={}}
 
 // Trikot, Name, Nummer ändern: vor dem Raum nur hier, danach für alle
 function look(x,i=S&&LOCAL&&UI.pg==='kit'?clamp(UI.ki||0,0,PL()-1):ME){
-  if(!S||!LOCAL){Object.assign(store_me,x);saveMe()}if(!S)return;send('look',[x.c??null,x.pat??null,x.num??null,x.n??null,x.pat===DK?dkMine():null],i);
+  if(!S||!LOCAL){Object.assign(store_me,x);saveMe()}if(!S)return;send('look',[x.c??null,x.pat??null,x.num??null,x.n??null,x.pat>=DK?spMine(x.pat):null],i);
   if(LOCAL){UI.loc=S.pl.map(q=>({n:q.n,num:q.num,pat:q.pat,c:q.c}));store.set('loc',UI.loc)}else if(!HOST)Net.set({n:store_me.n,num:store_me.num,pat:store_me.pat,dk:dkp(),c:store_me.c||0})}
-const dkp=()=>store_me.pat===DK?dkMine():undefined;
+const dkp=()=>store_me.pat>=DK?spMine(store_me.pat):undefined;
 const U={
   cd(){UI.cd=true;setTimeout(()=>$('#kc')?.focus(),60)},dkx(){UI.kit13=false},
   solve(){if(LOCAL){const k=solveKey(S.g);if(UI.sv!==k){UI.sv=k;return}UI.sv=null}send('solve',null)},

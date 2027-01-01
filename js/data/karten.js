@@ -78,8 +78,10 @@ Willi Orbán|88|ZIV
 Fermín López|88
 Arda Güler|87
 João Neves|87
-Leandro Trossard|87|LF`}
-];
+Leandro Trossard|87|LF`},
+ // Eigenes Dauer-Event: läuft nie ab, ist aber fast nie zu ziehen (Chancen in GOATC)
+ {id:'goat',d:'goat',im:1,n:'The GOATs',c1:'#050505',c2:'#ffd24a',von:'2027-01-01',bis:'2099-12-31',k:`Lionel Messi|99|RF|93,97,99,99,43,76
+Cristiano Ronaldo|99|ST|97,99,89,97,46,96`}];
 // Karten von Spielern, die es nur im Draft-Bereich gibt: Land, Position, Wert, Vereine, Rang (i Icon, h Hero)
 const KARTEN_NEU=`George Best|gb-nir|RF|90|MUN|i
 Sócrates|br|ZOM|89||i
@@ -113,8 +115,12 @@ const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];retu
   // Wer gerade keinen Verein in EA FC 27 hat, wird nicht mehr gezogen, bleibt aber in der Sammlung
   if(p.ik||p.he||p.leg&&!roh[p.n])rein(k)}
  KARTEN_NEU.split('\n').forEach((l,i)=>{const [n,nat,pos,r,cl,g]=l.split('|');if(KKEY[n]==null)rein(add(18000+i,{n,nat,pos:[pos],cl:cl?cl.split(','):[],r:+r,ik:g==='i',he:g==='h',leg:!!g,key:n,t:g==='i'?'ik':g==='h'?'he':'go'}))});
- EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos]=l.split('|'),b=KKEY[n]!=null?tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n);const id=2e4+j*200+i;e.ids.push(id);
-  rein(add(id,{n,nat:b.nat,cl:b.cl,lg:b.lg,st:b.st,sr:b.r,sp:b.pos[0],pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev'}))})});
+ EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos,wt]=l.split('|'),b=KKEY[n]!=null?tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n);const id=2e4+j*200+i;e.ids.push(id);
+  rein(add(id,{n,nat:b.nat,cl:b.cl,lg:b.lg,st:b.st,sr:b.r,sp:b.pos[0],pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev',...(wt?{wt:wt.split(',').map(Number)}:{})}))})});
  Object.setPrototypeOf(PLAYERS,Object.create(Array.prototype,tab))}
 const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
-const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>e.von<=t&&t<=e.bis)};
+const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>!e.im&&e.von<=t&&t<=e.bis)};
+
+// The GOATs: Chance je Pack und je Auswahl im Draft, 1 zu n
+const GOATC={bronze:20000,silber:12000,gold:5000,premium:2000,spez:700,event:700,legende:250,start:20000,draft:4000};
+const goatJa=(w,x=Math.random())=>x<1/(GOATC[w]||1e9),goatP=()=>{const l=EVENTS.find(e=>e.id==='goat').ids;return PLAYERS[l[Math.floor(Math.random()*l.length)]]};
