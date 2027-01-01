@@ -1,8 +1,9 @@
 // Anmelden mit Google: Der Klub liegt dann in einer Datenbank (Firebase Firestore) und ist auf jedem Gerät derselbe.
 // FBK ist die öffentliche Web-Konfiguration des Firebase-Projekts, kein Geheimnis. Den Zugriff regelt firebase/firestore.rules:
 // Jeder kommt nur an seinen eigenen Klub. Solange FBK leer ist, taucht die Anmeldung nirgends auf.
-const FBK=window.FBK||null;
+const FBK=window.FBK||{apiKey:'AIzaSyAhte6KBwuTAj_fNSDc2QBzM5G-RPF4SxE',authDomain:'flutlicht-7cecd.firebaseapp.com',projectId:'flutlicht-7cecd',appId:'1:377055713419:web:5f4e0bcd08c708b7711c8e'};
 // Gemerkt wird je Gerät: u = Konto, ut = Fassung in der Datenbank beim letzten Abgleich, h = Prüfwert des Stands von damals
+const koF=e=>/ 403$/.test(e.message)?'Die Datenbank lässt das Speichern noch nicht zu':'Gerade kein Abgleich möglich';
 const Konto={u:null,fe:'',w:null,lauf:0,neu:0,m:store.get('konto',null),
  an:()=>!!FBK&&Net.mode!=='claude',url:()=>`${FBK.fs||'https://firestore.googleapis.com'}/v1/projects/${FBK.projectId}/databases/(default)/documents/klubs/${Konto.u.uid}`,
  stand(){const d={};for(const k of UMK)d[k]=store.get(k,null);d.muc=store.get('muc',[]);return d},
@@ -33,12 +34,12 @@ const Konto={u:null,fe:'',w:null,lauf:0,neu:0,m:store.get('konto',null),
    if(!dort){if(this.hash()!==m.h&&!await this.leg(o.ut))continue;break}
    if(this.hash(o.d)===this.hash()){this.merk(o.ut,this.hash());break}
    if(!hier||!m&&this.leer()){if(!this.nimm(o))this.neu=1;break}
-   this.w=o;break}}catch(e){console.warn('Konto',e);this.fe='Gerade kein Abgleich möglich'}this.h0=null;this.lauf=0;render()},
+   this.w=o;break}}catch(e){console.warn('Konto',e);this.fe=koF(e)}this.h0=null;this.lauf=0;render()},
  leer:()=>Object.keys(K.c).length<1&&!K.s.d&&!K.s.l,
  nimm(o){if(!this.frei()||S||UI.po)return false;const d=o.d,muc=[...new Set([...(store.get('muc',[])||[]),...(d.muc||[])])];for(const k of UMK)if(d[k]!=null)store.set(k,d[k]);else if(k==='krun')store.set(k,null);store.set('muc',muc);store.set('kli',null);
   // Der Prüfwert ist der geholte Stand. Kamen hier Münz-Codes dazu, gilt das als eigene Änderung und geht beim nächsten Mal hoch
   this.merk(o.ut,this.hash(d));this.zu=1;store.sset('kontoneu','1');store.set=()=>{};location.reload();return true},
- async hoch(){if(!this.u||this.w||this.lauf||this.zu||!this.frei()||this.m?.u!==this.u.uid||this.hash()===this.m.h)return;this.lauf=1;let ok=true;try{ok=await this.leg(this.m.ut);this.fe=''}catch(e){console.warn('Konto',e);this.fe='Gerade kein Abgleich möglich'}this.lauf=0;if(!ok)await this.gleich()},
+ async hoch(){if(!this.u||this.w||this.lauf||this.zu||!this.frei()||this.m?.u!==this.u.uid||this.hash()===this.m.h)return;this.lauf=1;let ok=true;try{ok=await this.leg(this.m.ut);this.fe=''}catch(e){console.warn('Konto',e);this.fe=koF(e)}this.lauf=0;if(!ok)await this.gleich()},
  async wahl(hier){const o=this.w;if(!o)return;this.w=null;if(!hier){if(!this.nimm(o)){this.w=o;this.fe='Geh zuerst aus der laufenden Runde.'}return render()}
   this.lauf=1;let ok=true;try{ok=await this.leg(o.ut)}catch(e){console.warn('Konto',e);this.w=o;this.fe='Gerade kein Abgleich möglich'}this.lauf=0;if(!ok)await this.gleich();render()}};
 Konto.h0=Konto.m?Konto.hash():null;
