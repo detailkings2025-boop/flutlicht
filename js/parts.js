@@ -10,8 +10,8 @@ const flag=(n,cls='')=>`<img class="flag ${cls}" ${FLAGS[n]?`src="${FLAGS[n]}"`:
 const natKey=Object.fromEntries(Object.entries(NAT).map(([k,v])=>[v,k]));natKey['Sowjetunion']='ru';
 const clubKey=Object.fromEntries(Object.entries(CLUB).map(([k,v])=>[v,k]));
 Object.assign(clubKey,{'Mönchengladbach':'BMG','Borussia Dortmund':'BVB','Schalke 04':'S04','FC Augsburg':'FCA','VfL Wolfsburg':'WOB','FC St. Pauli':'STP','VfL Bochum':'BOC','VfB Stuttgart':'VFB','Hoffenheim':'TSG','OSC Lille':'LIL','AS Monaco':'ASM','1. FC Nürnberg':'FCN','Karlsruher SC':'KSC'});
-function crest(name,cls=''){const k=clubKey[name],c=CC[k]||['#3a342e','#e9d9a8'];const s=k&&CLUB[k]?({FCB:'FCB',KOE:'FC',RMA:'RM',BAR:'FCB',MCI:'MC',MUN:'MU',JUV:'J',INT:'IM',ACM:'ACM'}[k]||k):name.replace(/[^A-ZÄÖÜ0-9]/g,'').slice(0,3)||name.slice(0,2).toUpperCase();
-  return `<svg class="crest ${cls}" viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3h34v22c0 10-9 15-17 18C12 40 3 35 3 25z" fill="${c[0]}" stroke="#d4af37" stroke-width="2"/><path d="M3 3h17v40C12 40 3 35 3 25z" fill="#fff" opacity=".1"/><text x="20" y="25" text-anchor="middle" font-size="${s.length>2?13:16}" font-weight="800" fill="${c[1]}">${esc(s)}</text></svg>`}
+function crest(name,cls=''){const k=clubKey[name],c=CC[k]||['#3a342e','#e9d9a8'];const s=k&&CLUB[k]?({KOE:'KÖL',ACM:'MIL'}[k]||k):name.replace(/[^A-ZÄÖÜ0-9]/g,'').slice(0,3)||name.slice(0,2).toUpperCase();
+  return `<svg class="crest ${cls}" viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3h34v22c0 10-9 15-17 18C12 40 3 35 3 25z" fill="${c[0]}" stroke="#d4af37" stroke-width="2"/><path d="M3 3h17v40C12 40 3 35 3 25z" fill="#fff" opacity=".1"/><text x="20" y="25" text-anchor="middle" font-size="${s.length>3?13:s.length>2?18:21}" font-weight="900" fill="${c[1]}">${esc(s)}</text></svg>`}
 // Trikot als Avatar
 const PATS=['Einfarbig','Längsstreifen','Querstreifen','Schärpe','Halbiert'];
 let jid=0;

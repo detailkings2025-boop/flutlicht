@@ -132,7 +132,7 @@ G.raub={...G.draft,name:'Klau-Draft',tag:'Jeder gegen eigene Gegner. Wer am höc
  frame(g){const L=this.ich(g);G.draft.frame.call(this,L);const e=g.ph==='sim'&&$('#rlv');if(!e)return;const [ta,tb]=this.span(g),mm=ta+(tb-ta)*clamp(el(g.c)/(this.dur(g)-2200),0,1);
   const t=range(N()).map(i=>{const l=g.mt[i][2].filter(v=>v[0]<=mm),x=l.filter(v=>!v[1]).length,y=l.length-x;return{i,x,y}}),m=Math.max(...t.map(a=>(a.x-a.y)*100+a.x)),f=t.filter(a=>(a.x-a.y)*100+a.x===m),h=t.map(a=>`<span class="${f.length===1&&f[0].i===a.i&&a.x>a.y?'w':''}" style="--c:${pc(a.i)}">${a.i===MU()?'Du':pn(a.i)} <b>${a.x}:${a.y}</b></span>`).join('');if(this.rk!==h||!e.firstChild){this.rk=h;e.innerHTML=h}}};
 // Werte aus der laufenden Partie kommen immer aus dem Spiel dieses Spielers
-for(const k of ['subs','nt','chg','swap','opts2','tgt','sheet','slot','board'])G.raub[k]=function(g,i,...a){return G.draft[k].call(this,this.li(g,i),i,...a)};
+for(const k of ['subs','nt','chg','swap','vor','opts2','tgt','sheet','slot','board'])G.raub[k]=function(g,i,...a){return G.draft[k].call(this,this.li(g,i),i,...a)};
 G.raub.chemP=function(g,ids,F,i){return G.draft.chemP.call(this,i==null?g:this.li(g,i),ids,F,i)};
 
 // ===== Turnier: mehrere Spiele am Stück, das letzte zählt doppelt =====
