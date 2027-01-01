@@ -16,7 +16,7 @@ G.quiz={name:'Quizduell',tag:'Kategorie wählen, Punkte abräumen',
  opts:[['c','Kategorien',[[3,'3 kurz'],[4,'4'],[5,'5 lang']],1]],
  start(g,o){const cs=draw('qc',range(QUIZ.length),o.c);cs.forEach(c=>markSeen('qc',c));
   g.cats=cs;g.q=cs.map(c=>range(5).map(l=>draw('q',QUIZ[c].q.filter(q=>q.lv===l).map(q=>q.id),1)[0]));
-  g.done=cs.map(()=>[0,0,0,0,0]);g.turn=rnd(N());g.ph='board';g.c=mk(30000)},
+  g.done=cs.map(()=>[0,0,0,0,0]);g.turn=firstP('quiz');g.ph='board';g.c=mk(30000)},
  act(g,p,t,v){if(t!=='tile'||g.ph!=='board'||p!==g.turn||!g.done[v[0]]||g.done[v[0]][v[1]]!==0)return false;this.open(g,v)},
  open(g,v){g.cur=v;g.done[v[0]][v[1]]=1;g.ph='q';g.att=[];g.t=null;g.c=null;giveTo(g,g.turn);fx(g,'pop')},
  worth(g){const f=g.att.filter(a=>!a[2]&&a[4]).length,r=x=>Math.max(5,Math.round(x/5)*5),w=(g.cur[1]+1)*100/2**f;return[r(w),r(w/2)]},   // jeder Fehler halbiert den Wert

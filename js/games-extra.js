@@ -29,7 +29,7 @@ const ZN=['oben links','oben Mitte','oben rechts','unten links','unten Mitte','u
 G.elfer={rot:g=>g.i>>1,name:'Elfmeterschießen',tag:'Schütze gegen Torwart',
  rules:['Der Schütze wählt geheim eine von sechs Ecken, der Torwart gleichzeitig seine Sprungrichtung.','Oben und in den Ecken hält der Torwart nur, wenn er genau richtig springt. Unten in der Mitte hält er jeden Schuss, sobald er unten bleibt.','Kein Schuss geht daneben: Entweder Tor oder gehalten.','Jedes Tor zählt 1 Punkt für den Schützen, jede Parade 1 Punkt für den Torwart.'],
  opts:[['n','Schüsse',[[3,'3 je Spieler'],[5,'5'],[8,'8']],1]],
- start(g,o){const n=N();g.or=[];for(let r=0;r<o.n;r++)for(let i=0;i<n;i++)g.or.push([i,(i+1+r%(n-1))%n]);g.i=0;this.go(g)},
+ start(g,o){const n=N(),f=firstP('elfer');g.or=[];for(let r=0;r<o.n;r++)for(let i=0;i<n;i++)g.or.push([(i+f)%n,(i+f+1+r%(n-1))%n]);g.i=0;this.go(g)},
  go(g){g.in={};g.ph='q';secret.e={};g.t=mk(LOCAL?90000:20000)},
  act(g,p,t,v){const [s,k]=g.or[g.i];if(t!=='zone'||g.ph!=='q'||g.in[p]||(p!==s&&p!==k)||!(v>=0&&v<6))return false;secret.e[p]=+v;g.in[p]=1;fx(g,'pop');if(g.in[s]&&g.in[k])this.shoot(g)},
  shoot(g){const [s,k]=g.or[g.i],a=secret.e[s]??rnd(6),b=secret.e[k]??rnd(6);const hit=a===b||(a===4&&b>2);

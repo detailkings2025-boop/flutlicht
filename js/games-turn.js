@@ -22,7 +22,7 @@ const secret={h:{},w:{},e:{},i:{}};
 G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum die Liste füllen',
  rules:['Nennt reihum einen Eintrag der Liste. Jeder Treffer bringt 1 Punkt.','Falsch oder zu langsam kostet ein Herz. Jeder hat zwei.','Wer als Letzter übrig bleibt, bekommt 3 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.L=draw('l',range(LISTS.length),o.n);g.li=0;g.turn=rnd(N());this.go(g)},
+ start(g,o){g.L=draw('l',range(LISTS.length),o.n);g.li=0;g.turn=firstP('liste');this.go(g)},
  go(g){g.f={};g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(30000)},
  act(g,p,t,v){if(g.ph!=='q'||p!==g.turn)return false;if(t==='pass'){this.miss(g,'gepasst');return}
   if(t!=='say')return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const E=LISTS[g.L[g.li]].e;
@@ -50,7 +50,7 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
 G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einsortieren',
  rules:['Wähle eine Karte und setze sie an die richtige Stelle, von niedrig nach hoch.','Richtig bringt 1 Punkt. Falsch kostet ein Herz.','Wer als Letzter übrig bleibt, bekommt 2 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.L=draw('hl',range(HL.length),o.n);g.li=0;g.turn=rnd(N());this.go(g)},
+ start(g,o){g.L=draw('hl',range(HL.length),o.n);g.li=0;g.turn=firstP('hl');this.go(g)},
  go(g){const E=HL[g.L[g.li]].e;const ids=shuffle(range(E.length)).slice(0,13);const mid=[...ids].sort((a,b)=>a-b)[6];g.ln=[mid];g.st=mid;g.po=ids.filter(i=>i!==mid);g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(35000)},
  act(g,p,t,v){if(t!=='put'||g.ph!=='q'||p!==g.turn||!Array.isArray(v))return false;const [id,at]=v;if(!g.po.includes(id)||at<0||at>g.ln.length)return false;
   const E=HL[g.L[g.li]].e,x=E[id].v,lo=at?E[g.ln[at-1]].v:-1e9,hi=at<g.ln.length?E[g.ln[at]].v:1e9;const ok=x>=lo&&x<=hi;
@@ -89,7 +89,7 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
  // Je Stufe: bekannte Spieler je Kästchen, ab welcher Stärke sie zählen, Länder-Spalten von/bis, Tipps, Bedenkzeit
  lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:3,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:2,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000}})[g.d||1],
  team:i=>i,teams:()=>N(),
- start(g,o){g.rn=o.n;g.d=o.d||1;g.ri=0;g.st=rnd(N());this.go(g)},
+ start(g,o){g.rn=o.n;g.d=o.d||1;g.ri=0;g.st=firstP('ttt');this.go(g)},
  go(g){const n=g.n=N()>=3?4:3;let best=null;
   // Jedes Kästchen braucht bekannte Spieler (ab Stärke 84 oder Legende), nicht irgendwen, der mal ausgeliehen war
   const V=this.lv(g),cnt={},q=(x,y)=>cnt[x+y]??=PLAYERS.filter(p=>p.r>=V.r&&has(p,x)&&has(p,y)).length;

@@ -39,6 +39,8 @@ function leaveTeam(){if(!S.tn||PL()<3||(S.tm!=='self'&&!S.hist.length))return ne
 function groups(n){const l=range(n).map(t=>S.pl.map((p,i)=>i).filter(i=>(S.pl[i].t??i%n)===t));
   if(l.every(x=>x.length))return l;return range(n).map(t=>S.pl.map((_,i)=>i).filter(i=>i%n===t))}
 function units(k){const n=teamsFor(k);return n?groups(n).map(m=>{const c=S.pl[m[0]];return{m,n:'Team '+COLN[c.c],num:c.num,pat:c.pat,c:c.c,on:m.some(i=>S.pl[i].on)?1:0}}):null}
+// Wer fängt an? Wer in diesem Spiel am längsten nicht angefangen hat, danach zählt der ganze Abend. Gelost wird nur beim ersten Mal
+const firstP=k=>{const f=store.get('first',{n:0,g:{},a:{}}),key=i=>String(PT()[i].n).toLowerCase(),t=i=>[f.g[k]?.[key(i)]||0,f.a[key(i)]||0],i=shuffle(range(N())).sort((x,y)=>t(x)[0]-t(y)[0]||t(x)[1]-t(y)[1])[0];(f.g[k]??={})[key(i)]=f.a[key(i)]=++f.n;store.set('first',f);return i};
 const nextP=(i,ok=()=>true)=>{for(let k=1;k<=N();k++){const j=(i+k)%N();if(ok(j))return j}return -1};
 
 function newState(code){return{v:1,code,ph:'lobby',pl:[],tot:[],hist:[],cid:rnd(9e5),opt:{},g:null}}
