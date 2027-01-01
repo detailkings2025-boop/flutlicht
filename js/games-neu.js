@@ -21,16 +21,30 @@ function katPool(){if(KPO)return KPO;const pl=KARTE.filter(p=>!p.ev&&akt(p)),z={
  const d=a=>[...new Set(a)];return KPO=[L1,d([...L2,...L1.filter((_,i)=>i%3===0)]),d([...L3,...L2.filter((_,i)=>i%3===0)]),d([...L3,...c(vs.slice(55))])]}
 // Art der Kategorie in einer Runde mischen
 function katSet(n,d){const l=draw('kt',katPool()[d-1],60),o=[],z={};for(const k of l){if(o.length>=n)break;const a=k[0];if((z[a]||0)>=Math.ceil(n/3))continue;z[a]=(z[a]||0)+1;o.push(k)}for(const k of l)if(o.length<n&&!o.includes(k))o.push(k);return o}
+// Alle bekannten Spieler: die der Minispiele und dazu jede Karte. Nur die Karten wissen, wer heute wo spielt
 let NIX=null;
-const nix=()=>{if(NIX)return NIX;const m=new Map(),add=(k,p)=>{k=flat(norm(k));if(!k)return;const a=m.get(k);a?a.includes(p)||a.push(p):m.set(k,[p])};for(const p of PLAYERS){if(!p||p.ev)continue;const w=p.n.split(' ');add(p.n,p);if(w.length>1){add(w.at(-1),p);add(w.slice(1).join(' '),p);if(w.length>2)add(w[0]+' '+w.at(-1),p)}p.al?.forEach(a=>add(a,p))}return NIX=m};
+const engN=s=>flat(norm(s)).replace(/ /g,'').replace(/(.)\1+/g,'$1');   // ohne Lücken und doppelte Buchstaben, für Tippfehler
+const nix=()=>{if(NIX)return NIX;const m=new Map(),L=[],add=(k,p,a)=>{k=flat(norm(k));if(!k)return;const o=m.get(k);o?o.includes(p)||o.push(p):m.set(k,[p]);const e=engN(k);if(e.length>3)a.add(e)};
+ for(const p of [...PLAYERS,...KARTE.filter(p=>!p.ev&&!p.w)]){if(!p)continue;const w=p.n.split(' '),a=new Set();add(p.n,p,a);
+  if(w.length>1){add(w.at(-1),p,a);add(w.slice(1).join(' '),p,a);add(w.at(-1)+' '+w[0],p,a);if(w.length>2)add(w[0]+' '+w.at(-1),p,a);if(p.nat==='br'||p.nat==='pt')add(w[0],p,a)}
+  (p.al?.length?p.al:byName[p.n]?.al)?.forEach(x=>add(x,p,a));L.push([p,[...a]])}
+ return NIX={m,L}};
+const bekN=p=>p.r>=74||!!VBY[p.id];
+// Nächste Namen trotz Tippfehler, nur unter Spielern, für die ok gilt
+function nahN(txt,ok){const t=engN(txt);if(t.length<4)return[];let be=9,c=[];for(const [p,a] of nix().L){if(!ok(p))continue;for(const q of a){const e=lev(t,q);if(e<=tol(Math.min(t.length,q.length))&&e<=be){if(e<be){be=e;c=[]}c.push(p)}}}return c}
 // Liefert den passenden, noch freien Spieler. dup: gibt es, wurde aber schon genannt. da: bekannt, passt nur nicht
-function katFind(k,txt,used){const t=flat(norm(txt));if(t.length<2)return{};const sch=new Set(used.map(x=>flat(norm(x)))),by=(a,b)=>b.r-a.r,all=nix().get(t)||[];let c=all.filter(p=>katOk(k,p)).sort(by);
- if(!c.length&&t.length>3){let be=9;for(const p of PLAYERS){if(!p||p.ev||p.r<74&&!VBY[p.id]||!katOk(k,p))continue;const w=norm(p.n).split(' ');for(const a of new Set([w.join(' '),w.at(-1),w.slice(1).join(' ')])){const q=flat(a);if(q.length<4)continue;const e=lev(t,q);if(e<=tol(Math.min(t.length,q.length))&&e<=be){if(e<be){be=e;c=[]}c.push(p)}}}c.sort(by)}
- const f=c.find(p=>!sch.has(flat(norm(p.n))));return f?{p:f}:c.length?{dup:1}:{da:all.length?1:0}}
+function katFind(k,txt,used){const t=flat(norm(txt));if(t.length<2)return{};const sch=new Set(used.map(x=>flat(norm(x)))),by=(a,b)=>(b.r||0)-(a.r||0),all=nix().m.get(t)||[];let c=all.filter(p=>katOk(k,p)).sort(by);
+ // Wer einen bekannten Spieler richtig schreibt, meint ihn auch: Mané wird nicht zu Kane
+ if(!c.length&&!all.some(bekN))c=nahN(txt,p=>katOk(k,p)).sort(by);
+ const f=c.find(p=>!sch.has(flat(norm(p.n))));if(f)return{p:f};if(c.length)return{dup:1};
+ const v=k.split(':')[1],war=p=>k[0]==='c'&&p.cl?.includes(v)?1:0,d=(all.length?[...all]:nahN(txt,bekN)).sort((a,b)=>war(b)-war(a)||!!b.lg-!!a.lg||by(a,b))[0];return{da:d?katWo(k,d):0}}
+// Warum ein bekannter Spieler nicht passt
+function katWo(k,p){if(!/^[clxp]/.test(k))return p.n;const h=p.lg?p:KARTE.find(x=>!x.ev&&!x.w&&x.lg&&x.n===p.n),v=h&&CLUB[h.cl.at(-1)];return p.n+(v?'|'+v:'|')}
 const katBsp=(k,used,n=6)=>{const s=new Set(used.map(x=>norm(x))),o=[];for(const p of [...KSO()].filter(p=>!p.ev&&!p.w&&katOk(k,p))){const q=norm(p.n);if(s.has(q))continue;s.add(q);o.push(p);if(o.length>=n)break}return o};
 const katKopf=k=>{const [a,b]=katT(k),t=k[0],v=k.split(':');return `<div class="ktk">${t==='n'||t==='x'?flag(v[1]):t==='c'?crest(CLUB[v[1]]):''}<div><h2>${a}</h2><p>${b}</p></div></div>`};
 const katEin=(g,p,ph)=>`<form data-f="say" data-p="${p}" data-k="kn${g.nr}"><input id="kn${g.nr}" class="auto" maxlength="40" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Nennen</button></form>`;
-const katLast=l=>l?`<p class="say" style="--c:${pc(l[0])}">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} war schon`:l[2]===3?`<b class="no">${esc(l[1])}</b> passt hier nicht`:`<b class="no">${esc(l[1])}</b> kennt die App nicht`}</p>`:'';
+const katNein=s=>{const [n,v]=s.split('|');return `<b class="no">${esc(n)}</b> ${v?`passt nicht, heute bei: ${esc(v)}`:v===''?'spielt heute in keiner unserer Ligen':'passt hier nicht'}`};
+const katLast=l=>l?`<p class="say" style="--c:${pc(l[0])}">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} war schon`:l[2]===3?katNein(l[1]):`<b class="no">${esc(l[1])}</b> kennt die App nicht`}</p>`:'';
 const katRest=(k,u)=>`<div class="kbs"><h3>Diese hätten auch gepasst</h3><div>${katBsp(k,u).map(p=>`<span>${face(p,'sm')}${esc(p.n)}</span>`).join('')}</div></div>`;
 
 // ===== Die Bombe =====
@@ -41,7 +55,7 @@ G.bombe={rot:g=>Math.floor((g.tc||0)/N()),name:'Die Bombe',tag:'Namen nennen, we
  go(g){g.u=[];g.last=null;g.ph='vor';g.c=mk(4500)},
  act(g,p,t,v){if(t!=='say'||g.ph!=='q'||p!==g.turn)return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const k=g.q[g.i],r=katFind(k,s,g.u);g.nr++;
   if(r.p){g.u=[r.p.n,...g.u].slice(0,60);g.last=[p,r.p.n,1];fx(g,'ok');g.turn=nextP(g.turn,i=>PT()[i].on||LOCAL);if(left(g.c)<3500)g.c=mk(3500)}
-  else{g.last=[p,s,r.dup?2:r.da?3:0];fx(g,'no')}},
+  else{g.last=[p,r.da||s,r.dup?2:r.da?3:0];fx(g,'no')}},
  tick(g){if(!due(g.c))return false;if(g.ph==='vor'){g.ph='q';g.c=mk(22000+rnd(19000)+N()*2500);fx(g,'pop');return true}
   if(g.ph==='q'){g.sc.forEach((_,i)=>i!==g.turn&&(g.sc[i]+=2));g.ph='rev';g.c=null;g.r=mk(9000);fx(g,'bumm');return true}return false},
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
@@ -63,7 +77,7 @@ G.gebot={rot:g=>Math.floor((g.tc||0)/N()),name:'Ich kann mehr',tag:'Überbieten,
   if(g.ph==='bid'){if(t==='mehr'){v=+v;if(!(v>g.b0&&v<=Math.max(15,g.b0+1)&&v<=20&&v===Math.floor(v)))return false;g.b0=v;g.bp=p;fx(g,'bid');if(v>=20)return this.los(g);return this.wei(g)}
    if(t==='raus'&&g.bp>=0){g.ra[p]=1;fx(g,'tick');return this.wei(g)}return false}
   if(g.ph!=='q'||t!=='say')return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const r=katFind(g.q[g.i],s,g.u);g.nr++;
-  if(r.p){g.u=[r.p.n,...g.u];g.last=[p,r.p.n,1];fx(g,'ok');if(g.u.length>=g.b0)this.end(g,1)}else{g.last=[p,s,r.dup?2:r.da?3:0];fx(g,'no')}},
+  if(r.p){g.u=[r.p.n,...g.u];g.last=[p,r.p.n,1];fx(g,'ok');if(g.u.length>=g.b0)this.end(g,1)}else{g.last=[p,r.da||s,r.dup?2:r.da?3:0];fx(g,'no')}},
  wei(g){const f=range(N()).filter(i=>!g.ra[i]&&i!==g.bp);if(!f.length)return this.los(g);g.turn=nextP(g.turn,i=>!g.ra[i]&&i!==g.bp);g.c=mk(20000)},
  los(g){g.turn=g.bp;g.ph='q';g.c=mk(12000+g.b0*(g.d>2?7000:8000));fx(g,'whistle')},
  end(g,ok){g.ok=ok;if(ok)g.sc[g.bp]+=3+(g.b0>=8?1:0);else g.sc.forEach((_,i)=>i!==g.bp&&(g.sc[i]+=2));g.ph='rev';g.c=null;g.r=mk(10000);fx(g,ok?'titel2':'no')},
