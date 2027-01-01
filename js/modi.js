@@ -50,7 +50,7 @@ function klauRein(g,id){const q=g.sq[0],r=k=>q[k]?PLAYERS[q[k][0]].r:-1,tw=PLAYE
 // --- Boss: die beste Elf aus allen Sonderkarten, die es gerade gibt. Er hat bis Montag 100 % Leben, drei Angriffe am Tag ---
 // Jedes Tor und jeder gehaltene Schuss kostet ihn Leben, ein Sieg wirft ihn sofort um. Der Schaden bleibt die ganze Woche.
 // BHC = so viel stärker als auf der Karte spielt er am Anfang. Angeschlagen verliert er das wieder
-const BVERS=3,BHC=2,BTOR=10,BSCH=2,bossHc=lp=>lp>60?BHC:lp>30?1:0,BL=['legende','legende','spez','spez'];let BSC=null;
+const BVERS=3,BHC=1,BTOR=10,BSCH=2,bossHc=lp=>lp>60?BHC:lp>30?.5:0,BL=['legende','legende','spez','spez'];let BSC=null;
 function bossElf(){const w=wocheN(),k=w+'.'+KARTE.length;if(BSC?.k===k)return BSC;
  const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),da=new Set(EVENTS.filter(e=>e.von<=t||e.id==='goat').map(e=>e.id)),A=KARTE.filter(p=>p.ev&&da.has(p.ev)&&!p.w);let best=null;
  const C=['4-3-3','4-2-3-1','4-3-3 Offensiv','4-4-2'].filter(f=>FORM[11][f]);

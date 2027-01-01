@@ -149,7 +149,7 @@ const TACX={11:{'4-3-3 Flach':['4-3-3','Gleichgewicht','Drei Achter teilen sich 
  '6-3-1':['5-4-1','Bus parken','Sechs in der letzten Reihe, vorne hilft nur Glück',{line:-5,ph:40,dir:0.75,cnt:1}]},
  5:{'2-1-1 Falsche Neun':['1-1-1-1','Falsche Neun','Zwei sichern, vorne lässt sich einer fallen',{line:-1}],'1-2-1 Breit':['1-2-1','Flügelraute','Zwei über außen, einer vorne',{w:1.1,safe:0.6}],'2-0-1-1':['2-2','Doppelspitze versetzt','Zwei hinten, der Zehner bedient die Spitze',{safe:0.55}],'1-1-2 Spitzen':['1-1-2','Zwei Spitzen','Hintereinander sichern, vorne zu zweit',{line:1,ph:62}]}};
 // Ausgleich je Formation, aus tausenden Testspielen
-const BAL={11:{'4-3-3':0,'4-2-3-1':-0.37,'4-4-2':-0.43,'4-1-2-1-2':-0.25,'3-5-2':-1.27,'3-4-3':0.45,'5-3-2':-0.25,'4-1-4-1':-0.53,'4-4-1-1':-0.37,'4-3-2-1':0.65,'4-2-4':-0.78,'4-2-2-2':0.22,'3-4-1-2':-0.85,'3-4-2-1':0.58,'5-4-1':-0.04,'5-2-3':-0.17,'4-3-3 Flach':-0.5,'4-3-3 Defensiv':-0.31,'4-3-3 Offensiv':-0.18,'4-3-3 Falsche Neun':0.03,'4-2-1-3':0.41,'4-2-3-1 Eng':0.58,'4-2-3-1 Breit':0.39,'4-1-2-1-2 Breit':-0.53,'4-1-3-2':-1.23,'4-3-1-2':-0.16,'4-4-2 Halten':0.18,'4-5-1':-0.83,'4-5-1 Flach':0.55,'4-6-0':-0.08,'3-1-4-2':-0.53,'3-5-1-1':-0.08,'3-4-3 Raute':-0.05,'3-3-4':0.25,'3-6-1':0.09,'3-3-3-1':0.49,'3-3-1-3':0.47,'3-2-4-1':0.17,'3-2-2-3':-0.22,'2-3-5':-0.52,'5-2-1-2':0.24,'5-2-2-1':0.91,'5-3-1-1':1.27,'5-4-1 Raute':1.49,'6-3-1':0.91},
+const BAL={11:{'4-3-3':-0.1,'4-2-3-1':-0.08,'4-4-2':-0.47,'4-1-2-1-2':-0.39,'3-5-2':-0.83,'3-4-3':0.03,'5-3-2':-0.77,'4-1-4-1':-0.05,'4-4-1-1':0.02,'4-3-2-1':0.5,'4-2-4':-0.38,'4-2-2-2':-0.26,'3-4-1-2':-0.67,'3-4-2-1':0.42,'5-4-1':0.17,'5-2-3':0.29,'4-3-3 Flach':-0.1,'4-3-3 Defensiv':0.07,'4-3-3 Offensiv':-0.34,'4-3-3 Falsche Neun':-0.06,'4-2-1-3':-0.1,'4-2-3-1 Eng':0.14,'4-2-3-1 Breit':0.72,'4-1-2-1-2 Breit':-0.35,'4-1-3-2':-0.95,'4-3-1-2':-0.22,'4-4-2 Halten':-0.21,'4-5-1':-0.09,'4-5-1 Flach':0.72,'4-6-0':-0.08,'3-1-4-2':-0.54,'3-5-1-1':-0.05,'3-4-3 Raute':-0.05,'3-3-4':0.25,'3-6-1':0.09,'3-3-3-1':0.49,'3-3-1-3':0.47,'3-2-4-1':-0.02,'3-2-2-3':-0.22,'2-3-5':-0.52,'5-2-1-2':0.13,'5-2-2-1':0.35,'5-3-1-1':0.76,'5-4-1 Raute':1.17,'6-3-1':0.91},
  5:{'1-1-2':-1.34,'2-1-1':-0.57,'1-2-1':-1.06,'1-0-3':1.91,'2-2':-2.32,'3-0-1':1.31,'1-1-1-1':0.96,'0-3-1':1.74,'2-1-1 Falsche Neun':0.39,'1-2-1 Breit':-1.24,'2-0-1-1':1.74,'1-1-2 Spitzen':-1.49}};
 for(const n in TACX)for(const k in TACX[n]){const [v,nm,d,o]=TACX[n][k];TAC[n][k]={...TAC[n][v],n:nm,d,...o}}
 for(const n in TAC)for(const k in TAC[n]){FORM[n][k].tac=TAC[n][k];if(BAL[n][k]!=null)TAC[n][k].b=BAL[n][k]}
@@ -168,8 +168,10 @@ const forms5=n=>shuffle(Object.keys(FORM[n])).slice(0,5);
 const ROLE={ZIV:'IV',ZOM:'OM',LF:'LA',RF:'RA',LM:'LA',RM:'RA',LAV:'LV',RAV:'RV',MS:'ST'};
 const F5D={l:.35,o:5,r:.43,st:44,r2:.38,l2:.55,o2:7};
 // Wie viel Schütze (s) und Torwart (g) an der Chance ändern, dazu Abschluss (a), Reflexe (t) und Strafraum (u)
-const KP={s:.024,g:.016,a:.03,t:.012,u:.006};
-const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.62,b11:.45};
+const KP={s:.03,g:.016,a:.055,t:.012,u:.006};
+const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.57,b11:.43};
+// Torgefahr: z0 bis z1 zieht einer am Flügel nach innen, ego = so viel besser muss der Mitspieler stehen, mut = so früh schießt er selbst
+const TG={ego:.05,egoA:.022,inn:.035,lauf:.05,mut:.006,nah:.3,dr:.01,st:.34,wg:1.35,wa:.1,dia:.05,eng:.05,fq:1.18};
 // Abseits: wie oft einer zu früh startet und wie gern er dann angespielt wird
 const ABS={w:.2,w5:.1,pass:.3};
 // Ein Spiel besteht aus Abschnitten zu je 45 Einheiten: erste, zweite Halbzeit und im Draft bei Gleichstand die Verlängerung (30 Minuten am Stück)
@@ -200,9 +202,9 @@ const Sim={N:900,NV:600,MAX:170,
    for(let i=o*n+1;i<o*n+n;i++){const e=D(px[i],py[i],x,y);if(e<nd)nd=e;const t=((px[i]-x)*(C-x)+(py[i]-y)*(gy-y))/(d*d);if(t>.05&&t<.95){const z=D(px[i],py[i],x+(C-x)*t,y+(gy-y)*t);if(z<1.5+t*1.2)bl++}}
    if(!free){v*=bl?bl>1?.42:.62:1.3;v*=nd<1.6?.62+at[j][5]*.012:nd<3?.85:1.12}
    const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;if(five&&d>17)v*=SQ.far;
-   v*=clamp(1+q[j]*KP.s-q[g]*KP.g,.3,1.6)*(pos[j]==='ST'?1.06:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
+   v*=clamp(1+q[j]*KP.s-q[g]*KP.g,.3,1.6)*(pos[j]==='ST'?1.06:/LA|RA/.test(pos[j])?TG.fq:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
   // Abschluss des Schützen gegen Reflexe des Torwarts: gleiche Chance, anderes Ergebnis
-  const sk=(j,g)=>clamp(1+at[j][1]*KP.a-at[g][1]*KP.t-at[g][4]*KP.u,.55,1.5),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
+  const sk=(j,g)=>clamp(1+at[j][1]*KP.a-at[g][1]*KP.t-at[g][4]*KP.u,.55,1.75),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
   const give=(k,j,o)=>{const s=sd(j);rd=null;if(s!==poss){run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
    own=j;poss=s;mode='own';bh=0;fl=null;held=0;hd=GK(j)?14:cnt||clear(j)?1:2+Math.floor(r()*5);drib=null;last=j;if(o)E(k,{s,q:ix(j),...o})};
   const loose=()=>{rd=null;mode='loose';own=-1;fl=null;bh=0};
@@ -228,8 +230,9 @@ const Sim={N:900,NV:600,MAX:170,
   // Ist der Ballführende durch? Kein Feldspieler kann den Weg zum Tor noch rechtzeitig zustellen
   const clear=j=>{const s=sd(j),o=1-s,gy=s?100:0,u=U(s,by),d=D(bx,by,C,gy);if(GK(j)||u<50)return 0;for(let i=o*n+1;i<o*n+n;i++){if(U(s,py[i])<u+.5)continue;const t=clamp(((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(d*d+.01),0,1);if(D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<t*d*.75+1.5)return 0}return d};
   // Querpass vor das Tor: Wer besser steht als der Ballführende und frei anspielbar ist, bekommt den Ball. Kluge Passgeber übersehen selten einen
-  const square=(k,j,v,u)=>{if(sqk===k||r()>SQ.see+at[j][2]*.02)return 0;const s=sd(j),o=(1-s)*n;let b=-1,bv=v*BASE*SQ.need+.05,X=0,Z=0;
-   for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>30||ui>Math.max(u+.3,osl2(s))||ui<72)continue;const ft=l/1.95;let dg=0;const tx=clamp(px[i]+vx[i]*ft,4,W-4),ty=clamp(py[i]+vy[i]*ft,4,96),[p]=lane(bx,by,tx,ty,s,0,1.95);dg=D(tx,ty,C,s?100:0);const fz=near(tx,ty,1-s)[1],w=fz>2.6?SQ.v-.05-Math.max(0,dg-7)*.022:xg(i,tx,ty)*BASE*1.3;if(dg<SQ.tap-1&&p>SQ.p&&w*p>bv){bv=w*p;b=i;X=tx;Z=ty}}
+  const square=(k,j,v,u)=>{if(sqk===k||r()>SQ.see+at[j][2]*.02)return 0;const s=sd(j),o=(1-s)*n;const A=Math.max(0,at[j][1]),eig=v*BASE*sk(j,o)*(1+A*.02);if(eig>TG.nah+.3-A*.02)return 0;
+   let b=-1,bv=eig*SQ.need+TG.ego+A*TG.egoA,X=0,Z=0;const frei=SQ.p+A*.012;
+   for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>30||ui>Math.max(u+.3,osl2(s))||ui<72)continue;const ft=l/1.95;let dg=0;const tx=clamp(px[i]+vx[i]*ft,4,W-4),ty=clamp(py[i]+vy[i]*ft,4,96),[p]=lane(bx,by,tx,ty,s,0,1.95);dg=D(tx,ty,C,s?100:0);const fz=near(tx,ty,1-s)[1],w=fz>2.6?SQ.v-.05-Math.max(0,dg-7)*.022:xg(i,tx,ty)*BASE*1.3;if(dg<SQ.tap-1&&p>frei&&w*p>bv){bv=w*p;b=i;X=tx;Z=ty}}
    if(b<0)return 0;pass(k,j,b,X,Z,0);fl.sq=1;ev[ev.length-1].sq=1;return 1};
   // Die zwei Nächsten zum Ball laufen mit (1: gegenüber, 2: auf derselben Seite)
   const mitl=(j,i)=>{const s=sd(j);let b=-1,c=-1,d1=40,d2=40;for(let q0=s*n+1;q0<s*n+n;q0++){if(q0===j||ro[q0]<=.3)continue;const e=D(px[q0],py[q0],bx,by);if(e<d1){d2=d1;c=b;d1=e;b=q0}else if(e<d2){d2=e;c=q0}}return i===b?1:i===c?2:0};
@@ -246,20 +249,20 @@ const Sim={N:900,NV:600,MAX:170,
      return shoot(k,j,{f:BASE})}}go1=-1;
    // Abseitslinie
    let l1=0,l2=0;for(let i=o*n;i<o*n+n;i++){const e=U(s,py[i]);if(e>l1){l2=l1;l1=e}else if(e>l2)l2=e}const off=Math.max(l2,u,50)+.4;
-   const val=(x,y,m)=>{const uu=U(s,y);return uu*.0042+(m>=0?xg(m,x,y)*(pos[m]==='ST'?.66:wing.test(pos[m])?1.35:.95):0)+(uu>70?.05:0)};
+   const val=(x,y,m)=>{const uu=U(s,y);return uu*.0042+(m>=0?xg(m,x,y)*(pos[m]==='ST'?TG.st:wing.test(pos[m])?TG.wg+Math.max(0,at[m][1])*TG.wa:.95):0)+(uu>70?.05:0)};
    const here=val(bx,by,-1)+v*.95,bs=1.95;let best=null,bestX=0;
    for(let i=s*n;i<s*n+n;i++){if(i===j)continue;const ui=U(s,py[i]),fr9=es&&es.j===i;if(ui>off&&!fr9)continue;const run1=ro[i]>.5||cnt;
     for(let m=0;m<(run1&&!GK(i)?2:1);m++){let tx=px[i],ty=py[i];const l0=D(bx,by,tx,ty);if(l0<4||l0>62)continue;const ft=l0/bs;tx+=vx[i]*ft*.8;ty+=vy[i]*ft*.8;
-     if(m){const uu=Math.min(94,ui+Math.min(3+ft*.36,13));if(uu<52)continue;ty=Y(s,uu);tx+=(C-tx)*.18}
+     if(m){const uu=Math.min(94,ui+Math.min(3+ft*.36,13));if(uu<52)continue;ty=Y(s,uu);tx+=clamp((C-tx)*(wing.test(pos[i])?.18+Math.max(0,at[i][1])*TG.dia:.18),-9,9)}
      tx=clamp(tx,2.5,W-2.5);ty=clamp(ty,3,97);const l=D(bx,by,tx,ty);
      for(const lob of l>24&&!GK(i)?[0,1]:[0]){let [p,nd]=lane(bx,by,tx,ty,s,lob,lob?1.55:bs);p*=clamp(1-l*.0035,.7,1);if(m)p*=.92;if(GK(i)&&u>45)continue;
       const g=val(tx,ty,i),risk=.16+(u<35?.14:0)+t.safe*.12,x=p*(g+Math.min(nd,9)*.006)-(1-p)*risk+(cnt?(U(s,ty)-u)*.004:(U(s,ty)-u)*.0014*t.dir)-(i===last2?.035:0)+at[i][2]*(u<68?.003:.001)+(/Z/.test(pos[i])?u<62?.018:U(s,ty)>71&&nd>2.5?.1+at[i][1]*.012:0:0)-(l>30?.045*(1.2-t.dir):0)-(lob?.05:0)-(GK(i)?.06:0)+(fr9&&ui>off?ABS.pass:0)+(r()-.5)*clamp(.045-q[j]*.002-at[j][2]*.003,.008,.1);
       bestX=Math.max(bestX,p*xg(i,tx,ty));if(!best||x>best.x)best={x,p,i,tx,ty,lob,m}}}}
    // Schuss: freie Schützen vor dem Tor schießen immer, sonst nur wenn kein Mitspieler klar besser steht
-   const need=cnt||run>2||wing.test(pos[j])?.15:.24;const w8=wing.test(pos[j]);if(u>74&&v>.05&&square(k,j,v*1.1,u))return;if(v>.42||(v>(w8?.1:need)&&v>bestX*(w8?.55:.92))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
+   const A1=Math.max(0,at[j][1]),w8=wing.test(pos[j]),need=(cnt||run>2||w8?.15:.24)-A1*TG.mut;if(u>74&&v>.05&&square(k,j,v*1.1,u))return;if(v>.42||(v>(w8?.1-A1*.004:need)&&v>bestX*(w8?.55-A1*.02:.92-A1*.02))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
    // Dribbling in freien Raum
-   const dir=s?1:-1,ax=bx+clamp((u>62?(C-bx)*(wing.test(pos[j])?.6:.35):(hx[j]-bx)*.1),-6,6),ay=clamp(by+dir*7,4,96),[,sp]=near(ax,ay,o);
-   const dr=!GK(j)&&sp>4.2&&pd>1.8?here+.02+(at[j][3]+Math.max(at[j][0],0))*.002+Math.min(sp,10)*.004+(cnt?.05:0)+(u>65?.04:0):-1;
+   const dir=s?1:-1,ax=bx+clamp((u>62?(C-bx)*(w8?.6+A1*TG.inn:.35):(hx[j]-bx)*.1),-6,6),ay=clamp(by+dir*7,4,96),[,sp]=near(ax,ay,o);
+   const dr=!GK(j)&&sp>4.2&&pd>1.8?here+.02+(at[j][3]+Math.max(at[j][0],0))*.002+Math.min(sp,10)*.004+(cnt?.05:0)+(u>65?.04+(w8?A1*TG.dr:0):0):-1;
    if(dr>(best?best.x:-9)&&held<26+(cnt?16:0)){drib=[ax,ay];hd=6;return}
    if(best&&(best.p>.42||pd<2.6||held>14||GK(j)))return pass(k,j,best.i,best.tx,best.ty,best.lob,best.m);
    // Ball halten und vom Gegner wegdrehen
@@ -296,7 +299,7 @@ const Sim={N:900,NV:600,MAX:170,
       // Torwart kommt nur heraus, wenn er allein gegen den Stürmer steht
       else if(s!==poss&&own>=0&&d<22&&d>7){const [,e]=near(bx,by,s);if(e>4){tx=bx+(C-bx)*.45;ty=Y(s,d*.38);sp=.3}}}
     else if(s===poss){const w9=ub>64&&wing.test(pos[j]),m9=ub>26&&j===b2b[s];let u=back+(w9?Math.max(ro[j],.97):m9?Math.max(ro[j],.8+at[j][1]*.012):ro[j])*(fro-back);if(/[LR]V/.test(pos[j]))u+=ta.ov*(ub>45?1:.4);if(k%36===(j*11)%36){oy[j]=(r()-.4)*(ro[j]>.5?13:7);ox[j]=(r()-.5)*11}
-      u+=oy[j];if(cnt&&ro[j]>.35)u=Math.max(u,Math.min(ub+14+ro[j]*22,95));if(five&&j===anker[s])u=Math.min(u,F5D.st);if(es&&es.j===j)u=Math.min(osl+3.4,94);else u=Math.min(u,osl,94);const we=ub>66&&ro[j]>.55?(w9?.26:.5):1;tx=C+(hx[j]-C)*ta.w*(Math.abs(hx[j]-C)>18&&(bx-C)*(hx[j]-C)>0?1:we)+(bx-C)*.14+ox[j]*(ub>66?1:.7);ty=Y(s,u);
+      u+=oy[j];if(cnt&&ro[j]>.35)u=Math.max(u,Math.min(ub+14+ro[j]*22,95));if(five&&j===anker[s])u=Math.min(u,F5D.st);if(es&&es.j===j)u=Math.min(osl+3.4,94);else u=Math.min(u,osl,94);const we=ub>66&&ro[j]>.55?(w9?.26:.5):1;tx=C+(hx[j]-C)*ta.w*(Math.abs(hx[j]-C)>18&&(bx-C)*(hx[j]-C)>0?w9?1-Math.max(0,at[j][1])*TG.lauf:1:we)*(ub>40&&!w9&&wing.test(pos[j])?1-Math.max(0,at[j][1])*TG.eng:1)+(bx-C)*.14+ox[j]*(ub>66?1:.7);ty=Y(s,u);
       sp=cnt&&ro[j]>.35?.37:m9||es&&es.j===j?.36:.29;
       // Mitspieler ist durch: Zwei sprinten mit und bieten sich links und rechts für den Querpass an
       const mit=go1>=0&&go1===own&&own!==j&&s===sd(own)&&ro[j]>.3&&mitl(own,j);

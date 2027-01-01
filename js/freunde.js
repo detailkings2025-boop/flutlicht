@@ -53,7 +53,7 @@ G.duo={...G.cup,name:'Duo-Draft',tag:'Zusammen ziehen, zusammen spielen',min:2,m
 // ===== Boss zusammen: gemeinsam aus starken Karten ziehen, dann ein Spiel gegen den Boss in voller Stärke =====
 const BKL=['legende','spez'],BKMIN=85;
 G.bossk={...G.duo,name:'Boss zusammen',tag:'Ein Spiel, volle Kraft, keine Hilfe',
- rules:['Der Boss ist die beste Elf aller Sonderkarten, mit Messi, Ronaldo und Neuer auf 99. Er spielt noch zwei Punkte stärker als auf seinen Karten.',`Ihr zieht abwechselnd euer Team. Dafür kommen nur Karten ab ${BKMIN}.`,'Ein Spiel entscheidet. Steht es unentschieden, geht es in die Verlängerung und ins Elfmeterschießen.'],
+ rules:['Der Boss ist die beste Elf aller Sonderkarten, mit Messi, Ronaldo und Neuer auf 99. Er spielt noch einen Punkt stärker als auf seinen Karten.',`Ihr zieht abwechselnd euer Team. Dafür kommen nur Karten ab ${BKMIN}.`,'Ein Spiel entscheidet. Steht es unentschieden, geht es in die Verlängerung und ins Elfmeterschießen.'],
  opts:null,
  start(g){this.anf(g,2);g.bossk=1;g.hc=BHC},
  opp(g){const B=bossElf();this.foe('Der Boss');PT()[1].pat=1;g.fo[1]=B.f;g.sq[1]=B.q.map(x=>[x,0])},
