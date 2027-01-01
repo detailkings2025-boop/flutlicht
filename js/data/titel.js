@@ -1,0 +1,593 @@
+// Titel und Trainerstationen der Spieler (nach de.wikipedia.org und Wikidata): Name|Titel|Vereine als Trainer
+`Manuel Neuer|CL,DFB,WM
+Marc-André ter Stegen|CL
+Alexander Nübel|DFB
+Gianluigi Donnarumma|CL,EM
+Thibaut Courtois|CL
+Alisson Becker|CL
+Ederson|CL
+David Raya|EM,WM
+Emiliano Martínez|WM
+Unai Simón|EM,WM
+Joan García|WM
+Péter Gulácsi|DFB
+Jonas Urbig|DFB
+Sven Ulreich|CL,DFB
+Jonathan Tah|DFB
+Dayot Upamecano|DFB
+Antonio Rüdiger|CL
+Virgil van Dijk|CL
+Rúben Dias|CL
+Pau Cubarsí|WM
+Alessandro Bastoni|EM
+Willian Pacho|CL
+Marquinhos|CL
+Éder Militão|CL
+Cristian Romero|WM
+Matthias Ginter|DFB,WM
+Niklas Süle|CL,DFB
+Willi Orbán|DFB
+Edmond Tapsoba|DFB
+Alphonso Davies|CL,DFB
+Nuno Mendes|CL
+Alejandro Grimaldo|DFB,EM,WM
+David Raum|DFB
+Maximilian Mittelstädt|DFB
+Theo Hernández|CL
+Marc Cucurella|EM,WM
+Josko Gvardiol|DFB
+Andrew Robertson|CL
+Maximilian Arnold|DFB
+Joshua Kimmich|CL,DFB
+Achraf Hakimi|CL
+Trent Alexander-Arnold|CL
+Dani Carvajal|CL,EM
+Reece James|CL
+Konrad Laimer|DFB
+Benjamin Henrichs|DFB
+Kyle Walker|CL
+Josha Vagnoman|DFB
+Jeremie Frimpong|DFB
+Rodri|CL,EM,WM
+Pedri|EM,WM
+Vitinha|CL
+João Neves|CL
+Jude Bellingham|CL,DFB
+Federico Valverde|CL
+Aurélien Tchouaméni|CL
+Enzo Fernández|WM
+Alexis Mac Allister|WM
+Dominik Szoboszlai|DFB
+Nicolò Barella|EM
+Luka Modrić|CL
+Aleksandar Pavlović|DFB
+Leon Goretzka|CL,DFB
+Angelo Stiller|DFB
+Granit Xhaka|DFB
+Robert Andrich|DFB
+Atakan Karazor|DFB
+Tom Bischof|DFB
+Exequiel Palacios|DFB,WM
+Martín Zubimendi|EM,WM
+Jamal Musiala|DFB
+Florian Wirtz|DFB
+Cole Palmer|CL
+Phil Foden|CL
+Kevin De Bruyne|CL,DFB
+Bernardo Silva|CL
+Fermín López|EM
+Dani Olmo|DFB,EM,WM
+Arda Güler|CL
+Julian Brandt|DFB
+Kai Havertz|CL
+Paulo Dybala|WM
+Marco Reus|DFB
+Jonas Hofmann|DFB
+Mario Götze|DFB,WM
+Lennart Karl|DFB
+Vinícius Júnior|CL
+Khvicha Kvaratskhelia|CL
+Luis Díaz|DFB
+Nico Williams|EM,WM
+Bradley Barcola|CL
+Désiré Doué|CL
+Serge Gnabry|CL,DFB
+Jamie Leweling|DFB
+Philippe Coutinho|CL,DFB
+Neymar|CL
+Eden Hazard|CL
+Lamine Yamal|EM,WM
+Michael Olise|DFB
+Mohamed Salah|CL
+Ousmane Dembélé|CL,DFB,WM
+Rodrygo|CL
+Lionel Messi|CL,WM
+Riyad Mahrez|CL
+Ángel Di María|CL,WM
+Jadon Sancho|DFB
+Harry Kane|DFB
+Erling Haaland|CL,DFB
+Kylian Mbappé|WM
+Lautaro Martínez|WM
+Julián Álvarez|CL,WM
+Alexander Isak|DFB
+Robert Lewandowski|CL,DFB
+Deniz Undav|DFB
+Nick Woltemade|DFB
+Gonçalo Ramos|CL
+Nicolas Jackson|DFB
+Patrik Schick|DFB
+Ermedin Demirović|DFB
+Álvaro Morata|CL,EM
+Antoine Griezmann|WM
+Karim Benzema|CL
+Cristiano Ronaldo|CL,EM
+Timo Werner|CL,DFB
+Ferran Torres|EM,WM
+Branimir Hrgota|DFB
+Mats Hummels|DFB,WM
+Philipp Lahm|CL,DFB,WM
+Bastian Schweinsteiger|CL,DFB,WM
+Toni Kroos|CL,DFB,WM
+Thomas Müller|CL,DFB,WM
+Miroslav Klose|DFB,WM|FCB
+Lukas Podolski|DFB,WM
+Mesut Özil|DFB,WM
+Sami Khedira|CL,WM|RMA
+Jérôme Boateng|CL,DFB,WM
+Per Mertesacker|DFB,WM
+Benedikt Höwedes|DFB,WM
+İlkay Gündoğan|CL,DFB
+André Schürrle|DFB,WM
+Julian Draxler|DFB,WM
+Oliver Kahn|CL,DFB,EM
+Jens Lehmann||ARS
+Michael Ballack|DFB
+Franz Beckenbauer|CL,DFB,EM,WM|FCB
+Gerd Müller|CL,DFB,EM,WM
+Lothar Matthäus|DFB,EM,WM
+Jürgen Klinsmann|EM,WM|FCB
+Rudi Völler|CL,WM|LEV,ROM
+Andreas Brehme|DFB,WM|VFB
+Mehmet Scholl|CL,DFB,EM|FCB
+Stefan Effenberg|CL,DFB
+Kevin Großkreutz|DFB,WM
+Lew Jaschin|EM
+Gianluigi Buffon|WM
+Iker Casillas|CL,EM,WM
+Petr Čech|CL
+Edwin van der Sar|CL
+Paolo Maldini|CL
+Roberto Carlos|CL,WM
+Cafu|CL,WM
+Dani Alves|CL
+Sergio Ramos|CL,EM,WM
+Carles Puyol|CL,EM,WM
+Gerard Piqué|CL,EM,WM
+Fabio Cannavaro|WM
+Giorgio Chiellini|EM
+John Terry|CL
+Rio Ferdinand|CL
+Nemanja Vidić|CL
+Lúcio|CL,DFB,WM
+David Alaba|CL,DFB
+Marcelo|CL
+Ashley Cole|CL
+Xavi|CL,EM,WM|BAR
+Andrés Iniesta|CL,EM,WM
+Sergio Busquets|CL,EM,WM
+Andrea Pirlo|CL,WM|JUV
+Steven Gerrard|CL
+Frank Lampard|CL|CHE
+Zinédine Zidane|CL,EM,WM|RMA
+Patrick Vieira|EM,WM
+N'Golo Kanté|CL,WM
+Paul Pogba|WM
+Casemiro|CL
+Marco Verratti|EM
+Xabi Alonso|CL,DFB,EM,WM|CHE,LEV,RMA
+Cesc Fàbregas|EM,WM
+David Silva|EM,WM
+Arjen Robben|CL,DFB
+Franck Ribéry|CL,DFB
+Wesley Sneijder|CL
+Ruud van Nistelrooy||MUN
+Klaas-Jan Huntelaar|DFB
+Ronaldinho|CL,WM
+Ronaldo Nazário|WM
+Kaká|CL,WM
+Rivaldo|CL,WM
+Giovane Élber|CL,DFB
+Diego|DFB
+Zé Roberto|DFB
+Naldo|DFB|S04
+Pelé|WM
+Diego Maradona|WM
+Carlos Tévez|CL
+Javier Zanetti|CL
+Javier Mascherano|CL
+Ángel Correa|WM
+Samuel Eto'o|CL
+Didier Drogba|CL
+Yaya Touré|CL
+Sadio Mané|CL
+Pierre-Emerick Aubameyang|DFB
+Thierry Henry|CL,EM,WM|ASM
+David Trezeguet|EM,WM
+Olivier Giroud|CL,WM
+Kingsley Coman|CL,DFB
+Benjamin Pavard|CL,DFB,WM
+Lucas Hernández|CL,DFB,WM
+Raphaël Varane|CL,WM
+Hugo Lloris|WM
+Christopher Nkunku|DFB
+Kevin-Prince Boateng|DFB
+Naby Keïta|CL
+Shinji Kagawa|DFB
+Makoto Hasebe|DFB
+Park Ji-sung|CL
+Ivan Rakitić|CL,DFB
+Ivan Perišić|CL,DFB
+Mario Mandžukić|CL,DFB
+Mateo Kovačić|CL
+Davor Šuker|CL
+Ivica Olić|DFB
+Claudio Pizarro|CL,DFB
+Arturo Vidal|DFB
+James Rodríguez|CL
+Luis Suárez|CL
+Luís Figo|CL
+Deco|CL
+Pepe|CL,EM
+Ricardo Quaresma|EM
+Renato Sanches|EM
+Raphaël Guerreiro|DFB,EM
+Wayne Rooney|CL
+David Beckham|CL
+Gareth Bale|CL
+Ryan Giggs|CL|MUN
+Kevin Keegan|CL|MCI
+Owen Hargreaves|CL,DFB
+Alessandro Del Piero|CL,WM
+Francesco Totti|WM
+Luca Toni|DFB,WM
+Filippo Inzaghi|CL,WM|ACM
+Gennaro Gattuso|CL,WM|ACM,NAP
+Leonardo Bonucci|EM
+Ciro Immobile|EM
+Fernando Torres|CL,EM,WM
+David Villa|CL,EM,WM
+Raúl|CL,DFB|RMA
+Javi Martínez|CL,DFB,EM,WM
+Thiago Alcántara|CL,DFB|BAR
+Isco|CL
+Marco Asensio|CL
+Juan Mata|CL,EM,WM
+Christo Stoitschkow|CL
+Andrij Schewtschenko|CL
+Jakub Błaszczykowski|DFB
+Łukasz Piszczek|DFB|BVB
+Peter Schmeichel|CL,EM
+Pierre-Emile Højbjerg|DFB
+Thomas Delaney|DFB
+Yussuf Poulsen|DFB
+Xherdan Shaqiri|CL,DFB
+Manuel Akanji|CL,DFB
+Jaap Stam|CL
+Johan Cruyff|CL|BAR
+Marco van Basten|CL,EM
+Ruud Gullit|CL,EM
+Frank Rijkaard|CL,EM|BAR
+Roy Makaay|DFB
+Mark van Bommel|CL,DFB|WOB
+Clarence Seedorf|CL|ACM
+Edgar Davids|CL
+Georginio Wijnaldum|CL
+Kevin Kampl|DFB
+Vincent Kompany|DFB|FCB
+Thomas Vermaelen|CL
+Axel Witsel|DFB
+Thorgan Hazard|DFB
+Christian Pulisic|CL,DFB
+Giovanni Reyna|DFB
+Tyler Adams|DFB
+Amine Adli|DFB
+Hakim Ziyech|CL
+Mehdi Benatia|DFB
+Emre Can|DFB
+Shkodran Mustafi|WM
+Mario Gómez|CL,DFB
+Marcell Jansen|DFB
+Torsten Frings|DFB
+Gerald Asamoah|DFB|S04
+Oliver Bierhoff|EM
+Thomas Häßler|EM,WM
+Andreas Möller|CL,DFB,EM,WM
+Matthias Sammer|CL,EM|BVB,VFB
+Karl-Heinz Rummenigge|CL,DFB,EM
+Lukas Klostermann|DFB
+Mahmoud Dahoud|DFB
+Emil Forsberg|DFB
+Dejan Lovren|CL
+Luka Jović|CL,DFB
+Dejan Stanković|CL
+Nuri Şahin|DFB|BVB
+Hamit Altıntop|DFB
+Claude Makélélé|CL
+Nicolas Anelka|CL,EM
+Didier Deschamps|CL,EM,WM|ASM,JUV
+Marcel Desailly|CL,EM,WM
+Lilian Thuram|EM,WM
+Emmanuel Petit|EM,WM
+Robert Pirès|EM,WM
+Christophe Dugarry|EM,WM
+Laurent Blanc|EM,WM|PSG
+Youri Djorkaeff|EM,WM
+Willy Sagnol|CL,DFB|FCB
+Bixente Lizarazu|CL,DFB,EM,WM
+Patrice Evra|CL
+Louis Saha|CL
+Florent Malouda|CL
+Éric Abidal|CL
+Blaise Matuidi|WM
+Nabil Fekir|WM
+Thomas Lemar|WM
+Benjamin Mendy|WM
+Aymeric Laporte|CL,EM,WM
+Presnel Kimpembe|CL,WM
+Adil Rami|WM
+Salomon Kalou|CL
+Keylor Navas|CL
+Roque Santa Cruz|DFB
+Nelson Valdez|DFB
+Lucas Barrios|DFB
+Diego Milito|CL
+Esteban Cambiasso|CL
+Walter Samuel|CL
+Martín Demichelis|DFB|FCB,RBL
+Fernando Redondo|CL
+Santiago Solari|CL|RMA
+Leandro Paredes|WM
+Nicolás Otamendi|WM
+Rodrigo De Paul|WM
+Willy Caballero|CL
+Paulo Sérgio|CL,DFB,WM
+Émerson Palmieri|CL,EM
+Jorginho|CL,EM
+Roberto Firmino|CL
+Ramires|CL
+David Luiz|CL
+Thiago Silva|CL
+Maicon|CL
+Júlio César|CL
+Dida|CL,WM
+Leonardo|WM|ACM,INT
+Sylvinho|CL
+Edmílson|CL,WM
+Dante|CL,DFB|FCB
+Luiz Gustavo|CL,DFB
+Rafinha|CL,DFB
+Rafinha Alcántara|CL
+Douglas Costa|DFB
+Ailton|DFB
+Luizão|WM
+Gilberto Silva|WM
+Kléberson|WM
+Anderson|CL
+Danilo|CL
+Filipe Luís||ASM
+Alessandro Nesta|CL,WM
+Alessandro Costacurta|CL
+Franco Baresi|CL,WM
+Mauro Camoranesi|WM
+Gianluca Zambrotta|WM
+Fabio Grosso|WM
+Marco Materazzi|CL,WM
+Alberto Gilardino|CL,WM
+Vincenzo Montella||ACM,ROM
+Daniele De Rossi|WM|ROM
+Andrea Barzagli|WM
+Cristian Zaccardo|WM
+Federico Chiesa|EM
+Federico Bernardeschi|EM
+Lorenzo Insigne|EM
+Gianfranco Zola||CHE
+Gianluca Vialli|CL|CHE
+Fabrizio Ravanelli|CL
+Angelo Peruzzi|CL,WM
+Andrea Belotti|EM
+Thiago Motta|CL|JUV
+Lukas Hradecky|DFB
+Jari Litmanen|CL
+Sami Hyypiä|CL|LEV
+Eidur Gudjohnsen|CL
+Henrik Larsson|CL|BAR
+Markus Rosenberg|DFB
+John Arne Riise|CL
+Ole Gunnar Solskjær|CL|MUN
+Ebbe Sand|DFB
+Jon Dahl Tomasson|CL
+Brian Laudrup|CL,EM
+Michael Laudrup|CL
+Nicklas Bendtner|DFB
+Andreas Christensen|CL
+Daniel Jensen|DFB
+Marc Overmars|CL
+Patrick Kluivert|CL
+Frank de Boer|CL|INT
+Giovanni van Bronckhorst|CL|LIV
+Bas Dost|DFB
+Nathan Aké|CL
+Joshua Zirkzee|CL,DFB
+Daniel Van Buyten|CL,DFB
+Divock Origi|CL
+Simon Mignolet|CL
+Steve McManaman|CL
+Daniel Sturridge|CL
+Gary Cahill|CL
+James Milner|CL
+Jordan Henderson|CL
+Andy Cole|CL
+Teddy Sheringham|CL
+Michael Carrick|CL|MUN
+Tammy Abraham|CL
+Mason Mount|CL
+Jack Grealish|CL
+John Stones|CL
+Kalvin Phillips|CL
+Ian Rush|CL
+Mark Hughes||MCI
+Álvaro Arbeloa|CL,EM,WM|RMA
+Míchel Salgado|CL
+Fernando Hierro|CL|RMA
+Luis Enrique|CL|BAR,PSG,ROM
+Fernando Morientes|CL
+Iván Helguera|CL
+Jesús Navas|EM,WM
+Álvaro Negredo|EM
+Fernando Llorente|EM,WM
+Pepe Reina|EM,WM
+Víctor Valdés|CL,EM,WM
+Raúl Albiol|EM,WM
+Pedro|CL,EM,WM
+Alberto Moreno|CL
+Bojan Krkić|CL
+Santi Cazorla|EM
+Marcos Llorente|CL,WM
+Lucas Vázquez|CL
+Fabián Ruiz|CL,EM,WM
+Marc Bartra|CL,DFB
+Juan Bernat|DFB
+Mikel Merino|DFB,EM,WM
+Kepa Arrizabalaga|CL
+Mikel Oyarzabal|EM,WM
+Mikel Arteta||ARS,MCI
+José María Gutiérrez|CL
+Gavi|WM
+Sergi Roberto|CL
+Jordi Alba|EM
+Borja Mayoral|CL
+Joselu|CL,EM
+Jesé|CL
+Brahim Díaz|CL
+Rui Costa|CL
+Paulo Sousa|CL
+Paulo Futre|CL
+Vítor Baía|CL
+Ricardo Carvalho|CL,EM
+Paulo Ferreira|CL
+Maniche|CL
+Costinha|CL
+Hugo Almeida|DFB
+Fábio Coentrão|CL
+Nani|CL,EM
+João Moutinho|EM
+André Gomes|EM
+Bruno Alves|EM
+André Silva|DFB
+José Bosingwa|CL
+Christian Ziege|DFB,EM|BMG
+Jörg Heinrich|CL
+Dietmar Hamann|CL,DFB
+Markus Babbel|DFB,EM|VFB
+Moritz Volz||FCB,RBL
+Fredi Bobic|DFB,EM
+Fabian Ernst|DFB
+Tim Borowski|DFB
+Andreas Görlitz|DFB
+Andreas Ottl|DFB
+Jan Schlaudraff|DFB
+Hans-Jörg Butt|DFB
+Christian Wörns|DFB
+Christoph Metzelder|DFB
+Roman Weidenfeller|DFB,WM
+Christoph Kramer|WM
+Ron-Robert Zieler|WM
+Erik Durm|DFB,WM
+Marcel Schmelzer|DFB
+Sebastian Kehl|DFB
+Sven Bender|DFB|BVB
+Lars Ricken|CL
+Holger Badstuber|CL,DFB
+Diego Contento|CL,DFB
+Sebastian Rode|DFB
+Simon Rolfes|DFB
+Gonzalo Castro|DFB
+Julian Weigl|DFB
+Serdar Tasci|DFB
+Christian Träsch|DFB
+Mitchell Weiser|DFB
+Pierre-Michel Lasogga||S04
+Alexander Baumjohann|DFB
+Marius Wolf|DFB
+Danny da Costa|DFB
+Jan Kirchhoff||VFB
+Anatolij Tymoschtschuk|CL,DFB
+Sokratis|DFB
+Angelos Charisteas|DFB,EM
+Kyriakos Papadopoulos|DFB
+Hasan Salihamidžić|CL,DFB
+Zvjezdan Misimović|DFB
+Robert Kovač|DFB|ASM,BVB,FCB,SGE,WOB
+Niko Kovač|DFB|ASM,BVB,FCB,SGE,WOB
+Zvonimir Boban|CL
+Robert Prosinečki|CL
+Alen Bokšić|CL
+Ante Rebić|DFB
+Danijel Pranjić|DFB
+Branislav Ivanović|CL
+Predrag Mijatović|CL
+Goran Pandev|CL
+Marek Mintál|DFB
+Milan Baroš|CL
+Vladimír Šmicer|CL
+Marek Jankulovski|CL
+Jerzy Dudek|CL
+Halil Altıntop||FCB,VFB
+Tayfun Korkut||VFB
+Ümit Davala|DFB
+Michael Essien|CL
+Abédi Pelé|CL
+Samuel Kuffour|CL,DFB
+Hans Sarpei|DFB
+Nwankwo Kanu|CL
+John Obi Mikel|CL
+Victor Boniface|DFB
+Joël Matip|CL,DFB
+Édouard Mendy|CL
+Abdou Diallo|DFB
+Seydou Keita|CL
+Amadou Haidara|DFB
+Mohamed Zidan|DFB
+Jermaine Jones|DFB
+Timothy Chandler|DFB
+Rafael Márquez|CL
+Atsuto Uchida|DFB
+Daichi Kamada|DFB
+Hiroki Itō|DFB
+Hwang Hee-chan|DFB
+Lee Kang-in|CL
+Harry Kewell|CL
+Mark Schwarzer|DFB
+Luis García|CL
+Iván Campo|CL
+Djibril Cissé|CL
+Ricardo Rodríguez|DFB
+Roman Bürki|DFB
+Diego Benaglio|DFB
+Stéphane Chapuisat|CL
+Andreas Herzog|DFB
+Xaver Schlager|DFB
+Jefferson Farfán|DFB
+Piero Hincapié|DFB
+Malik Tillman|CL
+Daniel Caligiuri|DFB
+Breno|DFB
+Valérien Ismaël|DFB|WOB
+Johan Micoud|DFB,EM
+Mladen Krstajić|DFB
+Tomáš Galásek|DFB
+Kakha Kaladze|CL
+Vahid Hashemian|DFB
+Ali Karimi|DFB
+Danilo Pereira|EM`.split('\n').forEach(l=>{const [n,po,tr]=l.split('|'),p=PLAYERS.filter(q=>q.n===n);if(p.length===1){p[0].po=po?po.split(','):[];p[0].tr=tr?tr.split(','):[]}});
