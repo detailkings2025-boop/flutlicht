@@ -258,3 +258,4 @@ q{quotes:none;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nu
 #mmin.nz{color:#ff9d6b}
 .t4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t4 .btn{font-size:17px;padding:9px 6px;min-height:46px;line-height:1.1}
 .slv{display:grid;justify-items:center;gap:6px;margin:4px 0}.slv p{font-size:16px;text-align:center}.slv .btn{min-height:44px;font-size:17px;padding:8px 22px}.slv .btn.on{background:#3a2d12;border-color:var(--g1);color:#fff}.cell.so{border-style:dashed;background:#15110c}.cell.so b{color:#e3d6b6}.cell.so .face{opacity:.8}
+.swl{max-height:44vh}.bd.sel{padding-bottom:46vh}.drg .bd.sel{padding-bottom:0}

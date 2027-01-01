@@ -180,7 +180,11 @@ function look(x,i=S&&LOCAL&&UI.pg==='kit'?clamp(UI.ki||0,0,PL()-1):ME){
 const U={
   solve(){if(LOCAL){const k=solveKey(S.g);if(UI.sv!==k){UI.sv=k;return}UI.sv=null}send('solve',null)},
   // Draft: freien Platz öffnen, Spieler auswählen oder zwei tauschen
-  ds(k,b){const g=S.g,i=+b.dataset.n,p=LOCAL?i:undefined,d=UI.ds;if(d===k){UI.ds=null;return}if(d!=null&&g.sq[i][d]){UI.ds=null;send('sw',[d,k],p);return}if(!g.sq[i][k]){UI.ds=null;send('open',k,p);return}UI.ds=k;snd.pop()},
+  ds(k,b){const g=S.g,i=+b.dataset.n,p=LOCAL?i:undefined,d=UI.ds;if(d===k){UI.ds=null;return}if(d!=null&&g.sq[i][d]){UI.ds=null;send('sw',[d,k],p);return}if(!g.sq[i][k]){UI.ds=null;send('open',k,p);return}UI.ds=k;snd.pop();
+    // Das Feld über die aufklappende Liste rücken, damit jeder leuchtende Platz antippbar bleibt
+    setTimeout(()=>{const f=$('.pitch.bp'),l=$('.swl'),t=$('.bdt');if(!f||!l||!t)return;const r=f.getBoundingClientRect(),top=t.getBoundingClientRect().bottom+14,lim=innerHeight-l.offsetHeight-8;
+     // Passt nicht das ganze Feld, zählt der unterste passende Platz
+     const low=Math.max(...[...f.querySelectorAll('.sl.cn')].map(e=>e.getBoundingClientRect().bottom),0);let dy=r.bottom>lim||r.top<top?r.top-top:0;if(low-dy>lim)dy=low-lim;if(dy)scrollBy({top:dy,behavior:'smooth'})},30)},
   pat(v){look({pat:v})},col(v){look({c:v})},md(v){UI.md=v;store.set('md',v)},ts(v){UI.ts=v;store.set('ts',v)},tm(v){UI.tm=v;store.set('tm',v)},
   loccol(v){const p=UI.loc[v],u=UI.loc.map(x=>x.c);for(let k=1;k<=COL.length;k++){const c=(p.c+k)%COL.length;if(!u.includes(c)){p.c=c;break}}},open(){openRoom()},home(){if(UI.home==='wait'){leave();return}UI.home='start';UI.err=''},local(){UI.home='local'},resume(){resume()},
   locadd(){const k=UI.loc.length,u=UI.loc.map(x=>x.c);UI.loc.push({n:'',num:[9,10,7,11,8,6,4,1][k],pat:k%5,c:range(COL.length).find(c=>!u.includes(c))})},locdel(v){UI.loc.splice(v,1);UI.loc.forEach((p,i)=>{const e=$('#ln'+i);if(e)e.value=p.n})},
