@@ -94,7 +94,8 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  // Im laufenden Spiel bleibt die Chemie so, wie sie beim Anpfiff war, egal wer reinkommt
  chem(g,ids,F,i){const o=this.elf0(g,i);return(o?this.chemR(g,o.ids,o.F,i):this.chemP(g,ids,F,i)).reduce((a,b)=>a+b,0)},
  // Rating wie bei FIFA: Durchschnitt aus Startelf und Bank, wer darüber liegt, zieht es zusätzlich hoch. Die Reserve zählt nicht
- rating(g,i){const l=g.sq[i].slice(0,g.n+(g.hv?BANK[g.n][0]:0)).map(x=>x?PLAYERS[x[0]]?.r??55:0),s=l.reduce((a,b)=>a+b,0),m=s/l.length;return Math.floor((s+l.reduce((a,r)=>a+Math.max(0,r-m),0))/l.length+1e-6)},
+ // Computergegner wechseln nie. Bei ihnen zählt nur die Startelf, sonst sähen sie schwächer aus, als sie spielen
+ rating(g,i){const l=g.sq[i].slice(0,g.n+(g.hv&&!g.ob&&!(g.ph&&TP(i)?.id==='bot')?BANK[g.n][0]:0)).map(x=>x?PLAYERS[x[0]]?.r??55:0),s=l.reduce((a,b)=>a+b,0),m=s/l.length;return Math.floor((s+l.reduce((a,r)=>a+Math.max(0,r-m),0))/l.length+1e-6)},
  ids:(g,i)=>range(g.n).map(k=>g.sq[i][k]?.[0]??-1),
  // avg = Rating, ch = Chemie, all = beides zusammen, f = Stärke der Elf auf dem Platz
  str(g,i){const F=this.fr(g,i).f,ids=this.ids(g,i),avg=this.rating(g,i),ch=this.chem(g,ids,F,i);return{avg,ch,all:avg+ch,f:(ids.reduce((a,x,k)=>a+this.er(g,x,F[k]),0)+ch)/g.n}},

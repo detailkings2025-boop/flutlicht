@@ -73,7 +73,7 @@ G.raub={...G.draft,name:'Klau-Draft',tag:'Jeder gegen eigene Gegner. Wer am höc
  li(g,i){return LOCAL||!(i>=0)||!g.mt?g:new Proxy(g,{get:(o,k)=>k==='mi'?i%N():o[k]})},
  ich(g){return LOCAL?g:this.li(g,Math.max(0,MU()))},
  start(g,o){G.draft.start.call(this,g,{n:11,z:o.z});Object.assign(g,{st:o.st,rd:0,kl:[],vs:[],bn:[],bt:[]})},
- next(g){if(g.ph==='show'){g.ba=range(N()).reduce((a,i)=>{const s=this.str(g,i);return a+s.f+(28-s.ch)/11},0)/N();g.tb=range(2*N()).map(()=>[0,0,0]);return this.naechst(g)}
+ next(g){if(g.ph==='show'){g.ba=range(N()).reduce((a,i)=>{return a+mass(this.str(g,i))},0)/N();g.tb=range(2*N()).map(()=>[0,0,0]);return this.naechst(g)}
   if(g.ph==='erg'){if(g.rd>=RRU-1)return finish(g);if(g.kw>=0){g.ph='klau';g.r=null;g.c=mk(LOCAL?120000:45000);fx(g,'titel2');return}g.rd++;return this.naechst(g)}
   if(g.ph==='zz'){g.rd++;return this.naechst(g)}finish(g)},
  // Gegner dieser Runde: gleiche Stärke für alle, gemessen am Schnitt eurer Teams zu Beginn. Wer klaut, hat es also wirklich leichter

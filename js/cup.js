@@ -4,9 +4,11 @@
 const BOTN=['Legenden-Elf','Legenden-Elf 2','Legenden-Elf 3','Legenden-Elf 4','Legenden-Elf 5'];
 const RUNDE=['Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 // Wie stark sind die Gegner je Runde, im Vergleich zum eigenen Team
-const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-2.4,-1.3,-.2,.9],['Schwer',-.5,.4,1.2,2.1],['Profi',.3,1.3,2.3,3.2]];
+const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-2.6,-1.5,-.5,.6],['Schwer',-1.2,-.3,.6,1.5],['Profi',-.3,.6,1.5,2.4]];
+// Gegner richten sich nach deinem Team, aber nur bis zu einem guten Draft. Was darüber liegt, zieht sie nur zu 40 % mit: Wer besser zieht, hat es also leichter
+const MASS=89.5,mass=s=>{const b=s.f+(28-s.ch)/11;return b>MASS?MASS+(b-MASS)*.4:b};
 const MUELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9.500 6V3.500h5V6M6 6.500l1 14h10l1-14M10 10.500v6.500M14 10.500v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
+G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Die Gegner werden von Runde zu Runde stärker. Ziehst du richtig gut, wachsen sie nur wenig mit. Sie wechseln nie, deshalb zählt bei ihrem Rating nur die Startelf.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
  // m: 'd' Draft, 'l' Liga, 't' Aufstellung der Dream-Teams bearbeiten
  top(g){return g.m==='d'?G.draft.top.call(this,g):g.n+BANK[g.n][0]},
  start(g,o){Object.assign(g,{v:5,hv:1,n:11,m:o.m,bud:1000,fs:forms5(11),fo:[null,null],us:[],jo:[1,0],op:[null,null],rdy:[0,0],cap:[-1,-1],tu:0,rd:0,wn:0,st:o.st??1,mo:o.mo||'',sta:{},old:[],tb:[[0,0,0],[0,0,0]],sq:[Array(23).fill(null),Array(18).fill(null)],ph:'build',c:null});
@@ -27,15 +29,15 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  // gesuchten Stärke zu wenige, kommt ein echter Verein mit seinen echten Spielern
  // Maßstab ist dein Team mit 28 Chemie: Wer mehr Chemie baut, hat es leichter, wer sie liegen lässt, schwerer
  frei:null,
- opp(g){if(g.mo)return modiOpp(g);const me=this.str(g,0);this.setz(g,this.bau(clamp(me.f+(28-me.ch)/11+STUFE[g.st][g.rd+1],66,97.5),g.bn||=[]))},
+ opp(g){if(g.mo)return modiOpp(g);this.setz(g,this.bau(clamp(mass(this.str(g,0))+STUFE[g.st][g.rd+1],66,97.5),g.bn||=[]))},
  // Mannschaft mit der Stärke T bauen. bn = Namen und Vereine, die schon dran waren
  bau(T,bn,nurFrei){
   // Zuerst die All-Stars aus der Liga, dann erst eine zusammengewürfelte Legenden-Elf. Für die Auswahl zählt auch, wer schon dran war
   if(!nurFrei&&typeof LW0!=='undefined'){const l=LW0.e.map((e,i)=>[e,teamS('#'+i)-(e[3]||0)]).filter(([e,s])=>Math.abs(s-T)<.9&&!bn.includes(e[0])&&e[2].every(k=>KKEY[k]!=null));
    const v=klubF().filter(x=>Math.abs(x[1]-T)<.9&&!bn.includes(x[0])),n=l.length+v.length,r=n?rnd(n):0;
-   if(r<l.length){const [e,s]=l[r],q=e[2].map(k=>[KKEY[k],0]),m=this.str({n:11,hv:1,fo:[e[1]],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:e[1],q,n:e[0],avg:m.avg,ch:m.ch}}
-   if(n){const [k,s]=v[r-l.length],t=elfVon(k),q=t.q.map(x=>[x,0]),m=this.str({n:11,hv:1,fo:[t.f],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:t.f,q,c:k,avg:m.avg,ch:m.ch}}}
-  const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
+   if(r<l.length){const [e,s]=l[r],q=e[2].map(k=>[KKEY[k],0]),m=this.str({n:11,hv:1,ob:1,fo:[e[1]],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:e[1],q,n:e[0],avg:m.avg,ch:m.ch}}
+   if(n){const [k,s]=v[r-l.length],t=elfVon(k),q=t.q.map(x=>[x,0]),m=this.str({n:11,hv:1,ob:1,fo:[t.f],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:t.f,q,c:k,avg:m.avg,ch:m.ch}}}
+  const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,ob:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
   const gut=(f,q,c)=>{z.fo[1]=f;z.sq[1]=q;const s=this.str(z,1),x=Math.abs(s.f-T);if(!best||x<best.x)best={x,f,q,c,avg:s.avg,ch:s.ch}};
   for(let v=0;v<16;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%6)-3.5;
    for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=A.filter(p=>!nm.has(p.n)&&(isMain(p,pos)||w>5&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-Math.min(95,T+sh+(k>10?5:0)))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}

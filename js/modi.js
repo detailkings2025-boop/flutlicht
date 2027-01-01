@@ -40,7 +40,7 @@ const TAGT=[88.3,89.9,91.5,93],TGC={};
 const tagGegner=(d=tagK())=>TGC[d]||=fest('tag'+d,()=>{const bn=[];return (d==='2027-1-1'?[87.5,89,90.5,92]:TAGT).map(T=>{const b=G.cup.bau(T,bn);bn.push(b.c||b.n);return b})});
 const MSTU={ueb:r=>-3.4+.85*r,klau:r=>[-2.9,-1.1,.7,1.7][r],regel:r=>[-1.9,-.5,.6,1.6][r]};
 function modiOpp(g){const C=G.cup;if(g.mo==='tag'){C.setz(g,tagGegner(g.td)[g.rd]);return}
- const me=C.str(g,0);let b=me.f+(28-me.ch)/11;
+ let b=mass(C.str(g,0));
  // Klau-Draft: Maßstab bleibt dein Team vom Anfang, sonst würde Klauen nichts bringen
  if(g.mo==='klau')b=g.ba??=b;const T=b+MSTU[g.mo](g.rd),X=clamp(T,66,g.mo==='regel'&&REGELN[g.re].n==='Keine Stars'?85.5:96.5);g.hc=T>X?+(T-X).toFixed(1):0;
  const z=C.bau(X,g.bn||=[]);C.setz(g,z)}
@@ -60,7 +60,7 @@ function bossElf(){const w=wocheN(),k=w+'.'+KARTE.length;if(BSC?.k===k)return BS
  const R=A.filter(p=>!best.nm.has(p.n)).sort((a,b)=>b.r-a.r),B=[],nimm=p=>{best.nm.add(p.n);B.push(p.id)};nimm(R.find(p=>p.pos[0]==='TW'));for(const p of R)if(B.length<7&&!best.nm.has(p.n)&&p.pos[0]!=='TW')nimm(p);
  return BSC={k,f:best.f,q:[...best.q,...B]}}
 function bossK(){const w=wocheN(),h=tagK();if(K.bo?.w!==w||'d' in K.bo)K.bo={w,s:0,h,n:0,lp:100};K.bo.lp??=K.bo.s?0:100;if(K.bo.h!==h){K.bo.h=h;K.bo.n=0}return K.bo}
-const bossSt=()=>{const B=bossElf();return G.cup.str({n:11,hv:1,fo:[B.f],sq:[B.q.map(x=>[x,0])],tr:[]},0)};
+const bossSt=()=>{const B=bossElf();return G.cup.str({n:11,hv:1,ob:1,fo:[B.f],sq:[B.q.map(x=>[x,0])],tr:[]},0)};
 // Eigene Schüsse, die der Boss halten musste, bis zur Minute m
 const bossSch=(L,m=999)=>L.filter(x=>x.save&&x.s===1&&x.m<=m).length;
 // Nach dem Spiel: Schaden abziehen. Bei der Hälfte gibt es ein Pack, bei null die große Belohnung
