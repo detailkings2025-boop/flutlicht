@@ -22,7 +22,7 @@ const secret={h:{},w:{},e:{},i:{}};
 G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum die Liste füllen',
  rules:['Nennt reihum einen Eintrag der Liste. Jeder Treffer bringt 1 Punkt.','Falsch oder zu langsam kostet ein Herz. Jeder hat zwei.','Wer als Letzter übrig bleibt, bekommt 3 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.d=o.d;g.L=listSet(o.n,o.d);g.li=0;g.turn=firstP('liste');this.go(g)},
+ start(g,o){g.d=o.d;g.L=listSet(o.n,o.d);g.li=0;g.turn=startP(g,firstP('liste'));this.go(g)},
  go(g){g.f={};g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(30000)},
  act(g,p,t,v){if(g.ph!=='q'||p!==g.turn)return false;if(t==='pass'){this.miss(g,'gepasst');return}
   if(t!=='say')return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const E=LST(g.L[g.li]).e;
@@ -34,7 +34,7 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
  miss(g,s){const p=g.turn;g.lv[p]--;g.last=[p,s,0];fx(g,'no');const al=PT().map((_,i)=>i).filter(i=>g.lv[i]>0);if(al.length<=1){if(al.length)g.sc[al[0]]+=3;g.sv=al[0]??-1;return this.end(g)}this.pass(g)},
  pass(g){g.turn=nextP(g.turn,i=>g.lv[i]>0);g.c=mk(30000)},
  end(g){g.ph='rev';g.r=mk(25000)},solve(g){g.sv=-1;this.end(g)},
- next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
+ next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=neuP(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,'Zeit abgelaufen');return true}},
  right:g=>`${DN[g.d-1]} · ${g.li+1} / ${g.L.length}`,
  view(g){const L=LST(g.L[g.li]);markSeen('l',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn),n=Object.keys(g.f).length;
@@ -50,7 +50,7 @@ G.liste={rot:g=>Math.floor((g.tc||0)/N()),name:'Es ist die Liste',tag:'Reihum di
 G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einsortieren',
  rules:['Wähle eine Karte und setze sie an die richtige Stelle, von niedrig nach hoch.','Richtig bringt 1 Punkt. Falsch kostet ein Herz.','Wer als Letzter übrig bleibt, bekommt 2 Extrapunkte.'],
  opts:[['n','Listen',[[1,'1 kurz'],[2,'2'],[3,'3 lang']],1]],
- start(g,o){g.d=o.d;g.L=hlSet(o.n,o.d);g.li=0;g.turn=firstP('hl');this.go(g)},
+ start(g,o){g.d=o.d;g.L=hlSet(o.n,o.d);g.li=0;g.turn=startP(g,firstP('hl'));this.go(g)},
  go(g){const E=HLG(g.L[g.li]).e;const ids=shuffle(range(E.length)).slice(0,13);const mid=[...ids].sort((a,b)=>a-b)[6];g.ln=[mid];g.st=mid;g.po=ids.filter(i=>i!==mid);g.lv=PT().map(()=>2);g.last=null;g.ph='q';g.c=mk(35000)},
  act(g,p,t,v){if(t!=='put'||g.ph!=='q'||p!==g.turn||!Array.isArray(v))return false;const [id,at]=v;if(!g.po.includes(id)||at<0||at>g.ln.length)return false;
   const E=HLG(g.L[g.li]).e,x=E[id].v,lo=at?E[g.ln[at-1]].v:-1e9,hi=at<g.ln.length?E[g.ln[at]].v:1e9;const ok=x>=lo&&x<=hi;
@@ -59,7 +59,7 @@ G.hl={rot:g=>Math.floor((g.tc||0)/N()),name:'Higher or Lower',tag:'Richtig einso
  adv(g){const al=range(N()).filter(i=>g.lv[i]>0);if(al.length<=1){if(al.length)g.sc[al[0]]+=2;g.sv=al[0]??-1;g.ph='rev';g.r=mk(20000);return}
   if(!g.po.length){g.sv=-1;g.ph='rev';g.r=mk(20000);return}g.turn=nextP(g.turn,i=>g.lv[i]>0);g.c=mk(35000)},
  solve(g){g.sv=-1;g.last=null;g.ph='rev';g.r=mk(20000)},
- next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=(g.turn+1)%N();this.go(g)},
+ next(g){g.li++;if(g.li>=g.L.length)return finish(g);g.turn=neuP(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){g.lv[g.turn]--;g.last=[g.turn,-1,0];fx(g,'no');this.adv(g);return true}},
  right:g=>`${DN[g.d-1]} · ${g.li+1} / ${g.L.length}`,
  view(g){const L=HLG(g.L[g.li]);markSeen('hl',L.id);const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const f=v=>L.u&&v>=10000?v.toLocaleString('de-DE'):num(v);

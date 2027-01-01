@@ -53,7 +53,7 @@ const katRest=(k,u)=>`<div class="kbs"><h3>Diese hätten auch gepasst</h3><div>$
 G.bombe={rot:g=>Math.floor((g.tc||0)/N()),name:'Die Bombe',tag:'Namen nennen, weitergeben, nicht hochgehen',
  rules:['Wer die Bombe hat, nennt einen passenden Spieler. Dann geht sie weiter.','Falsche und doppelte Namen zählen nicht, die Bombe bleibt bei dir.','Jede Bombe brennt anders lang, mal nur ein paar Sekunden, mal fast eine Minute. Ist die Lunte abgebrannt, glüht sie rot. Dann kann sie sofort hochgehen oder noch eine Weile halten. Wen es trifft, der geht leer aus, alle anderen bekommen 2 Punkte.'],
  opts:[['n','Runden',[[5,'5 kurz'],[8,'8'],[12,'12 lang']],1]],
- start(g,o){g.d=o.d;g.q=katSet(o.n,o.d);g.i=0;g.nr=0;g.turn=firstP('bombe');this.go(g)},
+ start(g,o){g.d=o.d;g.q=katSet(o.n,o.d);g.i=0;g.nr=0;g.turn=startP(g,firstP('bombe'));this.go(g)},
  go(g){g.u=[];g.last=null;g.ph='vor';g.c=mk(4500)},
  act(g,p,t,v){if(t!=='say'||g.ph!=='q'||p!==g.turn)return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const k=g.q[g.i],r=katFind(k,s,g.u);g.nr++;
   if(r.p){g.u=[r.p.n,...g.u].slice(0,60);g.last=[p,r.p.n,1];fx(g,'ok');g.turn=nextP(g.turn,i=>PT()[i].on||LOCAL);const z=3000+rnd(3000);if(left(g.c)<z){g.c=mk(z);g.ro=1e9}}
@@ -64,7 +64,7 @@ G.bombe={rot:g=>Math.floor((g.tc||0)/N()),name:'Die Bombe',tag:'Namen nennen, we
  zuend(g){const w=Math.random(),[a,b]=w<.28?[8,7]:w<.72?[15,13]:[28,20],d=(a+Math.random()*b+Math.max(0,N()-2)*2)*1000;g.c=mk(Math.round(d));g.ro=Math.round(Math.min(d*.5,3000+Math.random()*9000))},
  // 0 = gerade angezündet, 1 = Lunte ab, rot. Wird nie wieder weniger, auch nicht nach dem Weitergeben
  hitze:g=>left(g.c)<=g.ro?1:clamp(el(g.c)/(g.c.d-g.ro),0,.999),
- next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
+ next(g){g.i++;if(g.i>=g.q.length)return finish(g);g.turn=neuP(g,g.turn);this.go(g)},
  right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
  view(g){const k=g.q[g.i];markSeen('kt',k);const rev=g.ph==='rev',my=g.ph==='q'&&(LOCAL||MU()===g.turn);
   return `${katKopf(k)}<i class="bmr ${g.ph}" id="bmr" data-keep data-k="bmr${g.i}${rev}"></i><div class="bmb ${g.ph}" id="bmb">${rev?`<span class="knl">${range(14).map(i=>`<i style="--a:${i*25.7}deg;--w:${90+i*37%70}px"></i>`).join('')}</span>`:''}<svg data-keep data-k="bm${g.i}${g.ph}" viewBox="0 0 120 120" aria-hidden="true"><path class="ls" d="M74 34c6-16 18-6 26-20" /><path d="M62 30l12-5 7 13-12 6z" fill="#4b4336"/><circle cx="54" cy="70" r="40" fill="#15130f" stroke="#d4af37" stroke-width="3"/><circle class="gl" cx="54" cy="70" r="40"/><path d="M28 56c4-11 12-17 22-18" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/><g class="sf"><path class="st" d="M0-14l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z"/></g></svg><h2 style="color:${pc(g.turn)}">${g.ph==='vor'?`${pn(g.turn)} fängt an`:rev?`${pn(g.turn)} fliegt raus`:pn(g.turn)}</h2></div>

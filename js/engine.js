@@ -34,7 +34,7 @@ const PL=()=>S.pl.length;
 const unitOf=p=>S.un?S.un.findIndex(u=>u.m.includes(p)):p;
 const myU=()=>unitOf(ME);
 // Spiele mit Reihenfolge: im Team ist immer einer dran, das wechselt durch
-function speaker(u){const t=S.un?.[u],r=t&&G[S.g.k].rot;if(!r)return -1;const on=t.m.filter(i=>S.pl[i].on||LOCAL),m=on.length?on:t.m;return m[r(S.g)%m.length]}
+function speaker(u){const t=S.un?.[u],r=t&&G[S.g.k].rot;if(!r)return -1;const on=t.m.filter(i=>S.pl[i].on||LOCAL),m=on.length?on:t.m;return m[r(S.g,u)%m.length]}
 const MU=()=>{const u=myU();return S.un&&u>=0&&G[S.g?.k]?.rot&&speaker(u)!==ME?-1:u};
 const teamsFor=k=>G[k].solo||G[k].koop||PL()<3?0:S.tn&&S.tn<PL()?S.tn:G[k].max&&PL()>G[k].max?2:0;
 // Teams: S.ts = Größe (1 Solo … 4), S.tm = 'auto' (gemischt) oder 'self', S.tn = Anzahl der Teams, S.tt = Teampunkte
@@ -52,6 +52,10 @@ function units(k){const n=teamsFor(k);return n?groups(n).map(m=>{const c=S.pl[m[
 // Wer fängt an? Wer in diesem Spiel am längsten nicht angefangen hat, danach zählt der ganze Abend. Gelost wird nur beim ersten Mal
 const firstP=k=>{const f=store.get('first',{n:0,g:{},a:{}}),key=i=>String(PT()[i].n).toLowerCase(),t=i=>[f.g[k]?.[key(i)]||0,f.a[key(i)]||0],i=shuffle(range(N())).sort((x,y)=>t(x)[0]-t(y)[0]||t(x)[1]-t(y)[1])[0];(f.g[k]??={})[key(i)]=f.a[key(i)]=++f.n;store.set('first',f);return i};
 const nextP=(i,ok=()=>true)=>{for(let k=1;k<=N();k++){const j=(i+k)%N();if(ok(j))return j}return -1};
+
+// Wer eröffnet die nächste Runde im selben Spiel? Jeder gleich oft, der Reihe nach, und wenn es geht nicht der, der gerade verloren hat
+const startP=(g,p)=>{(g.af||=PT().map(()=>0))[p]++;g.al=p;return p};
+function neuP(g,verl=-1){const n=N(),l=range(n).map(k=>((g.al??-1)+1+k)%n),d=l.filter(i=>LOCAL||PT()[i].on),af=g.af||=PT().map(()=>0);return startP(g,(d.length?d:l).map((i,k)=>[af[i],i===verl?1:0,k,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])[0][3])}
 
 function newState(code){return{v:1,code,ph:'lobby',pl:[],tot:[],hist:[],cid:rnd(9e5),opt:{},g:null}}
 let HT=0;  // Stand der Spielleitung: Wer die höhere Zahl hat, führt das Spiel
