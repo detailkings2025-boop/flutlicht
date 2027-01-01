@@ -120,4 +120,4 @@ const stile=p=>{if(p.sl)return p.sl;let s=p.sy;if(s==null&&!p.key&&!p.fr&&typeof
 const topStil=p=>{const s=stile(p)[0];return s?s[0][0]+(s[1]?'+':''):stark(p)[0]?.[1]||''};
 // Profil für die Simulation: Extras zählen auf ihre Gruppe drauf, ein Plus doppelt so viel. Ohne echte Stile zählen die Stärken aus dem Profil
 const KRAFT=[2,4.500],kraft=p=>{if(!p)return NOTR;if(p.kr)return p.kr;const a=[...traits(p)],S=stile(p);if(S.length)for(const [t,pl] of S)a[t[1]]+=KRAFT[pl?1:0];else for(const [k] of stark(p))a[k]+=KRAFT[0];return p.kr=a.map(x=>clamp(x,-8,14))};
-const FRISCH=3;
+const FRISCH=1;

@@ -47,7 +47,7 @@ G.duo={...G.cup,name:'Duo-Draft',tag:'Zusammen ziehen, zusammen spielen',min:2,m
   const wer=`<b style="color:${hc(d)}">${ich&&!LOCAL?'Du bist':hn(d)+' ist'} dran</b>`,uhr=g.c?`${bar(g.c)}<span>${secs(g.c)}</span>`:'';
   if(g.ph==='build'){const n=this.cnt(g,0),f=this.full(g,0)&&n>=this.zu;if(!g.fo[0])return `<div class="bdt">${wer}${uhr}</div>${sp(this.forms(g,0))}`;
    return `<div class="bdt">${f?'<b>Team steht</b>':wer}${uhr||`<span>${n} / ${this.zu}</span>`}</div><p class="hint">${f?'Jetzt noch umstellen, wenn ihr wollt.':`${n} von ${this.zu} Karten. ${ich?'Tippe auf einen freien Platz.':'Umstellen kannst du jederzeit.'}`}</p>${sp(this.board(g,0))}${f?this.knopf(g,'Team ist fertig',!g.op[0]):''}${this.offer5(g,0)}`}
-  if(g.ph==='brk'){const h=g.bk==='h',M=g.mt?.[0];return `${h?vZwi(M):''}<div class="bdt"><b>${h?`Wechsel ${this.subs(g,0)} / ${SUBS}`:'Aufstellung'}</b>${uhr}</div><p class="hint">${h?'Ihr wechselt gemeinsam. Wer von der Bank kommt, ist frisch (+3), hat aber keine Chemie.':'Ihr stellt gemeinsam um.'}</p>${this.board(g,0)}${this.knopf(g,h?'Zweite Halbzeit':'Fertig',true)}`}
+  if(g.ph==='brk'){const h=g.bk==='h',M=g.mt?.[0];return `${h?vZwi(M):''}<div class="bdt"><b>${h?`Wechsel ${this.subs(g,0)} / ${SUBS}`:'Aufstellung'}</b>${uhr}</div><p class="hint">${h?'Ihr wechselt gemeinsam. Wer von der Bank kommt, ist frisch (+1). Eure Chemie bleibt, wie sie ist.':'Ihr stellt gemeinsam um.'}</p>${this.board(g,0)}${this.knopf(g,h?'Zweite Halbzeit':'Fertig',true)}`}
   return G.cup.view.call(this,g)}};
 
 // ===== Boss zusammen: gemeinsam aus starken Karten ziehen, dann ein Spiel gegen den Boss in voller Stärke =====
