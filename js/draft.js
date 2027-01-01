@@ -1,0 +1,168 @@
+// ===== Spielfeld: zeigt das Ergebnis der Auktion oder des Drafts als kleines Spiel mit Kreisen =====
+// Alles folgt aus Toren + Zufallszahl im Spielstand, deshalb sehen alle Geräte denselben Ablauf.
+const Live={key:'',n:[],
+ // Aufstellung der laufenden Halbzeit
+ L(g,m){const l=g.mt[g.mi][4];return m>=45&&l[1]?l[1]:l[0]},
+ nm(g,s,q,m){const p=PLAYERS[this.L(g,m).i[s][q]];return p?short(p.n):'Jugend'},
+ build(g){const M=g.mt[g.mi];this.T=M[4].map(l=>[0,1].map(s=>G.kader.line(g,l,s)));
+  this.H=M[4].map((l,h)=>Sim.half(this.T[h][0],this.T[h][1],M[3][h],h*45,(g.mi+h)%2,1));this.n=this.H.flatMap(q=>[...q]);
+  // Ballbesitz je Schritt, Statistik, Noten und Kommentar entstehen alle aus demselben Ablauf
+  this.po=[];const c=[0,0];this.H.forEach(q=>q.cu.forEach(j=>{if(j>=0)c[j<g.n?0:1]++;this.po.push([c[0],c[1]])}));
+  const e=this.ev=[],r=seeded(M[3][0]),tk=[],say=(x,s,t,p)=>{const l=tk.at(-1);if(l&&x.m-l[0]<(l[3]>p?2.6:.9)&&l[3]>=p)return;tk.push([x.m,s,t,p])};
+  this.n.forEach(x=>{const s=x.s,o=1-s,F=this.T[x.m>=45&&this.T[1]?1:0][o].f,N=(s,q)=>this.nm(g,s,q,x.m),T=s=>PT()[M[s]].n;
+   if(x.goal!=null){e.push([x.m,s,x.goal,1.2],[x.m,o,0,-.4]);F.forEach((p,q)=>/[ILR]V/.test(p)&&e.push([x.m,o,q,-.25]));if(x.as>=0)e.push([x.m,s,x.as,.7]);const cold=traits(PLAYERS[this.L(g,x.m).i[s][x.goal]])[1]>=6;say(x,s,`Tor für ${T(s)}! ${N(s,x.goal)}${cold?' bleibt eiskalt':''}${x.as>=0?`, Vorlage ${N(s,x.as)}`:''}`,9)}
+   else if(x.save){e.push([x.m,s,0,.25+x.v],[x.m,o,x.by,.1]);say(x,s,x.v>=.3?`Glanzparade! ${N(s,0)} hält gegen ${N(o,x.by)}`:`${N(s,0)} hält den Schuss von ${N(o,x.by)}`,x.v>=.3?6:4)}
+   else if(x.miss){e.push([x.m,s,x.by,x.v>=.3?-.35:-.05]);say(x,s,x.miss[0]==='P'?`Pfosten! Pech für ${N(s,x.by)}`:x.v>=.3?`Riesenchance! ${N(s,x.by)} schießt vorbei`:`${N(s,x.by)} zielt daneben`,x.v>=.3||x.miss[0]==='P'?6:4)}
+   else if(x.win){e.push([x.m,s,x.q,.17]);if(x.from!=null)e.push([x.m,o,x.from,-.14]);if(x.t!=='rec'&&!(x.t==='air'&&x.from==null))say(x,s,{int:`${N(s,x.q)} fängt den Pass ab`,fang:`${N(s,x.q)} pflückt die Flanke herunter`,tac:`${N(s,x.q)} gewinnt den Zweikampf`,air:`${N(s,x.q)} gewinnt das Kopfballduell`,blk:`${N(s,x.q)} wirft sich in den Schuss`}[x.t],x.t==='blk'?4:2)}
+   else if(x.t==='rcv')e.push([x.m,s,x.from,.035],[x.m,s,x.q,.02]);
+   else if(x.t==='pass'&&x.lob)say(x,s,`Langer Ball von ${N(s,x.q)} auf ${N(s,x.to)}`,1);
+   else if(x.t==='pass'&&x.run)say(x,s,`${N(s,x.q)} schickt ${N(s,x.to)} in die Tiefe`,1);
+   else if(x.t==='dri'){e.push([x.m,s,x.q,.15]);say(x,s,`${N(s,x.q)} lässt seinen Gegner stehen`,2)}
+   else if(x.t==='cnt')say(x,s,`Konter! ${N(s,x.q)} ${x.q?'treibt den Ball nach vorn':'wirft schnell ab'}`,5);
+   else if(x.t==='corner')say(x,s,`Ecke für ${T(s)}, ${N(s,x.q)} bringt sie rein`,4);
+   else if(x.t==='pen')say(x,s,`Elfmeter für ${T(s)}! ${N(s,x.q)} wurde gefoult`,8);
+   else if(x.kick&&!tk.length)say(x,s,'Anpfiff!',3)});
+  this.tk=tk;
+  this.rt=this.T.map((T,h)=>T.map(L=>L.e.map(z=>range(9).map(k=>[h*45+k*5+2,(r()-.5)*.24+clamp(z-90,-20,8)*.008]))));this.t2=this.T[1]?[0,1].map(s=>M[4][1].i[s].map((x,k)=>x!==M[4][0].i[s][k])):null},
+ // Ablauf des laufenden Spiels berechnen, falls dieses Gerät ihn noch nicht hat
+ ready(g){const k=g.mt[g.mi][3].join()+'.'+g.mi;if(this.key!==k){this.key=k;this.build(g)}},
+ note(s,q,m){let v=6;const h=m>=45&&this.t2?1:0,a=h&&this.t2[s][q]?45:0;for(const [t,x,b,d] of this.ev)if(t<=m&&t>=a&&x===s&&b===q)v+=d;this.rt.forEach((R,k)=>{if(k*45>=a)for(const [t,d] of R[s][q])if(t<=m)v+=d});return clamp(v,3.5,10)},
+ stats(m){const sh=[0,0],ps=[0,0],ok=[0,0],t=this.po[clamp(Math.floor(m*20),0,this.po.length-1)];for(const x of this.n){if(x.m>m)break;if(x.t==='shot')sh[x.s]++;if(x.t==='pass')ps[x.s]++;if(x.t==='rcv')ok[x.s]++}const p=Math.round((t[0]+60)/(t[0]+t[1]+120)*100);return[[p,100-p],sh,ps,ok]},
+ // Aufstellung einer Seite und Statistikzeile
+ side(g,s){this.lt=0;const t=g.mt[g.mi][s],m=g.hf?45:0,l=this.L(g,m),o=G.kader.fr(g,0,l.f[s]||'-');return `<ol class="lu ${s?'r':''}" style="--c:${pc(t)}">${range(g.n).map(q=>`<li data-s="${s}" data-q="${q}"><i>${o.no[q]}</i><b>${l.fr[s].includes(q)?'<s>▲</s>':''}${esc(this.nm(g,s,q,m))}</b><u></u><em>6,0</em></li>`).join('')}</ol>`},
+ panel(){return `<div class="stt">${['Ballbesitz','Schüsse','Pässe'].map((x,i)=>`<div><b data-t="${i}.0">0</b><span>${x}</span><b data-t="${i}.1">0</b></div>`).join('')}</div>`},
+ dom(g,m,cur){const now=performance.now();if(now-(this.lt||0)<250)return;this.lt=now;const gl={};for(const [t,s,q] of g.mt[g.mi][2])if(t<=m)gl[s+'.'+q]=(gl[s+'.'+q]||0)+1;
+  document.querySelectorAll('.lu li').forEach(l=>{const s=+l.dataset.s,q=+l.dataset.q,v=this.note(s,q,m),e=l.lastChild;e.textContent=num(v.toFixed(1));e.className=v>=7.5?'ng':v>=5.7?'ny':'nx';l.classList.toggle('on',cur.s===s&&cur.q===q);l.children[2].textContent='⚽'.repeat(Math.min(3,gl[s+'.'+q]||0))});
+  const tk=this.tk.filter(x=>x[0]<=m).at(-1),te=$('#mtk');if(te&&tk){te.textContent=tk[2];te.style.setProperty('--c',pc(g.mt[g.mi][tk[1]]));te.className=tk[3]>5?'hot':''}const st=this.stats(m);document.querySelectorAll('[data-t]').forEach(e=>{const [a,b]=e.dataset.t.split('.');e.textContent=a==='2'?st[3][b]:st[a][b]+(a==='0'?'%':'')})},
+ // Plätze aller Spieler und des Balls zur Spielminute m, zwischen zwei Schritten fließend
+ pos(m,back=0){const h=m>=45&&this.H[1]?1:0,q=this.H[h],S=q.M*2+3,t=clamp((m-h*45)*20-1-back,0,Sim.N-1),k=Math.min(Math.floor(t),Sim.N-2),f=t-k,a=k*S,F=q.fr,n=q.M/2,v=i=>F[a+i]+(F[a+S+i]-F[a+i])*f;
+  return{P:[0,1].map(s=>range(n).map(i=>[v((s*n+i)*2),v((s*n+i)*2+1)])),b:[v(S-3),v(S-2),v(S-1)],j:q.cu[Math.round(t)]}},
+ draw(g,m){const cv=$('#pf');if(!cv)return;this.ready(g);
+  const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const P=11,X=x=>P+x*(w-2*P)/100,Y=y=>P+y*(h-2*P)/100;
+  const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#1d1810');bg.addColorStop(1,'#0e0c0a');c.fillStyle=bg;c.fillRect(0,0,w,h);for(let i=0;i<14;i+=2){c.fillStyle='#ffffff07';c.fillRect(X(i*100/14),Y(0),(w-2*P)/14,h-2*P)}
+  c.strokeStyle='#d4af37a0';c.lineWidth=1.3;c.strokeRect(X(0),Y(0),X(100)-X(0),Y(100)-Y(0));c.beginPath();c.moveTo(X(50),Y(0));c.lineTo(X(50),Y(100));c.stroke();c.beginPath();c.arc(X(50),Y(50),h*.15,0,7);c.stroke();
+  for(const t of [0,1]){c.strokeRect(X(t?84:0),Y(20),X(16)-X(0),Y(80)-Y(20));c.strokeRect(X(t?94:0),Y(36),X(6)-X(0),Y(64)-Y(36));c.fillStyle='#d4af3755';c.fillRect(t?X(100):X(0)-7,Y(41),7,Y(59)-Y(41));c.fillStyle='#d4af37';c.beginPath();c.arc(X(t?89:11),Y(50),1.6,0,7);c.fill()}
+  const now=this.pos(m),P2=now.P,[bx,by,bh]=now.b,[a,b]=g.mt[g.mi],R=clamp(w*.024,8,14),j=now.j,cur=j>=0?{s:j<g.n?0:1,q:j%g.n}:{s:-1,q:-1},T=this.T[m>=45&&this.T[1]?1:0];
+  c.textAlign='center';c.textBaseline='middle';
+  let tag=null;for(const s of [0,1]){const t=s?b:a;range(g.n).forEach(q=>{const [x,y]=P2[s][q];const px=X(100-y),py=Y(x),has=cur.s===s&&cur.q===q;
+    c.fillStyle='#0006';c.beginPath();c.ellipse(px,py+R*.75,R*.95,R*.45,0,0,7);c.fill();c.fillStyle=pc(t);c.beginPath();c.arc(px,py,R,0,7);c.fill();c.strokeStyle=has?'#fff':q?'#14110d':'#f3df9a';c.lineWidth=has?2.5:q?1.5:2.5;c.stroke();
+    c.fillStyle='#14110d';c.font=`800 ${R*1.05}px "Barlow Condensed",sans-serif`;c.fillText(T[s].no[q],px,py+.5);if(has)tag=[px,py,s,q]})}
+  if(tag){const s=this.nm(g,tag[2],tag[3],m);c.font='700 13px "Barlow Condensed",sans-serif';const tw=c.measureText(s).width+10,ty=tag[1]>h-40?tag[1]-R-12:tag[1]+R+11,tx=clamp(tag[0],tw/2+2,w-tw/2-2);c.fillStyle='#0c0a08cc';c.fillRect(tx-tw/2,ty-9,tw,18);c.fillStyle='#fff';c.fillText(s,tx,ty)}
+  for(let i=5;i>0;i--){const [x,y,z]=this.pos(m,i*.8).b,d=Math.abs(x-bx)+Math.abs(y-by);if(d>1.5&&d<16){c.fillStyle=`rgba(255,255,255,${.22-i*.035})`;c.beginPath();c.arc(X(100-y),Y(x)-z*R*1.1,R*.36,0,7);c.fill()}}
+  const by2=Y(bx),bx2=X(100-by);if(bh>.05){c.fillStyle='#0007';c.beginPath();c.ellipse(bx2,by2+2,R*.4,R*.22,0,0,7);c.fill()}c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();c.arc(bx2,by2-bh*R*1.1,R*(.42+bh*.16),0,7);c.fill();c.stroke();
+  this.dom(g,m,cur);
+  // Jubel und Parade
+  const big=(t,col,sub)=>{c.fillStyle='#0c0a08b8';c.fillRect(0,h/2-36,w,72);c.fillStyle=col;c.font='900 38px "Barlow Condensed",sans-serif';c.fillText(t,w/2,h/2-8);c.fillStyle='#fff';c.font='700 17px "Barlow Condensed",sans-serif';c.fillText(sub,w/2,h/2+21)};
+  let L=null;for(const x of this.n){if(x.m>m)break;if(x.goal!=null||x.save||x.miss||x.t==='pen')L=x}const d=L?m-L.m:99;
+  if(L?.goal!=null&&d<2.3){const t=L.s?b:a;big('TOR!',pc(t),this.nm(g,L.s,L.goal,m))}
+  else if(L?.t==='pen'&&d<1.6)big('Elfmeter!',pc(L.s?b:a),this.nm(g,L.s,L.q,m)+' wurde gefoult')
+  else if(g.hv&&!g.hf&&m>=45)big('Halbzeit','#f3df9a','Gleich könnt ihr wechseln')
+  else if(m>=90)big('Abpfiff','#f3df9a',PT()[a].n+' gegen '+PT()[b].n)
+  else if(L&&(L.save||L.miss)&&d<1.1){const lf=L.save?!L.s:!!L.s;c.fillStyle='#fff';c.font='800 16px "Barlow Condensed",sans-serif';c.fillText(L.miss||(L.v>=.3?'Glanzparade!':'Gehalten!'),X(lf?14:86),Y(12))}}};
+
+// ===== Draft: wie beim bekannten Draft-Modus aus fünf Karten eine nehmen =====
+ICON.draft='<path d="M4 8l10-3 5 19-10 3z"/><path class="s" d="M17 5h10v19h-6"/><path class="f" d="M9 12l4-1 1 4-4 1z"/>';
+const BANK={11:[7,5],5:[3,2]},SUBS=5;
+G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst bauen',max:4,
+ rules:['Such dir eine Formation aus. Jede hat ihre eigene Taktik, zum Beispiel Pressing oder Konter. Tippe dann auf den Platz, den du besetzen willst. Es kommen fünf Karten, eine nimmst du. Die erste ist dein Kapitän, da gibt es nur Topstars. Danach sind Stars selten, und jeder bekommt gleich viele gute Pakete.','Ihr baut alle gleichzeitig Startelf, Bank und Reserve, bis die Zeit um ist. Plätze, die leer bleiben, füllt deine Bank oder ein schwacher Jugendspieler.','Tippe zwei Spieler an, um sie zu tauschen. Auf der Hauptposition ist jeder am stärksten, auf Nebenpositionen etwas schwächer, woanders deutlich.','Gleicher Verein und gleiche Nation geben Chemie. In der Halbzeit darfst du bis zu fünfmal wechseln, auch aus der Reserve. Frische Spieler sind um 2 stärker.'],
+ opts:[['n','Team',[[5,'5 Spieler'],[11,'11 Spieler']],1],['z','Zeit',[[120,'2 Minuten'],[180,'3 Minuten'],[300,'5 Minuten']],1]],
+ tot:g=>g.n+BANK[g.n][0]+BANK[g.n][1],
+ start(g,o){g.v=4;g.hv=1;g.n=o.n;g.bud=1000;g.z=o.z*1000;const e=v=>PT().map(()=>v);g.m=e(0);g.fo=e(0);g.sq=PT().map(()=>Array(this.tot(g)).fill(null));g.us=[];g.jo=e(1);g.op=e(null);g.rdy=e(0);g.cap=e(-1);g.ty=e(0);g.pk=PT().map(()=>this.packs(g.n));g.ph='build';g.tu=0;g.c=LOCAL?null:mk(g.z)},
+ // Faire Pakete: Jeder bekommt gleich viele Star-Pakete (2), gute (1) und normale (0), nur die Reihenfolge ist zufällig
+ packs(n){const f=(a,b,c)=>shuffle([...Array(a).fill(2),...Array(b).fill(1),...Array(c).fill(0)]);return n===11?[f(2,4,4),f(1,3,8)]:[f(1,1,2),f(0,2,3)]},
+ BANDS:{c:[[92,99],[90,92],[88,90],[88,90],[88,89]],2:[[90,99],[86,89],[77,85],[77,85],[75,84]],1:[[87,89],[83,86],[74,83],[74,83],[72,82]],0:[[83,86],[72,83],[72,83],[70,82],[70,82]]},
+ deal5(g,i,k,ty){const F=this.fr(g,i).f,o=[],P=g.pk[i],a=k<g.n?0:1;ty??=g.cap[i]<0?'c':P[a].shift()??P[1-a].shift()??0;g.ty[i]=ty;
+  for(const [lo,hi] of this.BANDS[ty]){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)];
+   const fit=PLAYERS.filter(p=>!p.x&&!g.us.includes(p.id)&&!o.includes(p.id)&&p.r<=Math.max(hi,ty==='c'?99:hi)&&(p.pos.includes(pos)||(g.n===5&&((pos==='LA'&&p.pos.includes('RA'))||(pos==='ZM'&&(p.pos.includes('OM')||p.pos.includes('ZDM')))))));
+   let c=[];for(let l=lo;!c.length&&l>40;l-=3)c=fit.filter(p=>p.r>=l&&(ty!=='c'||p.r<=hi||l<lo));if(!c.length)c=PLAYERS.filter(p=>!p.x&&!g.us.includes(p.id)&&!o.includes(p.id)&&p.pos.includes(pos));
+   if(c.length){const id=draw('au',c.map(p=>p.id),5)[rnd(Math.min(5,c.length))];o.push(id);g.us.push(id)}}
+  o.forEach(id=>markSeen('au',id));return shuffle(o)},
+ cnt:(g,i)=>g.sq[i].filter(Boolean).length,
+ full(g,i){return !this.need(g,i)},
+ // Aufstellung einer Partei darf gerade bearbeitet werden?
+ may(g,p){return !g.rdy[p]&&(g.ph==='build'?!!g.c&&(!LOCAL||p===g.tu):g.ph==='brk'&&g.who.includes(p))},
+ subs(g,p){if(g.ph!=='brk'||g.bk!=='h')return 0;const M=g.mt[g.mi],o=M[4][0].i[M[0]===p?0:1];return this.ids(g,p).filter(x=>x>=0&&!o.includes(x)).length},
+ // Note aus der ersten Halbzeit, null für alle, die nicht gespielt haben
+ nt(g,i,id){const M=g.mt?.[g.mi];if(!M?.[4][0]||!(g.ph==='sim'&&g.hf||g.ph==='brk'&&g.bk==='h')||!(id>=0))return null;const s=M[0]===i?0:M[1]===i?1:-1,q=s<0?-1:M[4][0].i[s].indexOf(id);if(q<0)return null;Live.ready(g);return Live.note(s,q,44.99)},
+ pill:(v,t='')=>v==null?'':`<q class="${v>=7.5?'ng':v>=5.7?'ny':'nx'}">${t}${num(v.toFixed(1))}</q>`,
+ // Wer kam für wen? Zuerst Tausch auf demselben Platz, der Rest der Reihe nach
+ chg(g,i){const M=g.mt[g.mi],s=M[0]===i?0:1,o=M[4][0].i[s],w=g.hf?M[4][1].i[s]:this.ids(g,i),F=this.fr(g,i).f,left=[...o],inn=[];
+  w.forEach((x,k)=>{const j=left.indexOf(x);if(j>=0)left.splice(j,1);else inn.push({k,x})});
+  for(const c of inn){const j=left.indexOf(o[c.k]);if(j>=0)c.y=left.splice(j,1)[0]}for(const c of inn)c.y??=left.shift();
+  return inn.map(c=>({...c,pos:F[c.k]}))},
+ chl(g,ids){return `<div class="chs">${ids.map(i=>{const l=this.chg(g,i);const pl=(x,up,r)=>{const p=PLAYERS[x],v=this.nt(g,i,x);return `<span class="${up?'in':'ou'}">${p?face(p.n,'xs'):`<span class="face xs nf">${jersey('#7a6a4a','?')}</span>`}<b><s>${up?'▲':'▼'}</s>${esc(p?short(p.n):'Jugend')}<small>Stärke ${r}${v!=null?' · '+this.pill(v,'Note '):''}</small></b></span>`};
+  return `<div style="--c:${pc(i)}" data-k="ch${i}"><h3><b>${pn(i)}</b><span>${g.hf?`${l.length} Wechsel`:`${g.rdy[i]?'fertig · ':''}Wechsel ${l.length} / ${SUBS}`}</span></h3>${l.length?`<ul>${l.map(c=>`<li data-k="c${c.x}"><i>${c.pos}</i>${pl(c.x,1,this.er(g,c.x,c.pos))}${pl(c.y,0,PLAYERS[c.y]?.r??55)}</li>`).join('')}</ul>`:`<p>${g.hf||g.rdy[i]?'Keine Wechsel':'Noch kein Wechsel'}</p>`}</div>`}).join('')}</div>`},
+ act(g,p,t,v){
+  if(t==='skip')return g.ph==='sim'?this.adv(g):false;
+  if(t==='again'){if(g.ph!=='table')return false;g.r=null;return this.brk(g,'a',range(N()))}
+  if(t==='go'&&LOCAL&&g.ph==='build'&&!g.c){g.c=mk(g.z);return}
+  if(t==='undo'&&g.rdy[p]&&!LOCAL&&['build','brk'].includes(g.ph)){g.rdy[p]=0;return}
+  if(!this.may(g,p))return false;const q=g.sq[p],o=g.op[p],ok=k=>Number.isInteger(k)&&k>=0&&k<q.length;
+  if(t==='done'){if(!this.full(g,p)||o)return false;g.rdy[p]=1;fx(g,'pop');return this.chk2(g)}
+  if(t==='sw'&&Array.isArray(v)&&ok(v[0])&&ok(v[1])&&v[0]!==v[1]&&!o){const [a,b]=v;if(!q[a]&&!q[b])return false;
+   if(g.ph==='brk'){if(!q[a]||!q[b])return false}
+   [q[a],q[b]]=[q[b],q[a]];if(this.subs(g,p)>SUBS){[q[a],q[b]]=[q[b],q[a]];fx(g,'no');return}fx(g,'pop');return}
+  if(g.ph!=='build')return false;
+  if(t==='form'&&!g.fo[p]&&FORM[g.n][v]){g.fo[p]=v;fx(g,'pop');return}
+  if(t==='open'&&g.fo[p]&&!o&&ok(v)&&!q[v]&&(g.cap[p]>=0||v<g.n)){g.op[p]={k:v,o:this.deal5(g,p,v)};fx(g,'pop');return}
+  if(t==='take'&&o?.o.includes(v)){q[o.k]=[v,0];if(g.cap[p]<0)g.cap[p]=v;this.drop(g,p,v);fx(g,'bid');return}
+  if(t==='joker'&&o&&g.jo[p]){g.jo[p]=0;const k=o.k;const n=this.deal5(g,p,k,g.ty[p]);this.drop(g,p,-1);g.op[p]={k,o:n};fx(g,'pop');return}
+  return false},
+ // nicht gewählte Karten sind wieder für alle frei
+ drop(g,p,v){const o=g.op[p]?.o||[];g.us=g.us.filter(x=>x===v||!o.includes(x));g.op[p]=null},
+ // An einem Gerät wird nacheinander gebaut: jeder zieht aus dem vollen Stapel, sonst wäre der Letzte im Nachteil
+ chk2(g){const w=g.ph==='build'?range(N()):g.who;
+  if(g.ph==='build'&&LOCAL){if(g.rdy[g.tu]){this.close(g,g.tu);if(++g.tu<N()){g.c=null;g.us=[]}else this.reveal(g)}return}
+  if(w.every(i=>g.rdy[i]||(!PT()[i].on&&g.ph==='brk')))g.ph==='build'?this.reveal(g):this.go(g)},
+ // Zeit um: Lücken füllt der beste passende Bankspieler, sonst ein Jugendspieler
+ close(g,i){this.drop(g,i,-1);g.fo[i]||=Object.keys(FORM[g.n])[0];const q=g.sq[i],F=this.fr(g,i).f;
+  for(let k=0;k<g.n;k++)if(!q[k]){let b=-1;for(let j=g.n;j<q.length;j++)if(q[j]&&this.er(g,q[j][0],F[k])>=60&&(b<0||this.er(g,q[j][0],F[k])>this.er(g,q[b][0],F[k])))b=j;if(b>=0){q[k]=q[b];q[b]=null}else q[k]=[-1,0]}},
+ reveal(g){range(N()).forEach(i=>this.close(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'whistle')},
+ brk(g,b,who){g.bk=b;g.who=who;g.rdy=PT().map(()=>0);g.ph='brk';g.c=mk(LOCAL?90000:60000);fx(g,'whistle')},
+ go(g){if(g.bk==='a')return this.sim(g);if(g.bk==='m')return this.kick(g);g.hf=1;this.half(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle')},
+ adv(g){const w=[...g.mt[g.mi].slice(0,2)];if(!g.hf)return this.brk(g,'h',w);this.book(g);g.mi++;if(g.mi>=g.mt.length){g.ph='table';g.c=null;g.r=mk(30000)}else if(N()===2)this.brk(g,'m',w);else this.kick(g)},
+ tick(g){if(g.ph==='brk'&&!LOCAL&&g.who.every(i=>g.rdy[i]||!PT()[i].on)){this.go(g);return true}
+  if(!g.c||!due(g.c))return false;
+  if(g.ph==='build'){if(LOCAL){g.rdy[g.tu]=1;this.chk2(g)}else this.reveal(g);return true}
+  if(g.ph==='brk'){this.go(g);return true}
+  if(g.ph==='sim'){this.adv(g);return true}return false},
+ right(g){return g.ph==='build'?'Team bauen':g.ph==='brk'?(g.bk==='h'?'Halbzeit':'Aufstellung'):g.ph==='sim'?`Spiel ${g.mi+1} / ${g.mt.length}`:''},
+ // Was bringt ein Tausch von Platz a und b? c = Chemie, t = Team gesamt, v -> w = Stärke auf dem Platz f vorher und nachher
+ swap(g,i,a,b){const n=g.n,F=this.fr(g,i).f,id=k=>g.sq[i][k]?.[0]??-1,x=this.ids(g,i),y=[...x];if(a<n)y[a]=id(b);if(b<n)y[b]=id(a);const c=this.chem(g,y)-this.chem(g,x),o=g.ph==='brk'&&g.bk==='h'?g.mt[g.mi][4][0].i[g.mt[g.mi][0]===i?0:1]:null,e=(v,k)=>this.er(g,v,F[k])+(o&&v>=0&&!o.includes(v)?2:0),A=z=>z.reduce((q,v,k)=>q+e(v,k),0)/n,f=a<n?a:b;
+  return{c,t:A(y)-A(x)+c,v:e(id(f),f),w:e(y[f],f),f}},
+ // Alle Tauschpartner für den angetippten Spieler: passende zuerst (sub), dann Plätze auf dem Feld (pos), zuletzt alle übrigen (no)
+ opts2(g,i){const d=UI.ds,q=g.sq[i];if(d==null||!q[d]||!this.may(g,i)||g.op[i])return null;
+  const l=range(q.length).filter(k=>k!==d&&q[k]&&(k<g.n||d<g.n)).map(k=>({k,...this.swap(g,i,d,k)})).sort((a,b)=>b.t-a.t),fit=o=>o.w>=60&&o.w>=o.v-12;
+  const no=l.filter(o=>(d>=g.n||o.k>=g.n)&&!fit(o));
+  return d<g.n?{sub:l.filter(o=>o.k>=g.n&&fit(o)),pos:l.filter(o=>o.k<g.n&&o.t>-.3),no}:{sub:l.filter(fit),pos:[],no}},
+ sheet(g,i){const o=this.opts2(g,i);if(!o)return '';const d=UI.ds,q=g.sq[i],F=this.fr(g,i).f,p=PLAYERS[q[d][0]],nm=p?short(p.n):'Jugend',me=this.nt(g,i,q[d][0]),z=v=>Math.round(v*10)/10,dl=v=>`<u class="${z(v)>0?'g':z(v)<0?'r':''}">${z(v)>0?'+':z(v)<0?'−':'±'}${num(Math.abs(z(v)).toFixed(1))}</u>`;
+  const row=o=>{const P=PLAYERS[q[o.k][0]];return `<button data-u="ds" data-v="${o.k}" data-n="${i}" data-k="sw${o.k}">${P?face(P.n,'xs'):`<span class="face xs nf">${jersey('#7a6a4a','?')}</span>`}<b>${esc(P?short(P.n):'Jugend')}<small>${o.k<g.n?F[o.k]:P?.pos[0]||''} ${P?.r??55} · ${(v=>v!=null?this.pill(v,'Note '):o.k<g.n?'Feld':o.k<g.n+BANK[g.n][0]?'Bank':'Reserve')(this.nt(g,i,q[o.k][0]))}</small></b><span>${o.v} <i>→</i> <strong class="${o.w>o.v?'g':o.w<o.v?'r':''}">${o.w}</strong></span>${dl(o.c)}${dl(o.t)}</button>`};
+  return `<div class="swl" data-k="swl"><div class="swh"><h3>${d<g.n?`Wer soll für <em>${esc(nm)}</em> spielen?`:`Für wen soll <em>${esc(nm)}</em> rein?`}<small>${p?p.pos[0]:''} ${p?.r??55}${me!=null?' · '+this.pill(me,'Halbzeitnote '):''}</small></h3><button data-u="ds" data-v="${d}" data-n="${i}">Schließen</button></div>
+   <div class="swt"><span>${d<g.n?'Ersatz':'Raus geht'}</span><span>Stärke</span><span>Chemie</span><span>Team</span></div><div class="swr">${o.sub.length?o.sub.map(row).join(''):`<p>${d<g.n?'Auf Bank und Reserve passt keiner richtig auf diese Position.':'Auf seiner Position ist gerade kein Platz für ihn.'}</p>`}${o.pos.length?`<h4>Oder Plätze auf dem Feld tauschen</h4>${o.pos.map(row).join('')}`:''}${o.no.length?`<h4>${d<g.n?'Andere Position, dort deutlich schwächer':'Hier wäre er deutlich schwächer'}</h4>${o.no.map(row).join('')}`:''}</div></div>`},
+ // --- Anzeige ---
+ slot(g,i,k,pos,st){const x=g.sq[i][k],p=x&&PLAYERS[x[0]],ds=UI.ds,sel=ds!=null&&ds!==k&&g.sq[i][ds],may=this.may(g,i),brk=g.ph==='brk',lock=!may||g.op[i]||(brk&&!x)||(!x&&!sel&&g.cap[i]<0&&k>=g.n);
+  const e=x?pos?this.er(g,x[0],pos):p?.r??55:0,off=pos&&p&&!isMain(p,pos),c=sel&&this.cand;
+  return `<button class="sl ${x?'on':''} ${ds===k&&x?'ds':''} ${lock?'lk':''} ${c?c.includes(k)||!x?'cn':'dm':''}" ${st?`style="${st}"`:''} data-u="ds" data-v="${k}" data-n="${i}" ${lock?'disabled':''} data-k="s${k}">${x?p?face(p.n,'xs'):`<span class="face xs nf">${jersey('#7a6a4a','?')}</span>`:'<span class="pl">+</span>'}${x?`<em class="${e>=88?'t':e<75?'l':''}">${e}</em>`:''}${x?this.pill(this.nt(g,i,x[0])):''}<b>${x?esc(p?short(p.n):'Jugend'):pos||(k===g.n?'TW':'Frei')}</b>${x?`<i class="${off?effR(p,pos)>=p.r-8?'nb':'bad':''}">${pos||p?.pos[0]||''}</i>`:''}</button>`},
+ board(g,i){const o=this.fr(g,i),[bn,rs]=BANK[g.n],s=this.str(g,i),d=UI.ds!=null&&g.sq[i][UI.ds],p=d&&PLAYERS[d[0]],op=this.opts2(g,i);this.cand=op&&[...op.sub,...op.pos].map(x=>x.k);
+  return `<div class="bd ${op?'sel':''}" style="--c:${pc(i)}"><div class="bdi">${p?`<b>${esc(p.n)}</b>${sideList(p).map(([a,r],k)=>`<span class="${k?'':'h'}">${a} ${r}</span>`).join('')}<small class="tgs">${tags(p)||'Ausgeglichener Spieler'}</small>`:`<b>${pn(i)}</b><span>${g.fo[i]} · ${o.tac.n}</span><span>Stärke ${num(s.avg.toFixed(1))}</span><span>Chemie ${num(s.ch.toFixed(1))}</span><strong>${num(s.all.toFixed(1))}</strong>`}</div>${g.ph==='brk'&&g.bk==='h'?'<p class="lgd"><em>85</em> Stärke <q class="ny">6,4</q> Note 1. Halbzeit</p>':''}
+   <div class="pitch bp ${g.n===5?'five':''}">${o.f.map((q,k)=>this.slot(g,i,k,q,`left:${o.xy[k][0]}%;top:${o.xy[k][1]}%`)).join('')}</div>
+   <h3>Bank</h3><div class="bk">${range(bn).map(k=>this.slot(g,i,g.n+k)).join('')}</div><h3>Reserve</h3><div class="bk">${range(rs).map(k=>this.slot(g,i,g.n+bn+k)).join('')}</div></div>${this.sheet(g,i)}`},
+ offer5(g,i){const o=g.op[i];if(!o)return '';const F=this.fr(g,i).f,st=o.k<g.n,pos=st?F[o.k]:null,ids=this.ids(g,i),c0=this.chem(g,ids);
+  return `<div class="ov ofr"><div class="panel" data-k="of${o.o.join('.')}"><div class="ofh"><div><small>${g.cap[i]<0?'Dein Kapitän':st?'Startelf':o.k<g.n+BANK[g.n][0]?'Bank':'Reserve'}${g.ty[i]===2?' · Star-Paket':''}</small><h2>${pos?POSN[pos]:o.k===g.n?'Torwart':'Freie Position'}</h2></div>${secs(g.c)}</div><div class="dcs">${o.o.map(id=>{const p=PLAYERS[id],n=[...ids];if(st)n[o.k]=id;const up=st?this.chem(g,n)-c0:0;
+   return `<button class="dc ${p.r>=88?'t':''}" data-a="take" data-v="${id}" data-p="${i}" data-k="d${id}"><em>${p.r}</em>${face(p.n,'sm')}<span><b>${esc(p.n)}</b><i>${flag(p.nat)}${p.cl.slice(-3).map(c=>crest(CLUB[c])).join('')}${p.leg?'<u>Legende</u>':''}</i><i class="ps">${sideList(p).map(([a,r],k)=>`<s class="${k?'':'h'}">${a} ${r}</s>`).join('')}</i>${(t=>t&&`<i class="tgs">${t}</i>`)(tags(p))}</span>${up>=.05?`<strong>🤝 +${num(up.toFixed(1))}</strong>`:''}</button>`}).join('')}</div>${g.jo[i]?btn('Fünf neue Karten (einmal)','joker',null,'line',i):''}</div></div>`},
+ forms(g,i){return `<div class="dh"><h2>Wähle deine Formation</h2></div><div class="fms">${Object.entries(FORM[g.n]).map(([k,o])=>`<button data-a="form" data-v="${k}" data-p="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.xy.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="6.500" fill="${j?pc(i):'#f3df9a'}"/>`).join('')}</svg><b>${k}</b><strong>${o.tac.n}</strong><span>${o.tac.d}</span></button>`).join('')}</div>`},
+ view(g){if(g.ph!=='build'&&g.ph!=='brk')return G.kader.view.call(this,g);
+  const T=this.tot(g),b=g.ph==='build',w=b?range(N()):g.who,i=LOCAL?(b?g.tu:g.who.find(x=>!g.rdy[x])??-1):MU();
+  const row=tiles(q=>({hl:!!g.rdy[q],sub:b?`${this.cnt(g,q)} / ${T} Spieler`:w.includes(q)?g.rdy[q]?'bereit':'stellt auf …':'schaut zu',tag:g.rdy[q]?'fertig':''}));
+  if(LOCAL&&b&&!g.c)return `<div class="cover cut" style="--c:${pc(i)}">${jersey(pc(i),PT()[i].num,PT()[i].pat)}<h2>${pn(i)} baut sein Team</h2><p>Die Zeit läuft ab deinem Tippen.</p>${btn('Los','go',null,'gold')}</div>`;
+  const M=g.mt?.[g.mi],sc=M&&!b&&g.bk==='h'?`<div class="hts"><b style="color:${pc(M[0])}">${pn(M[0])}</b><strong>${M[2].filter(e=>!e[1]).length}:${M[2].filter(e=>e[1]).length}</strong><b style="color:${pc(M[1])}">${pn(M[1])}</b></div>`:'';
+  const top=`${sc}<div class="bdt">${b?`<b>${i>=0?this.cnt(g,i):0} / ${T}</b>`:`<b>${g.bk==='h'?i>=0&&w.includes(i)?`Wechsel ${this.subs(g,i)} / ${SUBS}`:'Halbzeit':'Aufstellung'}</b>`}${bar(g.c)}<span class="clk" data-clk="${g.c.i}|${g.c.a}|${g.c.r}|${g.c.d}">${clk(left(g.c))}</span></div>`;
+  // Zuschauer sehen beide Teams live, in der Halbzeit samt Wechseln
+  if(i<0||!w.includes(i)){const h=!b&&g.bk==='h';return `${top}<p class="hint">${h?'Du siehst live, wer wie wechselt.':'Die anderen stellen gerade auf.'}</p>${h?this.chl(g,w):''}${b?'':`<div class="zs">${h?'<p class="lgd"><em>85</em> Stärke <q class="ny">6,4</q> Note 1. Halbzeit</p>':''}${this.duels(g,w,1)}</div>`}${row}`}
+  if(b&&!g.fo[i])return top+this.forms(g,i)+row;
+  if(UI.dk!==g.ph+i){UI.dk=g.ph+i;UI.ds=null}
+  const hint=g.rdy[i]?'Abgegeben. Warte auf die anderen.':b?g.cap[i]<0?'Tippe auf einen Platz auf dem Feld. Der erste wird dein Kapitän.':this.full(g,i)?'Startelf steht. Fülle noch Bank und Reserve oder gib ab.':'Tippe auf einen freien Platz oder tausche zwei Spieler.':g.bk==='h'?this.subs(g,i)>=SUBS?'Alle fünf Wechsel sind verbraucht. Umstellen und zurücktauschen geht noch.':'Tippe an, wen du wechseln willst. Bank und Reserve dürfen rein und sind dann um 2 stärker.':'Stell um, wie du willst. Danach geht es weiter.';
+  return `${top}<p class="hint">${hint}</p>${this.board(g,i)}${g.rdy[i]?LOCAL?'':btn('Doch noch ändern','undo',null,'line',i):`<button class="btn gold" data-a="done" data-v="null" data-p="${i}" ${this.full(g,i)&&!g.op[i]?'':'disabled'}>${b?'Team abgeben':g.bk==='h'?'Weiter in die 2. Halbzeit':'Anpfiff'}</button>`}${row}${this.offer5(g,i)}`},
+ frame(g){const c=$('[data-clk]');if(c){const [i,a,r,d]=c.dataset.clk.split('|').map(Number),l=left({i,a,r,d});c.textContent=clk(l);c.classList.toggle('low',l<20000)}G.kader.frame.call(this,g)}};
+const clk=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
