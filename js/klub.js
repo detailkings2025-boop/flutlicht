@@ -79,7 +79,7 @@ function gegAuf(x){if(x.c)return{c:x.c};const q=x.q.map(k=>KKEY[k]);if(FORM[11][
 // K.w = {s: Saison, d: Teams je Division, m: wer zuletzt auf- (1) oder abgestiegen (-1) ist}. 'ich' ist der eigene Verein.
 // Start (LW0) und alle fremden Ergebnisse kommen aus festen Zahlen, deshalb erlebt jeder am Anfang dieselbe Liga
 // WELTV zählt hoch, wenn js/data/liga.js neu erzeugt wird. Dann startet die Welt neu, eine laufende Saison wird noch mit den alten Gegnern beendet
-const WELTV=2;
+const WELTV=3;
 if(K.w&&K.w.v!==WELTV){K.w=null;if(K.li?.v===3)K.li.v=2}
 // Ab Division 3 gibt es Hin- und Rückspiele
 const nSp=v=>v<4?14:7;
@@ -88,9 +88,9 @@ function welt(){if(weltOk(K.w)&&K.w.d[divi()].includes('ich'))return K.w;
  const d=LW0.d.map(l=>l?[...l]:null),me=divi();let x='ich';
  for(let v=me;v<11;v++){if(v===10){d[v].push(x);break}const l=[...d[v]].sort((a,b)=>teamS(a)-teamS(b))[0];d[v][d[v].indexOf(l)]=x;x=l}
  K.w={v:WELTV,s:1,d,m:{}};saveK();return K.w}
-const LWS={};function teamS(id){return LWS[id]??=id==='ich'?0:id[0]==='#'?(e=>{const q=e[2].map(k=>KKEY[k]);return q.every(x=>x!=null)?starkF(e[1],q):DIVT[LW0.d.findIndex(l=>l?.includes(id))]})(LW0.e[+id.slice(1)]):klubF().find(x=>x[0]===id)[1]}
+const LWS={};function teamS(id){return LWS[id]??=id==='ich'?0:id[0]==='#'?(e=>{const q=e[2].map(k=>KKEY[k]);return q.every(x=>x!=null)?starkF(e[1],q)+(e[3]||0):DIVT[LW0.d.findIndex(l=>l?.includes(id))]})(LW0.e[+id.slice(1)]):klubF().find(x=>x[0]===id)[1]}
 // Gegner für den Spielplan. k = festes Trikot [Farbe, Muster] der erfundenen Mannschaften
-const teamE=id=>{const s=+teamS(id).toFixed(1);if(id[0]!=='#')return{id,c:id,s};const n=+id.slice(1),e=LW0.e[n];return{id,n:e[0],f:e[1],q:e[2],s,k:[n*3%8,n%5]}};
+const teamE=id=>{const s=+teamS(id).toFixed(1);if(id[0]!=='#')return{id,c:id,s};const n=+id.slice(1),e=LW0.e[n];return{id,n:e[0],f:e[1],q:e[2],s,h:e[3]||0,k:[n*3%8,n%5]}};
 const teamN=id=>id==='ich'?verein():id[0]==='#'?LW0.e[+id.slice(1)][0]:CLUB[id],teamL=id=>{const n=id[0]==='#'&&LW0.e[+id.slice(1)][0].replace(/^All-Stars | \d$/g,'');return n&&Object.keys(NAT).find(k=>NAT[k]===n)},teamW=id=>id==='ich'?jersey(tc(store_me),store_me.num,store_me.pat):teamL(id)?flag(teamL(id),'tfl'):id[0]==='#'?jersey(COL[id.slice(1)*3%8],10,id.slice(1)%5):crest(CLUB[id]);
 const ligaR=(...a)=>{const r=seeded(a.reduce((h,x)=>Math.imul(h^x+1,16777619)>>>0,2166136261));r();return r};
 // Ergebnis zweier fremder Teams, hängt nur an Saison, Division, Spieltag und Paarung
@@ -242,5 +242,5 @@ const KU={
  sts(v){UI.sts=v},stl(){UI.stl=!UI.stl},kdr(v){UI.kd=v},kev(v){UI.kt='samm';UI.kf=v;UI.ks=UI.kl='';UI.kn=false;UI.km=0;scrollTo(0,0)},kfr(){K.fr=K.fr===0?1:0;saveK()},kf(v){UI.kf=v;UI.km=0},kmehr(){UI.km=(UI.km||48)+48},knur(){UI.kn=!UI.kn;UI.km=0},kg(v){UI.kg=v;UI.kk=null},kgx(){UI.kg=null},
  takt(v){K.at=v;saveK()},tedit(v){const t=K.t[v];soloStart({m:'t',ti:v,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null)})},
  tsave(){const g=S.g;K.t[g.ti]={...K.t[g.ti],f:g.fo[0],q:g.sq[0].map(x=>x?PLAYERS[x[0]].key:null),tr:TRAIN[g.tr?.[0]]?.n};if(!teamVoll(K.t[K.at||0]))K.at=g.ti;saveK();snd.ok();zumKlub('team')},
- ldv(v){UI.ld=v},lneu(){UI.ld=0;ligaNeu();scrollTo(0,0)},lsp(){const t=K.t[K.at||0],L=K.li;if(!teamVoll(t)||!L||L.d>6&&!L.rl)return;soloStart({m:'l',ti:K.at||0,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null),b:gegAuf(L.rl?L.rg:L.g[plan(L.d)[0][1]-1]),li:{d:L.d,rel:L.rl?1:0,hc:0}})}};
+ ldv(v){UI.ld=v},lneu(){UI.ld=0;ligaNeu();scrollTo(0,0)},lsp(){const t=K.t[K.at||0],L=K.li;if(!teamVoll(t)||!L||L.d>6&&!L.rl)return;const x=L.rl?L.rg:L.g[plan(L.d)[0][1]-1];soloStart({m:'l',ti:K.at||0,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null),b:gegAuf(x),li:{d:L.d,rel:L.rl?1:0,hc:x.h||0}})}};
 Object.assign(KU,DUU);

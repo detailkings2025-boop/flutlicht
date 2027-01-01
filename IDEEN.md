@@ -34,7 +34,7 @@ Vorher nötig:
 ## Liga an neue Events anpassen (bei jedem neuen Event prüfen)
 Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann mitwachsen. Nicht bei jedem Event, sondern sobald man zu leicht an ein Team für die oberen Divisionen kommt.
 - Prüfen mit `node werkzeug/teamstaerke.js` (Spiel läuft lokal auf Port 8150). Es misst, wie stark ein Team nach 20, 50, 100 und 200 Packs ist.
-- Ausgangswert 1. Januar 2027: 88,5 / 90,3 / 91,8 / 92,9. Karten ab 90: 177, ab 92: 53, ab 94: 20, ab 96: 5.
+- Ausgangswert 1. Januar 2027: 88,5 / 90,3 / 91,8 / 92,9. Karten ab 90: 177, ab 92: 53, ab 94: 20, ab 96: 5. Nach den neuen Ehemaligen für die All-Stars: 88,4 / 90,3 / 91,7 / 92,7.
 - Liegt der Wert nach 100 Packs um einen Punkt oder mehr darüber, die oberen Divisionen in `DIVT` (js/klub.js) um denselben Abstand anheben. Division 10 bis 8 bleiben für neue Spieler leicht.
 - Drei Punkte Vorsprung sind rund 68 % Siege, drei Punkte Rückstand 14 %.
 - Den Boss gleich mit prüfen. Er besteht aus den besten Sonderkarten und wächst von selbst mit.

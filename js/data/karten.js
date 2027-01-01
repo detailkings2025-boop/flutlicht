@@ -882,7 +882,340 @@ Víctor Ibarbo|co|RF|85||e
 Miguel Layún|mx|LV|85||e
 Loïc Rémy|fr|ST|85||e
 Alessandro Florenzi|it|RV|85|ROM|e
-Aiden McGeady|ie|RM|85||e`;
+Aiden McGeady|ie|RM|85||e
+Dino Zoff|it|TW|91|NAP,JUV|i
+Sepp Maier|de|TW|90|FCB|i
+Gordon Banks|gb-eng|TW|90||i
+Peter Shilton|gb-eng|TW|88||i
+José Luis Chilavert|py|TW|88||i
+Andoni Zubizarreta|es|TW|88|ATH,VAL,BAR|i
+Walter Zenga|it|TW|88|INT|i
+Ubaldo Fillol|ar|TW|87||i
+Harald Schumacher|de|TW|87|KOE|h
+Angelo Peruzzi|it|TW|87|LAZ,INT,JUV|h
+Francesco Toldo|it|TW|87|FIO,INT|h
+Gianluca Pagliuca|it|TW|86|INT|h
+Andreas Köpke|de|TW|86|OM|h
+Bodo Illgner|de|TW|86|KOE,RMA|h
+Rogério Ceni|br|TW|87||h
+René Higuita|co|TW|86||h
+Jorge Campos|mx|TW|85||h
+Hans van Breukelen|nl|TW|86||h
+Sergio Goycochea|ar|TW|85||h
+Bernard Lama|fr|TW|86|PSG|h
+Mickaël Landreau|fr|TW|83|LIL,PSG|h
+Thomas Ravelli|se|TW|86||h
+Andreas Isaksson|se|TW|83|MCI|h
+Jussi Jääskeläinen|fi|TW|83|WHU|h
+Vincent Enyeama|ng|TW|85|LIL|h
+Thomas N'Kono|cm|TW|86|ESP|h
+Carlos Kameni|cm|TW|83|ESP|h
+Stipe Pletikosa|hr|TW|83||h
+Eiji Kawashima|jp|TW|80||h
+David James|gb-eng|TW|84|LIV|h
+Ricardo Pereira|pt|TW|84||h
+Mark Schwarzer|au|TW|84||h
+Brad Friedel|us|TW|85|LIV,AVL,TOT|h
+Diego Benaglio|ch|TW|83|WOB|h
+Jan Ceulemans|be|ZOM|87||h
+Eric Gerets|be|RV|87|ACM|h
+Enzo Scifo|be|ZOM|88|ASM|i
+Marc Wilmots|be|ZM|85|S04|h
+Luc Nilis|be|ST|86|AVL|h
+Bart Goor|be|LM|82|BSC|h
+Philippe Albert|be|ZIV|85|NEW|h
+Émile Mpenza|be|ST|83|S04|h
+Timmy Simons|be|ZDM|83|FCN|h
+Georges Grün|be|ZIV|84||h
+Leo Clijsters|be|ZIV|84||h
+Franky Van der Elst|be|ZDM|85||h
+Igor Štimac|hr|ZIV|85|WHU|h
+Slaven Bilić|hr|ZIV|85|EVE|h
+Robert Jarni|hr|LV|86|RMA|h
+Robert Prosinečki|hr|ZM|87|BAR,RMA|h
+Dario Šimić|hr|ZIV|84|INT,ACM|h
+Igor Tudor|hr|ZIV|85|JUV|h
+Aljoša Asanović|hr|ZM|85|NAP|h
+Alen Bokšić|hr|ST|86|OM,JUV,LAZ|h
+Josip Šimunić|hr|ZIV|83|BSC|h
+Danijel Pranjić|hr|LV|81|FCB|h
+Ivan Klasnić|hr|ST|82|SVW|h
+Bülent Korkmaz|tr|ZIV|85||h
+Alpay Özalan|tr|ZIV|84|AVL|h
+Hasan Şaş|tr|LF|85||h
+Ümit Davala|tr|RV|83|SVW|h
+Ümit Özat|tr|LV|82|KOE|h
+Okan Buruk|tr|ZM|83|INT|h
+Servet Çetin|tr|ZIV|82||h
+Gökhan Gönül|tr|RV|83||h
+İlhan Mansız|tr|ST|84||h
+Tuncay Şanlı|tr|ST|83|WOB|h
+Yıldıray Baştürk|tr|ZOM|84|LEV|h
+Jorge Costa|pt|ZIV|86||h
+João Pinto|pt|RV|85||h
+Paulo Sousa|pt|ZDM|86|JUV,BVB|h
+Paulo Ferreira|pt|RV|84|CHE|h
+Nuno Valente|pt|LV|83|EVE|h
+Jorge Andrade|pt|ZIV|84|JUV|h
+Pedro Pauleta|pt|ST|87|PSG|h
+Miguel|pt|RV|83|VAL|h
+Bruno Alves|pt|ZIV|84||h
+Costinha|pt|ZDM|84|ASM|h
+Daniel Passarella|ar|ZIV|91|INT,FIO|i
+Mario Kempes|ar|ST|91|VAL|i
+Oscar Ruggeri|ar|ZIV|87|RMA|h
+Diego Simeone|ar|ZDM|87|INT,LAZ,ATM|h
+Ariel Ortega|ar|ZOM|86|VAL|h
+Claudio Caniggia|ar|ST|86|ROM|h
+Jorge Burruchaga|ar|ZM|86||h
+Roberto Sensini|ar|ZIV|85|LAZ|h
+Claudio López|ar|ST|85|LAZ,VAL|h
+Mauricio Pochettino|ar|ZIV|84|PSG,ESP|h
+Jorge Valdano|ar|ST|86|RMA|h
+Kily González|ar|LM|84|INT,VAL|h
+Gabriel Milito|ar|ZIV|84|BAR|h
+José Chamot|ar|ZIV|83|ATM,LAZ|h
+Ezequiel Garay|ar|ZIV|85|RMA,VAL|h
+Pablo Zabaleta|ar|RV|85|WHU,MCI|h
+Fabricio Coloccini|ar|ZIV|84|NEW|h
+Alfredo Di Stéfano|ar|ST|94|RMA|i
+Ronald Koeman|nl|ZIV|91|BAR|i
+Rob Rensenbrink|nl|LF|88||i
+Johan Neeskens|nl|ZM|90|BAR|i
+Ruud Krol|nl|LV|90|NAP|i
+Wim Suurbier|nl|RV|86|S04|h
+Aron Winter|nl|ZM|84|INT,LAZ|h
+Ronald de Boer|nl|ZOM|86|BAR|h
+Winston Bogarde|nl|ZIV|84|CHE|h
+Arthur Numan|nl|LV|84||h
+Wim Jonk|nl|ZM|84|INT|h
+Jimmy Floyd Hasselbaink|nl|ST|87|ATM,CHE|h
+André Ooijer|nl|ZIV|83||h
+Adri van Tiggelen|nl|ZIV|84||h
+José Antonio Camacho|es|LV|88|RMA|i
+Sergi Barjuan|es|LV|86|BAR|h
+Albert Ferrer|es|RV|86|CHE,BAR|h
+Abelardo Fernández|es|ZIV|85|BAR|h
+Míchel Salgado|es|RV|86|RMA|h
+Miguel Ángel Nadal|es|ZIV|85|BAR|h
+Juanfran Torres|es|RV|84|ATM|h
+Míchel|es|RM|88|RMA|i
+Francisco Gento|es|LF|91|RMA|i
+Luis Enrique|es|ZOM|87|RMA,BAR|h
+Gaizka Mendieta|es|RM|87|BAR,VAL|h
+Rubén Baraja|es|ZM|85|VAL|h
+David Albelda|es|ZDM|85|VAL|h
+Manolo Sanchís|es|ZIV|87|RMA|h
+Michel Platini|fr|ZOM|93|JUV|i
+Jean Tigana|fr|ZM|88|OM,OL|i
+Alain Giresse|fr|ZM|88|OM|i
+Maxime Bossis|fr|ZIV|87||h
+Manuel Amoros|fr|LV|86|OM,ASM|h
+Frank Leboeuf|fr|ZIV|85|CHE|h
+Patrick Battiston|fr|ZIV|84|ASM|h
+Vincent Candela|fr|LV|85|ROM|h
+Mikaël Silvestre|fr|LV|83|MUN|h
+Sébastien Squillaci|fr|ZIV|82|OL|h
+Anthony Réveillère|fr|RV|83|OL|h
+Jean-Pierre Papin|fr|ST|91|OM|i
+Raymond Kopa|fr|RF|91|RMA|i
+Just Fontaine|fr|ST|91||i
+Basile Boli|fr|ZIV|87|OM|h
+Philippe Mexès|fr|ZIV|84|ACM,ROM|h
+Gaël Clichy|fr|LV|84|MCI,ARS|h
+Mathieu Debuchy|fr|RV|83|LIL|h
+Sylvain Distin|fr|ZIV|84|MCI,EVE|h
+Sylvain Armand|fr|LV|82|PSG|h
+Christophe Jallet|fr|RV|82|OL,PSG|h
+Valérien Ismaël|fr|ZIV|84|FCB,SVW|h
+Gaetano Scirea|it|ZIV|92|JUV|i
+Giacinto Facchetti|it|LV|92|INT|i
+Claudio Gentile|it|RV|89|FIO,JUV|i
+Marco Tardelli|it|ZM|89|INT,JUV|i
+Giuseppe Bergomi|it|RV|89|INT|i
+Antonio Cabrini|it|LV|89|JUV|i
+Bruno Conti|it|RF|88|ROM|i
+Paolo Rossi|it|ST|91|JUV|i
+Ciro Ferrara|it|ZIV|87|NAP,JUV|h
+Mauro Tassotti|it|RV|87|ACM|h
+Roberto Donadoni|it|RM|88|ACM|i
+Massimo Ambrosini|it|ZM|84|ACM|h
+Demetrio Albertini|it|ZM|87|ACM|h
+Christian Panucci|it|RV|86|ACM,ROM|h
+Massimo Oddo|it|RV|83|LAZ,ACM|h
+Giuseppe Signori|it|ST|87|LAZ|h
+Roberto Mancini|it|ZOM|88|LAZ|i
+Fabrizio Ravanelli|it|ST|86|JUV|h
+Dino Baggio|it|ZM|84|JUV|h
+Pietro Vierchowod|it|ZIV|88||i
+Berti Vogts|de|RV|90|BMG|i
+Paul Breitner|de|LV|91|RMA,FCB|i
+Klaus Augenthaler|de|ZIV|87|FCB|h
+Jürgen Kohler|de|ZIV|90|JUV,BVB|i
+Thomas Helmer|de|ZIV|86|FCB|h
+Karlheinz Förster|de|ZIV|88|VFB|i
+Günter Netzer|de|ZM|91|BMG|i
+Pierre Littbarski|de|RF|88|KOE|i
+Wolfgang Overath|de|ZM|90|KOE|i
+Fritz Walter|de|ZOM|91|FCK|i
+Uwe Seeler|de|ST|91|HSV|i
+Guido Buchwald|de|ZIV|86|VFB|h
+Stefan Reuter|de|RV|86|FCB,BVB|h
+Jörg Heinrich|de|LV|84|BVB|h
+Hans-Peter Briegel|de|LV|87|FCK|h
+Manfred Kaltz|de|RV|88|HSV|i
+Hans-Georg Schwarzenbeck|de|ZIV|87|FCB|h
+Mario Basler|de|RM|86|SVW,FCB|h
+Christian Pander|de|LV|81|S04|h
+Robert Huth|de|ZIV|84|CHE,LEI|h
+Bobby Moore|gb-eng|ZIV|92|WHU|i
+Bobby Charlton|gb-eng|ZOM|93|MUN|i
+Tony Adams|gb-eng|ZIV|90|ARS|i
+Stuart Pearce|gb-eng|LV|88|WHU|i
+Des Walker|gb-eng|ZIV|85||h
+John Barnes|gb-eng|LF|89|LIV|i
+Chris Waddle|gb-eng|RF|87|TOT|h
+Peter Beardsley|gb-eng|ST|88|LIV,NEW|i
+Bryan Robson|gb-eng|ZM|90|MUN|i
+Glenn Hoddle|gb-eng|ZOM|88|TOT|i
+Paul Ince|gb-eng|ZDM|87|MUN|h
+Graeme Le Saux|gb-eng|LV|84|CHE|h
+Gareth Southgate|gb-eng|ZIV|84|AVL|h
+Lee Dixon|gb-eng|RV|86|ARS|h
+Nigel Winterburn|gb-eng|LV|84|ARS|h
+Steve Bruce|gb-eng|ZIV|87|MUN|h
+Gary Pallister|gb-eng|ZIV|86|MUN|h
+Matt Le Tissier|gb-eng|ZOM|88||i
+Robbie Fowler|gb-eng|ST|88|LIV|i
+Les Ferdinand|gb-eng|ST|86|TOT,NEW|h
+Teddy Sheringham|gb-eng|ST|87|TOT,MUN|h
+Jimmy Greaves|gb-eng|ST|91|TOT|i
+Stanley Matthews|gb-eng|RF|91||i
+Geoff Hurst|gb-eng|ST|89|WHU|i
+Emile Heskey|gb-eng|ST|83|LIV|h
+Phil Neville|gb-eng|RV|83|MUN,EVE|h
+Kenny Dalglish|gb-sct|ST|91|LIV|i
+Graeme Souness|gb-sct|ZM|90|LIV|i
+Denis Law|gb-sct|ST|91|MUN|i
+Alan Hansen|gb-sct|ZIV|89|LIV|i
+Gary Speed|gb-wls|ZM|85|EVE,NEW|h
+Mark Hughes|gb-wls|ST|88|MUN|i
+Paul McGrath|ie|ZIV|88|MUN,AVL|i
+Steve Finnan|ie|RV|84|LIV|h
+John O'Shea|ie|RV|83|MUN|h
+Denis Irwin|ie|LV|87|MUN|h
+George Weah|lr|ST|93|PSG,ACM|i
+Geremi|cm|RV|84|CHE|h
+Rigobert Song|cm|ZIV|84|LIV|h
+Lauren|cm|RV|86|ARS|h
+Roger Milla|cm|ST|89|ASM|i
+Taye Taiwo|ng|LV|83|OM|h
+Taribo West|ng|ZIV|85|ACM,INT|h
+Celestine Babayaro|ng|LV|84|CHE|h
+Finidi George|ng|RM|85||h
+Daniel Amokachi|ng|ST|84|EVE|h
+Lucas Radebe|za|ZIV|87||h
+Rabah Madjer|dz|ST|88||i
+Stephen Appiah|gh|ZM|84|JUV|h
+John Mensah|gh|ZIV|83|OL,SUN|h
+Emmanuel Eboué|ci|RV|84|ARS|h
+Didier Zokora|ci|ZDM|84|TOT|h
+Arthur Boka|ci|LV|82|VFB|h
+Guy Demel|ci|RV|82|HSV|h
+El Hadji Diouf|sn|RF|84|LIV|h
+Habib Beye|sn|RV|83|OM|h
+Mustapha Hadji|ma|ZOM|86|AVL|h
+Noureddine Naybet|ma|ZIV|86|TOT|h
+Mohamed Aboutrika|eg|ZOM|87||h
+Gheorghe Hagi|ro|ZOM|91|RMA,BAR|i
+Dan Petrescu|ro|RV|86|CHE|h
+Gheorghe Popescu|ro|ZIV|87|BAR|h
+Adrian Mutu|ro|ST|86|CHE,FIO|h
+Cristian Chivu|ro|LV|86|ROM,INT|h
+Ferenc Puskás|hu|ST|95|RMA|i
+Zbigniew Boniek|pl|ST|90|JUV|i
+Grzegorz Lato|pl|RF|89||i
+Kazimierz Deyna|pl|ZOM|89|MCI|i
+Josef Masopust|cz|ZM|90||i
+Antonín Panenka|cz|ZOM|87||h
+Tomáš Ujfaluši|cz|ZIV|85|FIO,ATM|h
+Zdeněk Grygera|cz|RV|83|JUV|h
+Siniša Mihajlović|rs|ZIV|88|INT,LAZ|i
+Dejan Savićević|me|ZOM|89|ACM|i
+Dragan Stojković|rs|ZOM|87|OM|h
+Vladimir Jugović|rs|ZM|86|LAZ,JUV|h
+Miroslav Đukić|rs|ZIV|86|VAL|h
+Mladen Krstajić|rs|ZIV|84|S04,SVW|h
+Anatolij Tymoschtschuk|ua|ZDM|84|FCB|h
+Oleh Blochin|ua|LF|91||i
+Jurij Schirkow|ru|LV|83|CHE|h
+Waleri Karpin|ru|RM|85|RSO|h
+Alexander Mostowoi|ru|ZOM|86||h
+Wiktor Onopko|ru|ZIV|84||h
+Krassimir Balakow|bg|ZOM|86|VFB|h
+Emil Kostadinow|bg|ST|84|FCB|h
+Preben Elkjær|dk|ST|88|KOE|i
+Jan Heintze|dk|LV|83|LEV|h
+Thomas Helveg|dk|RV|84|ACM|h
+Jan Mølby|dk|ZM|86|LIV|h
+Morten Olsen|dk|ZIV|88|KOE|i
+Jesper Grønkjær|dk|RF|83|CHE|h
+Christian Poulsen|dk|ZDM|84|S04|h
+Tomas Brolin|se|ZOM|87||h
+Patrik Andersson|se|ZIV|86|BMG,FCB|h
+Glenn Hysén|se|ZIV|85|LIV|h
+Roland Nilsson|se|RV|84||h
+Martin Dahlin|se|ST|86|BMG|h
+Henning Berg|no|ZIV|84|MUN|h
+Ronny Johnsen|no|ZIV|84|MUN|h
+Tore André Flo|no|ST|84|CHE|h
+John Carew|no|ST|84|VAL,AVL|h
+Eiður Guðjohnsen|is|ST|86|BAR,CHE|h
+Carlos Valderrama|co|ZOM|89||i
+Faustino Asprilla|co|ST|87|NEW|h
+Iván Córdoba|co|ZIV|86|INT|h
+Mario Yepes|co|ZIV|84|PSG,ACM|h
+Freddy Rincón|co|ZM|86|NAP|h
+Teófilo Cubillas|pe|ZOM|90||i
+Nolberto Solano|pe|RM|85|AVL,NEW|h
+Carlos Gamarra|py|ZIV|88|ATM,INT|i
+Francisco Arce|py|RV|87||h
+Roque Santa Cruz|py|ST|84|FCB|h
+Elías Figueroa|cl|ZIV|89||i
+Paolo Montero|uy|ZIV|87|JUV|h
+Juan Alberto Schiaffino|uy|ZOM|91|ROM,ACM|i
+Álvaro Pereira|uy|LV|83|INT|h
+Maxi Pereira|uy|RV|84||h
+Hugo Sánchez|mx|ST|91|ATM,RMA|i
+Zico|br|ZOM|94||i
+Romário|br|ST|94|BAR|i
+Bebeto|br|ST|90||i
+Dunga|br|ZDM|89|FIO,VFB|i
+Djalma Santos|br|RV|91||i
+Nílton Santos|br|LV|91||i
+Falcão|br|ZM|90|ROM|i
+Tostão|br|ST|91||i
+Aldair|br|ZIV|88|ROM|i
+Júnior|br|LV|89||i
+Branco|br|LV|86||h
+Careca|br|ST|90|NAP|i
+Leonardo|br|LV|87|PSG,ACM|h
+Juan|br|ZIV|85|LEV,ROM|h
+Juliano Belletti|br|RV|85|CHE,BAR|h
+Sylvinho|br|LV|84|ARS,BAR|h
+Cicinho|br|RV|83|RMA,ROM|h
+Cris|br|ZIV|85|OL|h
+Carlos Mozer|br|ZIV|87|OM|h
+Raí|br|ZOM|88|PSG|i
+Ricardo Gomes|br|ZIV|86|PSG|h
+Hilton|br|ZIV|83|OM|h
+Márcio Amoroso|br|ST|86|BVB|h
+Paulo Sérgio|br|ST|85|LEV,FCB|h
+Jorginho Amorim|br|RV|88|LEV,FCB|i
+Rafinha|br|RV|84|S04,FCB|h
+Ciriaco Sforza|ch|ZM|84|FCB,FCK|h
+Ludovic Magnin|ch|LV|82|SVW,VFB|h
+Stéphane Henchoz|ch|ZIV|84|LIV|h`;
 const KARTE=[],KKEY={};   // KARTE = alle Sammelkarten, KKEY = fester Schlüssel -> Nummer (bleibt auch nach Updates gleich)
 const KPOS={};            // dieselben Karten nach Position sortiert, für schnelles Suchen
 const LIGN={},LLAND={};   // Liga-Kürzel -> Name und Land
@@ -909,6 +1242,8 @@ const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];retu
   if(g==='e'){EVB[n]=o;return}if(alt)rein(Object.assign(alt,o));else rein(add(18000+i,o))});
  EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos,wt,sk]=l.split('|'),b=sk?tab[KKEY[sk]]?.value:EVB[n]||KKEY[n]!=null?EVB[n]||tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n,e.id);const id=2e4+j*200+i;e.ids.push(id);
   rein(add(id,{n:b.n,w:b.w,fr:b.fr,nat:b.nat,cl:b.cl,lg:b.lg,st:b.st,sr:b.r,sp:b.pos[0],pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev',...(wt?{wt:wt.split(',').map(Number)}:{})}))})});
+ // Zwei Schreibweisen, ein Spieler: So steht er nie doppelt im Team
+ for(const p of KARTE)p.n={'Dimitar Berbatov':'Dimitar Berbatow','Guti':'José María Gutiérrez'}[p.n]||p.n;
  Object.setPrototypeOf(PLAYERS,Object.create(Array.prototype,tab))}
 const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
 const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>!e.im&&e.von<=t&&t<=e.bis)};
