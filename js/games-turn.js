@@ -80,27 +80,41 @@ const eq=(a,b)=>flat(norm(a))===flat(norm(b));
 function tttFind(txt,x,y){const fit=q=>has(q,x)&&has(q,y),ok=PLAYERS.filter(fit),ok2=MORE.filter(fit),ex=q=>q.al.some(a=>eq(a,txt));
   const f=ok.find(ex)||ok2.find(ex);if(f)return f;if(PLAYERS.some(ex))return 0;
   return ok.find(q=>match(txt,q.al))||ok2.find(q=>match(txt,q.al))||(MORE.some(ex)||PLAYERS.some(q=>match(txt,q.al))?0:null)}
-const TC=['FCB','BVB','LEV','RBL','S04','SGE','BMG','SVW','HSV','VFB','WOB','RMA','BAR','ATM','MCI','MUN','LIV','CHE','ARS','TOT','JUV','INT','ACM','ROM','NAP','PSG','ASM'].map(c=>'c:'+c),TN=['de','fr','es','br','nl','it','ar','pt','gb-eng','hr'].map(c=>'n:'+c);
+const TC=['FCB','BVB','LEV','RBL','S04','SGE','BMG','SVW','HSV','VFB','WOB','RMA','BAR','ATM','MCI','MUN','LIV','CHE','ARS','TOT','JUV','INT','ACM','ROM','NAP','PSG','ASM'].map(c=>'c:'+c),TN=['de','fr','es','br','nl','it','ar','pt','gb-eng','hr','be','tr','pl','uy'].map(c=>'n:'+c);
+// Vereine mit genug bekannten Spielern, um in Leicht und Mittel eine Zeile zu tragen
+let bigC;const BIG=x=>(bigC??=TC.filter(c=>PLAYERS.filter(p=>p.r>=84&&has(p,c)).length>=12)).includes(x);
 G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Drei in einer Reihe',
- rules:['Wähle ein Feld und nenne einen Spieler, der zu Zeile und Spalte passt.','Vereine zählen für die ganze Karriere, auch bei Leihen. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Jeder hat pro Runde einen Tipp. Wer zweimal nichts gefunden hat oder zwei Felder zurückliegt, bekommt einen zweiten. Nach zwei Fehlversuchen verraten die Tipps mehr.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
- opts:[['n','Runden',[[1,'1'],[3,'3'],[5,'5']],1]],
+ rules:['Wähle ein Feld und nenne einen Spieler, der zu Zeile und Spalte passt.','Vereine zählen für die ganze Karriere, auch bei Leihen. Jeder Spieler gilt nur einmal. Kennt die App einen Namen nicht, darfst du es nochmal versuchen.','Leicht: große Vereine, viele bekannte Lösungen, drei Tipps. Mittel: zwei Tipps. Schwer: auch knifflige Felder, ein Tipp.','Der zweite Tipp für ein Feld zeigt dir vier Namen, einer davon passt. Liegst du zwei Felder zurück oder findet reihum keiner etwas, gibt es einen Tipp mehr.','Drei in einer Reihe gewinnen. Ab 4 Spielern spielt ihr in Teams.'],
+ opts:[['n','Runden',[[1,'1'],[3,'3'],[5,'5']],1],['d','Schwierigkeit',[[1,'Leicht'],[2,'Mittel'],[3,'Schwer']],0]],
+ // Je Stufe: bekannte Spieler je Kästchen, ab welcher Stärke sie zählen, Länder-Spalten von/bis, Tipps, Bedenkzeit
+ lv:g=>({1:{k:g.n===4?2:3,r:84,a:2,b:g.n,t:3,c:75000},2:{k:g.n===4?1:2,r:84,a:1,b:2,t:2,c:60000},3:{k:1,r:80,a:0,b:1,t:1,c:45000}})[g.d||1],
  team:i=>i,teams:()=>N(),
- start(g,o){g.rn=o.n;g.ri=0;g.st=rnd(N());this.go(g)},
+ start(g,o){g.rn=o.n;g.d=o.d||1;g.ri=0;g.st=rnd(N());this.go(g)},
  go(g){const n=g.n=N()>=3?4:3;let best=null;
-  const cnt={},q=(x,y)=>cnt[x+y]??=PLAYERS.filter(p=>has(p,x)&&has(p,y)).length,ex=x=>seen['tc:'+x]>seenN-8?1:0;
-  for(let t=0;t<4000;t++){const a=shuffle(TC),A=a.slice(0,n),b=shuffle([...a.slice(n,n*2-1),TN[rnd(TN.length)]]);
-   let mi=99,su=0;for(const x of A)for(const y of b){const k=q(x,y);mi=Math.min(mi,k);su+=Math.min(k,6)}
-   const e=A.concat(b).reduce((s,x)=>s+ex(x),0),s=Math.min(mi,5)*100+su-e*30;if(!best||s>best[0])best=[s,A,b];if(mi>=5&&e<2)break}
-  g.R=best[1];g.C=best[2];[...g.R,...g.C].forEach(x=>markSeen('tc',x));g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.ph='q';g.c=mk(45000)},
- tipsLeft(g,p){const c=t=>g.ce.filter(x=>x&&x[0]===t).length,m=this.team(p),back=Math.max(...range(this.teams()).map(c))-c(m);return 1+(g.mi[p]>=2||back>=2?1:0)-g.tu[p]},
+  // Jedes Kästchen braucht bekannte Spieler (ab Stärke 84 oder Legende), nicht irgendwen, der mal ausgeliehen war
+  const V=this.lv(g),cnt={},q=(x,y)=>cnt[x+y]??=PLAYERS.filter(p=>p.r>=V.r&&has(p,x)&&has(p,y)).length;
+  // Gesperrt: was in der letzten Runde dran war, Vereine auch aus der vorletzten. Gilt auch über Spiele hinweg
+  const old=store.get('tcl',[]),b1=old[0]||[],b2=old[1]||[],hit=x=>b1.includes(x)?x[0]==='c'?9:2:b2.includes(x)&&x[0]==='c'?3:0;
+  let got=0;for(let t=0;t<4500;t++){
+   // Vereine der letzten Runde sind tabu. Findet sich nichts, lieber etwas weniger Lösungen als eine Wiederholung
+   const st=Math.floor(t/900),kk=[V.k,Math.max(1,V.k-1),1,1,0][st],no=x=>x[0]==='c'&&st<4&&hit(x)>3;if(best&&t%900===0)break;
+   const A=shuffle(TC.filter(x=>!no(x)&&(g.d===3||n===4||BIG(x)))).slice(0,n),fit=m=>[...TC,...TN].filter(y=>!A.includes(y)&&!no(y)&&A.every(x=>q(x,y)>=m));
+   let f=fit(kk);if(f.length<n)continue;f=shuffle(f).sort((x,y)=>hit(x)-hit(y));const nn=V.a+rnd(V.b-V.a+1),na=f.filter(y=>y[0]==='n'),b=shuffle([...na.slice(0,nn),...f.filter(y=>y[0]==='c'),...na.slice(nn)].slice(0,n));if(b.length<n)continue;
+   let mi=99,su=0;for(const x of A)for(const y of b){const k=q(x,y);mi=Math.min(mi,k);su+=Math.min(k,5)}
+   const s=Math.min(mi,V.k)*100+(g.d===3?0:Math.min(su/n/n,3.5)*25)-A.concat(b).reduce((z,x)=>z+hit(x),0)*8+rnd(110);if(!best||s>best[0])best=[s,A,b];if(++got>11)break}
+  g.R=best[1];g.C=best[2];store.set('tcl',[[...g.R,...g.C],b1]);g.ce=Array(n*n).fill(null);g.turn=(g.st+g.ri)%N();g.last=null;g.ms=0;g.mi=PT().map(()=>0);g.tu=PT().map(()=>0);g.tips={};g.ph='q';g.c=mk(this.lv(g).c)},
+ tipsLeft(g,p){const c=t=>g.ce.filter(x=>x&&x[0]===t).length,m=this.team(p),back=Math.max(...range(this.teams()).map(c))-c(m);
+  // Tipps je nach Stufe, einer mehr bei Rückstand und einer je Durchgang, in dem keiner etwas gefunden hat
+  return this.lv(g).t+(back>=2?1:0)+Math.floor(g.ms/N())-g.tu[p]},
  // Tipp: der bekannteste passende Spieler, der noch frei ist
  tip(g,p,k){const key=p+'.'+k,old=g.tips[key],lv=g.mi[p]>=2||old?2:1;if(!(k>=0&&k<g.ce.length)||g.ce[k]||this.tipsLeft(g,p)<1||old?.[1]===2)return false;
   const x=g.R[Math.floor(k/g.n)],y=g.C[k%g.n],used=g.ce.filter(Boolean).map(c=>norm(tp(c[1]).n)),fit=q=>has(q,x)&&has(q,y)&&!used.includes(norm(q.n));
   const q=old?tp(old[0]):PLAYERS.filter(fit).sort((a,b)=>b.r-a.r)[0]||MORE.find(fit);if(!q)return false;
   const cl=q.cl.filter(c=>'c:'+c!==x&&'c:'+c!==y).slice(0,2).map(c=>CLUB[c]),n=q.nat&&y!=='n:'+q.nat?NAT[q.nat]:'';
   let s=[q.pos?POSN[q.pos[0]]:'',n&&'aus '+n,cl.length?'auch bei '+cl.join(' und '):''].filter(Boolean).join(', ');
-  if(lv===2||!s)s+=(s?'. ':'')+'Name: '+q.n.split(' ').map(w=>w[0]+'·'.repeat(w.length-1)).join(' ');
-  g.tips[key]=[q.id,lv,s];g.tu[p]++;fx(g,'pop')},
+  // Zweite Stufe: vier Namen zur Auswahl, die falschen passen nur zu einer der beiden Seiten
+  let o=null;if(lv===2||!s){const z=shuffle(PLAYERS.filter(p=>p.r>=84&&p.id!==q.id&&has(p,x)!==has(p,y)&&!used.includes(norm(p.n))));o=shuffle([q.n,...z.slice(0,3).map(p=>p.n)])}
+  g.tips[key]=[q.id,o?2:1,s,o];g.tu[p]++;fx(g,'pop')},
  act(g,p,t,v){if(g.ph!=='q'||p!==g.turn)return false;if(t==='tip')return this.tip(g,p,v);if(t==='pass'){this.miss(g,-1,'gepasst');return}
   if(t!=='try')return false;const [k,s]=v||[];if(!(k>=0&&k<g.ce.length)||g.ce[k])return false;const txt=String(s||'').trim().slice(0,40);if(!txt)return false;
   const x=g.R[Math.floor(k/g.n)],y=g.C[k%g.n],used=g.ce.filter(Boolean).map(c=>norm(tp(c[1]).n));
@@ -113,14 +127,14 @@ G.ttt={max:3,rot:g=>Math.floor((g.tc||0)/N()),name:'Fußball-TicTacToe',tag:'Dre
   const w=this.won(g);if(w){g.win=w;PT().forEach((_,i)=>{if(this.team(i)===this.team(p))g.sc[i]+=3});return this.end(g,this.team(p))}
   if(g.ce.every(Boolean))return this.full(g);this.adv(g)},
  miss(g,k,s){const nm=c=>c[0]==='n'?NAT[c.slice(2)]:CLUB[c.slice(2)];g.last=[g.turn,s,0,k<0?'':nm(g.R[Math.floor(k/g.n)])+' und '+nm(g.C[k%g.n])];fx(g,'no');g.ms++;g.mi[g.turn]++;if(g.ms>=N()*4)return this.full(g);this.adv(g)},
- adv(g){g.turn=(g.turn+1)%N();g.c=mk(45000)},
+ adv(g){g.turn=(g.turn+1)%N();g.c=mk(this.lv(g).c)},
  full(g){const c=range(this.teams()).map(t=>g.ce.filter(x=>x&&x[0]===t).length),m=Math.max(...c),w=c.filter(x=>x===m).length===1?c.indexOf(m):-1;PT().forEach((_,i)=>g.sc[i]+=w<0?1:this.team(i)===w?2:0);g.win=null;this.end(g,w)},
  end(g,w){g.wt=w;g.ph='rev';g.r=mk(15000)},
  won(g){const n=g.n,at=(r,c)=>r>=0&&c>=0&&r<n&&c<n?g.ce[r*n+c]:null;for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const [a,b] of [[0,1],[1,0],[1,1],[1,-1]]){const l=[0,1,2].map(i=>[r+a*i,c+b*i]);const v=l.map(q=>at(...q));if(v.every(Boolean)&&v[0][0]===v[1][0]&&v[1][0]===v[2][0])return l.map(([x,y])=>x*n+y)}return null},
  next(g){g.ri++;if(g.ri>=g.rn)return finish(g);this.go(g)},
  tick(g){if(g.ph==='q'&&due(g.c)){this.miss(g,-1,'Zeit abgelaufen');return true}},
- right:g=>`Runde ${g.ri+1} / ${g.rn}`,
- tipBox(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return `${t?`<p class="tip"><b>Tipp</b> ${esc(t[2])}</p>`:''}${l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Mehr verraten':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''}`},
+ right:g=>`${['Leicht','Mittel','Schwer'][(g.d||1)-1]} · ${g.ri+1} / ${g.rn}`,
+ tipBox(g,p,k){const t=g.tips[p+'.'+k],l=this.tipsLeft(g,p);return `${t?`${t[2]?`<p class="tip"><b>Tipp</b> ${esc(t[2])}</p>`:''}${t[3]?`<div class="t4">${t[3].map(n=>`<button class="btn line" data-a="try" data-v="${j([k,n])}" data-p="${p}">${esc(n)}</button>`).join('')}</div>`:''}`:''}${l>0&&t?.[1]!==2?`<button class="btn line tipb" data-a="tip" data-v="${k}" data-p="${p}">${t?'Vier Namen zeigen':'Tipp für dieses Feld'} (${l} übrig)</button>`:!t?'<p class="hint">Kein Tipp mehr übrig</p>':''}`},
  view(g){const rev=g.ph==='rev',my=!rev&&(LOCAL||MU()===g.turn);const hd=c=>c[0]==='n'?`${flag(c.slice(2))}<span>${NAT[c.slice(2)]}</span>`:`${crest(CLUB[c.slice(2)])}<span>${CLUB[c.slice(2)]}</span>`;
   if(UI.sel!=null&&(g.ce[UI.sel]||!my))UI.sel=null;const tc=t=>t===undefined?'':pc(t),tn=pn;const l=g.last;
   return `<div class="ttt" style="--n:${g.n}"><div class="co">${icon('ttt')}</div>${g.C.map(c=>`<div class="h">${hd(c)}</div>`).join('')}${range(g.n).map(r=>`<div class="h">${hd(g.R[r])}</div>`+range(g.n).map(c=>{const k=r*g.n+c,x=g.ce[k];return x?`<div class="cell on ${g.win?.includes(k)?'w':''}" style="--c:${tc(x[0])}">${face(tp(x[1]).n,'sm')}<b>${esc(tp(x[1]).n)}</b></div>`:`<button class="cell ${UI.sel===k?'sel':''}" data-u="sel" data-v="${k}" ${my?'':'disabled'} aria-label="Feld ${k+1}"></button>`}).join('')).join('')}</div>
