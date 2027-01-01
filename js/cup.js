@@ -48,7 +48,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  club(g,key){this.foe(CLUB[key]);const b=PT()[1];b.pat=kitFuer(key,PT()[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==PT()[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)-d(y))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
  act(g,p,t,v){
   if(p)return false;const q=g.sq[0];
-  if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);return}
+  if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);if(g.m==='l'&&K.li){g.li.of=K.li.of=Date.now();saveK()}return}
   if(t==='auf'&&g.ph==='tree'){g.mt=null;g.bk='m';g.who=[0];g.rdy=[0,0];g.ph='brk';g.c=null;return}
   if(t==='weiter'&&g.ph==='erg')return this.on(g);
   if(g.ph==='klau'&&t==='klau'){if(v>=0){if(!g.sq[1].some(x=>x&&x[0]===v)||q.some(x=>x&&PLAYERS[x[0]].n===PLAYERS[v].n))return false;klauRein(g,v);fx(g,'bid')}this.opp(g);g.ph='tree';return}
@@ -77,7 +77,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   // Elfmeterschießen: fünf Schützen, danach einer gegen einen. Gute Schützen und Torhüter sind etwas besser
   if(a===b&&(g.m!=='l'||g.li.rel)){const d=(this.str(g,0).f-this.str(g,1).f)*.008,s=[[],[]];let i=0,w=-1;while(w<0){for(const k of [0,1]){s[k].push(Math.random()<.76+(k?-d:d)?1:0);const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0)),r0=Math.max(0,5-s[0].length),r1=Math.max(0,5-s[1].length);if(i<5?(x>y+r1||y>x+r0):k&&x!==y){w=x>y?0:1;break}}i++;if(i===5&&w<0){const [x,y]=s.map(l=>l.reduce((m,n)=>m+n,0));if(x!==y)w=x>y?0:1}}g.pn=s;g.win=w===0}
   else g.win=a>b;statPlus(g,0,0,g.m==='l'?[K.t[g.ti]?.st,K.li.st]:g.m==='b'?[K.t[g.ti]?.st]:[g.sta??={}],1);if(!S.un)zaehlSpiel(g);if(g.m==='b')bossHau(g);g.ph='erg';g.c=null;fx(g,'schluss')},
- on(g){this.elfZur(g);if(g.m==='l'){g.li.rel?ligaRel(g.win):ligaSpiel(g.er2);setTimeout(()=>{zumKlub('liga');render()});return}
+ on(g){this.elfZur(g);if(g.m==='l'){ligaZu();g.li.of=0;g.li.rel?ligaRel(g.win):ligaSpiel(g.er2);setTimeout(()=>{zumKlub('liga');render()});return}
   if(g.m==='b'){setTimeout(()=>{zumKlub('boss');render()});return}
   g.old.push([PT()[1].n,...g.er2,g.pn?.map(l=>l.reduce((a,b)=>a+b,0))||null]);
   if(g.win){g.wn++;g.rd++}

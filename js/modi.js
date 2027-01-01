@@ -67,7 +67,7 @@ const bossSch=(L,m=999)=>L.filter(x=>x.save&&x.s===1&&x.m<=m).length;
 function bossHau(g){const B=bossK(),G1=Object.assign(Object.create(g),{mi:0}),L=Object.create(Live);L.key=null;L.ready(G1);const t=g.er2[0],s=bossSch(L.n),v=B.lp;if(B.s)return;
  B.lp=g.win?0:Math.max(0,v-t*BTOR-s*BSCH);g.bs={v,n:B.lp,t,s};
  if(v>50&&B.lp<=50){gibPack(['spez']);melde('Boss angeschlagen','Ein Spezial-Pack für dich',1)}
- if(!B.lp){B.s=1;gibPack([...BL]);melde('Boss besiegt','Zwei Legenden- und zwei Spezial-Packs für dich',1)}saveK()}
+ if(!B.lp){B.s=1;K.s.bo=(K.s.bo||0)+1;gibPack([...BL]);melde('Boss besiegt','Zwei Legenden- und zwei Spezial-Packs für dich',1)}saveK()}
 const vLp=(v,von,id='')=>`<div class="lpb ${v<=30?'rot':''}" role="img" aria-label="Boss hat noch ${v} Prozent Leben"><span><b>Boss</b><strong ${id?'id="blz"':''}>${v} %</strong></span><div><i ${id?'id="bli"':''} style="--v:${v/100};--w:${(von??v)/100}"></i><u></u></div></div>`;
 const vHau=g=>g.bs?`<div class="hau">${vLp(g.bs.n,g.bs.v)}<p>${g.win?'Sieg: Der Boss geht sofort zu Boden.':g.bs.v===g.bs.n?'Kein Treffer. Sein Leben bleibt gleich.':[g.bs.t?`${g.bs.t} ${g.bs.t===1?'Tor':'Tore'} −${g.bs.t*BTOR} %`:'',g.bs.s?`${g.bs.s} ${g.bs.s===1?'gehaltener Schuss':'gehaltene Schüsse'} −${g.bs.s*BSCH} %`:''].filter(Boolean).join(', ')}</p></div>`:'';
 // ===== Anzeige =====

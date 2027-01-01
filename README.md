@@ -9,7 +9,7 @@ Die Spielerfotos stammen von Wikimedia Commons. Urheber und Lizenz jedes Bildes 
 - `js/data/karten.js`: Sammelkarten und Events mit Datum. Neue Events in `EVENTS` ergänzen (`von`, `bis`, Karten als `Name|Wert|Position`, `d` = Kartendesign).
 - `js/data/fc.js`: 19.789 Spieler aus 63 Ligen, Werte aus github.com/LakshmiKanth11/EA_FC_ANALYSIS. Nur im Draft-Bereich, die Minispiele bleiben bei den Top-5-Ligen.
 - `js/karte.js` und `klub.css`: Kartendesigns und Aussehen. `js/walkout.js`: Pack-Animation.
-- `js/klub.js`: Klub, Packs, Sammlung, Liga, Statistik. `js/ziele.js`: Tagesziele, Gratis-Pack, Level, Sichern und Laden.
+- `js/klub.js`: Klub, Packs, Sammlung, Liga, Statistik. `js/erfolge.js`: Trophäen, erspielte Trikots, Tagesbelohnung. `js/ziele.js`: Tagesziele, Gratis-Pack, Level, Sichern und Laden.
 - `js/cup.js`: Draft mit vier Runden und Team-Duell. Chemie: `chemT` in `js/games-big.js`.
 - `js/ton.js`: Musik und Effekte, komplett im Gerät erzeugt.
 
