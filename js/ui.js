@@ -1,6 +1,6 @@
 const CREDITS='<p>'+Object.entries(PHOTO).map(([k,p])=>esc(k.replace('st:',''))+': '+esc(p.c.replace(/^Foto: |, via Wikimedia Commons$/g,''))).join('<br>')+'</p>';
 // Bildschirme, Eingaben, Zeichentakt
-const ORDER=['kader','draft','quiz','ttt','elfer','blick','karussell','hagel','wo','liste','hl','wer','imp'];
+const ORDER=['kader','draft','traum','quiz','ttt','elfer','blick','karussell','hagel','wo','liste','hl','wer','imp'];
 const hn=i=>esc(S.pl[i]?.n||'?'),hc=i=>COL[S.pl[i]?.c??0];
 const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#94701f"/></linearGradient></defs><g fill="url(#gd)"><path d="M10 5h28l3 17H7z"/><path d="M21 22h6l3 22H18z"/></g><g fill="#0c0a09"><circle cx="16" cy="10.500" r="2.700"/><circle cx="24" cy="10.500" r="2.700"/><circle cx="32" cy="10.500" r="2.700"/><circle cx="15" cy="17.500" r="2.700"/><circle cx="24" cy="17.500" r="2.700"/><circle cx="33" cy="17.500" r="2.700"/></g></svg>';
 const canCtl=()=>BOSS();
@@ -9,7 +9,7 @@ UI.loc.forEach((p,i)=>{if(!(p.c>=0)||UI.loc.some((q,k)=>k<i&&q.c===p.c))p.c=rang
 
 function vHome(){
   const old=UI.old;
-  return `<section class="home"><div class="brand">${LOGO}<h1>Flutlicht</h1><p>Fußball-Minispiele für 2 bis 8 Spieler</p></div>
+  return `<section class="home"><div class="brand">${LOGO}<h1>Flutlicht</h1><p>Fußball-Minispiele für 2 bis 8 Spieler</p></div>${UI.pre?'':vArea(0)}
   <div class="panel me">${vWant()}<div class="you">${jersey(COL[store_me.c||0],store_me.num,store_me.pat)}<div class="flds"><label>Dein Name<input id="mn" data-i="n" maxlength="14" value="${esc(store_me.n)}" placeholder="Name eingeben" autocomplete="off"></label><label class="nr">Nr.<input id="mz" data-i="num" inputmode="numeric" maxlength="2" value="${store_me.num}"></label></div></div>
    ${vKit(store_me.c||0,store_me.pat,[])}
    ${UI.err?`<p class="err">${esc(UI.err)}</p>`:UI.pre?`<p class="note">Du bist in den Raum ${esc(UI.pre)} eingeladen. Gib deinen Namen ein und tippe auf Beitreten.</p>`:''}
@@ -74,17 +74,17 @@ function vHub(){
 
 function vIntro(){const k=S.g.k,g=G[k],o={...defaults(k),...S.opt[k]};
   return `<section class="intro"><div class="panel"><div class="ttl">${icon(k)}<div><h2>${g.name}</h2><p>${g.tag}</p></div></div><ol>${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol>
-  ${g.opts.map(([id,l,vs])=>`<div class="opt"><span>${l}</span><div>${vs.map(([v,t])=>`<button data-a="opt" data-v="${j([k,id,v])}" class="${o[id]===v?'on':''}" ${BOSS()?'':'disabled'}>${t}</button>`).join('')}</div></div>`).join('')}
+  ${(g.opts||[]).map(([id,l,vs])=>`<div class="opt"><span>${l}</span><div>${vs.map(([v,t])=>`<button data-a="opt" data-v="${j([k,id,v])}" class="${o[id]===v?'on':''}" ${BOSS()?'':'disabled'}>${t}</button>`).join('')}</div></div>`).join('')}
   ${vTline(k)}
   ${BOSS()?btn('Anpfiff','begin',null,'gold wide')+(S.md==='wheel'?btn('Nochmal drehen','wheel',null,'link'):'')+btn('Anderes Spiel','hub',null,'link'):`<p class="say">Warte auf den Anpfiff von ${hn(0)}</p>`}</div></section>`}
 
 function vEnd(){const r=S.res,g=G[r.k],f=v=>g.fin?g.fin(null,v):v,o=range(N()).sort((a,b)=>r.sc[b]-r.sc[a]),w=o.filter(i=>r.sc[i]===r.sc[o[0]]);
   return `<section class="end"><small>${g.name}</small><h1>${w.length===N()?'Unentschieden':w.map(pn).join(' & ')+(w.length>1?' gewinnen':' gewinnt')}</h1>
   <div class="pod">${o.slice(0,4).map(i=>{const p=1+r.sc.filter(x=>x>r.sc[i]).length;return `<div class="p${p}" style="--c:${pc(i)}">${jersey(pc(i),S.pl[i].num,S.pl[i].pat)}<b>${pn(i)}</b>${PT()[i].m?`<small>${PT()[i].m.map(k=>esc(S.pl[k].n)).join(', ')}</small>`:''}<div class="bl"><i>${p}</i><span>${f(r.sc[i])}</span><em>+${r.add[i]} Gesamt</em></div></div>`}).join('')}</div>
-  <h2>Gesamtwertung</h2>${vStand()}${BOSS()?(S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide')+btn('Zum Hauptmenü','hub',null,'dark wide'):btn('Zum Hauptmenü','hub',null,'gold wide'))+btn(`${g.name} nochmal`,'pick',r.k,'line wide'):`<p class="say">Gleich geht’s weiter</p>`}</section>`}
+  ${onlineLohn()}<h2>Gesamtwertung</h2>${vStand()}${BOSS()?(S.md==='wheel'?btn('Glücksrad drehen','wheel',null,'gold wide')+btn('Zum Hauptmenü','hub',null,'dark wide'):btn('Zum Hauptmenü','hub',null,'gold wide'))+btn(`${g.name} nochmal`,'pick',r.k,'line wide'):`<p class="say">Gleich geht’s weiter</p>`}</section>`}
 
 function vGame(){const g=S.g,rot=S.un&&G[g.k].rot&&g.ph!=='rev';const sp=rot?(g.turn!=null?[g.turn]:g.or?g.or[g.i]:range(N())).map(u=>[u,speaker(u)]):[];
-  return `<section class="game g-${g.k}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
+  return `<section class="game g-${g.k}${g.k==='cup'||g.k==='traum'?' g-draft':''}">${sp.length?`<p class="spk">${sp.map(([u,i])=>`<span style="--c:${pc(u)}">${i===ME&&!LOCAL?'<b>Du</b> spielst jetzt für dein Team':`<b>${hn(i)}</b> spielt für ${pn(u)}`}</span>`).join('')}</p>`:''}${G[g.k].view(g)}${vSolve(g)}</section>`}
 function vSolve(g){if(!canSolve(g)||(!LOCAL&&ME<0))return '';const k=solveKey(g);
   if(LOCAL)return `<div class="slv"><button class="btn line ${UI.sv===k?'on':''}" data-u="solve" data-v="null">${UI.sv===k?'Wirklich auflösen? Nochmal tippen':'Auflösen'}</button></div>`;
   const v=g.so?.k===k?g.so.v.filter(i=>S.pl[i]?.on):[],me=v.includes(ME),n=voters().length,o=v.filter(i=>i!==ME);
@@ -111,22 +111,22 @@ function vChat(){if(!UI.chat||!S||LOCAL)return '';return `<div class="chat" data
   ${ME<0?'<p class="hint">Zuschauer können nur mitlesen.</p>':`<div class="emos">${EMO.map(e=>`<button data-u="emo" data-v="${e}" aria-label="${e} senden">${e}</button>`).join('')}</div>
   <form data-f="chat" data-p="0"><input id="chi" maxlength="140" placeholder="Nachricht schreiben" autocomplete="off" enterkeyhint="send"><button class="btn gold">Senden</button></form>`}</div>`}
 if(window.visualViewport){const f=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+'px');visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
-function vMenu(){if(UI.kit13)return vDK();if(UI.ask){const t={stop:['Spiel beenden?','Der aktuelle Stand zählt dann für die Gesamtwertung.'],hub:['Spiel abbrechen?','Dieses Spiel zählt dann nicht.'],lobby:['Neuen Abend starten?','Die Gesamtwertung wird gelöscht.'],leave:['Wirklich raus?',LOCAL?'Die Runde ist dann vorbei.':'Die anderen spielen ohne dich weiter. Mit dem Code kommst du wieder rein.']}[UI.ask];
+function vMenu(){if(UI.kit13)return vDK();if(UI.ask){const t={stop:['Spiel beenden?','Der aktuelle Stand zählt dann für die Gesamtwertung.'],hub:['Spiel abbrechen?','Dieses Spiel zählt dann nicht.'],lobby:['Neuen Abend starten?','Die Gesamtwertung wird gelöscht.'],leave:['Wirklich raus?',S?.solo?(S.g.m==='l'?'Das Ligaspiel beginnt später wieder von vorn.':'Den Draft kannst du später fortsetzen.'):LOCAL?'Die Runde ist dann vorbei.':'Die anderen spielen ohne dich weiter. Mit dem Code kommst du wieder rein.']}[UI.ask];
    return `<div class="ov"><div class="panel"><h2>${t[0]}</h2><p>${t[1]}</p><div class="two"><button class="btn gold" data-u="yes">Ja</button><button class="btn dark" data-u="no">Nein</button></div></div></div>`}
   if(!UI.menu)return '';const g=S?.g&&G[S.g.k];
-  return `<div class="ov" data-u="close"><div class="panel" data-stop>${S&&!LOCAL?`<p class="hint">Raumcode <b class="cd">${esc(S.code)}</b></p>${vNet()}<button class="btn line wide" data-u="inv">Freunde einladen</button>`:''}${S&&BOSS()?'<button class="btn gold wide" data-u="gm">Spiel auswählen</button>':''}<button class="btn dark wide" data-u="snd">Ton: ${snd.on?'an':'aus'}</button>${g?`<details><summary>Regeln: ${g.name}</summary><ol>${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol></details>`:''}
-  ${S&&BOSS()&&S.ph==='game'?`<button class="btn dark wide" data-u="ask" data-v="stop">Spiel jetzt werten</button><button class="btn dark wide" data-u="ask" data-v="hub">Spiel abbrechen</button>`:''}${S?`<button class="btn dark wide" data-u="ask" data-v="leave">Runde verlassen</button>`:''}<details><summary>Quellen</summary><p>Karte: Natural Earth (gemeinfrei). Flaggen: flag-icons (MIT). ${Object.keys(PHOTO).length?'Fotos: Wikimedia Commons, verkleinert, Nachweise siehe unten.':''} Marktwerte, Startpreise und Spielerstärken sind Spielwerte, keine amtlichen Zahlen.</p></details><details><summary>Fotonachweise</summary>${CREDITS}</details><button class="btn ${S&&BOSS()?'dark':'gold'} wide" data-u="close">Schließen</button></div></div>`}
+  return `<div class="ov" data-u="close"><div class="panel" data-stop>${S&&!LOCAL?`<p class="hint">Raumcode <b class="cd">${esc(S.code)}</b></p>${vNet()}<button class="btn line wide" data-u="inv">Freunde einladen</button>`:''}${S&&!S.solo&&BOSS()?'<button class="btn gold wide" data-u="gm">Spiel auswählen</button>':''}<button class="btn dark wide" data-u="snd">Ton: ${snd.on?'an':'aus'}</button>${g?`<details><summary>Regeln: ${g.name}</summary><ol>${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol></details>`:''}
+  ${S&&!S.solo&&BOSS()&&S.ph==='game'?`<button class="btn dark wide" data-u="ask" data-v="stop">Spiel jetzt werten</button><button class="btn dark wide" data-u="ask" data-v="hub">Spiel abbrechen</button>`:''}${S?`<button class="btn dark wide" data-u="ask" data-v="leave">Runde verlassen</button>`:''}<details><summary>Quellen</summary><p>Karte: Natural Earth (gemeinfrei). Flaggen: flag-icons (MIT). ${Object.keys(PHOTO).length?'Fotos: Wikimedia Commons, verkleinert, Nachweise siehe unten.':''} Marktwerte, Startpreise und Spielerstärken sind Spielwerte, keine amtlichen Zahlen.</p></details><details><summary>Fotonachweise</summary>${CREDITS}</details><button class="btn ${S&&BOSS()?'dark':'gold'} wide" data-u="close">Schließen</button></div></div>`}
 
 function render(){
   chatSync();const ml=CH.log.at(-1)?.[0];
   let h='',r='';
-  if(!S){h=UI.home==='local'?vLocal():UI.home==='back'?`<section class="home"><div class="panel me"><h2>Zurück in deine Runde …</h2><button class="btn dark wide" data-u="quit">Abbrechen</button></div></section>`:UI.home==='wait'?`<section class="home"><div class="panel me"><h2>Raum ${esc(UI.code)}</h2><p class="hint">${UI.err?esc(UI.err):'Suche den Gastgeber …'}</p><button class="btn dark wide" data-u="home">Zurück</button></div></section>`:vHome()}
+  if(!S){h=UI.home==='klub'?vKlub():UI.home==='local'?vLocal():UI.home==='back'?`<section class="home"><div class="panel me"><h2>Zurück in deine Runde …</h2><button class="btn dark wide" data-u="quit">Abbrechen</button></div></section>`:UI.home==='wait'?`<section class="home"><div class="panel me"><h2>Raum ${esc(UI.code)}</h2><p class="hint">${UI.err?esc(UI.err):'Suche den Gastgeber …'}</p><button class="btn dark wide" data-u="home">Zurück</button></div></section>`:vHome()}
   else{h={lobby:vLobby,hub:vHub,intro:vIntro,game:vGame,end:vEnd}[S.ph]();if(S.ph==='game')r=G[S.g.k].right(S.g)}
-  const t=S?.g?G[S.g.k].name:'Flutlicht';
+  const t=S?.solo?{d:'Draft',l:'Liga',t:'Dream-Team'}[S.g.m]:S?.g?G[S.g.k].name:'Flutlicht';
   document.body.className=(S?S.ph:'start')+(S?.g?' k-'+S.g.k:'');
   morph($('#app'),`<header class="top ${S&&!LOCAL?'ch':''}" data-k="top"><div class="l">${S&&S.ph!=='lobby'?`<button class="mbtn hmb" data-u="main" aria-label="Hauptmenü">${HOME}</button>`:LOGO}<b>${t}</b></div><div class="r">${r?`<span class="inf">${r}</span>`:''}${S&&!LOCAL&&S.ph!=='game'?`<button class="mbtn shb" data-u="inv" aria-label="Freunde einladen">${SHARE}</button>`:''}${S&&!LOCAL?`<button class="mbtn chb" data-u="chat" aria-label="Chat${CH.un?`, ${CH.un} neu`:''}">${CHI}${CH.un?`<em>${CH.un>9?'9+':CH.un}</em>`:''}</button>`:''}<button class="mbtn" data-u="menu" aria-label="Menü"><i></i><i></i><i></i></button></div></header>
    ${S&&!HOST&&(UI.lost||ME<0)?`<p class="warn" data-k="warn">${UI.lost?'Verbindung unterbrochen. Gleich geht es weiter …':'Du schaust zu. Mitspielen geht ab der nächsten freien Runde.'}</p>`:''}
-   <main data-k="m${S?S.ph+(S.g?.k||''):UI.home}">${h}</main><div data-k="ov">${vInvite()||vGames()||vMenu()||vPage()}</div><div data-k="cho">${vChat()}</div>`);
+   <main data-k="m${S?S.ph+(S.g?.k||''):UI.home+(UI.home==='klub'?UI.kt||'':'')}">${h}</main><div data-k="ov">${vInvite()||vGames()||vMenu()||vPage()}</div><div data-k="cho">${vChat()}</div>`);
   if(UI.chat){if(UI.cl!==ml){UI.cl=ml;const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}return}UI.cl=null;
   const a=$('.auto');if(a&&UI.foc!==a.id){UI.foc=a.id;a.value='';a.focus({preventScroll:innerWidth>700})}else if(!a)UI.foc=null;
 }
@@ -173,7 +173,7 @@ let jt;async function joinRoom(c){c=String(c).toUpperCase().trim();if(!store_me.
   clearTimeout(jt);jt=setTimeout(()=>{if(!S){UI.err='Noch kein Gastgeber im Raum. Ich suche weiter, du kommst automatisch rein. Der Gastgeber muss das Spiel offen auf dem Bildschirm haben. Stimmt der Code?';render()}},9000);
   try{await Net.join(c,false,{id:MYID,n:store_me.n.trim(),num:store_me.num,pat:store_me.pat,dk:dkp(),c:store_me.c||0},onPeers);here('G',c);UI.pre=''}catch(e){console.warn(e);UI.home='start';UI.err='Keine Verbindung zum Server. Prüf dein Internet und versuch es noch einmal.'}
   UI.busy=false;render()}
-function leave(){clearTimeout(jt);if(HOST)store.set('host',null);HD=null;UI.ht=0;Net.leave();S=null;HOST=LOCAL=false;ME=-1;UI.home='start';UI.err='';UI.old=null;UI.pre='';UI.inv=false;here('');render()}
+function leave(){clearTimeout(jt);if(S?.solo){zumKlub(S.g.m==='l'?'liga':S.g.m==='t'?'team':'heim');return render()}if(HOST)store.set('host',null);HD=null;UI.ht=0;Net.leave();S=null;HOST=LOCAL=false;ME=-1;UI.home='start';UI.err='';UI.old=null;UI.pre='';UI.inv=false;here('');render()}
 async function resume(){const o=UI.old;UI.old=null;if(!o)return;HOST=true;LOCAL=o.LOCAL;S=o.S;sq=o.sq||{};ME=LOCAL?0:Math.max(0,S.pl.findIndex(x=>x.id===(o.id||MYID)));secretClear();if(o.x)for(const k in secret)secret[k]=o.x[k]||{};else if(S.g?.in)S.g.in={};HT=o.HT?o.HT+1:Date.now();if(!LOCAL)hold=Date.now()+2e4;UI.home='start';
   if(!LOCAL){S.pl[ME].id=MYID;try{await Net.join(S.code,ME===0,pub(),onPeers);hold=S.pl.length>1?Date.now()+1500:0}catch(e){console.warn(e);S=null;HOST=false;hold=0;UI.old=o;UI.err='Fortsetzen hat nicht geklappt. Versuch es gleich noch einmal.';return render()}}if(HOST){here(LOCAL?'L':'H',S.code);commit()}}
 function secretClear(){for(const k in secret)secret[k]={}}
@@ -199,11 +199,12 @@ const U={
   want(v){UI.want=UI.want===v?'':v;if(UI.want&&innerWidth<=760)scrollTo({top:0,behavior:'smooth'})},gm(){UI.gm=true;UI.menu=false},gmx(){UI.gm=false},go(k){UI.gm=false;UI.want='';send('pick',k)},
   inv(){UI.inv=true;UI.menu=false;UI.copied=0},invx(){UI.inv=false},quit(){UI.stop=true;UI.home='start';here('')},share(){shareCtl?.set({open:true}).catch(e=>console.warn('Teilen',e))},
   copy(){const t=inviteText(),i=$('#il');const fb=()=>{i.focus();i.select();let ok=false;try{ok=document.execCommand('copy')}catch{}UI.copied=ok?1:2;render()};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{UI.copied=1;render()},fb);else fb()},
-  main(){if(S.ph==='hub'){UI.pg='';scrollTo({top:0,behavior:'smooth'})}else if(BOSS()&&S.ph!=='game')send('hub');else UI.pg='main'},pg(v){UI.pg=v},pgx(){UI.pg=UI.pg!=='main'&&S?.ph==='game'?'main':''},ki(v){UI.ki=v},quitg(){UI.pg='';send('hub')},
+  main(){if(S.solo)S.g.m==='t'||S.g.ph==='ende'?leave():UI.ask='leave';else if(S.ph==='hub'){UI.pg='';scrollTo({top:0,behavior:'smooth'})}else if(BOSS()&&S.ph!=='game')send('hub');else UI.pg='main'},pg(v){UI.pg=v},pgx(){UI.pg=UI.pg!=='main'&&S?.ph==='game'?'main':''},ki(v){UI.ki=v},quitg(){UI.pg='';send('hub')},
   chat(){UI.chat=!UI.chat;CH.un=0},emo(v){UI.chat=false;send('chat',v)},
   menu(){UI.menu=!UI.menu},close(){UI.menu=false},snd(){snd.on=!snd.on;store.set('snd',snd.on);snd.ok()},ask(v){UI.ask=v;UI.menu=false},no(){UI.ask=null},
   yes(){const a=UI.ask;UI.ask=null;a==='leave'?leave():a==='lobby'&&LOCAL?(S.tot=S.pl.map(()=>0),S.hist=[],commit()):send(a,null)},
   ready(v){UI.ready=v;UI.pin=null},sel(v){UI.sel=UI.sel===v?null:v;snd.tick()},pin(v,b){send('pin',UI.pin,+b.dataset.p)},zin(){GeoMap.zoom(1.8)},zout(){GeoMap.zoom(1/1.8)}};
+Object.assign(U,KU);
 document.addEventListener('click',e=>{if(e.target.closest('a[href]'))return;const b=e.target.closest('button,[data-u]');if(!b||b.disabled)return;if(b.classList.contains('ov')&&e.target!==b)return;
   if(b.dataset.u){U[b.dataset.u](b.dataset.v!=null?tryJ(b.dataset.v):null,b);return render()}
   if(b.dataset.a){const p=b.dataset.p!=null?+b.dataset.p:undefined,a=b.dataset.a;if(a==='buzz')return buzz(p);if(a==='put')UI.sel=null;if(a==='pick')UI.want='';send(a,tryJ(b.dataset.v),p)}});
@@ -211,7 +212,7 @@ const tryJ=v=>{try{return JSON.parse(v)}catch{return v}};
 function buzz(p){const g=S?.g;if(!g?.b?.o||g.b.w>=0)return;const b=$('.buzz');b?.classList.add('hit');setTimeout(()=>b?.classList.remove('hit'),300);navigator.vibrate?.(30);send('buzz',Math.round(el(g.t)),p)}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=i.value.trim();if(!v)return i.focus();
   if(f.dataset.f==='join')return joinRoom(v);if(f.dataset.f==='code'){if(!unlock(v))UI.cde=true;return render()}const p=+f.dataset.p,t=f.dataset.f;i.value='';send(t,t==='try'?[UI.sel,v]:v,p)});
-document.addEventListener('input',e=>{const i=e.target,k=i.dataset.i;if(!k)return;if(k==='kn'||k==='kz'){const v=i.value.trim();if(v)look(k==='kn'?{n:v}:{num:clamp(parseInt(v)||1,1,99)},+i.dataset.n);return}if(k==='loc'){UI.loc[+i.dataset.n].n=i.value;return}if(k==='num')store_me.num=clamp(parseInt(i.value)||1,1,99);else store_me.n=i.value;UI.err='';saveMe();render()});
+document.addEventListener('input',e=>{const i=e.target,k=i.dataset.i;if(!k)return;if(k==='tn'){K.t[+i.dataset.n].n=i.value.trim().slice(0,18)||'Team '+(+i.dataset.n+1);saveK();return}if(k==='kn'||k==='kz'){const v=i.value.trim();if(v)look(k==='kn'?{n:v}:{num:clamp(parseInt(v)||1,1,99)},+i.dataset.n);return}if(k==='loc'){UI.loc[+i.dataset.n].n=i.value;return}if(k==='num')store_me.num=clamp(parseInt(i.value)||1,1,99);else store_me.n=i.value;UI.err='';saveMe();render()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON/.test(document.activeElement?.tagName)&&!LOCAL&&S?.g?.b?.o){e.preventDefault();buzz()}if(e.key==='Escape'){UI.pg='';UI.chat=false;UI.gm=false;UI.inv=false;UI.menu=false;UI.ask=null;render()}});
 
 // ---- Zeichentakt für Uhren, Leinwände, Glücksrad ----
