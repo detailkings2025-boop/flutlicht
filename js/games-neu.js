@@ -12,7 +12,7 @@ const T5=['de','en','es','it','fr'],LIN={de:'der Bundesliga',en:'der Premier Lea
 const akt=p=>!!p.lg&&!p.w&&T5.includes(p.lg);
 const nachn=p=>{const w=norm(p.n).split(' ');return w.length>1?w.slice(1):w};
 const katOk=(k,p)=>{const [a,v,z]=k.split(':');return a==='n'?(p.nats?p.nats.includes(v):p.nat===v):a==='c'?akt(p)&&p.cl.at(-1)===v:a==='b'?nachn(p).some(w=>w[0]===v.toLowerCase()):a==='l'?akt(p)&&p.lg===v:a==='x'?akt(p)&&p.nat===v&&p.lg===z:akt(p)&&p.pos[0]===v&&p.lg===z};
-const katT=k=>{const [a,v,z]=k.split(':');return a==='n'?[`Spieler aus ${NAT[v]}`,'Egal welcher Verein, auch frühere Spieler']:a==='c'?[`Kader: ${CLUB[v]}`,'Wer heute dort spielt']:a==='b'?[`Nachname mit ${v}`,'Jeder Fußballer zählt']:a==='l'?[`Spieler in ${LIN[v]}`,'Wer heute dort spielt']:a==='x'?[`Aus ${NAT[v]}, in ${LIN[z]}`,'Wer heute dort spielt']:[`${PSN[v]} in ${LIN[z]}`,'Wer heute dort spielt']};
+const katT=k=>{const [a,v,z]=k.split(':');return a==='n'?[`Spieler aus ${NAT[v]}`,'Egal welcher Verein. Auch wer aufgehört hat oder nicht mehr im Nationalteam spielt, zählt']:a==='c'?[`Kader: ${CLUB[v]}`,'Wer heute dort spielt']:a==='b'?[`Nachname mit ${v}`,'Jeder Fußballer zählt']:a==='l'?[`Spieler in ${LIN[v]}`,'Wer heute dort spielt']:a==='x'?[`Aus ${NAT[v]}, in ${LIN[z]}`,'Wer heute dort spielt']:[`${PSN[v]} in ${LIN[z]}`,'Wer heute dort spielt']};
 let KPO=null;
 function katPool(){if(KPO)return KPO;const pl=KARTE.filter(p=>!p.ev&&akt(p)),z={},ve={};for(const p of pl){(ve[p.cl.at(-1)]??=[]).push(p.r);if(p.r>=72){z['x:'+p.nat+':'+p.lg]=(z['x:'+p.nat+':'+p.lg]||0)+1}}
  const vs=Object.entries(ve).filter(([,l])=>l.length>17).map(([c,l])=>[c,l.sort((a,b)=>b-a).slice(0,11).reduce((a,b)=>a+b,0)/11]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),bl=vs.filter(c=>LIGA[c]==='de'||pl.find(p=>p.cl.at(-1)===c).lg==='de');
@@ -25,8 +25,10 @@ function katSet(n,d){const l=draw('kt',katPool()[d-1],60),o=[],z={};for(const k 
 let NIX=null;
 const engN=s=>flat(norm(s)).replace(/ /g,'').replace(/(.)\1+/g,'$1');   // ohne Lücken und doppelte Buchstaben, für Tippfehler
 const nix=()=>{if(NIX)return NIX;const m=new Map(),L=[],add=(k,p,a)=>{k=flat(norm(k));if(!k)return;const o=m.get(k);o?o.includes(p)||o.push(p):m.set(k,[p]);const e=engN(k);if(e.length>3)a.add(e)};
- for(const p of [...PLAYERS,...KARTE.filter(p=>!p.ev&&!p.w)]){if(!p)continue;const w=p.n.split(' '),a=new Set();add(p.n,p,a);
-  if(w.length>1){add(w.at(-1),p,a);add(w.slice(1).join(' '),p,a);add(w.at(-1)+' '+w[0],p,a);if(w.length>2)add(w[0]+' '+w.at(-1),p,a);if(p.nat==='br'||p.nat==='pt')add(w[0],p,a)}
+ const alle=[...PLAYERS,...KARTE.filter(p=>!p.ev&&!p.w)],da=new Set(alle.map(p=>p&&engN(p.n)));
+ for(const k in KENNER)for(const n of KENNER[k].split(','))if(!da.has(engN(n)))alle.push({n,nat:k,r:75,pos:[],cl:[]});
+ for(const p of alle){if(!p)continue;const w=p.n.split(' '),a=new Set();add(p.n,p,a);
+  if(w.length>1){add(w.at(-1),p,a);add(w.slice(1).join(' '),p,a);add(w.at(-1)+' '+w[0],p,a);if(w.length>2)add(w[0]+' '+w.at(-1),p,a);if(['br','pt','es'].includes(p.nat))add(w[0],p,a)}
   (p.al?.length?p.al:byName[p.n]?.al)?.forEach(x=>add(x,p,a));L.push([p,[...a]])}
  return NIX={m,L}};
 const bekN=p=>p.r>=74||!!VBY[p.id];
@@ -42,7 +44,7 @@ function katFind(k,txt,used){const t=flat(norm(txt));if(t.length<2)return{};cons
 function katWo(k,p){if(!/^[clxp]/.test(k))return p.n;const h=p.lg?p:KARTE.find(x=>!x.ev&&!x.w&&x.lg&&x.n===p.n),v=h&&CLUB[h.cl.at(-1)];return p.n+(v?'|'+v:'|')}
 const katBsp=(k,used,n=6)=>{const s=new Set(used.map(x=>norm(x))),o=[];for(const p of [...KSO()].filter(p=>!p.ev&&!p.w&&katOk(k,p))){const q=norm(p.n);if(s.has(q))continue;s.add(q);o.push(p);if(o.length>=n)break}return o};
 const katKopf=k=>{const [a,b]=katT(k),t=k[0],v=k.split(':');return `<div class="ktk">${t==='n'||t==='x'?flag(v[1]):t==='c'?crest(CLUB[v[1]]):''}<div><h2>${a}</h2><p>${b}</p></div></div>`};
-const katEin=(g,p,ph)=>`<form data-f="say" data-p="${p}" data-k="kn${g.nr}"><input id="kn${g.nr}" class="auto" maxlength="40" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Nennen</button></form>`;
+const katEin=(g,p,ph)=>`<form data-f="say" data-p="${p}" data-k="kn${g.nr}"><input id="kn${g.nr}" name="antwort" class="auto" maxlength="40" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn gold">Nennen</button></form>`;
 const katNein=s=>{const [n,v]=s.split('|');return `<b class="no">${esc(n)}</b> ${v?`passt nicht, heute bei: ${esc(v)}`:v===''?'spielt heute in keiner unserer Ligen':'passt hier nicht'}`};
 const katLast=l=>l?`<p class="say" style="--c:${pc(l[0])}">${l[2]===1?`<b class="ok">Passt:</b> ${esc(l[1])}`:l[2]===2?`${esc(l[1])} war schon`:l[2]===3?katNein(l[1]):`<b class="no">${esc(l[1])}</b> kennt die App nicht`}</p>`:'';
 const katRest=(k,u)=>`<div class="kbs"><h3>Diese hätten auch gepasst</h3><div>${katBsp(k,u).map(p=>`<span>${face(p,'sm')}${esc(p.n)}</span>`).join('')}</div></div>`;
@@ -62,7 +64,7 @@ G.bombe={rot:g=>Math.floor((g.tc||0)/N()),name:'Die Bombe',tag:'Namen nennen, we
  right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
  view(g){const k=g.q[g.i];markSeen('kt',k);const rev=g.ph==='rev',my=g.ph==='q'&&(LOCAL||MU()===g.turn);
   return `${katKopf(k)}<div class="bmb ${g.ph}" id="bmb"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ls" d="M74 34c6-16 18-6 26-20" /><path class="st" d="M100 4l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z"/><path d="M62 30l12-5 7 13-12 6z" fill="#4b4336"/><circle cx="54" cy="70" r="40" fill="#15130f" stroke="#d4af37" stroke-width="3"/><path d="M28 56c4-11 12-17 22-18" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/></svg><h2 style="color:${pc(g.turn)}">${g.ph==='vor'?`${pn(g.turn)} fängt an`:rev?`${pn(g.turn)} fliegt raus`:pn(g.turn)}</h2></div>
-  ${katLast(g.last)}${my?`<div class="answer" style="--c:${pc(g.turn)}">${katEin(g,g.turn,'Name')}</div>`:''}${g.u.length?`<div class="kus">${g.u.slice(0,rev?40:10).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${rev?katRest(k,g.u)+waitRev(g):''}
+  ${katLast(g.last)}${my?`<div class="answer" style="--c:${pc(g.turn)}">${katEin(g,g.turn,'Wer fällt dir ein?')}</div>`:''}${g.u.length?`<div class="kus">${g.u.slice(0,rev?40:10).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${rev?katRest(k,g.u)+waitRev(g):''}
   ${tiles(i=>({score:g.sc[i],hl:!rev&&g.turn===i,out:rev&&g.turn===i,win:rev&&g.turn!==i}))}`},
  // Zünder: tickt auf jedem Gerät, je länger die Runde läuft, desto schneller
  frame(g){if(g.ph!=='q')return;const e=el(g.c),t=Math.max(230,1000-e/38);if(performance.now()-(this.lt||0)>t){this.lt=performance.now();snd.tack();const b=$('#bmb');b?.style.setProperty('--z',t/1000+'s')}}};
@@ -86,7 +88,7 @@ G.gebot={rot:g=>Math.floor((g.tc||0)/N()),name:'Ich kann mehr',tag:'Überbieten,
  right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
  view(g){const k=g.q[g.i];markSeen('kt',k);const my=LOCAL||MU()===g.turn,rev=g.ph==='rev',ab=g.b0?g.b0+1:3;
   const mitte=g.ph==='bid'?`<div class="gbz"><strong data-k="g${g.b0}">${g.b0||'?'}</strong><p>${g.bp<0?`<b style="color:${pc(g.turn)}">${pn(g.turn)}</b> macht das erste Gebot ${secs(g.c)}`:`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> kann ${g.b0}. <b style="color:${pc(g.turn)}">${pn(g.turn)}</b>, gehst du mit? ${secs(g.c)}`}</p></div>${my?`<div class="gbb">${[ab,ab+1,ab+2,ab+4].filter(x=>x<=15||x===ab).map(x=>btn(`Ich kann ${x}`,'mehr',x,'gold',g.turn)).join('')}${g.bp<0?'':btn('Ich bin raus','raus',null,'dark',g.turn)}</div>`:''}`:
-   `<div class="gbz ${rev?g.ok?'gut':'nix':''}"><strong>${g.u.length}<small>/${g.b0}</small></strong><p>${rev?g.ok?`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> hat geliefert: +${3+(g.b0>=8?1:0)}`:`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> hat zu hoch gepokert. Alle anderen: +2`:`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> muss liefern ${secs(g.c)}`}</p>${rev?'':bar(g.c)}</div>${katLast(rev?null:g.last)}${!rev&&my?`<div class="answer" style="--c:${pc(g.turn)}">${katEin(g,g.turn,'Name')}</div>`:''}${g.u.length?`<div class="kus">${g.u.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${rev?katRest(k,g.u)+waitRev(g):''}`;
+   `<div class="gbz ${rev?g.ok?'gut':'nix':''}"><strong>${g.u.length}<small>/${g.b0}</small></strong><p>${rev?g.ok?`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> hat geliefert: +${3+(g.b0>=8?1:0)}`:`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> hat zu hoch gepokert. Alle anderen: +2`:`<b style="color:${pc(g.bp)}">${pn(g.bp)}</b> muss liefern ${secs(g.c)}`}</p>${rev?'':bar(g.c)}</div>${katLast(rev?null:g.last)}${!rev&&my?`<div class="answer" style="--c:${pc(g.turn)}">${katEin(g,g.turn,'Wer fällt dir ein?')}</div>`:''}${g.u.length?`<div class="kus">${g.u.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${rev?katRest(k,g.u)+waitRev(g):''}`;
   return `${katKopf(k)}${mitte}${tiles(i=>({score:g.sc[i],hl:!rev&&g.turn===i,out:g.ph==='bid'&&!!g.ra[i],tag:g.ph==='bid'&&g.bp===i?g.b0+'':''}))}`}};
 
 // ===== Flaggen-Elf =====
