@@ -41,7 +41,14 @@ function same(a,b){a=norm(a);b=norm(b);if(!a||!b)return false;
   if(lev(xs.join(' '),ys.join(' '))<=tol(ys.join(' ').length))return true;
   if(ys.join('').length>3)for(let i=0;i+ys.length<=xs.length;i++){const w=xs.slice(i,i+ys.length).join(' ');if(lev(w,ys.join(' '))<=Math.min(2,tol(w.length)))return true}
   return false}
-const match=(txt,alts)=>alts.some(a=>same(txt,a));
+// Vereine: Wer einen anderen Verein nennt, liegt falsch, auch wenn ein Wort passt ("Inter Mailand" ist nicht "Milan", "Real Sociedad" nicht "Real")
+let VAL=null;const VGEN=new Set('real city united union inter hertha berlin paris tsg vfb eintracht werder athletic villa om ol lfc fcb'.split(' '));
+function fremd(txt,alts){if(!VAL){VAL=new Map();for(const c in CLUB)for(const a of ca(c)){const k=flat(norm(a));VAL.set(k,(VAL.get(k)||new Set()).add(c))}}
+  const A=alts.map(a=>flat(norm(a))),me=new Set(A.flatMap(a=>[...(VAL.get(a)||[])]));if(!me.size)return false;
+  const t=flat(norm(txt)),own=Math.min(...A.map(a=>lev(t,a)));if(!own)return false;
+  for(const [k,s] of VAL){const d=lev(t,k);if(d<own&&d<=tol(Math.min(t.length,k.length))&&![...s].some(c=>me.has(c)))return true}
+  return t.includes(' ')&&!alts.some(a=>!VGEN.has(norm(a))&&same(txt,a))}
+const match=(txt,alts)=>alts.some(a=>same(txt,a))&&!fremd(txt,alts);
 // Namen: ganzer Name oder Nachname oder hinterlegte Spitznamen
 function nameAlts(n){const p=n.split(' ');const r=[n];if(p.length>1){r.push(p.slice(1).join(' '));r.push(p[p.length-1])}return r}
 

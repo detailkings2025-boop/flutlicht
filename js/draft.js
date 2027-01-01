@@ -155,8 +155,8 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  // Zeit um: Lücken füllt der beste passende Bankspieler, sonst ein Jugendspieler
  close(g,i){this.drop(g,i,-1);g.fo[i]||=g.fs[rnd(g.fs.length)];const q=g.sq[i],F=this.fr(g,i).f;
   for(let k=0;k<g.n;k++)if(!q[k]){let b=-1;for(let j=g.n;j<q.length;j++)if(q[j]&&this.er(g,q[j][0],F[k])>=60&&(b<0||this.er(g,q[j][0],F[k])>this.er(g,q[b][0],F[k])))b=j;if(b>=0){q[k]=q[b];q[b]=null}else q[k]=[-1,0]}},
- reveal(g){range(N()).forEach(i=>this.close(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'whistle')},
- brk(g,b,who){g.bk=b;g.who=who;g.rdy=PT().map(()=>0);g.ph='brk';g.c=mk(LOCAL?90000:60000);fx(g,b==='h'?'schluss':'whistle')},
+ reveal(g){range(N()).forEach(i=>this.close(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'pop')},
+ brk(g,b,who){g.bk=b;g.who=who;g.rdy=PT().map(()=>0);g.ph='brk';g.c=mk(LOCAL?90000:60000);fx(g,b==='h'?'halb':'pop')},
  go(g){if(g.bk==='a')return this.sim(g);if(g.bk==='m')return this.kick(g);g.hf=1;this.half(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle')},
  adv(g){const w=[...g.mt[g.mi].slice(0,2)];if(!g.hf)return this.brk(g,'h',w);this.book(g);g.mi++;if(g.mi>=g.mt.length){g.ph='table';g.c=null;g.r=mk(30000)}else if(N()===2)this.brk(g,'m',w);else this.kick(g)},
  tick(g){if(g.ph==='brk'&&!LOCAL&&g.who.every(i=>g.rdy[i]||!PT()[i].on)){this.go(g);return true}

@@ -165,20 +165,27 @@ function solveChk(g){if(!g.so||candT||!canSolve(g)||g.so.k!==solveKey(g))return 
 
 // ---- Buzzern und Antworten (gemeinsam für mehrere Spiele) ----
 // b: o=offen, w=wer antwortet, out=raus, c=Antwortuhr
-let cand=[],candT=null;
+let cand=[],candT=null,da1=new Set(),bkS=0,bkT=null;
 function openBuzz(g){g.b={o:1,w:-1,out:[],c:null};cand=[]}
 function giveTo(g,p){g.b={o:0,w:p,out:[],c:mk(30000)}}
 function buzzAct(g,p,type,val){const b=g.b;
   if(type==='buzz'){
     if(!b.o||b.w>=0||b.out.includes(p)||g.r)return true;
-    const lim=el(g.t);cand.push([clamp(+val||0,0,lim+50),p]);
-    if(!candT)candT=setTimeout(()=>{candT=null;if(!S?.g?.b||S.g.b!==b||b.w>=0||S.g.r)return;
-      cand.sort((x,y)=>x[0]-y[0]);const [t,w]=cand[0];cand=[];b.w=w;b.c=mk(20000);pauseC(g.t,t);snd.buzz();commit()},LOCAL?0:Net.mode==="relay"?750:350);
-    return true}
+    const lim=el(g.t);const t=clamp(+val||0,0,lim+50);cand.push([t,p]);da1.add(WER);
+    if(!candT){da1=new Set([WER]);candT=setTimeout(buzzFix,LOCAL?0:2500,g,b);if(!LOCAL){b.q=[S.cid=S.cid+1,t];commit()}}
+    if(!LOCAL)buzzAlle(g,b);return true}
+  // Rückmeldung eines Handys: Bis zur fraglichen Zeit wurde dort nicht gedrückt
+  if(type==='bk'){if(candT&&b.q&&val===b.q[0]){da1.add(WER);buzzAlle(g,b)}return true}
   if(b.w!==p)return ['say','pass'].includes(type);
   if(type==='say'){const t=String(val||'').slice(0,60).trim();if(t)answer(g,match(t,G[g.k].alts(g)),t);return true}
   if(type==='pass'){answer(g,false,'gepasst',true);return true}
   return false}
+// Gerecht über jede Leitung: Jedes Handy misst die Reaktion selbst, ab dem Moment, in dem es die Frage zeigt. Drückt einer, wartet
+// der Gastgeber, bis alle anderen Handys dieselbe Zeit hinter sich und sich gemeldet haben. Erst dann gewinnt die kleinste Zeit
+function buzzAlle(g,b){if(candT&&range(PL()).every(i=>i===ME||da1.has(i)||!S.pl[i].on||unitOf(i)<0||b.out.includes(unitOf(i)))){clearTimeout(candT);buzzFix(g,b)}}
+function buzzFix(g,b){candT=null;const l=cand;cand=[];delete b.q;if(!S?.g?.b||S.g.b!==b||b.w>=0||S.g.r||!l.length)return;
+  const m=Math.min(...l.map(x=>x[0])),e=l.filter(x=>x[0]===m),[t,w]=e[rnd(e.length)];b.w=w;b.c=mk(20000);pauseC(g.t,t);snd.buzz();commit()}
+function buzzMeld(){clearTimeout(bkT);const g=S?.g,b=g?.b;if(HOST||LOCAL||ME<0||!b?.q||b.w>=0||bkS===b.q[0]+S.code)return;const r=b.q[1]-el(g.t);if(r>0){bkT=setTimeout(buzzMeld,r+8);return}bkS=b.q[0]+S.code;send('bk',b.q[0])}
 function answer(g,ok,txt,free){
   const b=g.b,p=b.w,[plus,minus]=G[g.k].worth(g);
   const m=free?0:minus;g.att.push([p,txt,ok?1:0,plus,m]);g.sc[p]+=ok?plus:-m;
@@ -235,7 +242,7 @@ function onPeers(peers){setTimeout(frisch,400,peers);
   const h=peers.filter(p=>p.d?.h&&p.d.s).sort((a,b)=>(b.d.t||0)-(a.d.t||0))[0];
   UI.lost=!h;
   if(h){const old=S;if(old&&h.d.t<(UI.ht||0))return;HD=h.d;UI.ht=HD.t;S=h.d.s;ME=S.pl.findIndex(x=>x.id===MYID);if(!old||JSON.stringify(old)!==JSON.stringify(S))sounds(old,S);else return}
-  render();
+  render();buzzMeld();
 }
 // Töne auf den Geräten der Mitspieler aus dem Zustandswechsel ableiten
 function sounds(a,b){if(!a||a.ph!==b.ph){if(b.ph==='end')snd.ok();return}

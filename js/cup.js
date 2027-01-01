@@ -49,7 +49,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   if(g.ph==='topf'&&t==='risiko'){this.opp(g);g.ph='tree';fx(g,'pop');return}
   if(g.ph==='topf'&&t==='sichern'){g.si=1;this.ende(g);fx(g,'titel');return}
   if(t==='done'){if(!this.full(g,0)||g.op[0])return false;UI.ds=null;
-   if(g.ph==='build'){this.opp(g);g.ph='tree';fx(g,'whistle');return}
+   if(g.ph==='build'){this.opp(g);g.ph='tree';fx(g,'pop');return}
    if(g.ph==='brk'){if(g.bk==='m'){g.ph='tree';return}g.hf=1;this.half(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle');return}return false}
   if(g.ph==='edit'){
    if(t==='form'&&FORM[11][v]){g.fo[0]=v;g.fw=0;return}if(t==='fw'){g.fw=g.fw?0:1;return}
@@ -63,7 +63,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  // Liga: Die Vereine spielen nach Stufe stärker oder schwächer, und jeder deiner Spieler liegt deinem Team mehr oder weniger (formVon)
  af:(g,i)=>g.li?[i[0].map(x=>formVon(x,g.mt[g.mi][3][0]??g.li.d)),i[1].map(()=>g.li.hc||0)]:g.hc?[i[0].map(()=>0),i[1].map(()=>g.hc)]:undefined,
  gleich:g=>(g.m!=='l'||g.li.rel)&&g.mt[0][2].filter(x=>!x[1]).length*2===g.mt[0][2].length,
- adv(g){if(!g.hf){g.bk='h';g.who=[0];g.rdy=[0,0];g.ph='brk';g.c=null;UI.ds=null;fx(g,'whistle');return}
+ adv(g){if(!g.hf){g.bk='h';g.who=[0];g.rdy=[0,0];g.ph='brk';g.c=null;UI.ds=null;fx(g,'halb');return}
   const e=g.mt[0][2],a=e.filter(x=>!x[1]).length,b=e.length-a;g.er2=[a,b];g.pn=null;
   // Unentschieden gibt es im Draft nicht: erst Verlängerung, dann Elfmeterschießen
   if(this.gleich(g)&&g.hf===1){g.er2=null;g.hf=2;this.half(g,2);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle');return}
@@ -115,7 +115,7 @@ G.traum={...G.draft,name:'Dream-Team-Duell',tag:'Mit dem Team aus deinem Klub ge
    else if(t==='team'&&!g.rdy[p]&&v&&FORM[11][v.f]&&Array.isArray(v.q)&&v.q.length===18&&v.q.slice(0,11).every(x=>PLAYERS[x]?.key)&&v.q.every(x=>x==null||PLAYERS[x]?.key)){const n=v.q.filter(x=>x!=null).map(x=>PLAYERS[x].n);if(new Set(n).size<n.length)return false;(g.ti||=[])[p]=clamp(+v.t||0,0,4);g.fo[p]=v.f;g.sq[p]=v.q.map(x=>x==null?null:[x,0]);(g.tr||=[])[p]=TRAIN[v.r]?v.r:null;g.rdy[p]=1}
    else return false;fx(g,'pop');if(g.rdy.every(Boolean))this.los2(g);return}
   return G.draft.act.call(this,g,p,t,v)},
- los2(g){range(N()).forEach(i=>g.rdy[i]||this.leih(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'whistle')},
+ los2(g){range(N()).forEach(i=>g.rdy[i]||this.leih(g,i));g.ph='show';g.c=null;g.r=mk(45000);fx(g,'pop')},
  tick(g){if(g.ph==='wahl'){if(due(g.c)){this.los2(g);return true}return false}return G.draft.tick.call(this,g)},
  right(g){return g.ph==='wahl'?'Team wählen':G.draft.right.call(this,g)},
  view(g){if(g.ph!=='wahl')return G.draft.view.call(this,g);const i=LOCAL?g.rdy.findIndex(x=>!x):MU();

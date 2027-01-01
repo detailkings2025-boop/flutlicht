@@ -51,23 +51,32 @@ const katRest=(k,u)=>`<div class="kbs"><h3>Diese hätten auch gepasst</h3><div>$
 
 // ===== Die Bombe =====
 G.bombe={rot:g=>Math.floor((g.tc||0)/N()),name:'Die Bombe',tag:'Namen nennen, weitergeben, nicht hochgehen',
- rules:['Wer die Bombe hat, nennt einen passenden Spieler. Dann geht sie weiter.','Falsche und doppelte Namen zählen nicht, die Bombe bleibt bei dir.','Niemand weiß, wann sie hochgeht. Wen es trifft, der geht leer aus, alle anderen bekommen 2 Punkte.'],
+ rules:['Wer die Bombe hat, nennt einen passenden Spieler. Dann geht sie weiter.','Falsche und doppelte Namen zählen nicht, die Bombe bleibt bei dir.','Jede Bombe brennt anders lang, mal nur ein paar Sekunden, mal fast eine Minute. Ist die Lunte abgebrannt, glüht sie rot. Dann kann sie sofort hochgehen oder noch eine Weile halten. Wen es trifft, der geht leer aus, alle anderen bekommen 2 Punkte.'],
  opts:[['n','Runden',[[5,'5 kurz'],[8,'8'],[12,'12 lang']],1]],
  start(g,o){g.d=o.d;g.q=katSet(o.n,o.d);g.i=0;g.nr=0;g.turn=firstP('bombe');this.go(g)},
  go(g){g.u=[];g.last=null;g.ph='vor';g.c=mk(4500)},
  act(g,p,t,v){if(t!=='say'||g.ph!=='q'||p!==g.turn)return false;const s=String(v||'').trim().slice(0,40);if(!s)return false;const k=g.q[g.i],r=katFind(k,s,g.u);g.nr++;
-  if(r.p){g.u=[r.p.n,...g.u].slice(0,60);g.last=[p,r.p.n,1];fx(g,'ok');g.turn=nextP(g.turn,i=>PT()[i].on||LOCAL);if(left(g.c)<3500)g.c=mk(3500)}
+  if(r.p){g.u=[r.p.n,...g.u].slice(0,60);g.last=[p,r.p.n,1];fx(g,'ok');g.turn=nextP(g.turn,i=>PT()[i].on||LOCAL);const z=3000+rnd(3000);if(left(g.c)<z){g.c=mk(z);g.ro=1e9}}
   else{g.last=[p,r.da||s,r.dup?2:r.da?3:0];fx(g,'no')}},
- tick(g){if(!due(g.c))return false;if(g.ph==='vor'){g.ph='q';g.c=mk(22000+rnd(19000)+N()*2500);fx(g,'pop');return true}
+ tick(g){if(!due(g.c))return false;if(g.ph==='vor'){g.ph='q';this.zuend(g);fx(g,'pop');return true}
   if(g.ph==='q'){g.sc.forEach((_,i)=>i!==g.turn&&(g.sc[i]+=2));g.ph='rev';g.c=null;g.r=mk(9000);fx(g,'bumm');return true}return false},
+ // Brenndauer: kurz, mittel oder lang, nie vorhersehbar. ro = so lange vor dem Knall wird sie rot, ebenfalls jedes Mal anders
+ zuend(g){const w=Math.random(),[a,b]=w<.28?[8,7]:w<.72?[15,13]:[28,20],d=(a+Math.random()*b+Math.max(0,N()-2)*2)*1000;g.c=mk(Math.round(d));g.ro=Math.round(Math.min(d*.5,3000+Math.random()*9000))},
+ // 0 = gerade angezündet, 1 = Lunte ab, rot. Wird nie wieder weniger, auch nicht nach dem Weitergeben
+ hitze:g=>left(g.c)<=g.ro?1:clamp(el(g.c)/(g.c.d-g.ro),0,.999),
  next(g){g.i++;if(g.i>=g.q.length)return finish(g);this.go(g)},
  right:g=>`${DN[g.d-1]} · ${g.i+1} / ${g.q.length}`,
  view(g){const k=g.q[g.i];markSeen('kt',k);const rev=g.ph==='rev',my=g.ph==='q'&&(LOCAL||MU()===g.turn);
-  return `${katKopf(k)}<div class="bmb ${g.ph}" id="bmb"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ls" d="M74 34c6-16 18-6 26-20" /><path class="st" d="M100 4l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z"/><path d="M62 30l12-5 7 13-12 6z" fill="#4b4336"/><circle cx="54" cy="70" r="40" fill="#15130f" stroke="#d4af37" stroke-width="3"/><path d="M28 56c4-11 12-17 22-18" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/></svg><h2 style="color:${pc(g.turn)}">${g.ph==='vor'?`${pn(g.turn)} fängt an`:rev?`${pn(g.turn)} fliegt raus`:pn(g.turn)}</h2></div>
+  return `${katKopf(k)}<i class="bmr ${g.ph}" id="bmr" data-keep data-k="bmr${g.i}${rev}"></i><div class="bmb ${g.ph}" id="bmb">${rev?`<span class="knl">${range(14).map(i=>`<i style="--a:${i*25.7}deg;--w:${90+i*37%70}px"></i>`).join('')}</span>`:''}<svg data-keep data-k="bm${g.i}${g.ph}" viewBox="0 0 120 120" aria-hidden="true"><path class="ls" d="M74 34c6-16 18-6 26-20" /><path d="M62 30l12-5 7 13-12 6z" fill="#4b4336"/><circle cx="54" cy="70" r="40" fill="#15130f" stroke="#d4af37" stroke-width="3"/><circle class="gl" cx="54" cy="70" r="40"/><path d="M28 56c4-11 12-17 22-18" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/><g class="sf"><path class="st" d="M0-14l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z"/></g></svg><h2 style="color:${pc(g.turn)}">${g.ph==='vor'?`${pn(g.turn)} fängt an`:rev?`${pn(g.turn)} fliegt raus`:pn(g.turn)}</h2></div>
   ${katLast(g.last)}${my?`<div class="answer" style="--c:${pc(g.turn)}">${katEin(g,g.turn,'Wer fällt dir ein?')}</div>`:''}${g.u.length?`<div class="kus">${g.u.slice(0,rev?40:10).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${rev?katRest(k,g.u)+waitRev(g):''}
   ${tiles(i=>({score:g.sc[i],hl:!rev&&g.turn===i,out:rev&&g.turn===i,win:rev&&g.turn!==i}))}`},
- // Zünder: tickt auf jedem Gerät, je länger die Runde läuft, desto schneller
- frame(g){if(g.ph!=='q')return;const e=el(g.c),t=Math.max(230,1000-e/38);if(performance.now()-(this.lt||0)>t){this.lt=performance.now();snd.tack();const b=$('#bmb');b?.style.setProperty('--z',t/1000+'s')}}};
+ // Zünder: Jeder Schlag ist Ticken und Zucken zugleich. Erst immer schneller, rot dann gleichbleibend hektisch bis zum Knall
+ frame(g){if(g.ph!=='q'){this.v=null;return}const b=$('#bmb'),n=performance.now();if(!b)return;const h=this.hitze(g),rot=h===1;
+  if(this.v?.i!==g.i)this.v={i:g.i,t:n,p:.99};const v=this.v,q=Math.floor(v.p);v.p+=Math.min(.25,(n-v.t)/1000)*(rot?5:1.1+2.3*h*h);v.t=n;if(Math.floor(v.p)>q)snd.zeit(h,Math.floor(v.p)%2);
+  const s=Math.exp(-(v.p%1)*3.2),ru=this.ru??=matchMedia('(prefers-reduced-motion:reduce)').matches,z=ru?0:rot?4:h*h*1.6,w=()=>(Math.random()*2-1)*z,V=b.querySelector('svg'),l=V.querySelector('.ls'),f=V.querySelector('.sf');
+  V.style.transform=`translate(${w().toFixed(1)}px,${w().toFixed(1)}px) scale(${(1+(ru?0:s*(.035+.065*h))+(rot?.05:0)).toFixed(3)})`;
+  const L=this.L||=l.getTotalLength(),x=Math.max(.001,L*(1-h)),P=l.getPointAtLength(x);l.style.strokeDasharray=x+' '+L*2;f.setAttribute('transform',`translate(${P.x.toFixed(1)} ${P.y.toFixed(1)}) scale(${(rot?1.25:.85)+(ru?0:Math.random()*.35)}) rotate(${ru?0:rnd(90)})`);
+  V.querySelector('.gl').style.opacity=rot?.55+.45*s:h*h*.28;$('#bmr').style.opacity=rot?.4+.6*s:0;b.classList.toggle('rot',rot)}};
 
 // ===== Ich kann mehr =====
 G.gebot={rot:g=>Math.floor((g.tc||0)/N()),name:'Ich kann mehr',tag:'Überbieten, dann liefern',
