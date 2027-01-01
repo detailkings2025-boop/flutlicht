@@ -57,6 +57,9 @@ Object.assign(snd,{
  riss:fxs(function(){for(let i=0;i<8;i++)this.n(1700+i*350,4200+i*320,i*.03,.05,.17);this.t(120,.24,.3,'sine',.22,{zu:45})}),
  steig:fxs(function(){this.n(300,5200,.05,.8,.09,{an:.7,q:1.4});for(let i=0;i<9;i++)this.t(220*2**(i/7),i*.083,.1,'triangle',.022+i*.005,{ech:.2})}),
  tunnel:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(160,520,.3,d+.4,.34,{an:d*.8,q:.5,in:g});this.n(700,5200,d-.8,1.2,.12,{an:1,q:1.2,in:g});for(let w=.5;w<d;w+=.72){this.t(62,w,.16,'sine',.3,{zu:40,in:g});this.t(58,w+.17,.16,'sine',.2,{zu:38,in:g})}for(const f of [110,164.8])this.t(f,.4,d+.3,'sawtooth',.03,{an:d*.9,lp:600,in:g})}),
+ // Die verdeckte Karte lädt sich auf: Rauschen und Ton steigen, das Herz schlägt immer schneller
+ ladung:fxs(function(d){const c=this.c,g=this.tu=c.createGain();g.connect(this.fx);this.n(180,6500,0,d+.25,.3,{an:d*.95,q:.8,in:g});for(const [f,v] of [[55,.16],[82.4,.07],[110,.05]])this.t(f,0,d+.3,'sawtooth',v*.6,{an:d*.95,lp:900,zu:f*2,in:g});for(let w=.05,s=.56;w<d;w+=s,s=Math.max(.13,s*.8))this.t(66,w,.15,'sine',.42,{zu:38,in:g});for(let i=0;i<14;i++)this.t(740*2**([0,2,4,7,9,12,14][i%7]/12),d*(.3+.7*Math.sqrt(i/14)),.2,'sine',.018+i*.0022,{ech:.5,in:g})}),
+ riss2:fxs(function(i){this.n(5200,1500,0,.16,.26+.06*i,{q:.6});for(let k=0;k<5;k++)this.n(3000+k*900,6500,k*.022,.03,.16);this.t(150-i*18,0,.35,'sine',.3+.06*i,{zu:42});this.t([523,659,880][i],.02,.9,'triangle',.06,{ech:.6})}),
  stille:fxs(function(){this.tu?.gain.setTargetAtTime(0,this.c.currentTime,.04);this.tu=null}),
  schlag:fxs(function(i){this.t(85,0,.55,'sine',.36,{zu:36});this.n(900,300,0,.22,.14);this.t([220,261.6,329.6][i],0,.9,'triangle',.07,{ech:.5})}),
  donner:fxs(function(){this.n(2600,300,0,.16,.08);this.n(240,90,.05,1,.12,{an:.05,q:.5})}),

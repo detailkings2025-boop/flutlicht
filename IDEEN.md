@@ -16,3 +16,8 @@ Offen: Konten und gemeinsame Bestenliste brauchen eine Datenbank, GitHub Pages s
 ## Karriere-Modus (später)
 - Start in der Kreisliga mit einer Silber-Elf, Aufstieg Liga für Liga bis zur Champions League, auch Abstieg möglich.
 - Jede Saison ein Ziel vom Vorstand, dazu Pokal und Rivalen. Der Stand bleibt immer erhalten.
+
+## Münzen kaufen (vorbereitet, in js/album.js unter „Kasse“)
+- Pakete: 3.000 für 0,99 €, 6.500 für 1,99 €, 10.500 für 2,99 €, 15.000 für 3,99 €, 24.000 für 5,99 €.
+- Fehlt noch für die App: Anbindung an den Kauf im App Store und bei Google Play, Kaufprüfung und Münzstand auf einem Server, Konten.
+- Packs gegen gekaufte Münzen: Apple verlangt, dass die Chancen vor dem Kauf angezeigt werden.

@@ -44,15 +44,23 @@ function wisch(d){if(!UI.sa){if(d>0){UI.sa=1;albHin(1)}return}
  const l=albK(),i=Math.max(0,l.indexOf(UI.al||'de'))+d;if(i<0){UI.sa=0;UI.sr='vl';UI.km=0;return}if(i<l.length){UI.al=l[i];albHin(d);scrollTo(0,0)}}
 let wi=null;addEventListener('touchstart',e=>{const t=e.touches[0];wi=UI.home==='klub'&&UI.kt==='samm'&&UI.kg==null&&!UI.po&&!UI.menu&&e.touches.length===1&&!e.target.closest('.alg,.fml,input,select,.ov')&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
 addEventListener('touchend',e=>{if(!wi)return;const t=e.changedTouches[0],dx=t.clientX-wi[0],dy=t.clientY-wi[1];if(Math.abs(dx)>60&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-wi[2]<700){wisch(dx<0?1:-1);snd.tick();render()}wi=null},{passive:true});
+// --- Münzen für echtes Geld ---
+// Vorbereitet für die App. Je größer das Paket, desto mehr Münzen pro Euro.
+// Bezahlen kann nur der App-Store: Die App stellt window.FlutlichtKasse bereit. kauf(id) meldet erst nach geprüfter Zahlung true.
+// Ohne diese Kasse, also auf der Webseite, wird weder Geld genommen noch gibt es Münzen.
+const MPAK=[['m1',3000,'0,99'],['m2',6500,'1,99'],['m3',10500,'2,99'],['m4',15000,'3,99'],['m5',24000,'5,99']];
+const Kasse={offen:()=>typeof window.FlutlichtKasse?.kauf==='function',l:0,async kauf(id){const m=MPAK.find(x=>x[0]===id);if(!m||this.l)return;if(!this.offen()){toastK('Münzen kaufen geht erst in der App');return}
+  this.l=1;try{if(await window.FlutlichtKasse.kauf(id)===true){plusMu(m[1]);snd.muenz?.();toastK(`${zt(m[1])} Münzen sind da`)}else toastK('Nicht gekauft, es wurde nichts abgebucht')}catch{toastK('Das hat nicht geklappt')}this.l=0;render()}};
+const vMuenz=()=>`<div class="mpk"><div class="ldk"><h2>Münzen holen</h2>${Kasse.offen()?'':'<small>Kommt mit der App</small>'}</div><div class="mpg ${Kasse.offen()?'':'zu'}">${MPAK.map(([id,n,e],i)=>`<button data-u="mkauf" data-v="${id}" data-k="${id}"><span class="mst" style="--n:${i+1}">${MUE.repeat(i+1)}</span><b>${zt(n)}</b>${i===4?'<small>2 Legenden-Packs</small>':'<small>Münzen</small>'}<em>${e} €</em></button>`).join('')}</div></div>`;
 // --- Laden ---
 function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
  return `<div class="lad"><div class="ldk"><h2>Pack-Laden</h2>${muz(K.mu)}</div><div class="ldg">${Object.keys(PREIS).map(t=>{const zu=K.mu<PREIS[t],ev=t==='event'&&!evNow().length;return ev?'':`<button data-u="lkauf" data-v="${t}" class="${zu?'zu':''}" data-k="l${t}">${vPack(t)}<span class="s">${PKS[t].s}</span>${muz(PREIS[t])}</button>`}).join('')}</div>
- <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div></div>`}
+ <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div>${vMuenz()}</div>`}
 // Kaufen und verkaufen auf der großen Karte
 function kHandel(p){const c=K.c[p.key]||0;if(c>1)return `<button class="btn line wide" data-u="kverk" data-v="${p.id}">Doppelte verkaufen ${muz(kWert(p),'pl')}</button>`;if(c)return '';
  if(p.ev==='goat')return `<p class="hint">Nicht zu kaufen. Chance im Legenden-Pack 1 zu ${GOATC.legende}, im Spezial-Pack 1 zu ${GOATC.spez}, im Gold-Pack 1 zu ${zt(GOATC.gold)}.</p>`;if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
 Object.assign(KU,{sas(v){UI.sa=v;albHin(v?1:-1)},al(v){const l=albK();albHin(l.indexOf(v)-l.indexOf(UI.al||'de'));UI.al=v;UI.av=null},av(v){const vs=vereine(UI.al||'de');albHin(UI.av?(vs.indexOf(v)-vs.indexOf(UI.av)):1);UI.av=v;scrollTo(0,0)},avx(){UI.av=null;albHin(-1);scrollTo(0,0)},
- lkauf(t){if(!PREIS[t])return;if(K.mu<PREIS[t]){toastK(`Dir fehlen ${zt(PREIS[t]-K.mu)} Münzen`);return}K.mu-=PREIS[t];K.p.unshift(t);saveK();snd.muenz?.();KU.kauf(0)},
+ mkauf(id){Kasse.kauf(id)},lkauf(t){if(!PREIS[t])return;if(K.mu<PREIS[t]){toastK(`Dir fehlen ${zt(PREIS[t]-K.mu)} Münzen`);return}K.mu-=PREIS[t];K.p.unshift(t);saveK();snd.muenz?.();KU.kauf(0)},
  dverk(){const w=mfWert();if(!w)return;for(const [p] of mehrfach())K.c[p.key]=1;plusMu(w);snd.muenz?.();toastK(`+${zt(w)} Münzen`)},
  kverk(id){const p=PLAYERS[id];if(!(K.c[p.key]>1))return;K.c[p.key]--;plusMu(kWert(p));snd.muenz?.()},
  kkauf(id){const p=PLAYERS[id],q=kPreis(p);if(K.c[p.key]||K.mu<q||!kaufbar(p))return;if(UI.kk!==id){UI.kk=id;return}UI.kk=null;K.mu-=q;K.c[p.key]=1;K.nu[p.key]=1;saveK();snd.muenz?.();UI.kg=null;UI.po={t:'gold',c:[{id,neu:1}],s:1,ein:1};Walk.an(p);albPruef()}});

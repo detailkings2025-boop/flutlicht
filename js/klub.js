@@ -30,7 +30,7 @@ function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nim
  if(goatJa(t)){const p=goatP();o.splice(Math.max(0,o.findIndex(x=>x.n===p.n)),1,p)}
  return o}
 const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.splice(i,1);const neu=c.map(p=>{const x=!K.c[p.key];K.c[p.key]=(K.c[p.key]||0)+1;if(x)K.nu[p.key]=1;return x});saveK();
- const o=c.map((p,k)=>({id:p.id,neu:neu[k]})).sort((a,b)=>PLAYERS[b.id].r-PLAYERS[a.id].r);UI.po={t,c:o,s:0}};
+ const o=c.map((p,k)=>({id:p.id,neu:neu[k]})).sort((a,b)=>wRang(PLAYERS[b.id])-wRang(PLAYERS[a.id]));UI.po={t,c:o,s:0}};
 // Reihenfolge beim Weiteröffnen: erst alle derselben Sorte, danach vom schlechtesten zum besten (PKS ist so sortiert)
 const packN=t=>{const i=K.p.indexOf(t);if(i>=0)return i;const n=Object.keys(PKS).find(k=>K.p.includes(k));return n?K.p.indexOf(n):-1};
 const packZ=t=>K.p.filter(x=>x===t).length,packW=(t,n)=>PKS[t].n+(n===1?'':'s');
@@ -192,7 +192,7 @@ const KU={
  klub(){UI.home='klub';UI.err='';scrollTo(0,0)},kt(v){UI.kt=v;UI.sb=null;UI.sp1=null;UI.kg=null;UI.km=0;scrollTo(0,0)},kzu(v){zumKlub(v)},klv(v){K.lv=v;saveK()},
  kweiter(){soloWeiter()},
  konl(v){if(S&&!S.solo){UI.vor=false;UI.home='start';if(BOSS()&&fits(v))U.go(v);return}UI.want=v;UI.home='start';scrollTo(0,0)},
- kauf(v,b){packOff(+v);if(b?.dataset?.n&&UI.po)UI.po.vt=b.dataset.n;zaehl('pack');albPruef();snd.pop()},kpo(){const o=UI.po;if(!o||o.s>1)return;if(!o.s){o.s=1;Walk.an(PLAYERS[o.c[0].id])}else if(!o.f)Walk.zeig();else{if(o.ein){Walk.aus();UI.po=null;return}o.s=2;Walk.aus();snd.reihe(o.c.map(x=>x.neu))}},kpox(){UI.po=null},
+ kauf(v,b){packOff(+v);if(b?.dataset?.n&&UI.po)UI.po.vt=b.dataset.n;zaehl('pack');albPruef();snd.pop()},kpo(){const o=UI.po;if(!o||o.s>1)return;if(!o.s){o.s=1;Walk.an(PLAYERS[o.c[0].id])}else if(!o.f){if(performance.now()-Walk.t0>600)Walk.zeig()}else if(performance.now()-Walk.auf<900)return;else{if(o.ein){Walk.aus();UI.po=null;return}o.s=2;Walk.aus();snd.reihe(o.c.map(x=>x.neu))}},kpox(){UI.po=null},
  sts(v){UI.sts=v},stl(){UI.stl=!UI.stl},kdr(v){UI.kd=v},kev(v){UI.kt='samm';UI.kf=v;UI.ks=UI.kl='';UI.kn=false;UI.km=0;scrollTo(0,0)},kfr(){K.fr=K.fr===0?1:0;saveK()},kf(v){UI.kf=v;UI.km=0},kmehr(){UI.km=(UI.km||48)+48},knur(){UI.kn=!UI.kn;UI.km=0},kg(v){UI.kg=v;UI.kk=null},kgx(){UI.kg=null},
  takt(v){K.at=v;saveK()},tedit(v){const t=K.t[v];soloStart({m:'t',ti:v,f:t.f,tr:trI(t.tr),q:t.q.map(x=>x&&K.c[x]?KKEY[x]??null:null)})},
  tsave(){const g=S.g;K.t[g.ti]={...K.t[g.ti],f:g.fo[0],q:g.sq[0].map(x=>x?PLAYERS[x[0]].key:null),tr:TRAIN[g.tr?.[0]]?.n};if(!teamVoll(K.t[K.at||0]))K.at=g.ti;saveK();snd.ok();zumKlub('team')},
