@@ -88,7 +88,7 @@ const V5={LF:2,RF:2,ZOM:2,LM:3,RM:3,ST:4,ZM:6},eff5=(p,pos)=>p&&V5[p.pos[0]]&&/^
 const spielbar=(p,pos)=>kann(p,pos)||pos!=='TW'&&p.pos[0]!=='TW'&&effR(p,pos)>=p.r-8;
 const kann=(p,pos)=>effR(p,pos)>=p.r-3&&pos!=='TW'||p.pos[0]===pos;
 // Karten nach Position, einmal sortiert
-const kpos=pos=>KPOS[pos]??=KARTE.filter(p=>p.ev!=='goat'&&kann(p,pos));
+const kpos=pos=>{const t=aktuN().t;if(KPOS.t!==t){for(const k in KPOS)delete KPOS[k];KPOS.t=t}return KPOS[pos]??=KARTE.filter(p=>p.ev!=='goat'&&aktuell(p)&&kann(p,pos))};
 const sideList=(p,e=effR)=>[p.pos[0],...['LV','LAV','ZIV','RAV','RV','ZDM','ZM','ZOM','LM','RM','LF','RF','MS','ST'].filter(x=>x!==p.pos[0]&&e(p,x)>p.r-7).sort((a,b)=>e(p,b)-e(p,a)).slice(0,4)].map(x=>[x,e(p,x)]);
 
 // ===== Taktik je Formation =====

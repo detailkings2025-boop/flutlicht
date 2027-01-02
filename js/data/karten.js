@@ -1269,6 +1269,12 @@ const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
 const evHaupt=()=>evNow().filter(e=>e.d!=='tw').sort((a,b)=>a.von<b.von?1:-1)[0],evTdw=()=>evNow().find(e=>e.d==='tw');
 // Wie gern eine Event-Karte gezogen wird: laufendes Event am häufigsten, frisch vergangene noch öfter als alte, ganz weg ist keine
 const evFrisch=p=>{const e=evOf(p);if(!e||e.im)return 1;const t=(Date.now()-Date.parse(e.bis+'T23:59:59'))/6048e5;return t<=0?6:1+2.5*Math.exp(-t/2.5)};
+// Im Draft gibt es je Spieler nur seine neueste Event-Karte (dazu die normale Karte oder das Icon). The GOATs sind die Ausnahme.
+// Die neueste ist die aus dem zuletzt gestarteten Event, auch wenn eine ältere höher bewertet ist. Noch nicht gestartete zählen nicht. Wird jeden Tag neu bestimmt
+let AKTU=null;const aktuN=()=>{const d=new Date(),t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);if(AKTU?.t===t)return AKTU;
+ const von={},m={};for(const e of EVENTS)if(!e.im&&e.von<=t)von[e.id]=e.von;
+ for(const p of KARTE){const v=von[p.ev];if(!v)continue;const a=m[p.n];if(!a||v>von[a.ev]||v===von[a.ev]&&p.r>a.r)m[p.n]=p}return AKTU={t,m}};
+const aktuell=p=>!p.ev||p.ev==='goat'||aktuN().m[p.n]===p;
 const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>!e.im&&e.von<=t&&t<=e.bis)};
 
 // The GOATs: Chance je Pack und je Auswahl im Draft, 1 zu n

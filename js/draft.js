@@ -118,7 +118,7 @@ G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst
  tot:g=>g.n+BANK[g.n][0]+BANK[g.n][1],
  start(g,o){g.v=5;g.hv=1;g.n=o.n;g.fs=forms5(o.n);g.bud=1000;g.z=o.z*1000;const e=v=>PT().map(()=>v);g.m=e(0);g.fo=e(0);g.sq=PT().map(()=>Array(this.tot(g)).fill(null));g.us=[];g.jo=e(1);g.op=e(null);g.rdy=e(0);g.cap=e(-1);g.ph='build';g.tu=0;g.c=LOCAL?null:mk(g.z)},
  deal5(g,i,k){const F=this.fr(g,i).f,o=[];
-  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=PLAYERS.filter(p=>!p.x&&p.ev!=='goat'&&p.r>=mi&&!g.us.includes(p.id)&&!o.some(x=>PLAYERS[x].n===p.n)&&kann(p,pos));
+  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=PLAYERS.filter(p=>!p.x&&p.ev!=='goat'&&aktuell(p)&&p.r>=mi&&!g.us.includes(p.id)&&!o.some(x=>PLAYERS[x].n===p.n)&&kann(p,pos));
    if(c.length){const id=mischung(c,z).id;o.push(id);g.us.push(id)}}
   if(Math.random()<goatCh(g,F,k)){const p=goatFit(g,F,k);if(p){const d=o.findIndex(x=>PLAYERS[x].n===p.n);o[d<0?0:d]=p.id;g.us.push(p.id)}}
   o.forEach(id=>markSeen('kn',PLAYERS[id].n));return shuffle(o)},

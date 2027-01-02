@@ -35,9 +35,9 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   // Zuerst die All-Stars aus der Liga, dann erst eine zusammengewürfelte Legenden-Elf. Für die Auswahl zählt auch, wer schon dran war
   if(!nurFrei&&typeof LW0!=='undefined'){const l=LW0.e.map((e,i)=>[e,teamS('#'+i)-(e[3]||0)]).filter(([e,s])=>Math.abs(s-T)<.9&&!bn.includes(e[0])&&e[2].every(k=>KKEY[k]!=null));
    const v=klubF().filter(x=>Math.abs(x[1]-T)<.9&&!bn.includes(x[0])),n=l.length+v.length,r=n?rnd(n):0;
-   if(r<l.length){const [e,s]=l[r],q=e[2].map(k=>[KKEY[k],0]),m=this.str({n:11,hv:1,ob:1,fo:[e[1]],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:e[1],q,n:e[0],avg:m.avg,ch:m.ch}}
+   if(r<l.length){const [e,s]=l[r],q=e[2].map((k,i)=>{const p=PLAYERS[KKEY[k]];if(aktuell(p))return[p.id,0];const pos=i<11?FORM[11][e[1]].f[i]:p.pos[0];return[([aktuN().m[p.n],...KARTE.filter(x=>x.n===p.n&&!x.ev)].find(x=>x&&spielbar(x,pos))||p).id,0]}),m=this.str({n:11,hv:1,ob:1,fo:[e[1]],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:e[1],q,n:e[0],avg:m.avg,ch:m.ch}}
    if(n){const [k,s]=v[r-l.length],t=elfVon(k),q=t.q.map(x=>[x,0]),m=this.str({n:11,hv:1,ob:1,fo:[t.f],sq:[q],tr:[]},0);return{x:Math.abs(s-T),f:t.f,q,c:k,avg:m.avg,ch:m.ch}}}
-  const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,ob:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
+  const K=Object.keys(FORM[11]),A=this.frei||=KARTE.filter(p=>!p.w&&p.ev!=='goat'&&aktuell(p)&&(p.ik||p.he||!p.lg)),z={n:11,hv:1,ob:1,fo:['',''],sq:[[],[]],tr:[]};let best=null;
   const gut=(f,q,c)=>{z.fo[1]=f;z.sq[1]=q;const s=this.str(z,1),x=Math.abs(s.f-T);if(!best||x<best.x)best={x,f,q,c,avg:s.avg,ch:s.ch}};
   for(let v=0;v<16;v++){const f=K[rnd(K.length)],F=FORM[11][f].f,nm=new Set(),q=[],sh=(v%6)-3.5;
    for(let k=0;k<18;k++){const pos=k<11?F[k]:k===11?'TW':F[1+rnd(10)];let c=[];for(let w=1.5;!c.length&&w<60;w+=1.5)c=A.filter(p=>!nm.has(p.n)&&(isMain(p,pos)||w>5&&kann(p,pos)||w>20&&pos!=='TW'&&p.pos[0]!=='TW')&&Math.abs(p.r-Math.min(95,T+sh+(k>10?5:0)))<=w);const p=c[rnd(c.length)];nm.add(p.n);q.push([p.id,0])}
