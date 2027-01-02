@@ -135,7 +135,7 @@ function act(p,type,val){
   if(host&&type==='opt'){S.opt[val[0]]={...S.opt[val[0]],[val[1]]:val[2]};return commit()}
   if(host&&type==='hub'){S.to=null;S.ph='hub';S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
   if(host&&type==='lobby'){S.to=null;S.tt=null;S.ph='lobby';S.un=null;S.g=null;S.res=null;S.tot=S.pl.map(()=>0);S.hist=[];S.weg={};S.tw=null;return commit()}
-  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.to=null;S.ph='hub';S.un=null;S.g=null;S.res=null;const all=ORDER.filter(k=>DA()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;if(!po.length)return commit();S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
+  if(host&&type==='wheel'&&!S.wh&&S.ph!=='game'){S.to=null;S.ph='hub';S.un=null;S.g=null;S.res=null;const all=spiele().filter(k=>DA()>=(G[k].min||2)),un=all.filter(k=>!S.hist.includes(k)&&k!==val);const po=un.length?un:all;if(!po.length)return commit();S.wh={k:po[rnd(po.length)],c:mk(4200)};snd.pop();return commit()}
   if(host&&type==='turn'&&S.ph!=='game'&&DA()>1){S.to=turnNeu(val);return act(p,'pick',S.to.l[0])}
   if(host&&type==='pick'&&G[val]&&DA()>=(G[val].min||2)){if(!LOCAL)raeum(fort);if(S.to&&S.to.l[S.to.i]!==val)S.to=null;S.ph='intro';S.un=null;S.g={k:val};S.wh=null;return commit()}
   if(host&&type==='begin'&&S.ph==='intro'){const k=S.g.k;if(!LOCAL&&raeum(fort)&&PL()<(G[k].min||2)){S.ph='hub';S.g=null;return commit()}S.ph='game';S.un=units(k);S.g={k,sc:PT().map(()=>0)};G[k].start(S.g,{...defaults(k),...S.opt[k],...turnOpt(k)});return commit()}
@@ -241,11 +241,11 @@ function onPeers(peers){setTimeout(frisch,400,peers);
       const n=String(d.n||'Gast').slice(0,14);
       if(i<0){const off=S.pl.findIndex((x,j)=>j!==ME&&!x.on&&x.n===n);
         if(off>=0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat>=DK&&!spOk(S.pl[i].pat,d.dk))S.pl[i].pat=0;ch=true}
-        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<(S.zuf?2:MAXP)){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:clamp(+d.num||10,1,99),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:ekOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
+        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<(S.zuf?2:MAXP)){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:+d.num?clamp(+d.num,1,99):range(99).map(x=>x+1).find(x=>!S.pl.some(q=>q.num===x)),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:ekOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
         else continue}
       const pl=S.pl[i];if(!pl.on&&!d.aw){pl.on=1;ch=true;sync()}
       if(!!pl.kl!==!!d.kl){pl.kl=d.kl?1:0;ch=true}
-      if(S.ph==='lobby'){const nn=clamp(+d.num||10,1,99);if(pl.n!==n||pl.num!==nn){pl.n=n;pl.num=nn;ch=true}}
+      if(S.ph==='lobby'){const nn=+d.num?clamp(+d.num,1,99):pl.num;if(pl.n!==n||pl.num!==nn){pl.n=n;pl.num=nn;ch=true}}
       if(Array.isArray(d.a))for(const x of d.a)if(Array.isArray(x)&&x[0]>(sq[d.id]||0)){sq[d.id]=x[0];if(ch){commit();ch=false}act(i,String(x[1]),x[2])}
     }
     S.pl.forEach((x,i)=>{if(i!==ME&&!!x.on!==!!on[x.id]){x.on=on[x.id]?1:0;ch=true;if(x.on)sync()}});

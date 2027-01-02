@@ -8,7 +8,7 @@ const STUFE=[['Leicht',-5.8,-4.4,-3,-1.2],['Mittel',-2.6,-1.5,-.5,.6],['Schwer',
 // Gegner richten sich nach deinem Team, aber nur bis zu einem guten Draft. Was darüber liegt, zieht sie nur zu 40 % mit: Wer besser zieht, hat es also leichter
 const MASS=89.5,mass=s=>{const b=s.f+(28-s.ch)/11;return b>MASS?MASS+(b-MASS)*.4:b};
 const MUELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9.500 6V3.500h5V6M6 6.500l1 14h10l1-14M10 10.500v6.500M14 10.500v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Die Gegner werden von Runde zu Runde stärker. Ziehst du richtig gut, wachsen sie nur wenig mit. Sie wechseln nie, deshalb zählt bei ihrem Rating nur die Startelf.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
+G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Formationen und zieh für jeden Platz eine von fünf Karten. Was kommt, ist reines Glück. Halte eine Karte gedrückt, dann siehst du dein Team. Zum Schluss suchst du dir einen von fünf zufälligen Trainern aus.','Dann geht es durch vier Runden. Wer verliert, ist raus. Steht es nach 90 Minuten unentschieden, geht es in die Verlängerung und danach ins Elfmeterschießen.','Vor jedem Spiel und in der Halbzeit darfst du umstellen, in der Halbzeit bis zu fünf Wechsel von der Bank.','Die Gegner werden von Runde zu Runde stärker. Ziehst du richtig gut, wachsen sie nur wenig mit. Sie wechseln nie, deshalb zählt bei ihrem Rating nur die Startelf.','Je weiter du kommst, desto bessere Packs gibt es. Vier Siege sind der komplette Sieg.'],
  // m: 'd' Draft, 'l' Liga, 't' Aufstellung der Dream-Teams bearbeiten
  top(g){return g.m==='d'?G.draft.top.call(this,g):g.n+BANK[g.n][0]},
  start(g,o){Object.assign(g,{v:5,hv:1,n:11,m:o.m,bud:1000,fs:forms5(11),fo:[null,null],us:[],jo:[1,0],op:[null,null],rdy:[0,0],cap:[-1,-1],tu:0,rd:0,wn:0,st:o.st??1,mo:o.mo||'',sta:{},old:[],tb:[[0,0,0],[0,0,0]],sq:[Array(23).fill(null),Array(18).fill(null)],ph:'build',c:null});
@@ -56,7 +56,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
   if(g.ph==='klau'&&t==='klau'){if(v>=0){if(!g.sq[1].some(x=>x&&x[0]===v)||q.some(x=>x&&PLAYERS[x[0]].n===PLAYERS[v].n))return false;klauRein(g,v);fx(g,'bid')}this.opp(g);g.ph='tree';return}
   if(g.ph==='topf'&&t==='risiko'){this.opp(g);g.ph='tree';fx(g,'pop');return}
   if(g.ph==='topf'&&t==='sichern'){g.si=1;this.ende(g);fx(g,'titel');return}
-  if(t==='done'){if(!this.full(g,0)||g.op[0])return false;UI.ds=null;
+  if(t==='done'){if(!this.full(g,0)||g.op[0])return false;UI.ds=null;if(this.trAn(g,0))return;
    if(g.ph==='build'){this.opp(g);g.ph='tree';fx(g,'pop');return}
    if(g.ph==='brk'){if(g.bk==='m'){g.ph='tree';return}g.hf=1;this.half(g,1);g.ph='sim';g.c=mk(this.dur(g));fx(g,'whistle');return}return false}
   if(g.ph==='edit'){
@@ -64,7 +64,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
    if(t==='open'){g.pick=v;UI.ds=null;return}if(t==='px'){g.pick=null;return}
    if(t==='wahl'&&g.pick!=null&&K.c[PLAYERS[v]?.key]){const n=PLAYERS[v].n,j=q.findIndex(x=>x&&PLAYERS[x[0]].n===n);if(j>=0)q[j]=null;q[g.pick]=[v,0];g.pick=null;fx(g,'bid');return}
    if(t==='raus'&&q[v]){q[v]=null;UI.ds=null;return}
-   if(t==='auto'){const b=besteElf(g.fo[0]);g.sq[0]=b.map(x=>x==null?null:[x,0]);g.tr=[range(TRAIN.length).sort((x,y)=>this.trC(g,0,TRAIN[y])-this.trC(g,0,TRAIN[x]))[0]];fx(g,'ok');return}}
+   if(t==='auto'){const b=besteElf(g.fo[0]);g.sq[0]=b.map(x=>x==null?null:[x,0]);g.tr=[this.trL(g,0).sort((x,y)=>this.trC(g,0,TRAIN[y])-this.trC(g,0,TRAIN[x]))[0]??null];fx(g,'ok');return}}
   return G.draft.act.call(this,g,p,t,v)},
  chk2(){},
  // Zuschlag je Spieler, steht im Spielstand, damit Ergebnis und Live-Bild dieselben Zahlen benutzen.

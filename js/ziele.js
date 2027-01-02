@@ -14,7 +14,7 @@ function zaehlSpiel(g){g.mz=spielMu(g);plusMu(g.mz);const [a,b]=g.er2;zaehl('spi
 // Minispiel in der Runde beendet, jedes nur einmal
 let rundeZ='';function zaehlRunde(){if(!S||S.solo||S.zuf||S.ph!=='end'||!LOCAL&&ME<0)return;const id=[S.code||'L',S.hist.length,S.res?.k].join('.');if(rundeZ===id||K.rz===id)return;rundeZ=K.rz=id;plusMu(300);const k=S.res?.k,u=S.un?S.un.findIndex(t=>t.m.includes(ME)):ME;if(!LOCAL&&!S.res?.koop&&S.res?.add?.[u]===Math.max(...S.res?.add||[0])&&S.res.add.filter(x=>x===S.res.add[u]).length===1){zaehl('msieg');if(k==='ttt'&&PL()>2)zaehl('ttt3')}zaehl('runde')}
 // Kurze Meldung oben, mehrere nacheinander
-const ML=[];let mlT=0;function melde(a,b,gross){ML.push([a,b,gross]);if(!mlT)naechste()}
+const ML=[];let mlT=0;function melde(a,b,gross){if(nurMini())return;ML.push([a,b,gross]);if(!mlT)naechste()}
 function naechste(){const x=ML.shift();if(!x){mlT=0;return}const e=document.createElement('div');e.className='mld'+(x[2]?' gr':'');e.setAttribute('role','status');e.innerHTML=`<b>${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.append(e);x[2]?snd.pack(1):snd.ok();mlT=setTimeout(()=>{e.remove();naechste()},2600)}
 function vHeute(){const t=tag(),n=(K.gr||0)%7,l=K.lvl||1,x=K.xp||0;
  return `<div class="heu"><button class="grp ${t.p?'weg':''}" data-u="tagb"><span class="grv">${vPack(GRATIS[t.p?(n+6)%7:n])}</span><span><b>${t.p?'Morgen wieder':'Abholen'}</b><span class="wo7">${GRATIS.map((g,i)=>`<i class="${i<(t.p?(n||7):n)?'v':''} ${g==='legende'?'l':''}"></i>`).join('')}</span></span></button>

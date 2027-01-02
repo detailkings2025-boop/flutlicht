@@ -20,16 +20,16 @@ G.duo={...G.cup,name:'Duo-Draft',tag:'Zusammen ziehen, zusammen spielen',min:2,m
  may:(g,p)=>p===0&&(g.ph==='build'||g.ph==='brk'),
  alle:g=>range(PL()).every(i=>g.ok.includes(i)||!LOCAL&&!S.pl[i].on),
  zug(g){g.zg++;g.tp={};if(!LOCAL)g.c=mk(g.ph==='build'&&this.cnt(g,0)>=this.zu?90000:ZUG)},
- fertig(g){g.ok=[];g.c=null;return G.cup.act.call(this,g,0,'done')},
+ fertig(g){g.ok=[];g.c=null;const r=G.cup.act.call(this,g,0,'done');if(g.tw?.[0]&&!LOCAL)g.c=mk(45000);return r},
  act(g,p,t,v){if(p)return false;const wer=LOCAL?dran(g):WER;
-  if(t==='done'&&(g.ph==='build'||g.ph==='brk')){if(!this.full(g,0)||g.op[0]||g.ph==='build'&&this.cnt(g,0)<this.zu)return false;if(LOCAL)return this.fertig(g);
+  if(t==='done'&&(g.ph==='build'||g.ph==='brk')){if(g.tw?.[0]||!this.full(g,0)||g.op[0]||g.ph==='build'&&this.cnt(g,0)<this.zu)return false;if(LOCAL)return this.fertig(g);
    g.ok=g.ok.includes(wer)?g.ok.filter(x=>x!==wer):[...g.ok,wer];fx(g,'pop');if(this.alle(g))this.fertig(g);return}
   if(g.ph==='build'){
    if(t==='take'&&g.op[0]&&wer!==dran(g)){if(!g.op[0].o.includes(v))return false;g.tp[wer]=v;fx(g,'pop');return}
    if(['form','open','take','joker'].includes(t)){if(wer!==dran(g))return false;const r=G.cup.act.call(this,g,p,t,v);if(r!==false&&(t==='form'||t==='take'))this.zug(g);if(t==='joker')g.tp={};return r}}
   const r=G.cup.act.call(this,g,p,t,v);if(r!==false&&t==='auf'){g.ok=[];if(!LOCAL)g.c=mk(90000)}return r},
  // Zeit um: Es geht von allein weiter, sonst hängt die Runde an einem, der kurz weg ist
- auto(g){if(!g.fo[0]){g.fo[0]=g.fs[0];return this.zug(g)}
+ auto(g){if(g.tw?.[0]){G.cup.act.call(this,g,0,'tr',g.to[0][rnd(5)]);return}if(!g.fo[0]){g.fo[0]=g.fs[0];return this.zug(g)}
   if(!g.op[0]){const k=g.sq[0].findIndex(x=>!x);if(k<0)return this.fertig(g);g.op[0]={k,o:this.deal5(g,0,k)}}
   const b=[...g.op[0].o].sort((a,b)=>PLAYERS[b].r-PLAYERS[a].r)[0];G.cup.act.call(this,g,0,'take',b);this.zug(g)},
  adv(g){G.cup.adv.call(this,g);if(g.ph==='brk'){g.ok=[];g.c=LOCAL?null:mk(90000)}},
@@ -139,7 +139,7 @@ G.raub.chemP=function(g,ids,F,i){return G.draft.chemP.call(this,i==null?g:this.l
 // S.to = {l: Spiele, i: welches gerade, p: Punkte je Gerät, f: Punkte im Finale}. Bei Gleichstand entscheidet das Finale
 const TKURZ=['quiz','flaggen','bombe','gebot','blick','karussell','schaetz','hagel','hl','wer','duell','bluff','ttt'],TLEN={k:'Kurz',l:'Lang'};
 const TOPT={bombe:{n:3},gebot:{n:3},draft:{n:5,z:120},elfer:{n:3}};
-function turnNeu(v){const a=TKURZ.filter(k=>DA()>=(G[k].min||2)),n=a.filter(k=>!S.hist.includes(k)),l=shuffle(n.length>2?n:a);return{l:v==='l'?[l[0],l[1],'elfer',l[2],'draft']:[l[0],l[1],'elfer'],i:0,p:{}}}
+function turnNeu(v){const a=TKURZ.filter(k=>DA()>=(G[k].min||2)),n=a.filter(k=>!S.hist.includes(k)),l=shuffle(n.length>2?n:a);return{l:v==='l'?S.mi?[l[0],l[1],l[2],l[3]||'quiz','elfer']:[l[0],l[1],'elfer',l[2],'draft']:[l[0],l[1],'elfer'],i:0,p:{}}}
 // Kürzeste Fassung jedes Spiels, damit ein Turnier nicht den ganzen Abend dauert
 const turnOpt=k=>{if(!S.to)return {};const n=(G[k].opts||[]).find(o=>o[0]==='n');return TOPT[k]||(n?{n:n[2][0][0]}:{})};
 const turnEnd=()=>!!S.to&&S.to.i>=S.to.l.length;
