@@ -16,7 +16,7 @@ const LSVG={
  dia:'<path fill="currentColor" d="M6 3h12l5 6.500L12 22 1 9.500z"/><path d="M1 9.500h22M8 9.500L12 22l4-12.500L12 3z" fill="none" stroke="#0006" stroke-width="1.200"/>',
  elf:'<g fill="currentColor"><circle cx="12" cy="21" r="2.100"/><circle cx="3.500" cy="15.500" r="2.100"/><circle cx="9" cy="16" r="2.100"/><circle cx="15" cy="16" r="2.100"/><circle cx="20.500" cy="15.500" r="2.100"/><circle cx="6" cy="9.500" r="2.100"/><circle cx="12" cy="10.500" r="2.100"/><circle cx="18" cy="9.500" r="2.100"/><circle cx="5" cy="3.500" r="2.100"/><circle cx="12" cy="2.700" r="2.100"/><circle cx="19" cy="3.500" r="2.100"/></g>'};
 const LPOS={ab:['ZIV','LV','RV'],mi:['ZDM','ZM','ZOM','LM','RM'],an:['LF','RF','ST']},lpF=k=>p=>LPOS[k].includes(p.pos[0]),lwF=(i,m)=>p=>p.pos[0]!=='TW'&&p.st?.[i]>=m;
-// l: zwei Farben und das Zeichen (Flagge f:, drei Vereine c: oder ein Bild aus LSVG), m: Stückzahl, p: Preis, z: Inhalt wie bei PKS, f: Filter für alle Karten
+// l: zwei Farben und das Zeichen (Flagge f:, drei Vereine c: oder ein Bild aus LSVG), m: Stückzahl, p: Preis, g: früherer Preis, nur für die GOAT-Chance, z: Inhalt wie bei PKS, f: Filter für alle Karten
 const LPK={};
 {const land=(id,k,n,a,b)=>LPK[id]={n:n+'-Pack',k:[n,'Eine ab 84'],s:'5 Karten, alle aus demselben Land',l:[a,b,'f:'+k],m:6,p:2600,z:[[76,83,4],[84,92,1]],f:p=>p.nat===k,b:.1};
  land('lde','de','Deutschland','#d8a200','#1a0505');land('lbr','br','Brasilien','#0fa04b','#04301c');land('lfr','fr','Frankreich','#2f5be0','#0a1240');land('les','es','Spanien','#e0352b','#3d0508');land('len','gb-eng','England','#e8ecf5','#8c1626');land('lar','ar','Argentinien','#7cc4f2','#0d3a66');land('lpt','pt','Portugal','#d0262e','#053a22');land('lit','it','Italien','#1a8f52','#062a4a');land('lnl','nl','Niederlande','#ff8a1f','#4a1a02');
@@ -30,15 +30,15 @@ const LPK={};
   jum:{n:'Jumbo-Pack',k:['Jumbo','12 Karten'],s:'12 Karten, vier ab 82',l:['#ffb52a','#5a1206','karten'],m:5,p:4200,z:[[75,82,8],[82,91,4]],b:.1},
   neu:{n:'Nur-Neue-Pack',k:['Nur Neue','Nichts doppelt'],s:'6 Karten, die dir noch fehlen',l:['#a6ff3a','#0d3310','neu'],m:6,p:2200,z:[[75,83,5],[83,91,1]],f:p=>!K.c[p.key]},
   elf:{n:'Startelf-Pack',k:['Startelf','Elf Karten ab 80'],s:'Elf Karten ab 80, für jede Position eine',l:['#35d07f','#06281a','elf'],m:1,p:6000,z:[['elf',80,90]]},
-  hel:{n:'Hero-Pack',k:['Hero','Hero sicher'],s:'3 Karten, ein Hero sicher',l:['#19c9d6','#05303d','z:he'],m:3,p:6500,z:[[82,89,2],['he']]},
-  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:13000,z:[[82,89,2],['ik']]},
-  dop:{n:'Doppel-Event-Pack',k:['Doppel','Zwei Event-Karten'],s:'3 Karten, zwei aus laufenden Events',l:['#ff5a36','#2a0636','z:riot'],m:3,p:12000,z:[[82,89,1],['ev'],['ev']]},
-  alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:5000,z:[[82,89,2],['alt']]},
+  hel:{n:'Hero-Pack',k:['Hero','Hero sicher'],s:'3 Karten, ein Hero sicher',l:['#19c9d6','#05303d','z:he'],m:3,p:10000,g:6500,z:[[82,89,2],['he']]},
+  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:22000,g:13000,z:[[82,89,2],['ik']]},
+  dop:{n:'Doppel-Event-Pack',k:['Doppel','Zwei Event-Karten'],s:'3 Karten, zwei aus laufenden Events',l:['#ff5a36','#2a0636','z:riot'],m:3,p:15000,g:12000,z:[[82,89,1],['ev'],['ev']]},
+  alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:6000,g:5000,z:[[82,89,2],['alt']]},
   ein:{n:'Einzelstück',k:['Einzelstück','Ab 88'],s:'Eine einzige Karte, ab 88',l:['#8fdcff','#04162e','dia'],m:2,p:6500,z:[[88,92,1]]},
   trio:{n:'Weltklasse-Trio',k:['Weltklasse','Drei ab 86'],s:'3 Karten, alle ab 86',l:['#ffe169','#2b1c02','z:tw'],m:3,p:9000,z:[[86,92,3]]}})}
 // Was sich auf welchem Platz abwechselt. Gleiche Art steht nie doppelt im Laden
 const LPL=[['lde','lbr','lfr','lar','les','lpt','len','lit','lnl'],['aen','ade','aes','ait','afr'],['ptu','pab','pan','pza','ptw','pmi','pkr'],['jum','wun','elf','neu'],['iko','dop','hel','alt'],['ein','trio']];
-for(const k in LPK){const P=PKS[k]=LPK[k];P.d='tw';P.lim=1;GOATC[k]=Math.round(4e6/P.p)}
+for(const k in LPK){const P=PKS[k]=LPK[k];P.d='tw';P.lim=1;GOATC[k]=Math.round(4e6/(P.g||P.p))}
 const tagN=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 // Angebote eines Tages: Nummer im Plan, Pack, noch wie viele Tage
 const limHeute=(t=tagN())=>LPL.map((l,i)=>{const b=Math.floor((t+i%3)/3);return{i:i+'-'+b,t:l[b%l.length],d:3-(t+i%3)%3}}),limRest=x=>LPK[x.t].m-(K.lim?.[x.i]||0),limNeu=()=>limHeute().filter(x=>x.d===3);

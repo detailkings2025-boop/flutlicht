@@ -61,7 +61,7 @@ function zufTick(){if(!S.zuf)return false;const o=1-ME,on=!!S.pl[o]?.on,g=S.g;
 // Online-Division: höchstens sechs Spiele je Saison, genug Punkte heißt sofort Aufstieg
 const ODN=6,ODA=[0,13,12,12,11,11,10,9,9,8,7],ODB=[0,7,7,6,6,5,5,4,4,3,0];
 const odK=()=>K.od||={dv:10,p:0,g:[],b:10,s:0,u:0,n:0,t:0};
-function zufBuch(m,a,b,f){const e=a>b?'s':a===b?'u':'n',B={m,a,b,f,lo:[],mu:e==='s'?600:e==='u'?400:f?0:300};
+function zufBuch(m,a,b,f){const e=a>b?'s':a===b?'u':'n',B={m,a,b,f,lo:[],mu:e==='s'?450:e==='u'?300:f?0:200};
  if(m==='t'){const o=odK(),d=o.dv;o[e]++;o.g.push(e);o.p+=e==='s'?3:e==='u'?1:0;
   const w=o.p>=ODA[d]?1:o.g.length<ODN?null:o.p<ODB[d]?-1:0;
   if(w!=null){B.w=w;B.d=d;B.p=o.p;B.lo=w>0?[...DIVL[d]]:w?['silber']:d<5?['gold','gold']:['gold'];if(w>0&&d===1)o.t++;o.dv=clamp(d-w,1,10);o.b=Math.min(o.b,o.dv);o.p=0;o.g=[]}

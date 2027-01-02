@@ -3,7 +3,7 @@
 const TRPR={en:2400,es:2200,de:2000,it:1900,fr:1600,nl:1000,pt:1000},TRMARKT=8;
 // Wer vor dem Trainermarkt schon einen im Team hatte, behält ihn
 const meineTr=()=>K.trn||=[...new Set(K.t.map(t=>t.tr).filter(n=>trI(n)!=null))];
-const trPreis=t=>Math.round((TRPR[t.lg]||1000)*(.85+hashS('tr'+t.n)%31/100)/50)*50,trWert=t=>Math.round(trPreis(t)*.75/50)*50;
+const trPreis=t=>Math.round((TRPR[t.lg]||1000)*(.85+hashS('tr'+t.n)%31/100)/50)*50,trWert=t=>Math.floor(trPreis(t)*.75/50)*50;
 const trFrei=()=>!meineTr().length&&!K.trf;
 // Jeden Tag acht andere, für alle dieselben
 const trMarkt=()=>fest('trainer'+heute(),()=>shuffle(range(TRAIN.length)).slice(0,TRMARKT));
