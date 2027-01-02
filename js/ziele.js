@@ -4,7 +4,7 @@ const ZIELE=[['sieg',1,'Gewinn ein Spiel','silber'],['sieg',2,'Gewinn zwei Spiel
 const heute=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},GRATIS=['gold','gold','silber','premium','gold','gold','legende'];
 function tag(){const h=heute();if(K.tg?.d!==h){const l=shuffle(ZIELE.map((z,i)=>i)),w=[];for(const i of l)if(w.length<3&&!w.some(x=>ZIELE[x][0]===ZIELE[i][0]))w.push(i);K.tg={d:h,z:w.map(i=>[i,0]),p:0,a:0};saveK()}return K.tg}
 // Erfahrung: Level n braucht 120 + 45 je Level, höchstens 1800
-const xpZiel=l=>Math.min(1800,120+45*l),lvLohn=l=>l%10===0?'legende':l%5===0?'event':l%3===0?'premium':'gold';
+const xpZiel=l=>Math.min(2400,300+60*l),lvLohn=l=>l%20===0?'legende':l%10===0?'spez':l%5===0?'premium':l%2?'silber':'gold';
 function plusXp(n){K.xp=(K.xp||0)+n;K.lvl||=1;while(K.xp>=xpZiel(K.lvl)){K.xp-=xpZiel(K.lvl);K.lvl++;const p=lvLohn(K.lvl);K.p.push(p);melde(`Level ${K.lvl}`,`${PKS[p].n} für dich`,1)}}
 const XP={sbc:35,spiel:25,sieg:40,tor:8,pack:5,runde:60,halb:30,zu:15,liga:10,dreier:20,chemie:10};
 // Münzen für ein Tagesziel und für alle drei. Lieber hier als beim Lohn je Spiel erhöhen: Das hilft allen, die wenig Zeit haben

@@ -6,9 +6,10 @@ PKS.bronze={n:'Bronze-Pack',s:'6 Karten von 50 bis 69',d:'br',z:[[50,64,4],[65,6
 const PREIS={bronze:150,silber:350,gold:900,premium:2500,spez:7500,event:9000,legende:20000};
 const MUE='<svg class="mue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b27a12"/><circle cx="12" cy="11.300" r="10.300" fill="#f7cf55"/><circle cx="12" cy="11.300" r="7.600" fill="none" stroke="#b27a12" stroke-width="1.300"/><path d="M8.300 6.500h7.400l.8 4.300H7.500z M10.800 11.500h2.400l.7 5.300h-3.800z" fill="#94630c"/></svg>';
 const zt=n=>Math.round(n).toLocaleString('de-DE'),muz=(n,c='')=>`<span class="muz ${c}">${MUE}<b>${zt(n)}</b></span>`;
-// Kaufpreis und Verkaufswert einer Karte
+// KST = Kaufpreis einer Karte nach Rating: Ein Wunschspieler ist ein Ziel, auf das man spart. STU = Grundwert für Verkauf und Album
+const KST=[[65,100],[75,300],[78,900],[80,2500],[82,5000],[83,8000],[84,12000],[85,16000],[86,22000],[87,30000],[88,42000],[89,55000],[90,75000],[91,100000],[93,150000],[99,250000]];
 const STU=[[65,60],[75,150],[80,400],[83,900],[85,1800],[87,3500],[89,7000],[91,14000],[99,25000]];
-const kPreis=p=>{const v=STU.find(s=>p.r<s[0])?.[1]||25000;return Math.round(v*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10},kWert=p=>Math.max(10,Math.round(kPreis(p)/11/5)*5);
+const kGrund=(p,T)=>Math.round((T.find(s=>p.r<s[0])||T.at(-1))[1]*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10,kBasis=p=>kGrund(p,STU),kPreis=p=>kGrund(p,KST),kWert=p=>Math.max(10,Math.round(kBasis(p)/11/5)*5);
 const kaufbar=p=>p.ev!=='goat'&&!p.ev||evNow().some(e=>e.id===p.ev);
 const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
 const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
@@ -28,7 +29,7 @@ const vereine=k=>Object.keys(album().L[k]||{}).sort((a,b)=>CLUB[a].localeCompare
 const fort2=(h,n)=>`<span class="afo"><i style="width:${h?Math.max(3,h/n*100):0}%"></i></span>`;
 // Verein komplett? Dann einmalig Münzen und ein Pack, je nachdem, was die Karten wert sind. Der Lohn liegt immer unter dem Kaufpreis
 // der Karten, sonst könnte man kleine Vereine kaufen und mit Gewinn in Legenden-Packs tauschen
-const albLohn=l=>{const w=l.reduce((a,p)=>a+kPreis(p),0);return[Math.min(3000,Math.round(w*.15/50)*50),w>=27e3?'legende':w>=12e3?'event':w>=4e3?'premium':w>=1600?'gold':'silber']},albTxt=l=>{const [m,t]=albLohn(l);return `${zt(m)} Münzen und ein ${PKS[t].n}`};
+const albLohn=l=>{const w=l.reduce((a,p)=>a+kBasis(p),0);return[Math.min(3000,Math.round(w*.15/50)*50),w>=27e3?'legende':w>=12e3?'event':w>=4e3?'premium':w>=1600?'gold':'silber']},albTxt=l=>{const [m,t]=albLohn(l);return `${zt(m)} Münzen und ein ${PKS[t].n}`};
 function albPruef(){const A=album();for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(!K.alb[k+v]&&l.length>10&&hatZ(l)===l.length){K.alb[k+v]=1;const [m,t]=albLohn(l);K.p.push(t);plusMu(m);melde(`${CLUB[v]} komplett!`,albTxt(l),1)}}}
 const akart=(l,n)=>`<div class="kgr alk">${l.slice(0,n).map(p=>{const c=K.c[p.key]||0;return `<button data-u="kg" data-v="${p.id}" data-k="a${p.id}">${vKarte(p,c>1?c+'×':'',c?'':'feh')}</button>`}).join('')}</div>`;
 function vAlbum(){const A=album(),k=UI.al&&(A.L[UI.al]||A.x[UI.al])?UI.al:'de',v=UI.av&&A.L[k]?.[UI.av]?UI.av:null;

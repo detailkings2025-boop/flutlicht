@@ -16,24 +16,26 @@ const teamWert=t=>G.cup.str(teamG(t),0);
 // z = was drin ist: [von, bis, Anzahl] oder ein Sonderplatz. ev = laufendes Event, sp = irgendeine Event-Karte, le = Icon oder Hero
 const PKS={
  start:{n:'Starter-Pack',s:'18 Karten, eine komplette Elf samt Bank',d:'he'},
- silber:{n:'Silber-Pack',s:'5 Karten von 65 bis 78',d:'si',z:[[65,74,4],[74,78,1]]},
- gold:{n:'Gold-Pack',s:'5 Karten ab 75, eine ab 80',d:'go',z:[[75,79,4],[80,89,1]],b:.04},
- premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.12},
- spez:{n:'Spezial-Pack',s:'4 Karten, eine Event-Karte sicher',d:'blitz',z:[[80,88,3],['sp']]},
+ silber:{n:'Silber-Pack',s:'5 Karten von 65 bis 76',d:'si',z:[[65,72,4],[72,76,1]]},
+ gold:{n:'Gold-Pack',s:'5 Karten ab 72, eine ab 77',d:'go',z:[[72,77,4],[77,89,1]],b:.04},
+ premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 80',d:'tw',z:[[74,80,4],[80,91,2]],b:.12},
+ spez:{n:'Spezial-Pack',s:'4 Karten, eine Event-Karte sicher',d:'blitz',z:[[77,88,3],['sp']]},
  // Heißt und sieht aus wie das laufende Event und wechselt mit ihm
- event:{get n(){const e=evHaupt();return e?e.n.replace(/ /g,'-')+'-Pack':'Event-Pack'},get s(){const e=evHaupt();return e?`3 Karten, eine ${e.n} sicher`:'3 Karten, eine Event-Karte sicher'},get d(){return evHaupt()?.d||'riot'},z:[[82,89,2],['eh']]},
- legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]},
+ event:{get n(){const e=evHaupt();return e?e.n.replace(/ /g,'-')+'-Pack':'Event-Pack'},get s(){const e=evHaupt();return e?`3 Karten, eine ${e.n} sicher`:'3 Karten, eine Event-Karte sicher'},get d(){return evHaupt()?.d||'riot'},z:[[79,89,2],['eh']]},
+ legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[81,90,2],['le']]},
  // Gibt es nur als Geschenk zum größten Münz-Paket
  walk:{n:'Walkout-Legenden-Pack',s:'3 Karten, ein Icon oder Hero ab 86 sicher',d:'ik',z:[[82,89,2],['le',86]]}};
+// Wie schnell hohe Ratings in Packs seltener werden: je kleiner, desto steiler. Bestimmt zusammen mit STU (album.js), wie schnell ein Team wächst. Nachmessen: werkzeug/aufstieg.js
+const PST=1.7;
 const zieh=(l,w)=>{const s=l.map(w),t=s.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<l.length;i++)if((x-=s[i])<=0)return l[i];return l.at(-1)};
 function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),F=P.f||(()=>true),std=p=>F(p)&&p.lg&&!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
- const sel=(a,b)=>{let l=[],u=a;while(!l.length&&u>49){l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=u&&p.r<=b);u-=3}return l.length?zieh(l,p=>Math.exp(-(p.r-a)/(a>=80?3.1:2.6))):null},
-  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p)&&(typeof a==='string'?p.ev===a:a===2?!now.includes(p.ev):a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-84)/2.9)*(p.r<80?.04:p.r<84?.3:1)*evFrisch(p))},
-  le=(m=0,k=0)=>zieh(KARTE.filter(p=>!p.ev&&(k?p[k]:p.ik||p.he)&&F(p)&&p.r>=m&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
- if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=72&&p.r<=83);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-78)/3)))}return o}
+ const sel=(a,b)=>{let l=[],u=a;while(!l.length&&u>49){l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=u&&p.r<=b);u-=3}return l.length?zieh(l,p=>Math.exp(-(p.r-a)/PST)):null},
+  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p)&&(typeof a==='string'?p.ev===a:a===2?!now.includes(p.ev):a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-82)/2)*(p.r<80?.04:p.r<82?.5:1)*evFrisch(p))},
+  le=(m=0,k=0)=>zieh(KARTE.filter(p=>!p.ev&&(k?p[k]:p.ik||p.he)&&F(p)&&p.r>=m&&frei(p)),p=>Math.exp(-(p.r-80)/2)*(p.ik?1:1.3));
+ if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=68&&p.r<=79);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-74)/2.5)))}return o}
  for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='eh')nimm(sp(evHaupt()?.id||1));else if(a==='tdw')nimm(sp(evTdw()?.id||1));else if(a==='le')nimm(le(b));else if(a==='ik'||a==='he')nimm(le(0,a));else if(a==='alt')nimm(sp(2));
   // Wundertüte: das Rating wird zuerst gewürfelt, hohe sind seltener. Startelf: jede Position einmal
-  else if(a==='w')for(let i=0;i<P.z[0][3];i++){const r=Math.round(b+(n-b)*Math.random()**1.25);nimm(sel(r,r+1))}
+  else if(a==='w')for(let i=0;i<P.z[0][3];i++){const r=Math.round(b+(n-b)*Math.random()**2.2);nimm(sel(r,r+1))}
   else if(a==='elf')for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZOM','LF','ST','RF']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=b&&p.r<=n);nimm(zieh(l,p=>Math.exp(-(p.r-b)/3.1)))}
   else for(let i=0;i<n;i++)nimm(Math.random()<(P.b||0)/n&&(Math.random()<.5?sp(1):le())||sel(a,b))}
  const gp=goatJa(t)&&goatP();if(gp&&F(gp)){const p=gp;o.splice(Math.max(0,o.findIndex(x=>x.n===p.n)),1,p)}
@@ -49,10 +51,10 @@ const gibPack=l=>{K.p.push(...l);saveK()};
 const doppelt=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1&&!p.ev?Array(n-1).fill(p):[]}).sort((a,b)=>a.r-b.r);
 // Belohnung im Draft je Stufe und Zahl der Siege (0 bis 4). Leicht ist zum Üben da und bringt fast nichts, Schwer und Profi lohnen sich
 const DLOHN=[
- [['silber'],['silber'],['silber'],['silber','silber'],['gold']],
- [['silber'],['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium']],
- [['gold'],['gold','gold'],['gold','premium'],['premium','event'],['premium','spez','event','legende']],
- [['gold','gold'],['gold','premium'],['premium','premium'],['premium','spez','event'],['spez','spez','event','legende','legende']]];
+ [['bronze'],['bronze'],['silber'],['silber'],['silber','silber']],
+ [['bronze'],['silber'],['silber','silber'],['silber','gold'],['gold','gold']],
+ [['silber'],['silber','silber'],['gold'],['gold','premium'],['premium','premium','spez']],
+ [['silber'],['gold'],['gold','gold'],['premium','premium'],['premium','spez','event','legende']]];
 function draftLohn(g){const w=g.wn,l=modiLohn(g);if(g.mo==='ueb')K.s.u=Math.max(K.s.u||0,w);if(g.mo==='tag'&&K.td?.d===g.td){K.td.w=w;K.td.f=1}
  const a=G.cup.str(g,0);K.s.d++;K.s.w+=w;if(g.mo!=='ueb'&&w===4)K.s.k++;if(!g.mo&&g.st===3&&w===4)K.s.pf=(K.s.pf||0)+1;K.s.b=Math.max(K.s.b,a.all);K.dr.unshift({d:Date.now(),w,st:g.st,mo:g.mo||'',f:g.fo[0],avg:a.avg,ch:a.ch,q:g.sq[0].map(x=>x&&PLAYERS[x[0]]?.key||null)});K.dr=K.dr.slice(0,15);gibPack(l);return l}
 // --- Liga ---
@@ -60,7 +62,7 @@ function draftLohn(g){const w=g.wn,l=modiLohn(g);if(g.mo==='ueb')K.s.u=Math.max(
 // Wie in Deutschland: Platz 1 und 2 steigen direkt auf, Platz 3 spielt Relegation, die letzten beiden steigen ab
 // Ein frisches Team aus den Startpacks hat etwa 81. Drei Punkte Vorsprung sind rund 68 % Siege, drei Punkte Rückstand nur 14 %
 const DIVT=[0,95,93.5,92,90.5,89,87,85,83,80.5,78];
-const DIVL=[0,['legende','legende','spez','spez','premium'],['legende','spez','spez'],['spez','event','premium'],['spez','event'],['spez','premium'],['event','premium'],['premium','premium'],['premium','gold','gold'],['premium','gold'],['premium','gold']];
+const DIVL=[0,['legende','legende','event','spez','premium'],['legende','event','spez'],['legende','spez','premium'],['event','spez'],['spez','premium','premium'],['spez','premium'],['premium','premium'],['premium','gold','gold'],['premium','gold'],['gold','gold','silber']];
 const divLohn=(d,pl)=>pl===1?DIVL[d]:pl===2?DIVL[d].slice(0,-1):pl===3?DIVL[d].slice(0,1):pl>6?['silber']:d>7?['silber','silber']:d>4?['gold']:d>1?['gold','gold']:['premium','gold'];
 const divi=()=>K.s.dv||10;
 const EV={};
@@ -192,7 +194,7 @@ function onlineLohn(){if(!S||nurMini()||LOCAL||S.ph!=='end'||ME<0||S.to||!['draf
  return `<div class="onl">${vPack(x[1])}<p>Ein ${PKS[x[1]].n} liegt in deinem Klub bereit.</p></div>`}
 
 // ===== Anzeige =====
-const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik',walk:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],walk:['Legenden','86 oder besser'],premium:['Premium','Zwei ab 83'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
+const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik',walk:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],walk:['Legenden','86 oder besser'],premium:['Premium','Zwei ab 80'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
 // Event-Pack: trägt Farben und Zeichen des Events, das gerade am längsten läuft
 const pkD=t=>PKS[t].d,pkArt=t=>['bronze','silber','gold'].includes(t)?1:t==='premium'||t==='start'?2:3;
 const vPack=(t,n)=>{if(PKS[t].lim)return vLimP(t,n);const d=pkD(t),D=DES[d],hell=['go','si','ik','br'].includes(d),e=t==='event'&&evNow().find(e=>e.d===d),A=pkArt(t);return `<span class="pw a${A}" style="--pg:${D.f[2]}"><span class="pk p-${d}" style="--pm:var(--m-${d});--b:${D.f[2]};--b2:${D.f[1]};--pt:${hell?D.t:'#fff'};--ps:${hell?'0 1px 0 #fff8':'0 2px 6px #000'}"><span class="pfo"></span><span class="pme">${A>2?'<span class="pst"></span>':''}${zei(d)}</span><b>${e?EVK[e.id]||e.n:PKN[t][0]}</b>${PKN[t][1]?`<em>${PKN[t][1]}</em>`:''}<span class="psh"></span></span>${n>1?`<i>${n}</i>`:''}</span>`};
@@ -210,8 +212,8 @@ function vKlub(){if(gruend())return vGruend();const t=UI.kt||'heim',V={heim:vKHe
 // Die drei besten Karten einer Liste, aufgefächert
 const faecher=l=>`<span class="kfa">${[l[1],l[2],l[0]].filter(Boolean).map(p=>karte(p,'s')).join('')}</span>`;
 const noch=b=>{const d=Math.round((new Date(b+'T12:00')-new Date(new Date().toDateString()+' 12:00'))/864e5);return d<1?'endet heute':d===1?'endet morgen':`noch ${d} Tage`};
-function vKHeim(){const r=store.get('krun',null),L=K.li,ev=evNow().slice().sort((a,b)=>b.von<a.von?-1:1),t=K.t[K.at||0],v=teamVoll(t),s=K.s,best=meine().sort((a,b)=>b.r-a.r),dk=(best.length>4?best:KSO()).slice(0,5);
- return `${vSchritte()}${ev.length&&K.neu!==1?`<div class="kban">${ev.map(e=>{const l=e.ids.map(i=>PLAYERS[i]).sort((a,b)=>b.r-a.r),D=DES[e.d];return `<button data-u="kev" data-v="${e.id}" style="--mu1:var(--m-${e.d});--h1:${D.h[0]};--h2:${D.h[1]}"><div><h2>${e.n}</h2><small>${noch(e.bis)}</small></div>${faecher(l)}</button>`}).join('')}</div>`:''}${K.neu===1?'':vHeute()}
+function vKHeim(){const r=store.get('krun',null),L=K.li,ev0=evNow().slice().sort((a,b)=>b.von<a.von?-1:1),ev=[...ev0.slice(0,1),EVENTS.find(e=>e.id==='goat'),...ev0.slice(1)],t=K.t[K.at||0],v=teamVoll(t),s=K.s,best=meine().sort((a,b)=>b.r-a.r),dk=(best.length>4?best:KSO()).slice(0,5);
+ return `${vSchritte()}${ev.length&&K.neu!==1?`<div class="kban">${ev.map(e=>{const l=e.ids.map(i=>PLAYERS[i]).sort((a,b)=>b.r-a.r),D=DES[e.d];return `<button data-u="kev" data-v="${e.id}" style="--mu1:var(--m-${e.d});--h1:${D.h[0]};--h2:${D.h[1]}"><div><h2>${e.n}</h2><small>${e.im?'Das Event von Flutlicht, immer da':noch(e.bis)}</small></div>${faecher(l)}</button>`}).join('')}</div>`:''}${K.neu===1?'':vHeute()}
  <div class="kgd"><button class="kti wide" data-u="kt" data-v="draft" style="--a:#1f8f4d;--b:#0b3b22"><span class="art dr">${dk.map((p,i)=>karte(p,'s').replace('style="',`style="rotate:${(i-2)*13}deg;z-index:${3-Math.abs(i-2)};`)).join('')}</span><div><h2>Draft</h2><p>${r?`${r.g.mo?MODI[r.g.mo].n+': ':'Weiter: '}${rdN(r.g)}`:K.td?.d!==tagK()?'Neue Tages-Gegner warten':'Klassisch, Überleben, Klau-Draft und mehr'}</p></div></button>
  <button class="kti" data-u="kt" data-v="packs" style="--a:#7a3ff2;--b:#25105c"><span class="art">${vPack(K.p[0]||'gold')}${vPack(K.p.at(-1)||'legende')}</span>${K.p.length?`<i>${K.p.length}</i>`:''}<div><h2>Packs</h2><p>${K.p.length?'Jetzt öffnen':`${limNeu().length} neue im Laden`}</p></div></button>
  <button class="kti" data-u="kt" data-v="liga" style="--a:#2c62f0;--b:#0c1c5a"><span class="art"><svg viewBox="0 0 170 156" aria-hidden="true"><path d="M58 20h54v26c0 24-12 37-27 37S58 70 58 46z" fill="#ffd34d"/><path d="M58 20h15v60C63 76 58 64 58 46z" fill="#fff" opacity=".35"/><path d="M58 28H40c0 20 6 30 20 32M112 28h18c0 20-6 30-20 32" fill="none" stroke="#e0a81c" stroke-width="6"/><path d="M80 82h10v14H80zM66 96h38v9H66z" fill="#c98f12"/></svg></span><div><h2>Liga</h2><p>Division ${divi()}${L?.rl?', Relegation':L&&L.d<(L.n||7)?`, Platz ${ligaTab().indexOf(0)+1}`:''}</p></div></button>

@@ -72,3 +72,21 @@ Es sind nur 2 bis 3 Läufe je Typ, einzelne Werte schwanken um etwa 10 bis 20 %.
 ## Entscheidungen danach (2. Januar 2027)
 - Profi, 4 Siege: 2 Spezial, 1 Event, 2 Legenden. Wer alles gewinnt, soll es merken. Das betrifft nur etwa jeden zwanzigsten Profi-Draft.
 - Team-der-Woche-Pack: 6.000 Münzen, 3 Stück je Woche. Es ist schwächer als das Event-Pack (rund 40 % der Karten bis 82).
+
+## Aufstieg (2. Januar 2027)
+Ziel: Das eigene Team soll über Wochen wachsen, nicht in einem Abend. Kleine Verbesserungen sollen am Anfang zählen. Gemessen mit `werkzeug/aufstieg.js`.
+
+| Spielstunden | vorher | jetzt |
+|---|---|---|
+| 0 | 81 | 77 |
+| 1 | 86 | 80 bis 81 |
+| 3 | 87 | 82 bis 83 |
+| 10 | 88 bis 90 | 84 bis 85 |
+| 30 | 90 bis 93 | 87 |
+| 90 | nicht gemessen | 88 bis 90 |
+
+Stellschrauben: `PST` (klub.js, wie steil hohe Ratings seltener werden), `PKS`/`LPK` (ab welchem Rating), `DLOHN`, `DIVL`, `lvLohn`, `MODI[..].l` (wie viele Packs), `KST` (album.js, Kaufpreis einzelner Karten). Verkauf und Album rechnen weiter mit `STU`.
+Die älteren Tabellen oben zu Packinhalt und Draft-Löhnen gelten nicht mehr.
+
+## Abwechslung im Draft
+`mischung()` in js/draft.js. Gemessen mit `werkzeug/abwechslung.js`: häufigste normale Karte vorher 57 % der Drafts (Pacho), jetzt höchstens etwa 25 %. Icons und Heroes, die in 240 Drafts nie kamen: vorher 124, jetzt 5.

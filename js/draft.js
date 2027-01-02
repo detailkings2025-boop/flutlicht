@@ -17,6 +17,12 @@ function glueck(){const t=fcZeit(),w=Math.random(),top=()=>87+Math.abs(gau())*3.
   if(Math.random()<.42+.1*t){const n=[1,1,1,2,2,3][rnd(6)];for(let i=0;i<n;i++)l[i]=top()}}
  return shuffle(l.map(x=>clamp(Math.round(x),t<1?66:76,98)))}
 // Aus den passenden Spielern die, die dem Zielwert am nächsten liegen
+// Abwechslung: Erst wird ausgelost, ob aktiver Spieler, Icon/Hero oder Event-Karte, dann eine Karte nahe am Rating z. Der Kreis ist so weit,
+// dass immer genug zur Wahl stehen, und es kommt jemand aus dem Drittel, dessen Name am längsten nicht zu sehen war. sp: nur Sonderkarten. Nachmessen: werkzeug/abwechslung.js
+const kreis=(l,z)=>{const s=z>84?24:10;for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w);if(c.length>=s||c.length>2&&w>3||c.length&&w>4)return c}return l};
+const mischung=(l,z,sp)=>{const G=[[],[],[]];for(const p of l)G[p.ev?2:p.ik||p.he?1:0].push(p);const w=(sp?[0,.55,.45]:z>=84?[.42,.37,.21]:z>=79?[.7,.18,.12]:[.92,.05,.03]).map((x,i)=>G[i].length?x:0),s=w[0]+w[1]+w[2];if(!s)return l[rnd(l.length)];
+ let x=Math.random()*s,i=0;while(i<2&&(x-=w[i])>0)i++;if(!G[i].length)i=w.findIndex(Boolean);let g=G[i];if(i===2&&Math.random()<.35){const n=new Set(evNow().map(e=>e.id)),j=g.filter(p=>n.has(p.ev)&&Math.abs(p.r-z)<4);if(j.length>3)g=j}
+ const c=kreis(g,z),t=p=>seen['kn:'+p.n]||0,o=shuffle(c).sort((a,b)=>t(a)-t(b)).slice(0,Math.max(3,Math.ceil(c.length/3)));return o[rnd(o.length)]};
 const nahe=(l,z)=>{for(let w=1;w<40;w++){const c=l.filter(p=>Math.abs(p.r-z)<=w);if(c.length>2||c.length&&w>3)return c}return l};
 // Torschützen beider Teams mit Minute und Vorlage
 const vTore=M=>{const ev=M[2],X=M[4].map(l=>l.x);return ev.length?`<div class="htt">${[0,1].map(s=>`<ul>${ev.filter(e=>!!e[1]===!!s).map(e=>{const [q,x]=Sim.mins(e[0],X,ev),p=PLAYERS[e[3]],v=PLAYERS[e[4]];return `<li><i>${x?q+'+'+x:q+1}.</i><span><b>${esc(p?short(p.n):'Jugend')}</b>${v?`<small>👟 ${esc(short(v.n))}</small>`:''}</span></li>`}).join('')}</ul>`).join('')}</div>`:''};
@@ -104,17 +110,18 @@ const Live={key:'',n:[],
 ICON.draft='<path d="M4 8l10-3 5 19-10 3z"/><path class="s" d="M17 5h10v19h-6"/><path class="f" d="M9 12l4-1 1 4-4 1z"/>';
 const BANK={11:[7,5],5:[3,2]},SUBS=5;
 // The GOATs zum Ausprobieren: So oft steckt in einer Auswahl einer von ihnen, wenn er auf den Platz passt. In Packs bleiben sie selten (GOATC)
-const GOATD=1/16,goatFit=(g,F,k,f)=>{const da=new Set([...g.sq.flat().filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),l=EVENTS.find(e=>e.id==='goat').ids.map(i=>PLAYERS[i]).filter(p=>!da.has(p.n)&&(!f||f(p))&&(k<g.n?kann(p,F[k]):(p.pos[0]==='TW')===(k===g.n)));return l[rnd(l.length)]};
+// Chance je Auswahl. Ein Torwart hat nur zwei Plätze, Angreifer viele. Deshalb ist sie im Tor höher, sonst sieht man Neuer fast nie
+const GOATD=1/19,goatCh=(g,F,k)=>k===g.n||F[k]==='TW'?1/8:GOATD,goatFit=(g,F,k,f)=>{const da=new Set([...g.sq.flat().filter(Boolean).map(x=>PLAYERS[x[0]]?.n),...g.us.map(x=>PLAYERS[x]?.n)]),l=EVENTS.find(e=>e.id==='goat').ids.map(i=>PLAYERS[i]).filter(p=>!da.has(p.n)&&(!f||f(p))&&(k<g.n?kann(p,F[k]):(p.pos[0]==='TW')===(k===g.n)));return l[rnd(l.length)]};
 G.draft={...G.kader,name:'Draft-Modus',tag:'Aufstellung, Bank und Reserve selbst bauen',max:4,
  rules:['Aus über 40 Formationen werden jedes Mal fünf ausgelost. Such dir eine aus. Jede hat ihre eigene Taktik, zum Beispiel Pressing oder Konter. Tippe dann auf den Platz, den du besetzen willst. Es kommen fünf Karten, eine nimmst du. Was kommt, ist reines Glück: mal fünf Stars, mal keiner. Halte eine Karte gedrückt, dann siehst du dein Team und deine Bank.','Ihr baut alle gleichzeitig Startelf, Bank und Reserve, bis die Zeit um ist. Plätze, die leer bleiben, füllt deine Bank oder ein schwacher Jugendspieler.','Tippe zwei Spieler an, um sie zu tauschen. Auf der Hauptposition ist jeder am stärksten, auf Nebenpositionen etwas schwächer, woanders deutlich.','Chemie wie in EA FC 27: Jeder in der Startelf bekommt 0 bis 3 Punkte, aber nur auf einer Position, die er wirklich kann. Gleicher Verein zählt ab 2, 4 und 7 Spielern, gleiches Land ab 2, 5 und 8, gleiche Liga ab 3, 5 und 8. Icons und Heroes haben dort immer volle Chemie. Ein Icon zählt zusätzlich für jede Liga mit, ein Hero für seine. The GOATs haben auch immer volle Chemie, zählen für die anderen aber wie normale Spieler. Jeder Punkt macht den Spieler um 1 stärker. Das Rating ist der Durchschnitt aus Startelf und Bank. Die Reserve zählt nicht, gute Leute gehören also auf die Bank. In der Halbzeit darfst du bis zu fünfmal wechseln, aber nur von der Bank. Die Reserve kannst du beim Aufstellen hochziehen. Frische Spieler sind um 1 stärker, und die Chemie deiner Startelf bleibt das ganze Spiel. Ein Trainer aus fünf bringt jedem mit gleicher Liga oder gleichem Land einen Punkt dazu. Ab dem Anpfiff steht die Chemie fest.'],
  opts:[['n','Team',[[5,'5 Spieler'],[11,'11 Spieler']],1],['z','Zeit',[[120,'2 Minuten'],[180,'3 Minuten'],[300,'5 Minuten']],1]],
  tot:g=>g.n+BANK[g.n][0]+BANK[g.n][1],
  start(g,o){g.v=5;g.hv=1;g.n=o.n;g.fs=forms5(o.n);g.bud=1000;g.z=o.z*1000;const e=v=>PT().map(()=>v);g.m=e(0);g.fo=e(0);g.sq=PT().map(()=>Array(this.tot(g)).fill(null));g.us=[];g.jo=e(1);g.op=e(null);g.rdy=e(0);g.cap=e(-1);g.ph='build';g.tu=0;g.c=LOCAL?null:mk(g.z)},
  deal5(g,i,k){const F=this.fr(g,i).f,o=[];
-  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=nahe(PLAYERS.filter(p=>!p.x&&p.r>=mi&&!g.us.includes(p.id)&&!o.includes(p.id)&&kann(p,pos)),z);
-   if(c.length){const l=draw('au',aktiv(c,.35).map(p=>p.id),5),id=l[rnd(l.length)];o.push(id);g.us.push(id)}}
-  if(Math.random()<GOATD){const p=goatFit(g,F,k);if(p){const d=o.findIndex(x=>PLAYERS[x].n===p.n);o[d<0?0:d]=p.id;g.us.push(p.id)}}
-  o.forEach(id=>markSeen('au',id));return shuffle(o)},
+  for(const z of glueck()){const pos=k<g.n?F[k]:k===g.n?'TW':F[1+rnd(g.n-1)],mi=kMin(),c=PLAYERS.filter(p=>!p.x&&p.ev!=='goat'&&p.r>=mi&&!g.us.includes(p.id)&&!o.some(x=>PLAYERS[x].n===p.n)&&kann(p,pos));
+   if(c.length){const id=mischung(c,z).id;o.push(id);g.us.push(id)}}
+  if(Math.random()<goatCh(g,F,k)){const p=goatFit(g,F,k);if(p){const d=o.findIndex(x=>PLAYERS[x].n===p.n);o[d<0?0:d]=p.id;g.us.push(p.id)}}
+  o.forEach(id=>markSeen('kn',PLAYERS[id].n));return shuffle(o)},
  cnt:(g,i)=>g.sq[i].filter(Boolean).length,
  full(g,i){return !this.need(g,i)},
  // Aufstellung einer Partei darf gerade bearbeitet werden?
