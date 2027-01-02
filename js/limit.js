@@ -37,7 +37,7 @@ const LPK={};
   ein:{n:'Einzelstück',k:['Einzelstück','Ab 88'],s:'Eine einzige Karte, ab 88',l:['#8fdcff','#04162e','dia'],m:2,p:6500,z:[[88,92,1]]},
   trio:{n:'Weltklasse-Trio',k:['Weltklasse','Drei ab 86'],s:'3 Karten, alle ab 86',l:['#ffe169','#2b1c02','z:tw'],m:3,p:9000,z:[[86,92,3]]}})}
 // Team der Woche: nur wenige Stück je Woche, der Inhalt wechselt jeden Mittwoch
-LPK.tdw={get n(){return (evTdw()?.n||'Team der Woche')+' (Pack)'},k:['Team der Woche','Eine sicher'],s:'3 Karten, eine aus dem aktuellen Team der Woche',l:['#f3dc93','#1c1a17','z:tw'],m:3,p:5500,z:[[80,87,2],['tdw']]};
+LPK.tdw={get n(){return (evTdw()?.n||'Team der Woche')+' (Pack)'},k:['Team der Woche','Eine sicher'],s:'3 Karten, eine aus dem aktuellen Team der Woche',l:['#f3dc93','#1c1a17','z:tw'],m:3,p:6000,z:[[80,87,2],['tdw']]};
 // Was sich auf welchem Platz abwechselt. Gleiche Art steht nie doppelt im Laden
 const LPL=[['lde','lbr','lfr','lar','les','lpt','len','lit','lnl'],['aen','ade','aes','ait','afr'],['ptu','pab','pan','pza','ptw','pmi','pkr'],['jum','wun','elf','neu'],['iko','dop','hel','alt'],['ein','trio']];
 for(const k in LPK){const P=PKS[k]=LPK[k];P.d='tw';P.lim=1;GOATC[k]=Math.round(4e6/(P.g||P.p))}

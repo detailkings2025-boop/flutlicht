@@ -68,3 +68,7 @@ Es sind nur 2 bis 3 Läufe je Typ, einzelne Werte schwanken um etwa 10 bis 20 %.
 3. Im `LPK` hängt die GOAT-Chance am Preis. Ändert sich nur der Preis, den alten als `g` eintragen, dann bleibt die Chance gleich.
 4. Neue Stückzahlen je Tag oder Woche begrenzen, kein unbegrenzter Gratis-Weg zu Spezial, Event oder Legende.
 5. Nach Änderungen an `kPreis` prüfen, ob beim Album wieder ein Kreislauf gemeldet wird.
+
+## Entscheidungen danach (2. Januar 2027)
+- Profi, 4 Siege: 2 Spezial, 1 Event, 2 Legenden. Wer alles gewinnt, soll es merken. Das betrifft nur etwa jeden zwanzigsten Profi-Draft.
+- Team-der-Woche-Pack: 6.000 Münzen, 3 Stück je Woche. Es ist schwächer als das Event-Pack (rund 40 % der Karten bis 82).
