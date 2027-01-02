@@ -26,3 +26,8 @@ Hier steht, was geprüft ist und was offen ist. Jeder Durchgang nimmt sich den o
 - Walkout zeigt immer das volle Rating.
 - Erledigt: Gegneransicht vor dem Anpfiff auf PC, Tablet und Handy quer.
 - Offen: Wechsel-Ansicht am Tablet hochkant und am Handy quer ist höher als der Bildschirm.
+
+## Durchgang 2. Januar 2027, mittags
+- Geprüft auf 360, 820, 1366, 1920: Klub-Start, Galerie, Vereinsseite, Markt, Trikots, SBC, Team. Keine Überbreite.
+- Geändert: Vereinsname auf schmalen Handys nicht mehr gekürzt, gesperrte Trikots in Farbe, "Karten" öffnet die Galerie, wenn dort eine Belohnung wartet.
+- Nächstes Mal: Walkout und Pack Bild für Bild ansehen, danach Ergebnisseite nach dem Draft.
