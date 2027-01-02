@@ -36,7 +36,7 @@ Mit jedem Event kommen stärkere Karten dazu, die Divisionen müssen irgendwann 
 - Hin- und Rückspiele gibt es ab Division 3 (`nSp` in js/klub.js). Kann auf Wunsch verschoben werden.
 
 ## Neymar
-- Spielt noch, bleibt vorerst ohne Icon. Bekommt er kein echtes Event, eine eigene Sonderkarte erfinden.
+- Hat eigene Karten in Running Riot, Winter Wildcards und Hall of FUT (js/data/eigen.js). Icon erst nach dem Karriereende.
 
 ## Online gegen Zufallsgegner (js/online.js)
 - Läuft ohne eigenen Server über die öffentlichen Vermittler. Grenzen: Schummeln lässt sich nicht verhindern (der Spielstand liegt auf den Handys), eine Weltrangliste geht so nicht.

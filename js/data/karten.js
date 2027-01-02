@@ -1,8 +1,9 @@
 // ===== Sammelkarten für den Draft-Bereich =====
 // Jede Karte ist ein eigener Spieler-Eintrag mit eigener Nummer ab 10000. Sie liegen hinter PLAYERS (über den Prototyp),
 // damit Simulation, Aufstellung und Chemie sie wie normale Spieler finden, das Quiz und die Minispiele sie aber nie sehen.
+// Zu jedem neuen Event gehören auch eigene Karten von Spielern, die EA nicht hat: js/data/eigen.js.
 // Neue Events einfach unten ergänzen: d = Muster (siehe js/karte.js), von, bis, Karten als "Name|Wert|Position".
-const FCW={'Kylian Mbappé':91,'Erling Haaland':91,'Rodri':90,'Ousmane Dembélé':90,'Vitinha':90,'Harry Kane':90,'Michael Olise':90,'Pedri':90,'Lamine Yamal':90,'Thibaut Courtois':90};
+const FCW={'Mesut Özil':91,'Luis Suárez':90,'Kylian Mbappé':91,'Erling Haaland':91,'Rodri':90,'Ousmane Dembélé':90,'Vitinha':90,'Harry Kane':90,'Michael Olise':90,'Pedri':90,'Lamine Yamal':90,'Thibaut Courtois':90};
 const EVENTS=[
  {id:'th',d:'blitz',n:'Thunderstruck',c1:'#3b2b8f',c2:'#8fd0ff',von:'2026-11-20',bis:'2026-12-04',k:`Ronaldo Nazário|95
 Garrincha|94
@@ -1258,7 +1259,7 @@ const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];retu
  // Rang e: kein eigenes Hero, sondern nur als Event-Karte im Spiel. w: Spielerin
  const EVB={};KARTEN_NEU.split('\n').forEach((l,i)=>{const [n,nat,pos,r,cl,g]=l.split('|'),alt=KKEY[n]!=null&&tab[KKEY[n]].value;if(alt&&(KARTE.includes(alt)||!g))return;const ik=g[0]==='i',o={n,nat,pos:[pos],cl:cl?cl.split(','):[],r:+r,ik,he:!!g&&!ik,w:g[1]==='w',leg:!!g,key:n,t:ik?'ik':g?'he':'go'};
   if(g==='e'){EVB[n]=o;return}if(alt)rein(Object.assign(alt,o));else rein(add(18000+i,o))});
- EVENTS.forEach((e,j)=>{e.ids=[];e.k.split('\n').forEach((l,i)=>{const [n,r,pos,wt,sk]=l.split('|'),b=sk?tab[KKEY[sk]]?.value:EVB[n]||KKEY[n]!=null?EVB[n]||tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n,e.id);const id=2e4+j*200+i;e.ids.push(id);
+ EVENTS.forEach((e,j)=>{e.ids=[];(e.k+(EIGEN[e.id]?'\n'+EIGEN[e.id]:'')).split('\n').forEach((l,i)=>{const [n,r,pos,wt,sk]=l.split('|'),b=sk?tab[KKEY[sk]]?.value:EVB[n]||KKEY[n]!=null?EVB[n]||tab[KKEY[n]].value:roh[n]||byName[n];if(!b)return console.warn('Karte fehlt',n,e.id);const id=2e4+j*200+i;e.ids.push(id);
   rein(add(id,{n:b.n,w:b.w,fr:b.fr,nat:b.nat,cl:b.cl,lg:b.lg,st:b.st,sr:b.r,sp:b.pos[0],pos:pos?[pos,...b.pos.filter(x=>x!==pos&&x!=='TW'&&!b.x)]:b.pos,r:+r,ik:b.ik,he:b.he,leg:b.leg,key:n+'|'+e.id,ev:e.id,t:'ev',...(wt?{wt:wt.split(',').map(Number)}:{})}))})});
  // Zwei Schreibweisen, ein Spieler: So steht er nie doppelt im Team
  for(const p of KARTE)p.n={'Dimitar Berbatov':'Dimitar Berbatow','Guti':'José María Gutiérrez'}[p.n]||p.n;

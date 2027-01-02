@@ -1,0 +1,10 @@
+// Was macht ein Angreifer, der durch ist (kein Feldspieler mehr zwischen ihm und dem Tor)? node durch.js 11|5 [Sek]
+const {chromium}=require('playwright');const n=+process.argv[2]||11,sek=+process.argv[3]||20;(async()=>{const R=await Promise.all([1,2].map(async sd0=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('PE',e.message));await p.goto('http://127.0.0.1:8123/#neu');await p.waitForFunction(()=>typeof Sim!=='undefined'&&KARTE.length>1000);
+const x=await p.evaluate(({n,ms,sd0})=>{const r=seeded(sd0*99),K=Object.keys(FORM[n]),P={};KARTE.filter(p=>!p.w&&p.ev!=='goat'&&p.r>=82&&p.r<=90).forEach(p=>p.pos.forEach((x,i)=>i<2&&(P[x]||=[]).push(p)));const W=l=>l[Math.floor(r()*l.length)],team=()=>{const F=FORM[n][W(K)],q=F.f.map(x=>W(P[x]||P[{LAV:'LV',RAV:'RV',MS:'ST'}[x]]));return{...F,e:q.map(p=>p.r),a:q.map(kraft)}};
+ const Z={},t0=Date.now();let g=0,tore=0,ep=null,eps=0;const end=w=>{if(ep){Z[w]=(Z[w]||0)+1;eps++;ep=null}};
+ Sim.log=(k,j,u,o)=>{if(!/ST|LA|RA/.test(o.pos[j])||u<58)return;const s=o.sd(j);let vor=0;for(let i=(1-s)*o.n+1;i<(1-s)*o.n+o.n;i++)if(o.U(s,o.py[i])>u+1&&Math.abs(o.px[i]-o.px[j])<22)vor++;
+  if(vor&&!ep)return;if(!ep)ep={j,u};if(ep.j!==j){ep=null;return}
+  if(o.mode==='fly'&&o.fl.k==='shot'){const d=o.fl&&Math.hypot(o.fl.x0-32.5,o.fl.y0-(s?100:0));end('Schuss '+(d<9?'unter 9':d<14?'9-14':d<19?'14-19':'über 19 m'))}
+  else if(o.mode==='fly'){const du=o.U(s,o.fl.ty)-u;end(o.fl.sq?'Querpass vors Tor':du<-2?'Pass zurück':du<3?'Pass quer':'Pass nach vorn')}};
+ while(Date.now()-t0<ms){const A=team(),B=team();for(const h of[0,1]){ep=null;for(const e of Sim.half(A,B,Math.floor(r()*1e9),h*45,(g+h)%2))if(e.goal!=null)tore++}g++}Sim.log=null;return{Z,g,tore,eps}},{n,ms:sek*1000,sd0});await b.close();return x}));
+const Z={};let g=0,t=0,e=0;for(const x of R){g+=x.g;t+=x.tore;e+=x.eps;for(const k in x.Z)Z[k]=(Z[k]||0)+x.Z[k]}console.log(n+' gegen '+n,g,'Spiele, Tore',(t/g).toFixed(2),'durch je Spiel',(e/g).toFixed(2),'|',Object.entries(Z).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+Math.round(v/e*100)+' %').join(', '))})()

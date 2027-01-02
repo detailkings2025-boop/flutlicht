@@ -61,3 +61,8 @@ Wer Stürmer auch als Position hat (Raphinha, Luis Díaz, Gnabry, Vinícius), is
 
 ## Abschluss der Flügel (2. Januar 2027)
 Gemessen mit spielwert.js: Flügel mit gutem Abschluss machten ihr Team schlechter (bis 0,57 Tore je Spiel), weil sie zu weit in die Mitte liefen (`TG.dia`) und dem Stürmer im Weg standen. Jetzt `dia` 0, dafür trifft ein guter Schütze außen und in der Spitze besser (`TG.fa`, `TG.sa`). Zwei gute Flügel bringen jetzt rund +0,1 Tore, ein guter Stürmer rund +0,3.
+
+## Allein vor dem Tor und Ruhe (2. Januar 2027, Hinweis des Besitzers)
+Gemessen mit `node werkzeug/durch.js 11` und `5` (Port 8123). Stürmer durch, kein Gegner mehr davor: Abspiel quer oder zurück 27 bis 31 %, Schuss ab 14 m 20 %, Abschluss unter 9 m nur 11 %. Jetzt (`DU` in match.js): Abschluss unter 9 m rund 50 %, ab 14 m 7 %, Querpass 5 % und nur zu einem wirklich freien Mitspieler. Schnelle Stürmer gelten auch als durch, wenn Gegner fast auf gleicher Höhe sind.
+Ruhe (js/data/ruhe.js, `at[6]`) und Elfmeterstärke (`at[7]`): Nervöse schließen öfter überhastet ab und treffen allein vor dem Tor schlechter, in der Schlussphase stärker. Sturm mit Ruhe 92 gegen Ruhe 70: 1,08 gegen 0,95 Tore, +0,19 Tore Unterschied je Spiel.
+Erwünscht: 11 gegen 11 rund 3,1 Tore, 5 gegen 5 rund 2,9. Offen: Elfmeter weiter sehr selten, LM und RM treffen kaum.

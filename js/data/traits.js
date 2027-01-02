@@ -122,5 +122,5 @@ const topStil=p=>{const s=stile(p)[0];return s?s[0][0]+(s[1]?'+':''):stark(p)[0]
 const KRAFT=[2,4.500],kraft=p=>{if(!p)return NOTR;if(p.kr)return p.kr;const a=[...traits(p)],S=stile(p),w=p.pos[0]==='TW'?null:werte(p);
  // Abschluss kommt direkt vom Schuss-Wert der Karte: 99 trifft besser als 90. Bei schwächeren Karten zählt er im Verhältnis zum Rating
  if(w){a[1]=(w[1]-Math.min(77,p.r-3))*.45;if(p.ev==='goat')for(const k of [0,2,3,5])a[k]=Math.max(a[k],(w[k]-77)*.4)}
- if(S.length)for(const [t,pl] of S)a[t[1]]+=KRAFT[pl?1:0]*(w&&t[1]===1?.4:1);else for(const [k] of stark(p))a[k]+=w&&k===1?0:KRAFT[0];return p.kr=a.map(x=>clamp(x,-8,14))};
+ if(S.length)for(const [t,pl] of S)a[t[1]]+=KRAFT[pl?1:0]*(w&&t[1]===1?.4:1);else for(const [k] of stark(p))a[k]+=w&&k===1?0:KRAFT[0];return p.kr=[...a.map(x=>clamp(x,-8,14)),ruheK(p),clamp((elferW(p)-76)/3,-6,7)]};
 const FRISCH=1;

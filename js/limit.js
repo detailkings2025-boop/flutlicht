@@ -31,7 +31,7 @@ const LPK={};
   neu:{n:'Nur-Neue-Pack',k:['Nur Neue','Nichts doppelt'],s:'6 Karten, die dir noch fehlen',l:['#a6ff3a','#0d3310','neu'],m:6,p:2800,g:2200,z:[[73,80,5],[80,91,1]],f:p=>!K.c[p.key]},
   elf:{n:'Startelf-Pack',k:['Startelf','Elf Karten ab 78'],s:'Elf Karten ab 78, für jede Position eine',l:['#35d07f','#06281a','elf'],m:1,p:12000,g:6000,z:[['elf',78,90]]},
   hel:{n:'Hero-Pack',k:['Hero','Hero sicher'],s:'3 Karten, ein Hero sicher',l:['#19c9d6','#05303d','z:he'],m:3,p:10000,g:6500,z:[[79,89,2],['he']]},
-  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:60000,g:13000,z:[[81,89,2],['ik']]},
+  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:80000,g:13000,z:[[81,89,2],['ik']]},
   dop:{n:'Doppel-Event-Pack',k:['Doppel','Zwei Event-Karten'],s:'3 Karten, zwei aus laufenden Events',l:['#ff5a36','#2a0636','z:riot'],m:3,p:26000,g:12000,z:[[79,89,1],['ev'],['ev']]},
   alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:9000,g:5000,z:[[79,89,2],['alt']]},
   ein:{n:'Einzelstück',k:['Einzelstück','Ab 86'],s:'Eine einzige Karte, ab 86',l:['#8fdcff','#04162e','dia'],m:2,p:24000,g:6500,z:[[86,92,1]]},
