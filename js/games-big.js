@@ -106,8 +106,8 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
   return{...o,a:l.i[s].map(x=>kraft(PLAYERS[x])),e:l.i[s].map((x,k)=>Math.max(45,this.er(g,x,o.f[k])+ch[k]+(l.fr[s].includes(k)?FRISCH:0)+(l.af?.[s]?.[k]||0)))}},
  half(g,h){const M=g.mt[g.mi],t=[M[0],M[1]],i=t.map(x=>this.ids(g,x)),o=M[4][0];const l=M[4][h]={x:0,i,af:this.af?.(g,i),f:t.map(x=>g.fo?.[x]||0),fr:h&&g.hv?i.map((a,s)=>range(g.n).filter(k=>a[k]>=0&&!o.i[s].includes(a[k]))):[[],[]]};
   const A=this.line(g,l,0),B=this.line(g,l,1),av=L=>L.e.reduce((a,b)=>a+b,0)/g.n,df=av(A)-av(B),weak=df>0?1:0,ev0=M[2];
-  // Der klar Schwächere holt keinen Zwei-Tore-Rückstand mehr auf
-  const okay=ev=>{let x=0,low=0;for(const e of ev){x+=e[1]===weak?1:-1;low=Math.min(low,x)}return ev.length<10&&(Math.abs(df)<.5||!(low<=-2&&x>=0))};
+  // Der klar Schwächere holt keinen Zwei-Tore-Rückstand mehr auf und gewinnt höchstens mit drei Toren Abstand. Gleich Starke trennen höchstens vier
+  const okay=ev=>{let x=0,low=0;for(const e of ev){x+=e[1]===weak?1:-1;low=Math.min(low,x)}return ev.length<10&&(Math.abs(df)<.5?Math.abs(x)<5:x<4)&&(Math.abs(df)<.5||!(low<=-2&&x>=0))};
   let z=0,sd,ev;do{sd=rnd(1e9);const H=Sim.half(A,B,sd,h*45,(g.mi+h)%2);l.x=H.n;ev=ev0.concat(H.filter(x=>x.goal!=null).map(x=>[+x.m.toFixed(2),x.s,x.goal,i[x.s][x.goal],x.as>=0?i[x.s][x.as]:-2,x.p,x.kind||'']))}while(!okay(ev)&&++z<12);
   M[3][h]=sd;M[2]=ev},
  sim(g){g.fl=S.zuf?[[0,1]]:N()===2?[[0,1],[1,0]]:N()===3?[[0,1],[1,2],[2,0]]:[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];

@@ -66,3 +66,8 @@ Gemessen mit spielwert.js: Flügel mit gutem Abschluss machten ihr Team schlecht
 Gemessen mit `node werkzeug/durch.js 11` und `5` (Port 8123). Stürmer durch, kein Gegner mehr davor: Abspiel quer oder zurück 27 bis 31 %, Schuss ab 14 m 20 %, Abschluss unter 9 m nur 11 %. Jetzt (`DU` in match.js): Abschluss unter 9 m rund 50 %, ab 14 m 7 %, Querpass 5 % und nur zu einem wirklich freien Mitspieler. Schnelle Stürmer gelten auch als durch, wenn Gegner fast auf gleicher Höhe sind.
 Ruhe (js/data/ruhe.js, `at[6]`) und Elfmeterstärke (`at[7]`): Nervöse schließen öfter überhastet ab und treffen allein vor dem Tor schlechter, in der Schlussphase stärker. Sturm mit Ruhe 92 gegen Ruhe 70: 1,08 gegen 0,95 Tore, +0,19 Tore Unterschied je Spiel.
 Erwünscht: 11 gegen 11 rund 3,1 Tore, 5 gegen 5 rund 2,9. Offen: Elfmeter weiter sehr selten, LM und RM treffen kaum.
+
+## Klatschen und Trefferquote (2. Januar 2027, Hinweis des Besitzers: 1:6 als Favorit)
+Nachgestellt (Stärke 93,6 gegen 92,5, 2.259 Spiele): Sieg 65 %, Niederlage 21 %, Niederlage mit fünf oder mehr Toren 0,27 %. Alte und neue Version gleich, also Ausreißer und kein Fehler. Auffällig war aber: 5,7 Tore je Spiel, 57 % der Schüsse drin, weil Weltstars fast jede Chance nutzen.
+Jetzt: Chancen über 35 % zählen darüber nur noch zu 45 % (Querpass 70 %, `DU.kn/ks/kt`), Quote im Starduell 46 %, 4,8 Tore. Dazu lost `half()` in games-big.js neu aus, wenn der klar Schwächere (ab 0,5 Stärke) mit mehr als drei Toren führt oder gleich Starke mehr als vier trennen.
+Danach 11 gegen 11: 2,85 Tore, Quote 64 / 79 / 95 % bei +2 / +4 / +8. 5 gegen 5: 2,60 Tore, 63 / 72 / 87 %.

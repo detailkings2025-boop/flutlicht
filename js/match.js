@@ -177,8 +177,8 @@ const F5D={l:.35,o:5,r:.43,st:44,r2:.38,l2:.55,o2:7};
 const KP={s:.03,g:.016,a:.055,t:.012,u:.006};
 const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.54,b11:.37};
 // Torgefahr: z0 bis z1 zieht einer am Flügel nach innen, ego = so viel besser muss der Mitspieler stehen, mut = so früh schießt er selbst
-// Allein vor dem Tor: hast = Anteil, der überhastet abschließt, nah = bis wohin er sonst geht, eig = so gut muss ein Querpass mindestens sein, r = was ein Punkt Ruhe bringt, f = Chance allgemein
-const DU={hast:.12,nah:6.5,eig:.57,r:.06,f:.97};
+// Allein vor dem Tor: hast = Anteil, der überhastet abschließt, nah = bis wohin er sonst geht, eig = so gut muss ein Querpass mindestens sein, r = was ein Punkt Ruhe bringt, f = Chance allgemein. kn, ks, kt: Über kn zählt jede Chance nur noch zu ks (Querpass kt), damit auch gegen Weltstars der Torwart etwas hält
+const DU={hast:.12,nah:6.5,eig:.57,r:.06,f:.97,kn:.35,ks:.45,kt:.7};
 const TG={ego:.05,egoA:.022,inn:.035,lauf:.05,mut:.006,nah:.3,dr:.01,st:.34,wg:1.35,wa:.06,dia:0,eng:.05,fq:1.18,fa:.14,sa:.05,bx:.55,bxA:-.015,mv:.1,mvA:0};
 // Nur 5 gegen 5. Platztausch vorn: wf, wo, wz = wie oft Flügel, Zehner und Achter in die Spitze gehen (ein Stürmer hat 1), we und wa = Stärke und Abschluss zählen mit.
 // tq = Torwart gegen Querpass, ab = gute Verteidiger laufen schneller zurück
@@ -226,7 +226,7 @@ const Sim={N:900,NV:600,MAX:170,
   // Erfolgsaussicht eines Passes: Kommt ein Gegner vor dem Ball an die Linie?
   const lane=(x,y,tx,ty,s,lob,bs)=>{const o=1-s,l=D(x,y,tx,ty);let p=1,nd=99;for(let i=o*n;i<o*n+n;i++){const e=D(px[i],py[i],tx,ty);if(e<nd)nd=e;if(lob||l<1)continue;const t=((px[i]-x)*(tx-x)+(py[i]-y)*(ty-y))/(l*l);if(t<.04||t>1.02)continue;const z=D(px[i],py[i],x+(tx-x)*t,y+(ty-y)*t)-1.1-t*l/bs*.2;if(z<0)p*=.22;else if(z<2.2)p*=.62+z*.17}
    const m=nd-(l/bs)*.1;if(lob)p*=clamp(.3+Math.max(0,nd-(l/bs)*.13)*.1,.3,.9);else if(m<3)p*=.62+Math.max(0,m)*.126;return[p,nd]};
-  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1,p=Math.min(v*(o.pen||o.open?1:sk(j,g)),o.ty==='tap'?.96:.93),ty0=o.ty||(k-sv[s]<34?'reb':''),thr=!o.pen&&clear(j);rd=null;
+  const shoot=(k,j,o={})=>{const s=sd(j),g=(1-s)*n,gy=s?100:0,v=o.v??xg(j,bx,by)*(o.f||1),z=r(),dst=D(bx,by,C,gy),up=s?1:-1,p0=Math.min(v*(o.pen||o.open?1:sk(j,g)),o.ty==='tap'?.96:.93),p=!o.pen&&p0>DU.kn?DU.kn+(p0-DU.kn)*(o.ty==='rd'?.85:o.open?DU.kt:DU.ks):p0,ty0=o.ty||(k-sv[s]<34?'reb':''),thr=!o.pen&&clear(j);rd=null;
    // Warum ist die Chance so gut oder schlecht? (für die Anzeige)
    const why=o.pen?'pen':o.ty==='rd'?'leer':dst>19?'weit':Math.abs(bx-C)>dst*.72?'eck':thr?'frei':near(bx,by,1-s)[1]<2?'eng':'';let tx,ty=gy+up*1.6,res,sx=0;
    const side=px[g]>C+.4?-1:px[g]<C-.4?1:r()<.5?-1:1;let blk=-1;
