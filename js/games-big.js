@@ -16,7 +16,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  F(g,i){return this.fr(g,i).f},
  rest:g=>g.sq.flat().filter(x=>!x).length,
  // Bester freier Platz für die Position: zuerst der genaue, sonst ein verwandter, auf dem der Spieler am stärksten ist
- free(g,i,pos,id){const F=this.F(g,i),l=range(g.n).filter(k=>!g.sq[i][k]),k=l.find(k=>F[k]===pos);if(k!=null)return k;const p=PLAYERS[id],v=l.filter(k=>VERW[pos].includes(F[k]));return v.length?v.sort((a,b)=>p?effR(p,F[b])-effR(p,F[a]):VERW[pos].indexOf(F[a])-VERW[pos].indexOf(F[b]))[0]:-1},
+ free(g,i,pos,id){const F=this.F(g,i),l=range(g.n).filter(k=>!g.sq[i][k]),k=l.find(k=>F[k]===pos);if(k!=null)return k;const p=PLAYERS[id],v=l.filter(k=>VERW[pos].includes(F[k]));return v.length?v.sort((a,b)=>p?this.er(g,id,F[b])-this.er(g,id,F[a]):VERW[pos].indexOf(F[a])-VERW[pos].indexOf(F[b]))[0]:-1},
  need(g,i){return range(g.n).filter(k=>!g.sq[i][k]).length},
  max(g,i){return g.m[i]-(this.need(g,i)-1)},
  elig(g,pos){return range(N()).filter(i=>this.free(g,i,pos)>=0)},
@@ -53,7 +53,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
   // Fünfmal ohne Gebot: Es geht trotzdem weiter, einer bekommt einen schwachen Spieler. Die Auswahl aus dreien gibt es nur für den Letzten
   const e=this.elig(g,g.pos);this.give(g,e[rnd(e.length)],1e9,2)},
  // Stehen zwei andersherum besser, tauschen sie die Plätze. Ein Umzug auf einen freien Platz ist nur bei verwandten Positionen möglich
- mid(g,i){const F=this.F(g,i),q=g.sq[i],e=(x,p)=>x?effR(PLAYERS[x[0]],p):0,ve=(a,b)=>a===b||VERW[a].includes(b)||VERW[b].includes(a);for(let z=0;z<4;z++){let c=0;for(let a=0;a<g.n;a++)for(let b=a+1;b<g.n;b++)if(F[a]!==F[b]&&q[a]&&q[b]&&e(q[b],F[a])+e(q[a],F[b])>e(q[a],F[a])+e(q[b],F[b])){[q[a],q[b]]=[q[b],q[a]];c=1}if(!c)break}},
+ mid(g,i){const F=this.F(g,i),q=g.sq[i],e=(x,p)=>x?this.er(g,x[0],p):0,ve=(a,b)=>a===b||VERW[a].includes(b)||VERW[b].includes(a);for(let z=0;z<4;z++){let c=0;for(let a=0;a<g.n;a++)for(let b=a+1;b<g.n;b++)if(F[a]!==F[b]&&q[a]&&q[b]&&e(q[b],F[a])+e(q[a],F[b])>e(q[a],F[a])+e(q[b],F[b])){[q[a],q[b]]=[q[b],q[a]];c=1}if(!c)break}},
  give(g,i,pr,forced){let id=g.card;if(pr>this.max(g,i)){const f=PLAYERS.filter(p=>!p.x&&!g.us.includes(p.id)&&!p.leg&&kann(p,g.pos)).sort((a,b)=>a.r-b.r).slice(0,5);const q=f[rnd(f.length)];id=q?q.id:-1;if(q)g.us.push(q.id);pr=1}
   const k=this.free(g,i,g.pos,id);g.m[i]-=pr;g.sq[i][k]=[id,pr];g.res=[i,pr,forced||0,id];g.sk[g.pos]=0;this.mid(g,i);if(forced!==1||g.on>2)g.nx=null;g.ph='sold';g.c=mk(g.nx?5500:3400);fx(g,'hammer')},
  tick(g){if(!g.c||!due(g.c))return false;
@@ -69,7 +69,7 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  adv(g){this.book(g);g.mi++;if(g.mi>=g.mt.length){g.ph='table';g.c=null;g.r=mk(30000)}else this.kick(g)},
  // --- Auswertung ---
  fr:(g,i,f)=>FORM[g.n][f??g.fo?.[i]]||FORM[g.n][g.n===5?'1-1-2':'4-2-3-1'],
- er:(g,id,pos)=>effR(PLAYERS[id],pos),
+ er:(g,id,pos)=>(g.n===5?eff5:effR)(PLAYERS[id],pos),
  // Chemie nach den Regeln von EA FC 27: je Spieler 0 bis 3 Punkte, auf jeder Position, die er spielen kann (höchstens 8 schwächer).
  // Verein ab 2, 4, 7 Leuten, Land ab 2, 5, 8, Liga ab 3, 5, 8. Im 5 gegen 5 sind die Grenzen kleiner.
  // Icons, Heroes und Hall of FUT haben dort immer 3. Ein Icon zählt einmal fürs Land und einmal für jede Liga, die anderen beiden einmal
@@ -117,13 +117,13 @@ G.kader={max:4,name:'Transferauktion',tag:'Bieten, bluffen, Kader bauen',
  final(g){if(!g.tb)return g.m.map((_,i)=>0);return g.tb.map((t,i)=>+(t[0]*1e4+t[1]*100+t[2]+this.str(g,i).f/1000).toFixed(3))},
  fin:(g,v)=>Math.round(v/1e4)+' Pkt.',
  right:g=>g.ph==='bid'||g.ph==='force'||g.ph==='sold'?`<small>Noch</small>${G.kader.rest(g)} Plätze`:g.ph==='sim'?`Spiel ${g.mi+1} / ${g.mt.length}`:g.bud>=1000?'1 Mrd. €':g.bud+' Mio. €',
- pitch(g,i,rat,up){const O=this.fr(g,i),F=O.f;return `<div class="pitch ${g.n===5?'five':''} ${up?'up':'dn'}">${F.map((p,k)=>{const x=g.sq[i][k],q=x&&(x[0]>=0?PLAYERS[x[0]]:null);const q0=O.xy[k],e=x&&this.er(g,x[0],p),l=up?100-q0[0]:q0[0],t=up?100-q0[1]:q0[1];return `<span style="left:${l}%;top:${t}%" class="${x?'on':''}">${x?karte(q||JUG,'x'):`<i>${p}</i>`}${x?`<b>${esc(q?short(q.n):'Jugend')}</b><small class="pp ${!q||isMain(q,p)?'':effR(q,p)>=q.r-8?'nb':'bad'}">${p}</small>`:''}${rat&&x?`${e!==(q?.r??55)?`<em class="${e>=88?'t':e<75?'l':''}">${e}</em>`:''}${this.nt?this.pill(this.nt(g,i,x[0])):''}`:''}</span>`}).join('')}</div>`},
+ pitch(g,i,rat,up){const O=this.fr(g,i),F=O.f;return `<div class="pitch ${g.n===5?'five':''} ${up?'up':'dn'}">${F.map((p,k)=>{const x=g.sq[i][k],q=x&&(x[0]>=0?PLAYERS[x[0]]:null);const q0=O.xy[k],e=x&&this.er(g,x[0],p),l=up?100-q0[0]:q0[0],t=up?100-q0[1]:q0[1];return `<span style="left:${l}%;top:${t}%" class="${x?'on':''}">${x?karte(q||JUG,'x'):`<i>${p}</i>`}${x?`<b>${esc(q?short(q.n):'Jugend')}</b><small class="pp ${!q||isMain(q,p)?'':e>=q.r-8?'nb':'bad'}">${p}</small>`:''}${rat&&x?`${e!==(q?.r??55)?`<em class="${e>=88?'t':e<75?'l':''}">${e}</em>`:''}${this.nt?this.pill(this.nt(g,i,x[0])):''}`:''}</span>`}).join('')}</div>`},
  // Je zwei Teams teilen sich ein Feld: oben gespiegelt, die Werte beider treffen sich in der Mitte
  duels(g,ids,rat){const nm=i=>{const s=rat&&this.str(g,i);return `<div class="val" style="--c:${pc(i)}"><b>${LOCAL||rat||ids.length>1||MU()<0?pn(i):'Dein Team'}</b>${s?`<span>Rating ${s.avg}</span><span>Chemie ${s.ch}</span><strong>${s.all}</strong>`:`<span>${g.n-this.need(g,i)} / ${g.n}</span>`}</div>`};
   const P=[];for(let k=0;k<ids.length;k+=2)P.push(ids.slice(k,k+2));
   return `<div class="duels">${P.map(([a,b])=>b==null?`<div class="duel one">${nm(a)}${this.pitch(g,a,rat)}</div>`:`<div class="duel">${this.pitch(g,a,rat,1)}<div class="mid">${nm(a)}${nm(b)}</div>${this.pitch(g,b,rat)}</div>`).join('')}</div>`},
  // Wo spielt er bei mir, und wie stark ist er dort?
- wo(g,i,k,p){const q=this.F(g,i)[k],e=effR(p,q),d=p.r-e;return k<0?'':`<p class="woh ${d>4?'bad':d>1?'mid':''}">Bei ${LOCAL?esc(PT()[i].n):'dir'} auf <b>${q}</b> Stärke <strong>${e}</strong>${d>4?` statt ${p.r}, das ist nicht seine Position`:''}</p>`},
+ wo(g,i,k,p){const q=this.F(g,i)[k],e=this.er(g,p.id,q),d=p.r-e;return k<0?'':`<p class="woh ${d>4?'bad':d>1?'mid':''}">Bei ${LOCAL?esc(PT()[i].n):'dir'} auf <b>${q}</b> Stärke <strong>${e}</strong>${d>4?` statt ${p.r}, das ist nicht seine Position`:''}</p>`},
  view(g){if(g.ph==='form'){const row=tiles(i=>({hl:!!g.fo[i],sub:g.fo[i]?'bereit':'wählt …'})),i=LOCAL?g.fo.findIndex(f=>!f):MU();return `<div class="bdt"><b>Formation</b>${bar(g.c)}<span>${secs(g.c)}</span></div>${i<0||g.fo[i]?'<p class="hint">Warte, bis alle gewählt haben.</p>':`${LOCAL?`<p class="hint">${pn(i)} wählt</p>`:''}${G.draft.forms(g,i)}`}${row}`}
   const row=tiles(i=>({score:g.m[i]+' Mio',hl:g.hi?.[1]===i||g.ff===i&&g.ph==='force',sub:`${g.n-this.need(g,i)} / ${g.n} Spieler`,out:g.ph==='bid'&&g.out.includes(i),tag:g.ph==='bid'&&g.hi?.[1]===i?'Höchstgebot':''}));
   if(['bid','force','sold'].includes(g.ph)){const p=PLAYERS[g.card];markSeen('au',p.id);const h=g.hi,r=g.res;const show=LOCAL?null:Math.max(0,MU());
