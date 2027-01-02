@@ -17,3 +17,12 @@ Hier steht, was geprüft ist und was offen ist. Jeder Durchgang nimmt sich den o
 3. Klub-Startseite: Reihenfolge und Menge der Kacheln
 4. Ergebnisseite nach dem Draft
 5. Kartensammlung am PC
+
+## Worum es dem Besitzer geht (2. Januar 2027)
+- Nicht auf Krampf umgestalten. Gibt es nichts Sinnvolles, bleibt es, wie es ist.
+- Animationen flüssiger und schöner machen, vor allem Packs und Walkouts.
+- Prüfen, ob irgendwo zu viele Infos, Knöpfe oder Auswahlen stehen und ob man alles findet.
+- Felder müssen auf jedem Bildschirm ganz zu sehen sein (Prüfung: 1366x768, 1920x1080, 820x1180, 390x844).
+- Walkout zeigt immer das volle Rating.
+- Erledigt: Gegneransicht vor dem Anpfiff auf PC, Tablet und Handy quer.
+- Offen: Wechsel-Ansicht am Tablet hochkant und am Handy quer ist höher als der Bildschirm.

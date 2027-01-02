@@ -3,6 +3,8 @@
 NAT['gb-nir']='Nordirland';
 const K=Object.assign({v:1,c:{},p:[],t:range(5).map(i=>({n:'Team '+(i+1),f:'4-3-3',q:Array(18).fill(null)})),li:null,dr:[],s:{d:0,w:0,k:0,b:0,l:0,t:0},lv:0,nu:{},on:[]},store.get('klub',null)||{p:['start','gold','gold','spez']});
 for(const t of K.t)if(FALT[t.f])t.f=FALT[t.f];
+// Drei Running-Riot-Karten aus der Vorab-Liste gab es am Ende nicht: Wer sie schon hat, bekommt die richtigen
+for(const [a,b] of [['Willi Orbán|rr','Gift Orban|rr'],['João Neves|rr','Rúben Neves|rr'],['Leandro Trossard|rr','Florian Thauvin|rr']])if(K.c[a]){K.c[b]=(K.c[b]||0)+K.c[a];delete K.c[a];for(const t of K.t)t.q=t.q.map(x=>x===a?t.q.includes(b)?null:b:x)}
 let erfT=0;const saveK=()=>{store.set('klub',K);clearTimeout(erfT);erfT=setTimeout(()=>window.erfPruef?.(),500)};
 const meine=()=>Object.keys(K.c).map(k=>PLAYERS[KKEY[k]]).filter(Boolean);
 const teamVoll=t=>t.q.slice(0,11).every(x=>x&&KKEY[x]&&K.c[x]);
@@ -15,20 +17,21 @@ const teamWert=t=>G.cup.str(teamG(t),0);
 const PKS={
  start:{n:'Starter-Pack',s:'18 Karten, eine komplette Elf samt Bank',d:'he'},
  silber:{n:'Silber-Pack',s:'5 Karten von 65 bis 78',d:'si',z:[[65,74,4],[74,78,1]]},
- gold:{n:'Gold-Pack',s:'5 Karten ab 75, eine ab 80',d:'go',z:[[75,79,4],[80,89,1]],b:.02},
- premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.08},
+ gold:{n:'Gold-Pack',s:'5 Karten ab 75, eine ab 80',d:'go',z:[[75,79,4],[80,89,1]],b:.04},
+ premium:{n:'Premium-Gold-Pack',s:'6 Karten, zwei ab 83',d:'tw',z:[[75,82,4],[83,91,2]],b:.12},
  spez:{n:'Spezial-Pack',s:'4 Karten, eine Event-Karte sicher',d:'blitz',z:[[80,88,3],['sp']]},
- event:{n:'Event-Pack',s:'3 Karten, eine aus einem laufenden Event',d:'riot',z:[[82,89,2],['ev']]},
+ // Heißt und sieht aus wie das laufende Event und wechselt mit ihm
+ event:{get n(){const e=evHaupt();return e?e.n.replace(/ /g,'-')+'-Pack':'Event-Pack'},get s(){const e=evHaupt();return e?`3 Karten, eine ${e.n} sicher`:'3 Karten, eine Event-Karte sicher'},get d(){return evHaupt()?.d||'riot'},z:[[82,89,2],['eh']]},
  legende:{n:'Legenden-Pack',s:'3 Karten, ein Icon oder Hero sicher',d:'ik',z:[[82,89,2],['le']]},
  // Gibt es nur als Geschenk zum größten Münz-Paket
  walk:{n:'Walkout-Legenden-Pack',s:'3 Karten, ein Icon oder Hero ab 86 sicher',d:'ik',z:[[82,89,2],['le',86]]}};
 const zieh=(l,w)=>{const s=l.map(w),t=s.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<l.length;i++)if((x-=s[i])<=0)return l[i];return l.at(-1)};
 function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nimm=p=>{if(p){o.push(p);nm.add(p.n)}},now=evNow().map(e=>e.id),F=P.f||(()=>true),std=p=>F(p)&&p.lg&&!p.ev&&!p.ik&&!p.he&&(!p.w||K.fr!==0&&Math.random()<.5);
  const sel=(a,b)=>{let l=[],u=a;while(!l.length&&u>49){l=KARTE.filter(p=>std(p)&&frei(p)&&p.r>=u&&p.r<=b);u-=3}return l.length?zieh(l,p=>Math.exp(-(p.r-a)/(a>=80?3.1:2.6))):null},
-  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p)&&(a===2?!now.includes(p.ev):a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-84)/2.9)*(p.r<80?.04:p.r<84?.3:1)*(now.includes(p.ev)?4:1))},
+  sp=a=>{let l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p)&&(typeof a==='string'?p.ev===a:a===2?!now.includes(p.ev):a?now.includes(p.ev):1));if(!l.length)l=KARTE.filter(p=>p.ev&&p.ev!=='goat'&&F(p)&&frei(p));return zieh(l,p=>Math.exp(-Math.max(0,p.r-84)/2.9)*(p.r<80?.04:p.r<84?.3:1)*evFrisch(p))},
   le=(m=0,k=0)=>zieh(KARTE.filter(p=>!p.ev&&(k?p[k]:p.ik||p.he)&&F(p)&&p.r>=m&&frei(p)),p=>Math.exp(-(p.r-80)/4)*(p.ik?1:1.3));
  if(t==='start'){for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZM','LF','ST','RF','TW','ZIV','RV','LV','ZOM','ST','ZM']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=72&&p.r<=83);nimm(zieh(l,p=>Math.exp(-Math.abs(p.r-78)/3)))}return o}
- for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='le')nimm(le(b));else if(a==='ik'||a==='he')nimm(le(0,a));else if(a==='alt')nimm(sp(2));
+ for(const [a,b,n] of P.z){if(a==='sp')nimm(sp(0));else if(a==='ev')nimm(sp(1));else if(a==='eh')nimm(sp(evHaupt()?.id||1));else if(a==='tdw')nimm(sp(evTdw()?.id||1));else if(a==='le')nimm(le(b));else if(a==='ik'||a==='he')nimm(le(0,a));else if(a==='alt')nimm(sp(2));
   // Wundertüte: das Rating wird zuerst gewürfelt, hohe sind seltener. Startelf: jede Position einmal
   else if(a==='w')for(let i=0;i<P.z[0][3];i++){const r=Math.round(b+(n-b)*Math.random()**1.25);nimm(sel(r,r+1))}
   else if(a==='elf')for(const pos of ['TW','LV','ZIV','ZIV','RV','ZDM','ZM','ZOM','LF','ST','RF']){const l=KARTE.filter(p=>std(p)&&frei(p)&&isMain(p,pos)&&p.r>=b&&p.r<=n);nimm(zieh(l,p=>Math.exp(-(p.r-b)/3.1)))}
@@ -191,7 +194,7 @@ function onlineLohn(){if(!S||nurMini()||LOCAL||S.ph!=='end'||ME<0||S.to||!['draf
 // ===== Anzeige =====
 const PKZ={bronze:'br',silber:'si',gold:'go',start:'he',premium:'tw',spez:'blitz',legende:'ik',walk:'ik'},PKN={spez:['Spezial','Event-Karte sicher'],event:['Event','Laufendes Event'],legende:['Legenden','Icon oder Hero'],walk:['Legenden','86 oder besser'],premium:['Premium','Zwei ab 83'],start:['Starter','Deine erste Elf'],bronze:['Bronze',''],silber:['Silber',''],gold:['Gold','']};
 // Event-Pack: trägt Farben und Zeichen des Events, das gerade am längsten läuft
-const pkD=t=>t==='event'?evNow().filter(e=>e.d!=='tw').sort((a,b)=>b.bis<a.bis?-1:1)[0]?.d||'riot':PKS[t].d,pkArt=t=>['bronze','silber','gold'].includes(t)?1:t==='premium'||t==='start'?2:3;
+const pkD=t=>PKS[t].d,pkArt=t=>['bronze','silber','gold'].includes(t)?1:t==='premium'||t==='start'?2:3;
 const vPack=(t,n)=>{if(PKS[t].lim)return vLimP(t,n);const d=pkD(t),D=DES[d],hell=['go','si','ik','br'].includes(d),e=t==='event'&&evNow().find(e=>e.d===d),A=pkArt(t);return `<span class="pw a${A}" style="--pg:${D.f[2]}"><span class="pk p-${d}" style="--pm:var(--m-${d});--b:${D.f[2]};--b2:${D.f[1]};--pt:${hell?D.t:'#fff'};--ps:${hell?'0 1px 0 #fff8':'0 2px 6px #000'}"><span class="pfo"></span><span class="pme">${A>2?'<span class="pst"></span>':''}${zei(d)}</span><b>${e?EVK[e.id]||e.n:PKN[t][0]}</b>${PKN[t][1]?`<em>${PKN[t][1]}</em>`:''}<span class="psh"></span></span>${n>1?`<i>${n}</i>`:''}</span>`};
 const LOGO_=()=>LOGO.replaceAll('gd"','gp"').replaceAll('#gd','#gp');
 const poK=(p,pos)=>isMain(p,pos)?'':effR(p,pos)>=p.r-8?'nb':'bad';

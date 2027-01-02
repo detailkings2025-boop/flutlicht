@@ -137,22 +137,40 @@ Koni De Winter|86|||f5p2m
 Joe Snowdon|86|||f5n6k
 José María Gutiérrez|87|ZOM
 Hakim Ziyech|86|RF`},
- {id:'rr',d:'riot',n:'Running Riot',c1:'#7d1420',c2:'#ffb35c',von:'2027-01-01',bis:'2027-01-08',k:`Raphinha|91
-Waldemar Anton|90|ZIV
-Niclas Füllkrug|90|ST
-Pascal Groß|90|ZM
-Marquinhos|90|ZIV
-Elliot Anderson|89
-Joshua Kimmich|89
-Donyell Malen|89
-Florian Wirtz|89
-Julian Brandt|88
+ {id:'rr',d:'riot',n:'Running Riot',c1:'#7d1420',c2:'#ffb35c',von:'2027-01-01',bis:'2027-01-08',k:`Raphinha|91|ST|94,89,91,90,60,81
+Waldemar Anton|90|ZIV|81,53,74,73,91,91
+Niclas Füllkrug|90|ST|84,93,85,91,67,93
+Pascal Groß|90|ZDM|83,85,93,90,84,85
+Marquinhos|90|ZIV|81,60,78,77,92,87
+Elliot Anderson|88|ZDM
+Joshua Kimmich|89|ZDM
+Donyell Malen|89|ST
+Florian Wirtz|89|ZOM
+Julian Brandt|88|ZM
 Ezri Konsa|88|ZIV
-Willi Orbán|88|ZIV
-Fermín López|88
-Arda Güler|87
-João Neves|87
-Leandro Trossard|87|LF`},
+Gift Orban|88|||f5v30
+Fermín López|88|ZOM
+Arda Güler|87|RM
+Rúben Neves|87|||f4t2d
+Florian Thauvin|88|RF||f4e5m
+Yassir Zabiri|91||93,91,84,91,48,82|f1lmy
+Ellie Carpenter|90||90,56,84,83,88,89|f557i
+Yui Hasegawa|90||85,76,90,90,87,80|f59om
+Lassine Sinayoko|89|||f5dsy
+Salma Paralluelo|89|||f5rvg
+Amine Gouiri|88|||f55rl
+Felicia Schröder|88|||f1tso
+Ella Peddemors|88|ZM||f1msp
+Álvaro Valles|87|||f5abl
+Bernadette Amani|87|||f5xd3
+Selen Altunkulak|86|LM||f5rag
+Gabriel Sara|86|||f5srv
+Océane Hurtré|86|LF||f5qu5
+Rosa Otermín|86|||f5tx1
+Kenneth Taylor|86|||f5grl
+Derry Scherhant|87|LF||f5s3t
+Ivan Toney|87|||f4jr8
+James Trafford|86|||f5mzb`},
  // Eigenes Dauer-Event: läuft nie ab, ist aber fast nie zu ziehen (Chancen in GOATC)
  {id:'goat',d:'goat',im:1,n:'The GOATs',c1:'#050505',c2:'#ffd24a',von:'2027-01-01',bis:'2099-12-31',k:`Lionel Messi|99|RF|93,97,99,99,43,76
 Cristiano Ronaldo|99|ST|97,99,89,97,46,96
@@ -1246,6 +1264,10 @@ const fcProfil=p=>{const B=FC_NORM[p.sp||p.pos[0]],z=k=>{const [a,b,s]=B[k];retu
  for(const p of KARTE)p.n={'Dimitar Berbatov':'Dimitar Berbatow','Guti':'José María Gutiérrez'}[p.n]||p.n;
  Object.setPrototypeOf(PLAYERS,Object.create(Array.prototype,tab))}
 const evOf=p=>p.ev&&EVENTS.find(e=>e.id===p.ev);
+// Das laufende große Event (ohne Team der Woche) und das aktuelle Team der Woche
+const evHaupt=()=>evNow().filter(e=>e.d!=='tw').sort((a,b)=>a.von<b.von?1:-1)[0],evTdw=()=>evNow().find(e=>e.d==='tw');
+// Wie gern eine Event-Karte gezogen wird: laufendes Event am häufigsten, frisch vergangene noch öfter als alte, ganz weg ist keine
+const evFrisch=p=>{const e=evOf(p);if(!e||e.im)return 1;const t=(Date.now()-Date.parse(e.bis+'T23:59:59'))/6048e5;return t<=0?6:1+2.5*Math.exp(-t/2.5)};
 const evNow=(d=new Date())=>{const t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);return EVENTS.filter(e=>!e.im&&e.von<=t&&t<=e.bis)};
 
 // The GOATs: Chance je Pack und je Auswahl im Draft, 1 zu n

@@ -6238,22 +6238,40 @@ Koni De Winter|ww:B+hbL:B:80,51,71,77,87,90
 Joe Snowdon|ww:q+wet:DI:90,78,83,86,81,78
 José María Gutiérrez|ww:d+fik:GF
 Hakim Ziyech|ww:t+fpk:IFGK:82,83,86,88,57,74
-Raphinha|rr:t+flg:JGIHK
+Raphinha|rr:l+tfg:LJGIK
 Waldemar Anton|rr:j+dLm:B
-Niclas Füllkrug|rr:p+alh:L
-Pascal Groß|rr:p+sik:FE
-Marquinhos|rr:m+Ljo:B
-Elliot Anderson|rr:j+tLx:EF
-Joshua Kimmich|rr:b+wnj:EDF
-Donyell Malen|rr:e+flt:L
-Florian Wirtz|rr:i+fcv:GFHJ
-Julian Brandt|rr:i+kve:GEF
-Ezri Konsa|rr:L+jm:B
-Willi Orbán|rr:x+hLB:B
+Niclas Füllkrug|rr:B+palh:L
+Pascal Groß|rr:i+psk:EF
+Marquinhos|rr:j+mLo:B
+Elliot Anderson|rr:o+jtLx:EF
+Joshua Kimmich|rr:d+bwnj:EDF
+Donyell Malen|rr:r+eflt:L
+Florian Wirtz|rr:t+ifcv:GFHJ
+Julian Brandt|rr:k+ive:FGE
+Ezri Konsa|rr:m+Lj:B
 Fermín López|rr:i+dve:GFH
-Arda Güler|rr:f+sik:IGEF
-João Neves|rr:k+ahi:FE
-Leandro Trossard|rr:n+iwt:JIHK
+Arda Güler|rr:k+fsi:IGEF
+Yassir Zabiri|rr:l+
+Ellie Carpenter|rr:r+xT
+Yui Hasegawa|rr:k+ovn
+Lassine Sinayoko|rr:p+
+Salma Paralluelo|rr:q+fgt
+Florian Thauvin|rr:f+svw
+Amine Gouiri|rr:f+lgt
+Gift Orban|rr:g+
+Felicia Schröder|rr:p+
+Ella Peddemors|rr:i+
+Álvaro Valles|rr:F+CA
+Bernadette Amani|rr:B+tjo
+Rúben Neves|rr:b+svw
+Selen Altunkulak|rr:f+t
+Gabriel Sara|rr:i+psv
+Océane Hurtré|rr:t+bw
+Rosa Otermín|rr:B+wx
+Kenneth Taylor|rr:d+k
+Derry Scherhant|rr:r+g
+Ivan Toney|rr:l+hB
+James Trafford|rr:G+A
 Lionel Messi|goat:t+fsg:K
 Cristiano Ronaldo|goat:r+plg:L
 Manuel Neuer|goat:O+dbADG:A

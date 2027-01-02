@@ -1,5 +1,5 @@
 // ===== Packs für kurze Zeit =====
-// Sechs Plätze im Laden. Jedes Angebot bleibt drei Tage, und jeden Tag wechseln zwei davon. Der Plan hängt nur am Datum,
+// Oben das Team der Woche, dazu sechs Plätze. Jedes Angebot bleibt drei Tage, und jeden Tag wechseln zwei davon. Der Plan hängt nur am Datum,
 // deshalb sehen alle dieselben Angebote. Die Stückzahl zählt jedes Handy für sich (K.lim).
 const LSVG={
  riegel:'<path fill="currentColor" d="M12 1l9 3.500v7C21 17.300 17.200 21.300 12 23c-5.200-1.700-9-5.700-9-11.500v-7z"/><path d="M7 9h10M7 13.500h10" stroke="#0008" stroke-width="2.200" stroke-linecap="round"/>',
@@ -36,15 +36,21 @@ const LPK={};
   alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:5000,z:[[82,89,2],['alt']]},
   ein:{n:'Einzelstück',k:['Einzelstück','Ab 88'],s:'Eine einzige Karte, ab 88',l:['#8fdcff','#04162e','dia'],m:2,p:6500,z:[[88,92,1]]},
   trio:{n:'Weltklasse-Trio',k:['Weltklasse','Drei ab 86'],s:'3 Karten, alle ab 86',l:['#ffe169','#2b1c02','z:tw'],m:3,p:9000,z:[[86,92,3]]}})}
+// Team der Woche: nur wenige Stück je Woche, der Inhalt wechselt jeden Mittwoch
+LPK.tdw={get n(){return (evTdw()?.n||'Team der Woche')+' (Pack)'},k:['Team der Woche','Eine sicher'],s:'3 Karten, eine aus dem aktuellen Team der Woche',l:['#f3dc93','#1c1a17','z:tw'],m:3,p:5500,z:[[80,87,2],['tdw']]};
 // Was sich auf welchem Platz abwechselt. Gleiche Art steht nie doppelt im Laden
 const LPL=[['lde','lbr','lfr','lar','les','lpt','len','lit','lnl'],['aen','ade','aes','ait','afr'],['ptu','pab','pan','pza','ptw','pmi','pkr'],['jum','wun','elf','neu'],['iko','dop','hel','alt'],['ein','trio']];
 for(const k in LPK){const P=PKS[k]=LPK[k];P.d='tw';P.lim=1;GOATC[k]=Math.round(4e6/P.p)}
 const tagN=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 // Angebote eines Tages: Nummer im Plan, Pack, noch wie viele Tage
-const limHeute=(t=tagN())=>LPL.map((l,i)=>{const b=Math.floor((t+i%3)/3);return{i:i+'-'+b,t:l[b%l.length],d:3-(t+i%3)%3}}),limRest=x=>LPK[x.t].m-(K.lim?.[x.i]||0),limNeu=()=>limHeute().filter(x=>x.d===3);
+const limTdw=()=>{const e=evTdw();return e?[{i:'tdw-'+e.id,t:'tdw',d:Math.max(1,Math.round(Date.parse(e.bis)/864e5)-tagN()+1)}]:[]},limHeute=(t=tagN())=>[...limTdw(),...LPL.map((l,i)=>{const b=Math.floor((t+i%3)/3);return{i:i+'-'+b,t:l[b%l.length],d:3-(t+i%3)%3}})],limRest=x=>LPK[x.t].m-(K.lim?.[x.i]||0),limNeu=()=>limHeute().filter(x=>x.d===3);
 function vLimP(t,n){const P=LPK[t],[a,b,z]=P.l,w=z.slice(2),hell=['#e8ecf5','#fff0c0'].includes(a);
  const bild=z[1]!==':'?`<svg class="zei" viewBox="0 0 24 24" aria-hidden="true">${LSVG[z]}</svg>`:z[0]==='f'?`<span class="lfl">${flag(w)}</span>`:z[0]==='c'?`<span class="lcr">${w.split(',').map(c=>crest(CLUB[c])).join('')}</span>`:zei(w);
  return `<span class="pw a3 lim" style="--pg:${a}"><span class="pk" style="--pm:linear-gradient(115deg,#0000 30%,#fff3 30% 36%,#0000 36% 41%,#fff2 41% 43%,#0000 43%),radial-gradient(circle at 50% 42%,${a},${b} 74%);--b:${hell?b:'#fff'};--b2:${b};--pt:#fff;--ps:0 2px 6px #000"><span class="pfo"></span><span class="pme">${z[1]===':'&&z[0]!=='z'?'':'<span class="pst"></span>'}${bild}</span><b${P.k[0].length>9?` style="font-size:${Math.max(9.5,150/P.k[0].length).toFixed(1)}cqw!important"`:''}>${P.k[0]}</b><em>${P.k[1]}</em><span class="psh"></span></span>${n>1?`<i>${n}</i>`:''}</span>`}
-const vLim=()=>`<div class="ldk lik"><div><h2>Nur kurz da</h2><p>Jeden Tag kommen zwei neue</p></div></div><div class="ldg lig">${limHeute().map(x=>{const P=LPK[x.t],r=limRest(x),zu=r<1||K.mu<P.p;return `<button data-u="limk" data-v="${x.i}" data-k="li${x.i}" class="${r<1?'weg':zu?'zu':''}" ${r<1?'disabled':''}><span class="lpw">${vPack(x.t)}${r<1?'<q>Ausverkauft</q>':''}</span><span class="lst" aria-hidden="true">${range(P.m).map(k=>`<i class="${k<r?'':'x'}"></i>`).join('')}</span><span class="lre">${r<1?(x.d>1?`Wechselt in ${x.d} Tagen`:'Wechselt morgen'):`Noch ${r} von ${P.m}, ${x.d>1?`${x.d} Tage`:'nur heute'}`}</span><span class="s">${P.s}</span>${r<1?'':muz(P.p)}</button>`}).join('')}</div>`;
+const limKn=x=>{const P=LPK[x.t],r=limRest(x),zu=r<1||K.mu<P.p;return `<button data-u="limk" data-v="${x.i}" data-k="li${x.i}" class="${r<1?'weg':zu?'zu':''}" ${r<1?'disabled':''}><span class="lpw">${vPack(x.t)}${r<1?'<q>Ausverkauft</q>':''}</span><span class="lst" aria-hidden="true">${range(P.m).map(k=>`<i class="${k<r?'':'x'}"></i>`).join('')}</span><span class="lre">${r<1?(x.d>1?`Wechselt in ${x.d} Tagen`:'Wechselt morgen'):`Noch ${r} von ${P.m}, ${x.d>1?`${x.d} Tage`:'nur heute'}`}</span><span class="s">${P.s}</span>${r<1?'':muz(P.p)}</button>`};
+// Oben: das laufende Event und das Team der Woche. Beide wechseln von selbst mit dem Kalender
+const bisD=e=>{const d=new Date(e.bis+'T12:00');return `Bis ${d.getDate()}. ${d.toLocaleDateString('de-DE',{month:'long'})}`};
+const vEvL=()=>{const e=evHaupt(),w=limTdw();return e||w.length?`<div class="ldk lik"><div><h2>Gerade aktuell</h2><p>Wechselt mit jedem Event</p></div></div><div class="ldg lig lev">${e?`<button data-u="lkauf" data-v="event" data-k="levent" class="${K.mu<PREIS.event?'zu':''}"><span class="lpw">${vPack('event')}</span><span class="lre">${bisD(e)}</span><span class="s">${PKS.event.s}</span>${muz(PREIS.event)}</button>`:''}${w.map(limKn).join('')}</div>`:''};
+const vLim=()=>`${vEvL()}<div class="ldk lik"><div><h2>Nur kurz da</h2><p>Jeden Tag kommen zwei neue</p></div></div><div class="ldg lig">${limHeute().filter(x=>x.t!=='tdw').map(limKn).join('')}</div>`;
 Object.assign(KU,{limk(i){const x=limHeute().find(x=>x.i===i);if(!x){toastK('Das Angebot ist vorbei');return}const P=LPK[x.t];if(limRest(x)<1)return;if(K.mu<P.p){toastK(`Dir fehlen ${zt(P.p-K.mu)} Münzen`);return}
  const da=new Set(limHeute().map(x=>x.i));K.lim=Object.fromEntries(Object.entries(K.lim||{}).filter(([k])=>da.has(k)));K.lim[i]=(K.lim[i]||0)+1;K.mu-=P.p;K.p.unshift(x.t);saveK();snd.muenz?.();KU.kauf(0)}});

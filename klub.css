@@ -296,3 +296,13 @@
 
 @media(max-width:359px){.zub+.hmb{display:none}}
 .trm>div{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 5px 5px 12px;border-radius:12px;background:#ffffff12;font-size:17px}.trm .btn{flex:none;min-height:44px;font-size:15px;padding:0 12px;justify-content:center}.trm .trp{font-style:normal;flex:none;min-width:74px;text-align:right;font-size:16px}.trm .da{opacity:.55}.trm .zu .trp{opacity:.5}.trm b{overflow:hidden;text-overflow:ellipsis}.trd button{min-height:60px;font-size:19px}.trd .flag{width:30px}.ofr h3{margin:8px 0 0}
+/* Gegner vor dem Anpfiff: Das ganze Team passt immer in das Fenster */
+@media(min-width:600px){.eip{width:min(100%,56dvh);justify-self:center}}
+@media(min-width:1000px),(min-width:700px) and (orientation:landscape){
+ .geg{--fh:clamp(300px,calc(100dvh - 190px),820px);grid-template-columns:calc(var(--fh)*.86) minmax(0,1fr);column-gap:28px;padding:18px;grid-template-rows:repeat(6,min-content) 1fr;width:100%;max-width:1180px;margin-inline:auto}
+ .geg>*{grid-column:2}.geg .einl{display:contents}.geg .einl>*{grid-column:2}.geg .einl>.pitch{grid-column:1;grid-row:1/span 20;height:var(--fh);width:auto;justify-self:stretch}.geg .einl h3{margin-top:10px}.geg .eib>div{max-width:520px;width:100%;margin-inline:auto}.geg .eib>b{text-align:center}.geg .ans{position:static;margin-top:6px}}
+@media(min-width:700px) and (max-height:560px){.geg{--fh:calc(100dvh - 24px)}}
+.lev{grid-template-columns:repeat(2,1fr)!important}.lev .pw{width:118px}.lev .lst{width:118px}.lev .lst+.lre{margin-top:0}
+@media(min-width:760px){.lev{grid-template-columns:repeat(2,200px)!important}}
+.wh .wvk{display:flex;align-items:center;gap:12px}.wh .wvk .crest,.wh .wvk svg{width:58px;height:64px}
+.wvk .crest,.wvk svg,.wvk .crest *{text-shadow:none!important}
