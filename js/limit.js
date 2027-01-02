@@ -28,7 +28,7 @@ const LPK={};
  Object.assign(LPK,{
   wun:{n:'Wundertüte',k:['Wundertüte','Alles ist möglich'],s:'5 Karten von 60 bis 89, reines Glück',l:['#ff5ac8','#3a1080','frage'],m:10,p:5000,g:3000,z:[['w',60,89,5]]},
   jum:{n:'Jumbo-Pack',k:['Jumbo','12 Karten'],s:'12 Karten, vier ab 80',l:['#ffb52a','#5a1206','karten'],m:5,p:6000,g:4200,z:[[74,80,8],[80,91,4]],b:.1},
-  neu:{n:'Nur-Neue-Pack',k:['Nur Neue','Nichts doppelt'],s:'6 Karten, die dir noch fehlen',l:['#a6ff3a','#0d3310','neu'],m:6,p:2800,g:2200,z:[[73,80,5],[80,91,1]],f:p=>!K.c[p.key]},
+  neu:{n:'Nur-Neue-Pack',k:['Nur Neue','Nichts doppelt'],s:'6 Karten, die dir noch fehlen',l:['#a6ff3a','#0d3310','neu'],m:6,p:2800,g:2200,z:[[73,80,5],[80,91,1]],f:p=>!kHat(p.key)},
   elf:{n:'Startelf-Pack',k:['Startelf','Elf Karten ab 78'],s:'Elf Karten ab 78, für jede Position eine',l:['#35d07f','#06281a','elf'],m:1,p:12000,g:6000,z:[['elf',78,90]]},
   hel:{n:'Hero-Pack',k:['Hero','Hero sicher'],s:'3 Karten, ein Hero sicher',l:['#19c9d6','#05303d','z:he'],m:3,p:10000,g:6500,z:[[79,89,2],['he']]},
   iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:80000,g:13000,z:[[81,89,2],['ik']]},

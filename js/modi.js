@@ -162,28 +162,34 @@ function sbPruef(s,l){const P=l.map(k=>PLAYERS[KKEY[k]]),m=P.length?P.reduce((a,
  if(s.sch)o.push([m>=s.sch,`Schnitt mindestens ${s.sch}${P.length?`, jetzt ${komma(Math.floor(m*10+1e-6)/10)}`:''}`]);
  for(const [a,f,t] of s.q||[]){const n=P.filter(f).length;o.push([n>=a,`Mindestens ${a} ${t}${a>1?`, jetzt ${n}`:''}`])}
  if(s.lae){const n=new Set(P.map(p=>p.nat)).size;o.push([n>=s.lae,`${s.lae} verschiedene Länder, jetzt ${n}`])}return o}
-// So günstig wie möglich füllen: Doppelte zuerst, dann die schwächsten, die den Schnitt noch schaffen
-function sbAuto(s,l=[]){const A=sbFrei().filter(sbMit(s)),o=[],nm=new Set(),la=new Set(),preis=x=>x.p.r-(x.c>1?1.6:0)+(norm0(x.p)?0:6),nimm=x=>{o.push(x.k);nm.add(x.p.n);la.add(x.p.nat)},frei=x=>!nm.has(x.p.n)&&(!s.lae||!la.has(x.p.nat));
- for(const [n,f] of s.q||[]){const hab=()=>o.filter(k=>f(PLAYERS[KKEY[k]])).length;const pq=x=>preis(x)+(s.sch?Math.max(0,s.sch-2-x.p.r)*2.5:0);for(const x of A.filter(x=>f(x.p)).sort((a,b)=>pq(a)-pq(b))){if(hab()>=n||o.length>=s.k)break;if(frei(x))nimm(x)}}
- while(o.length<s.k){const sum=o.reduce((a,k)=>a+PLAYERS[KKEY[k]].r,0),z=s.sch?(s.sch*s.k-sum)/(s.k-o.length):0,c=A.filter(frei);if(!c.length)break;const g=c.filter(x=>x.p.r>=z-.001).sort((a,b)=>preis(a)-preis(b))[0];nimm(g||c.sort((a,b)=>b.p.r-a.p.r)[0])}
- // Schnitt noch zu niedrig: einzelne Karten gegen stärkere tauschen, die denselben Zweck erfüllen
- const P=k=>PLAYERS[KKEY[k]],sig=p=>(s.q||[]).map(q=>q[1](p)?1:0).join(''),hoch=[...A].sort((a,b)=>a.p.r-b.p.r);
- for(let n=0;s.sch&&o.length===s.k&&n<60;n++){const fehlt=s.sch*s.k-o.reduce((a,k)=>a+P(k).r,0);if(fehlt<=0)break;let best=null;
-  o.forEach((k,i)=>{const p=P(k),g=sig(p),x=hoch.filter(x=>x.p.r>p.r&&!o.some((y,j)=>j!==i&&(P(y).n===x.p.n||s.lae&&P(y).nat===x.p.nat))&&sig(x.p)===g),y=x.find(x=>x.p.r-p.r>=fehlt)||x.at(-1);if(y){const d=Math.min(fehlt,y.p.r-p.r)-(norm0(y.p)||!norm0(p)?0:5);if(!best||d>best.d)best={i,k:y.k,d}}});
-  if(!best)break;o[best.i]=best.k}
- return o}
+// So günstig wie möglich füllen: gerechnet wird mit dem Marktwert (mWert), nicht mit dem Rating. Doppelte zählen etwas weniger, einzelne etwas mehr.
+// Der Schnitt kostet: Mit einem Preis je Ratingpunkt (L) wird gesucht, welche Mischung am billigsten reicht, danach wird einzeln und paarweise getauscht
+const sbKost=x=>mWert(x.p)*(x.c>1?.85:1.15)+(x.c>1?0:15);
+function sbAuto(s){const Q=s.q||[],k=s.k,need=(s.sch||0)*k,gr={};for(const x of sbFrei().filter(sbMit(s))){const q=Q.map(q=>q[1](x.p)?1:0),g=q.join('')+x.p.r+(s.lae?x.p.nat:'');(gr[g]||=[]).push({k:x.k,n:x.p.n,na:x.p.nat,r:x.p.r,q,w:sbKost(x)})}
+ // Von jeder Sorte reichen die billigsten
+ const A=Object.values(gr).flatMap(l=>l.sort((a,b)=>a.w-b.w).slice(0,s.lae?3:k+2)),sum=(o,f)=>o.reduce((a,x)=>a+x[f],0);
+ const greif=L=>{const B=[...A].sort((a,b)=>a.w-L*a.r-b.w+L*b.r),o=[],nm=new Set(),la=new Set(),nimm=(f,n)=>{for(const x of B){if(n()<=0||o.length>=k)break;if(!f(x)||nm.has(x.n)||s.lae&&la.has(x.na))continue;o.push(x);nm.add(x.n);la.add(x.na)}};Q.forEach(([n],i)=>nimm(x=>x.q[i],()=>n-sum(o.map(x=>({z:x.q[i]})),'z')));nimm(()=>1,()=>k-o.length);return o};
+ const gut=o=>o.length===k&&sum(o,'r')>=need&&Q.every(([n],i)=>o.filter(x=>x.q[i]).length>=n);
+ let o=greif(0),lo=0,hi=1;if(!gut(o)){while(hi<1e7&&!gut(greif(hi)))hi*=4;o=greif(hi);if(!gut(o))return o.map(x=>x.k);for(let i=0;i<24;i++){const m=(lo+hi)/2,t=greif(m);if(gut(t)){hi=m;if(sum(t,'w')<=sum(o,'w'))o=t}else lo=m}}
+ // Nachbessern, bis kein Tausch mehr spart
+ const passt=(o,i,x,j=-1)=>!o.some((y,z)=>z!==i&&z!==j&&(y.n===x.n||s.lae&&y.na===x.na)),C=[...A].sort((a,b)=>a.w-b.w);
+ for(let n=0;n<40;n++){let b=0,T=null;const R=sum(o,'r')-need;
+  for(let i=0;i<k;i++)for(const x of C){const d=o[i].w-x.w;if(d<=b)break;if(x.r-o[i].r+R<0||!passt(o,i,x))continue;const t=[...o];t[i]=x;if(gut(t)){b=d;T=t;break}}
+  if(!T)for(let i=0;i<k;i++)for(const x of C){if(x.r<=o[i].r||x.w-o[i].w>sum(o,'w')||!passt(o,i,x))continue;const r=R+x.r-o[i].r,z=x.w-o[i].w;for(let j=0;j<k;j++)if(j!==i)for(const y of C){const d=o[j].w-y.w-z;if(d<=b)break;if(y.r-o[j].r+r<0||y.n===x.n||s.lae&&y.na===x.na||!passt(o,j,y,i)||!passt(o,i,x,j))continue;const t=[...o];t[i]=x;t[j]=y;if(gut(t)){b=d;T=t;break}}}
+  if(!T)break;o=T}
+ return o.map(x=>x.k)}
 function vKSbc(){const S0=sbcs(),s=S0.find(x=>x.id===UI.sb);if(s)return vSbc(s);
  const zeile=s=>{const n=sbN(s),zu=n>=s.z[1];return `<button data-u="sb" data-v="${s.id}" class="${zu?'zu':''}"><span class="sbp">${s.p?karte(s.p,'s'):s.l.map(t=>vPack(t)).join('')}</span><span><b>${esc(s.n)}</b><small>${zu?s.tg?'Erledigt':s.z[0]==='t'?'Morgen wieder':'Montag wieder':sbKurz(s)}</small></span><em>${zu?'✓':`${s.z[1]-n}×`}</em></button>`},da=sbTagDa();
- return `<div class="sbh"><h1>Karten abgeben, Packs holen</h1><p>Was du abgibst, ist weg. Karten aus deinen Teams sind geschützt.</p></div>
+ return `<div class="sbh"><h1>Karten abgeben, Packs holen</h1><p>Was du abgibst, ist weg, bleibt aber in deiner Galerie. Karten aus deinen Teams sind geschützt.</p></div>
  <div class="sbt"><div><h2>Nur heute</h2><p>Sechs neue in ${neuIn()}</p></div><span>${vPack('premium')}</span><div class="sbf">${range(6).map(i=>`<i class="${i<da?'v':''}"></i>`).join('')}</div><p>${da<6?`Alle sechs geschafft: ein ${PKS.premium.n} extra. Du hast ${da}.`:'Alle sechs geschafft, das Extra-Pack liegt in deinem Klub.'}</p></div>
  <div class="sbl">${S0.filter(s=>s.tg).map(zeile).join('')}</div><h2 class="sbz">Jeden Tag</h2><div class="sbl">${S0.filter(s=>!s.tg&&s.z[0]==='t').map(zeile).join('')}</div><h2 class="sbz">Diese Woche</h2><div class="sbl">${S0.filter(s=>s.z[0]==='w').map(zeile).join('')}</div>`}
 const sbKurz=s=>[`${s.k} Karten`,s.sch&&`Schnitt ${s.sch}`,(s.tg||!s.sch)&&s.f[0]?.[1].replace(/^(Nur|Jede)/,x=>x.toLowerCase()),...(s.q||[]).map(q=>q[2].startsWith('Event')?`${q[0]} Sonderkarte${q[0]>1?'n':''}`:`${q[0]} ${q[2].replace('aus: ','')}`),s.lae?`${s.lae} Länder`:''].filter(Boolean).join(', ');
 function vSbc(s){const l=UI.sl||=[],o=sbPruef(s,l),ok=o.every(x=>x[0])&&sbN(s)<s.z[1];let w='';
  if(UI.sp1!=null){const nm=new Set(l.filter((_,i)=>i!==UI.sp1).map(k=>PLAYERS[KKEY[k]].n)),A=sbFrei().filter(x=>sbMit(s)(x)&&!nm.has(x.p.n)).sort((a,b)=>{const w=x=>s.sch?Math.abs(x.p.r-s.sch-.4):x.p.r;return (b.c>1)-(a.c>1)||w(a)-w(b)});
-  w=`<div class="ov ofr"><div class="panel"><div class="ofh"><div><small>${esc(s.n)}</small><h2>Karte wählen</h2></div><button class="btn dark" data-u="sbz">Zu</button></div><div class="kgr">${l[UI.sp1]?`<button data-u="sbw" data-v="" class="sbx"><span class="pl">×</span><span>Platz leeren</span></button>`:''}${A.length?A.slice(0,UI.km||60).map(x=>`<button data-u="sbw" data-v="${esc(x.k)}" data-k="sw${x.p.id}">${vKarte(x.p)}<span class="${x.c>1?'g':''}">${x.c>1?`${x.c}× da`:'Einzige'}</span></button>`).join(''):'<p class="hint">Dafür hast du keine passende Karte. Öffne Packs oder spiel einen Draft.</p>'}</div>${A.length>(UI.km||60)?'<button class="btn line wide" data-u="kmehr">Mehr zeigen</button>':''}</div></div>`}
+  w=`<div class="ov ofr"><div class="panel"><div class="ofh"><div><small>${esc(s.n)}</small><h2>Karte wählen</h2></div><button class="btn dark" data-u="sbz">Zu</button></div><div class="kgr">${l[UI.sp1]?`<button data-u="sbw" data-v="" class="sbx"><span class="pl">×</span><span>Platz leeren</span></button>`:''}${A.length?A.slice(0,UI.km||60).map(x=>`<button data-u="sbw" data-v="${esc(x.k)}" data-k="sw${x.p.id}">${vKarte(x.p)}<span class="${x.c>1?'g':''}">${x.c>1?`${x.c}× da`:'Einzige'}, Wert ${zt(mWert(x.p))}</span></button>`).join(''):'<p class="hint">Dafür hast du keine passende Karte. Öffne Packs oder spiel einen Draft.</p>'}</div>${A.length>(UI.km||60)?'<button class="btn line wide" data-u="kmehr">Mehr zeigen</button>':''}</div></div>`}
  return `<div class="sbd"><div class="sbk">${s.p?karte(s.p,'s'):`<span class="pks">${s.l.map(t=>vPack(t)).join('')}</span>`}<div><h1>${esc(s.n)}</h1><p>${s.p?`Du bekommst ${esc(s.p.n)}, ${s.p.pos[0]} ${s.p.r}.`:`Du bekommst: ${s.l.map(t=>PKS[t].n).join(' und ')}.`}</p></div></div>
  <ul class="sbo">${o.map(([a,t])=>`<li class="${a?'ok':''}">${esc(t)}</li>`).join('')}</ul><div class="sbg">${range(s.k).map(i=>{const p=l[i]&&PLAYERS[KKEY[l[i]]];return `<button data-u="sbi" data-v="${i}" aria-label="${p?esc(p.n):'Leerer Platz'}">${p?karte(p,'m'):'<span class="pl">+</span>'}</button>`}).join('')}</div>
- <div class="two"><button class="btn line" data-u="sba">Günstig füllen</button><button class="btn line" data-u="sbr" ${l.length?'':'disabled'}>Leeren</button></div><button class="btn gold wide" data-u="sbab" ${ok?'':'disabled'}>${UI.sbj?'Wirklich abgeben?':'Abgeben'}</button></div>${w}`}
+ ${l.length?`<p class="mwe"><span>Wert deiner ${l.length} Karten</span>${muz(l.reduce((a,k)=>a+mWert(PLAYERS[KKEY[k]]),0))}</p>`:''}<div class="two"><button class="btn line" data-u="sba">Günstig füllen</button><button class="btn line" data-u="sbr" ${l.length?'':'disabled'}>Leeren</button></div><button class="btn gold wide" data-u="sbab" ${ok?'':'disabled'}>${UI.sbj?'Wirklich abgeben?':'Abgeben'}</button></div>${w}`}
 Object.assign(KU,{
  kmo(v){K.mo=v==='x'?'':v;saveK()},
  kneu(){const mo=MODI[K.mo]?K.mo:'';if(mo==='tag'&&K.td?.d===tagK())return;store.set('krun',null);if(S)zumKlub();soloStart({m:'d',st:mo?2:K.lv,mo});if(mo==='tag'){K.td={d:tagK(),w:0,e:[],f:0};saveK()}},
@@ -196,8 +202,8 @@ Object.assign(KU,{
   // Jede Karte muss noch da sein und darf nicht in einem Team stecken
   const F=new Map(sbFrei().map(x=>[x.k,x]));if(l.some(k=>!F.has(k))||new Set(l).size<l.length){UI.sl=[];return}
   if(!UI.sbj){UI.sbj=1;return}UI.sbj=0;
-  for(const k of l){if(--K.c[k]<1){delete K.c[k];delete K.nu[k]}}(K.sb||={})[s.id]=[sbKey(s),sbN(s)+1];UI.sl=[];
-  if(s.p){const neu=!K.c[s.p.key];K.c[s.p.key]=(K.c[s.p.key]||0)+1;if(neu)K.nu[s.p.key]=1;saveK();UI.sb=null;UI.po={t:'event',c:[{id:s.p.id,neu}],s:0,ein:1}}
+  for(const k of l){if(--K.c[k]<1)kWeg(k)}(K.sb||={})[s.id]=[sbKey(s),sbN(s)+1];UI.sl=[];
+  if(s.p){const neu=!kHat(s.p.key);K.c[s.p.key]=(K.c[s.p.key]||0)+1;if(neu)K.nu[s.p.key]=1;saveK();UI.sb=null;UI.po={t:'event',c:[{id:s.p.id,neu}],s:0,ein:1}}
   else{gibPack(s.l);melde('Geschafft',`${s.l.length===1?PKS[s.l[0]].n+' liegt':s.l.length+' Packs liegen'} für dich bereit`,1);if(sbN(s)>=s.z[1])UI.sb=null}
   if(s.tg&&sbTagDa()===6&&K.sbt!==tagK()){K.sbt=tagK();gibPack(['premium']);melde('Alle sechs geschafft',`Ein ${PKS.premium.n} extra`,1)}
   zaehl('sbc');albPruef();scrollTo(0,0)}});

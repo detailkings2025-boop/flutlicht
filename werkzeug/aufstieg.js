@@ -19,7 +19,7 @@ return p.evaluate(({QUOTE,T,SEK,TAGE})=>{
   const kaufe=()=>{KU.dverk();if(T.kauf==='packs'){while(K.mu>=PREIS.legende){K.mu-=PREIS.legende;K.p.push('legende');auf()}return}
    // Verkaufen: je Stunde die fünf wertvollsten Karten, die nicht im Team stehen, zum Wert abzüglich Gebühr
    messe();if(!TM)return;const im=new Set(TM.q.map(x=>PLAYERS[x].key));let v=0;const ge=Object.keys(K.c).map(k=>[PLAYERS[KKEY[k]],K.c[k]]).filter(([p,n])=>p&&(n>1||!im.has(p.key))).sort((a,b)=>mWert(b[0])-mWert(a[0])).slice(0,5);
-   for(const [p] of ge){v+=mWert(p)*(1-MGEB);if(!--K.c[p.key])delete K.c[p.key]}K.mu+=v;VK+=v;
+   for(const [p] of ge){v+=mWert(p)*(1-MGEB);if(!--K.c[p.key])kWeg(p.key)}K.mu+=v;VK+=v;
    K.t[0].f=TM.fm;K.t[0].q=TM.q.map(x=>x==null?null:PLAYERS[x].key);
    for(let i=0;i<8;i++){let B=null;const P=mPos();AN+=P.length;for(const pos of P){const b=mBasis(pos).r,l=mOff(pos);if(l.some(x=>effR(PLAYERS[KKEY[x[0]]],pos)>b))BE++;for(const x of l){const p=PLAYERS[KKEY[x[0]]],d=effR(p,pos)-b;if(!x[2]&&d>0&&x[1]<=K.mu&&!TM.q.slice(0,11).some(y=>PLAYERS[y].n===p.n)){const w=d**1.3/(x[1]+800);if(!B||w>B.w)B={w,x,p}}}}
     if(!B)break;B.x[2]=1;K.mu-=B.x[1];K.c[B.p.key]=(K.c[B.p.key]||0)+1;KA++;messe();K.t[0].f=TM.fm;K.t[0].q=TM.q.map(x=>x==null?null:PLAYERS[x].key)}};
@@ -29,7 +29,7 @@ return p.evaluate(({QUOTE,T,SEK,TAGE})=>{
     for(let i=0;i<7;i++){if(!K.li||K.li.d>=(K.li.n||7)&&!K.li.rl)ligaNeu();z-=2;const Li=K.li,x=Li.rl?Li.rg:Li.g[plan(Li.d)[0][1]-1],q=1/(1+Math.exp(-.33*(TM.f-teamS(x.id)))),u=.24*4*q*(1-q),w=Math.random(),win=w<q-u/2,g=G0({m:'l',li:Li});if(Li.rl){const y=Math.random()<q;spiel(g,y);ligaRel(y)}else{spiel(g,win,w>=q-u/2&&w<q+u/2);ligaSpiel(g.er2)}}
     while(z>7){const g=G0({mo:'',st:T.st});z-=2.5;while(g.wn<4){z-=2;const w=Math.random()<QUOTE[T.st][g.rd];spiel(g,w);if(!w)break;g.wn++;g.rd++}draftLohn(g)}
     if(s===T.h-1){let n=0;for(const q of sbcs())while(n<(T.h>1?8:3)&&sbN(q)<q.z[1]&&!q.p){const l=sbAuto(q);if(!sbPruef(q,l).every(x=>x[0])||l.filter(k=>K.c[k]<2).length>3)break;UI.sb=q.id;UI.sl=l;UI.sbj=1;KU.sbab();n++}
-     K.er||={};for(const e of ERF){const x=K.er[e[0]]||=[0,0];x[0]=Math.max(x[0],erfSt(e));plusMu(erfHol(e))}albPruef()}
+     K.er||={};for(const e of ERF){const x=K.er[e[0]]||=[0,0];x[0]=Math.max(x[0],erfSt(e));plusMu(erfHol(e))}albPruef();let gm=0;for(const [key,i] of [...galOff()])gm+=galHol(key,i);plusMu(gm);UI.nk=null}
     auf();kaufe();auf();messe();mk(++H)}}
   OUT.push(L)}while(performance.now()-t0<SEK*1e3);
  // Was in den Packs steckt: bestes Rating je Pack

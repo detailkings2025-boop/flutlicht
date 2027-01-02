@@ -47,7 +47,7 @@ G.cup={...G.draft,name:'Draft',min:99,solo:1,rules:['Wähle eine von fünf Forma
  setz(g,b){(g.bn||=[]).push(b.c||b.n);if(b.c)this.club(g,b.c);else{this.foe(b.n);g.fo[1]=b.f;g.sq[1]=b.q.map(x=>[...x])}},
  foe(n){const c=range(COL.length).filter(x=>x!==S.pl[0].c);S.pl[1]={id:'bot',n,num:10,pat:rnd(5),c:c[rnd(c.length)],on:1}},
  // Liga: echte Vereine mit ihren aktuellen Spielern
- club(g,key){this.foe(CLUB[key]);const b=PT()[1];b.pat=kitFuer(key,PT()[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==PT()[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)-d(y))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
+ club(g,key){this.foe(CLUB[key]);const b=PT()[1];b.pat=kitFuer(key,PT()[0]);if(!KIT[key]&&CC[key]){const z=h=>(h.length<5?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)),a=z(CC[key][0]),d=c=>{const x=z(COL[c]);return Math.hypot(a[0]-x[0],a[1]-x[1],a[2]-x[2])};b.c=range(COL.length).filter(c=>c!==PT()[0].c&&/^#.{6}$/.test(COL[c])).sort((x,y)=>d(x)+nahK(COL[x],PT()[0])-d(y)-nahK(COL[y],PT()[0]))[0]}const t=elfVon(key);g.fo[1]=t.f;g.sq[1]=t.q.map(x=>[x,0])},
  act(g,p,t,v){
   if(p)return false;const q=g.sq[0];
   if(t==='los'&&g.ph==='tree'){g.mi=0;g.mt=[[0,1,[],[],[]]];g.fl=[[0,1]];g.pn=null;this.kick(g);if(g.m==='l'&&K.li){g.li.of=K.li.of=Date.now();saveK()}return}

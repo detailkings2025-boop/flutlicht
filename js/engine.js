@@ -122,7 +122,7 @@ function act(p,type,val){
   const host=p===0||LOCAL||(HOST&&p===ME&&weg0());
   if(host&&type==='kick'&&(S.ph==='lobby'||(S.ph==='hub'&&PL()>2))&&val>0&&val!==ME){S.pl.splice(val,1);S.tot.splice(val,1);ME=LOCAL?ME:S.pl.findIndex(x=>x.id===MYID);leaveTeam();return commit()}
   if(LOCAL&&type==='addp'&&S.ph==='hub'&&PL()<MAXP){const i=PL();S.pl.push({id:'l'+Date.now(),n:'Spieler '+(i+1),num:[9,10,7,11,8,6,4,1][i],pat:i%5,c:range(COL.length).find(c=>!S.pl.some(x=>x.c===c)),on:1});S.tot.push(0);joinTeam(i);return commit()}
-  if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(ekOk(val[1]))q.pat=val[1];if((+val[1]===DK||+val[1]===GO)&&spOk(+val[1],val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===+val[1]))q.pat=+val[1];if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
+  if(type==='look'&&Array.isArray(val)){const c=val[0]==null?-1:+val[0],q=S.pl[p];if(c>=0&&c<COL.length&&!S.pl.some((x,i)=>i!==p&&x.c===c))q.c=c;if(val[1]!=null&&val[1]>=0&&val[1]<5)q.pat=+val[1];if(patOk(val[1]))q.pat=val[1];if((+val[1]===DK||+val[1]===GO)&&spOk(+val[1],val[4])&&!S.pl.some((x,i)=>i!==p&&x.pat===+val[1]))q.pat=+val[1];if(val[2])q.num=clamp(+val[2]||q.num,1,99);if(val[3])q.n=String(val[3]).trim().slice(0,14)||q.n;
     S.un?.forEach(u=>{const k=S.pl[u.m[0]];if(!k)return;u.n=G[S.g?.k||S.res?.k]?.koop?wirN():'Team '+COLN[ci(k)];u.c=k.c;u.num=k.num;u.pat=k.pat});return commit()}
   if(host&&type==='room'&&!LOCAL){S.ph='lobby';S.to=null;S.un=null;S.g=null;S.res=null;S.wh=null;return commit()}
   if(host&&type==='md'){S.md=val==='wheel'?'wheel':'free';return commit()}
@@ -241,7 +241,7 @@ function onPeers(peers){setTimeout(frisch,400,peers);
       const n=String(d.n||'Gast').slice(0,14);
       if(i<0){const off=S.pl.findIndex((x,j)=>j!==ME&&!x.on&&x.n===n);
         if(off>=0){S.pl[off].id=d.id;i=off;if(S.pl[i].pat>=DK&&!spOk(S.pl[i].pat,d.dk))S.pl[i].pat=0;ch=true}
-        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<(S.zuf?2:MAXP)){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:+d.num?clamp(+d.num,1,99):range(99).map(x=>x+1).find(x=>!S.pl.some(q=>q.num===x)),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:ekOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
+        else if((S.ph==='lobby'||S.ph==='hub')&&PL()<(S.zuf?2:MAXP)){const used=S.pl.map(x=>x.c);S.pl.push({id:d.id,n,num:+d.num?clamp(+d.num,1,99):range(99).map(x=>x+1).find(x=>!S.pl.some(q=>q.num===x)),pat:+d.pat>=DK?spOk(+d.pat,d.dk)&&!S.pl.some(x=>x.pat===+d.pat)?+d.pat:0:patOk(d.pat)?d.pat:(+d.pat||0)%5,c:used.includes(+d.c)||!(d.c>=0&&d.c<COL.length)?range(COL.length).find(c=>!used.includes(c)):+d.c,on:1});S.tot.push(0);i=PL()-1;joinTeam(i);zurueck(i);ch=true;snd.pop()}
         else continue}
       const pl=S.pl[i];if(!pl.on&&!d.aw){pl.on=1;ch=true;sync()}
       if(!!pl.kl!==!!d.kl){pl.kl=d.kl?1:0;ch=true}

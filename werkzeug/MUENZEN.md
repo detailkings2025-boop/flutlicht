@@ -98,3 +98,6 @@ Die älteren Tabellen oben zu Packinhalt und Draft-Löhnen gelten nicht mehr.
 - Kaufen: je Position fünf persönliche Angebote, alle 12 Stunden neu, dazu ein Star der Woche je Klub und drei Wunschplätze. `mKauf`: Einfache Karten kosten deutlich mehr, als sie bringen.
 - Regel: Der Inhalt eines Packs darf im Schnitt nicht mehr wert sein als sein Preis. Das Event-Pack rechnet seinen Preis selbst aus (`evPreis`).
 - Gemessen (aufstieg.js, mit Markt): Stunde 1 = 81, 3 = 83, 10 = 85 bis 86, 30 = 88 bis 89. Der Markt hat in 82 bis 97 % der Fälle jemand Besseren.
+
+## Galerie
+Belohnungen in js/galerie.js. Der Lohn je Verein oder Gruppe wird aus den echten Kosten berechnet (Kaufpreis minus Erlös beim Weiterverkaufen, davon höchstens 75 %), weil eine Karte nach dem Verkauf in der Galerie bleibt. Packwerte stehen in GPW. Ändern sich die Packs deutlich, GPW neu messen (seltene Karten ziehen den Schnitt stark, deshalb mindestens 1.000 Packs je Sorte).
