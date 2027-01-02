@@ -80,8 +80,9 @@ const NEAR={TW:{},LV:{LAV:2,LM:7,ZIV:6,RV:6,RAV:7,LF:10},RV:{RAV:2,RM:7,ZIV:6,LV
 const MAIN2={'Joshua Kimmich':'ZDM','Pavel Nedvěd':'LM','Ryan Giggs':'LM','David Beckham':'RM','Luís Figo':'RM','Jakub Błaszczykowski':'RM','Jeremie Frimpong':'RAV','Alejandro Grimaldo':'LAV','Federico Dimarco':'LAV','Achraf Hakimi':'RAV','Roberto Firmino':'MS','Ansgar Knauff':'RM'},isMain=(p,pos)=>p.pos[0]===pos||MAIN2[p.n]===pos;
 // Stärke eines Spielers auf einer Position
 function effR(p,pos){if(!p)return 55;if(isMain(p,pos))return p.r;if(p.pos.includes(pos))return p.key?p.r:p.r-2;if(SIDEOF[p.n]?.includes(pos))return p.r-3;const d=NEAR[p.pos[0]][pos];return d?p.r-d:pos==='TW'||p.pos[0]==='TW'?35:Math.max(50,p.r-16)}
-// 5 gegen 5: Wer sonst am Flügel oder hinter der Spitze spielt, kommt auf dem kleinen Feld auch ganz vorn zurecht. Ein Verteidiger nicht
-const V5={LF:2,RF:2,ZOM:2,LM:3,RM:3,ST:4,ZM:6},eff5=(p,pos)=>p&&V5[p.pos[0]]&&/^(ST|MS|LF|RF)$/.test(pos)?Math.max(effR(p,pos),p.r-V5[p.pos[0]]):effR(p,pos);
+// 5 gegen 5: Wer sonst am Flügel oder hinter der Spitze spielt, kommt auf dem kleinen Feld auch ganz vorn zurecht. Ein Verteidiger nicht.
+// Ganz vorn in der Mitte gilt das nur für die, die Stürmer auch können (Raphinha, Luis Díaz, Gnabry). Olise oder Yamal verlieren dort 7 Punkte
+const V5={LF:2,RF:2,ZOM:2,LM:3,RM:3,ST:4,ZM:6},eff5=(p,pos)=>p&&V5[p.pos[0]]&&/^(ST|MS|LF|RF)$/.test(pos)?Math.max(effR(p,pos),p.r-(/^(ST|MS)$/.test(pos)&&p.pos[0]!=='ST'&&!kann(p,pos)?7:V5[p.pos[0]])):effR(p,pos);
 // Wer darf für eine Position angeboten werden? Hauptposition oder dort wirklich zu Hause
 // Kann er dort spielen (grün oder gelb)? Dann zählt er voll für die Chemie, nur sein Rating sinkt
 const spielbar=(p,pos)=>kann(p,pos)||pos!=='TW'&&p.pos[0]!=='TW'&&effR(p,pos)>=p.r-8;

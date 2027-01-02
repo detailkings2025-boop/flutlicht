@@ -18,23 +18,23 @@ const LSVG={
 const LPOS={ab:['ZIV','LV','RV'],mi:['ZDM','ZM','ZOM','LM','RM'],an:['LF','RF','ST']},lpF=k=>p=>LPOS[k].includes(p.pos[0]),lwF=(i,m)=>p=>p.pos[0]!=='TW'&&p.st?.[i]>=m;
 // l: zwei Farben und das Zeichen (Flagge f:, drei Vereine c: oder ein Bild aus LSVG), m: Stückzahl, p: Preis, g: früherer Preis, nur für die GOAT-Chance, z: Inhalt wie bei PKS, f: Filter für alle Karten
 const LPK={};
-{const land=(id,k,n,a,b)=>LPK[id]={n:n+'-Pack',k:[n,'Eine ab 82'],s:'5 Karten, alle aus demselben Land',l:[a,b,'f:'+k],m:6,p:3200,g:2600,z:[[74,81,4],[82,92,1]],f:p=>p.nat===k,b:.1};
+{const land=(id,k,n,a,b)=>LPK[id]={n:n+'-Pack',k:[n,'Eine ab 82'],s:'5 Karten, alle aus demselben Land',l:[a,b,'f:'+k],m:6,p:5000,g:2600,z:[[74,81,4],[82,92,1]],f:p=>p.nat===k,b:.1};
  land('lde','de','Deutschland','#d8a200','#1a0505');land('lbr','br','Brasilien','#0fa04b','#04301c');land('lfr','fr','Frankreich','#2f5be0','#0a1240');land('les','es','Spanien','#e0352b','#3d0508');land('len','gb-eng','England','#e8ecf5','#8c1626');land('lar','ar','Argentinien','#7cc4f2','#0d3a66');land('lpt','pt','Portugal','#d0262e','#053a22');land('lit','it','Italien','#1a8f52','#062a4a');land('lnl','nl','Niederlande','#ff8a1f','#4a1a02');
- const liga=(id,k,n,a,b,c)=>LPK[id]={n:n+'-Pack',k:[n,'Eine ab 83'],s:'5 Karten, alle aus dieser Liga',l:[a,b,'c:'+c],m:6,p:4500,g:3200,z:[[75,82,4],[83,92,1]],f:p=>pliga(p)===k&&!p.ik&&!p.he,b:.1};
+ const liga=(id,k,n,a,b,c)=>LPK[id]={n:n+'-Pack',k:[n,'Eine ab 83'],s:'5 Karten, alle aus dieser Liga',l:[a,b,'c:'+c],m:6,p:7000,g:3200,z:[[75,82,4],[83,92,1]],f:p=>pliga(p)===k&&!p.ik&&!p.he,b:.1};
  liga('ade','de','Bundesliga','#f0303c','#3a0408','BVB,FCB,LEV');liga('aen','en','Premier League','#a63cf0','#1d0436','MCI,LIV,ARS');liga('aes','es','La Liga','#ff8a3c','#4a0f06','BAR,RMA,ATM');liga('ait','it','Serie A','#2b8cf0','#04194a','NAP,INT,JUV');liga('afr','fr','Ligue 1','#c8f03c','#12300a','OM,PSG,ASM');
- const art=(id,n,e,s,a,b,i,f,m=6,p=3200)=>LPK[id]={n:n+'-Pack',k:[n,e],s,l:[a,b,i],m,p,g:2600,z:[[74,81,4],[82,92,1]],f,b:.08};
+ const art=(id,n,e,s,a,b,i,f,m=6,p=4500)=>LPK[id]={n:n+'-Pack',k:[n,e],s,l:[a,b,i],m,p,g:2600,z:[[74,81,4],[82,92,1]],f,b:.08};
  art('pab','Abwehr','Nur Verteidiger','5 Verteidiger, einer ab 82','#4f8dff','#071a4a','riegel',lpF('ab'));art('ptw','Torwart','Nur Torhüter','5 Torhüter, einer ab 82','#3be08a','#063322','tor',p=>p.pos[0]==='TW',4);art('pan','Sturm','Nur Angreifer','5 Angreifer, einer ab 82','#ff5a3c','#3d0808','sturm',lpF('an'));art('pmi','Mittelfeld','Nur Mittelfeld','5 Mittelfeldspieler, einer ab 82','#ffc93c','#3d2405','mitte',lpF('mi'));
- art('ptu','Turbo','Tempo ab 85','5 Sprinter, Tempo ab 85','#35e6ff','#042a3d','turbo',lwF(0,85),5,2800);art('pkr','Kraft','Körper ab 82','5 Kraftpakete, Körper ab 82','#ff9a3c','#2b1204','kraft',lwF(5,82),5,2800);art('pza','Zauber','Dribbling ab 85','5 Dribbler, Dribbling ab 85','#ff6ad5','#33063a','zauber',lwF(3,85),5,3200);
+ art('ptu','Turbo','Tempo ab 85','5 Sprinter, Tempo ab 85','#35e6ff','#042a3d','turbo',lwF(0,85),5,5000);art('pkr','Kraft','Körper ab 82','5 Kraftpakete, Körper ab 82','#ff9a3c','#2b1204','kraft',lwF(5,82),5,5000);art('pza','Zauber','Dribbling ab 85','5 Dribbler, Dribbling ab 85','#ff6ad5','#33063a','zauber',lwF(3,85),5,8000);
  Object.assign(LPK,{
-  wun:{n:'Wundertüte',k:['Wundertüte','Alles ist möglich'],s:'5 Karten von 60 bis 91, reines Glück',l:['#ff5ac8','#3a1080','frage'],m:10,p:3500,g:3000,z:[['w',60,91,5]]},
+  wun:{n:'Wundertüte',k:['Wundertüte','Alles ist möglich'],s:'5 Karten von 60 bis 89, reines Glück',l:['#ff5ac8','#3a1080','frage'],m:10,p:5000,g:3000,z:[['w',60,89,5]]},
   jum:{n:'Jumbo-Pack',k:['Jumbo','12 Karten'],s:'12 Karten, vier ab 80',l:['#ffb52a','#5a1206','karten'],m:5,p:6000,g:4200,z:[[74,80,8],[80,91,4]],b:.1},
   neu:{n:'Nur-Neue-Pack',k:['Nur Neue','Nichts doppelt'],s:'6 Karten, die dir noch fehlen',l:['#a6ff3a','#0d3310','neu'],m:6,p:2800,g:2200,z:[[73,80,5],[80,91,1]],f:p=>!K.c[p.key]},
-  elf:{n:'Startelf-Pack',k:['Startelf','Elf Karten ab 78'],s:'Elf Karten ab 78, für jede Position eine',l:['#35d07f','#06281a','elf'],m:1,p:9000,g:6000,z:[['elf',78,90]]},
+  elf:{n:'Startelf-Pack',k:['Startelf','Elf Karten ab 78'],s:'Elf Karten ab 78, für jede Position eine',l:['#35d07f','#06281a','elf'],m:1,p:12000,g:6000,z:[['elf',78,90]]},
   hel:{n:'Hero-Pack',k:['Hero','Hero sicher'],s:'3 Karten, ein Hero sicher',l:['#19c9d6','#05303d','z:he'],m:3,p:10000,g:6500,z:[[79,89,2],['he']]},
-  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:22000,g:13000,z:[[81,89,2],['ik']]},
-  dop:{n:'Doppel-Event-Pack',k:['Doppel','Zwei Event-Karten'],s:'3 Karten, zwei aus laufenden Events',l:['#ff5a36','#2a0636','z:riot'],m:3,p:15000,g:12000,z:[[79,89,1],['ev'],['ev']]},
-  alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:6000,g:5000,z:[[79,89,2],['alt']]},
-  ein:{n:'Einzelstück',k:['Einzelstück','Ab 86'],s:'Eine einzige Karte, ab 86',l:['#8fdcff','#04162e','dia'],m:2,p:18000,g:6500,z:[[86,92,1]]},
+  iko:{n:'Icon-Pack',k:['Icon','Icon sicher'],s:'3 Karten, ein Icon sicher',l:['#fff0c0','#8a6a1e','z:ik'],m:2,p:60000,g:13000,z:[[81,89,2],['ik']]},
+  dop:{n:'Doppel-Event-Pack',k:['Doppel','Zwei Event-Karten'],s:'3 Karten, zwei aus laufenden Events',l:['#ff5a36','#2a0636','z:riot'],m:3,p:26000,g:12000,z:[[79,89,1],['ev'],['ev']]},
+  alt:{n:'Nachschlag-Pack',k:['Nachschlag','Altes Event'],s:'3 Karten, eine aus einem vergangenen Event',l:['#b27bff','#1a0636','uhr'],m:4,p:9000,g:5000,z:[[79,89,2],['alt']]},
+  ein:{n:'Einzelstück',k:['Einzelstück','Ab 86'],s:'Eine einzige Karte, ab 86',l:['#8fdcff','#04162e','dia'],m:2,p:24000,g:6500,z:[[86,92,1]]},
   trio:{n:'Weltklasse-Trio',k:['Weltklasse','Drei ab 84'],s:'3 Karten, alle ab 84',l:['#ffe169','#2b1c02','z:tw'],m:3,p:22000,g:9000,z:[[84,92,3]]}})}
 // Team der Woche: nur wenige Stück je Woche, der Inhalt wechselt jeden Mittwoch
 LPK.tdw={get n(){return (evTdw()?.n||'Team der Woche')+' (Pack)'},k:['Team der Woche','Eine sicher'],s:'3 Karten, eine aus dem aktuellen Team der Woche',l:['#f3dc93','#1c1a17','z:tw'],m:3,p:6000,z:[[78,87,2],['tdw']]};

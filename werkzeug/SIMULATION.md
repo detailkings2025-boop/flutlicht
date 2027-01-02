@@ -55,3 +55,6 @@ Geändert, alles nur bei 5 gegen 5:
 
 Nicht auffällig: Ballbesitzphasen im Schnitt 7,7 Sekunden auf dem Bildschirm, länger als 20 Sekunden nur 0,05 mal je Spiel. Keine Spiele mit 10 oder mehr Toren.
 Nicht gemessen: Torwartfehler (die gibt es als eigenes Ereignis nicht), Wirkung der Chemie, ganze Auktionen und Drafts von Anfang bis Ende.
+
+## Regel des Besitzers für Flügel im Sturm (2. Januar 2027)
+Wer Stürmer auch als Position hat (Raphinha, Luis Díaz, Gnabry, Vinícius), ist ganz vorn vollwertig. Wer sie nicht hat (Olise, Yamal, Saka), verliert dort im 5 gegen 5 sieben Punkte. In der Auktion kommen für den Sturm nur die Ersten. Die Werte „a Flügel“ und „a Zehner“ sind deshalb mit Absicht wieder niedriger (77 und 76 %).

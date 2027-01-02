@@ -66,7 +66,7 @@ const R=await p.evaluate(({ANN,TYPEN,SEK,TDW})=>{
  const E=TYPEN.map(()=>[]);let run=0;do{TYPEN.forEach((T,i)=>{const kurz=T.n==='Könner';if(performance.now()-t0<SEK*1e3||!run)E[i].push(lauf(T,kurz?7:30))});run++}while(performance.now()-t0<SEK*1e3);
  // Kreisläufe: Pack kaufen und alles verkaufen, ganze Vereine kaufen und Album-Lohn holen, Trainer
  const ew={};for(const t of Object.keys(PKS)){if(t==='start'||t==='walk')continue;K.c={};eng=klein.has(t)?0:1;const n=t==='elf'?25:120;let s=0;for(let i=0;i<n;i++)for(const c of packInhalt(t))s+=kWert(c);ew[t]=[PKS[t].n,pkWert(t),s/n]}eng=0;
- const A=album(),ver=[];for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(l.length<11)continue;const kost=l.reduce((a,p)=>a+kPreis(p),0),[m,pk]=typeof albLohn==='function'?albLohn(l):[ALOHN,'legende'];ver.push([CLUB[v],kost,m+(ew[pk]?.[2]||0),m+pkWert(pk),pk])}
+ const A=album(),ver=[];for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(l.length<11)continue;const kost=l.reduce((a,p)=>a+mKauf(p),0),[m,pk]=typeof albLohn==='function'?albLohn(l):[ALOHN,'legende'];ver.push([CLUB[v],kost,m+(ew[pk]?.[2]||0),m+pkWert(pk),pk])}
  const tr=TRAIN.map(t=>[trPreis(t),trWert(t)]);
  const lohn=[0,1,2,3].map(st=>[1,2].map(a=>spielMu({m:'d',mo:'',st,win:true,er2:[a+1,1]}))[0]);
  const dw=DLOHN.map((L,st)=>{const Q=ANN.quote[st];let p=1,s=0;L.forEach((l,w)=>{const v=w<4?1-Q[w]:1;s+=p*v*wert(l);p*=Q[w]||0});return Math.round(s)});

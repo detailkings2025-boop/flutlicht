@@ -3,16 +3,18 @@
 if(K.mu==null){K.mu=1500;saveK()}
 K.alb||={};
 PKS.bronze={n:'Bronze-Pack',s:'6 Karten von 50 bis 69',d:'br',z:[[50,64,4],[65,69,2]]};
-const PREIS={bronze:150,silber:350,gold:900,premium:2500,spez:7500,event:9000,legende:20000};
+// Das Event-Pack kostet so viel, wie das laufende Event wert ist: Manche haben nur Karten ab 86, andere fangen bei 80 an
+let EVPR={};const evPreis=()=>{const e=evHaupt(),k=e?.id||'-';if(EVPR[k])return EVPR[k];let s=0,g=0;for(const i of e?.ids||[]){const p=PLAYERS[i],w=evGew(p);s+=w;g+=w*mWert(p)}return EVPR[k]=Math.max(9000,Math.round((s?g/s*1.15:0)/1000)*1000+1000)};
+const PREIS={bronze:150,silber:350,gold:900,premium:3000,spez:7500,get event(){return evPreis()},legende:20000};
 const MUE='<svg class="mue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b27a12"/><circle cx="12" cy="11.300" r="10.300" fill="#f7cf55"/><circle cx="12" cy="11.300" r="7.600" fill="none" stroke="#b27a12" stroke-width="1.300"/><path d="M8.300 6.500h7.400l.8 4.300H7.500z M10.800 11.500h2.400l.7 5.300h-3.800z" fill="#94630c"/></svg>';
 const zt=n=>Math.round(n).toLocaleString('de-DE'),muz=(n,c='')=>`<span class="muz ${c}">${MUE}<b>${zt(n)}</b></span>`;
-// KST = Kaufpreis einer Karte nach Rating: Ein Wunschspieler ist ein Ziel, auf das man spart. STU = Grundwert für Verkauf und Album
-const KST=[[65,100],[75,300],[78,900],[80,2500],[82,5000],[83,8000],[84,12000],[85,16000],[86,22000],[87,30000],[88,42000],[89,55000],[90,75000],[91,100000],[93,150000],[99,250000]];
+// Grundwert fürs Album. Was eine Karte auf dem Markt wert ist, steht in js/markt.js (mWert)
 const STU=[[65,60],[75,150],[80,400],[83,900],[85,1800],[87,3500],[89,7000],[91,14000],[99,25000]];
-const kGrund=(p,T)=>Math.round((T.find(s=>p.r<s[0])||T.at(-1))[1]*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10,kBasis=p=>kGrund(p,STU),kPreis=p=>kGrund(p,KST),kWert=p=>Math.max(10,Math.round(kBasis(p)/11/5)*5);
-const kaufbar=p=>p.ev!=='goat'&&!p.ev||evNow().some(e=>e.id===p.ev);
+const kGrund=(p,T)=>Math.round((T.find(s=>p.r<s[0])||T.at(-1))[1]*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10,kBasis=p=>kGrund(p,STU);
+// Sofort-Verkauf: wenig, dafür gleich. Wertvolle Doppelte (ab MVIEL) gehören auf den Markt und bleiben beim Sammelverkauf liegen
+const MVIEL=2000,kWert=p=>Math.max(10,Math.round(mWert(p)*.15/5)*5);
 const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
-const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
+const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfBillig=()=>mehrfach().filter(([p])=>mWert(p)<MVIEL),mfWert=()=>mfBillig().reduce((a,[p,n])=>a+kWert(p)*n,0);
 // Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen. Ein 2:1 bringt 140, 420, 560 oder 700.
 // Zahlen hier oder bei den Packpreisen geändert? Mit werkzeug/muenzen.js nachmessen (werkzeug/MUENZEN.md)
 function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?(10-(K.li?.dv??10))/3:g.m==='d'&&!g.mo&&!g.st?-1:g.st??0,w=(50+(g.win?200:a===b?60:0)+Math.min(a,8)*15+(b?0:30))*(1+st*.5);return Math.round(w/10)*10}
@@ -57,15 +59,11 @@ const Kasse={offen:()=>typeof window.FlutlichtKasse?.kauf==='function',l:0,async
 const MTXT={m1:'Gold-Pack geschenkt',m2:'Ein Legenden-Pack, und es bleibt was übrig',m3:'Spezial-Pack geschenkt',m4:'Zwei Legenden-Packs kaufen, das dritte geschenkt: Icon oder Hero ab 86 sicher'};
 const vMuenz=()=>`<div class="mpk"><div class="ldk"><h2>Münzen holen</h2>${Kasse.offen()?'':'<small>Kommt mit der App</small>'}</div><div class="mpg ${Kasse.offen()?'':'zu'}">${MPAK.map(([id,n,x,p,e],i)=>`<button data-u="mkauf" data-v="${id}" data-k="${id}" class="${i===3?'mgr':''}">${i===3?'<q>Bestes Angebot</q>':''}<span class="mst">${p.length?vPack(p[0]):MUE.repeat(3)}</span><span class="mtx"><b>${zt(n+x)}${x?`<s>${zt(n)}</s>`:''}</b><small>${MTXT[id]}</small></span><em>${e} €</em></button>`).join('')}</div></div>`;
 // --- Laden ---
-function vLaden(){const w=mfWert(),n=mehrfach().reduce((a,x)=>a+x[1],0);
+function vLaden(){const w=mfWert(),n=mfBillig().reduce((a,x)=>a+x[1],0),vi=mehrfach().some(([p])=>mWert(p)>=MVIEL);
  return `<div class="lad">${vLim()}<div class="ldk"><h2>Immer da</h2></div><div class="ldg">${Object.keys(PREIS).map(t=>{const zu=K.mu<PREIS[t],ev=t==='event';return ev?'':`<button data-u="lkauf" data-v="${t}" class="${zu?'zu':''}" data-k="l${t}">${vPack(t)}<span class="s">${PKS[t].s}</span>${muz(PREIS[t])}</button>`}).join('')}</div>
- <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div>${Kasse.offen()?vMuenz():''}</div>`}
-// Kaufen und verkaufen auf der großen Karte
-function kHandel(p){const c=K.c[p.key]||0;if(c>1)return `<button class="btn line wide" data-u="kverk" data-v="${p.id}">Doppelte verkaufen ${muz(kWert(p),'pl')}</button>`;if(c)return '';
- if(p.ev==='goat')return `<p class="hint">Nicht zu kaufen. Chance im Legenden-Pack 1 zu ${GOATC.legende}, im Spezial-Pack 1 zu ${GOATC.spez}, im Gold-Pack 1 zu ${zt(GOATC.gold)}. Im Draft kommen The GOATs viel öfter, dort kannst du sie ausprobieren.</p>`;if(!kaufbar(p))return '<p class="hint">Gibt es nur, solange das Event läuft, oder im Spezial-Pack.</p>';const q=kPreis(p);return `<button class="btn gold wide" data-u="kkauf" data-v="${p.id}" ${K.mu<q?'disabled':''}>${UI.kk===p.id?'Wirklich kaufen?':'Kaufen'} ${muz(q)}</button>${K.mu<q?`<p class="hint">Dir fehlen ${zt(q-K.mu)} Münzen.</p>`:''}`}
+ <div class="ktu"><div><h2>Doppelte verkaufen</h2><p>${n?`${n} ${n===1?'Karte':'Karten'}, eine von jeder bleibt dir`:'Gerade hast du keine'}${vi?'. Wertvolle bringen auf dem Markt mehr':''}</p></div><button class="btn line" data-u="dverk" ${n?'':'disabled'}>${n?muz(w,'pl'):'Verkaufen'}</button></div>${Kasse.offen()?vMuenz():''}</div>`}
 Object.assign(KU,{sas(v){UI.sa=v;albHin(v?1:-1)},al(v){const l=albK();albHin(l.indexOf(v)-l.indexOf(UI.al||'de'));UI.al=v;UI.av=null},av(v){const vs=vereine(UI.al||'de');albHin(UI.av?(vs.indexOf(v)-vs.indexOf(UI.av)):1);UI.av=v;scrollTo(0,0)},avx(){UI.av=null;albHin(-1);scrollTo(0,0)},
  mkauf(id){Kasse.kauf(id)},lkauf(t){if(!PREIS[t])return;if(K.mu<PREIS[t]){toastK(`Dir fehlen ${zt(PREIS[t]-K.mu)} Münzen`);return}K.mu-=PREIS[t];K.p.unshift(t);saveK();snd.muenz?.();KU.kauf(0)},
- dverk(){const w=mfWert();if(!w)return;for(const [p] of mehrfach())K.c[p.key]=1;plusMu(w);snd.muenz?.();toastK(`+${zt(w)} Münzen`)},
- kverk(id){const p=PLAYERS[id];if(!(K.c[p.key]>1))return;K.c[p.key]--;plusMu(kWert(p));snd.muenz?.()},
- kkauf(id){const p=PLAYERS[id],q=kPreis(p);if(K.c[p.key]||K.mu<q||!kaufbar(p))return;if(UI.kk!==id){UI.kk=id;return}UI.kk=null;K.mu-=q;K.c[p.key]=1;K.nu[p.key]=1;saveK();snd.muenz?.();UI.kg=null;UI.po={t:'gold',c:[{id,neu:1}],s:1,ein:1};Walk.an(p);albPruef()}});
+ dverk(){const w=mfWert();if(!w)return;for(const [p] of mfBillig())K.c[p.key]=1;plusMu(w);snd.muenz?.();toastK(`+${zt(w)} Münzen`)},
+ kverk(id){const p=PLAYERS[id];if(!(K.c[p.key]>1))return;K.c[p.key]--;plusMu(kWert(p));snd.muenz?.()}});
 function toastK(t){const e=document.createElement('div');e.className='mld kl';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>`;document.body.append(e);setTimeout(()=>e.remove(),2600)}
