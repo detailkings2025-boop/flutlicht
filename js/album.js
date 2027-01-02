@@ -3,17 +3,18 @@
 if(K.mu==null){K.mu=1500;saveK()}
 K.alb||={};
 PKS.bronze={n:'Bronze-Pack',s:'6 Karten von 50 bis 69',d:'br',z:[[50,64,4],[65,69,2]]};
-const PREIS={bronze:150,silber:350,gold:900,premium:2500,spez:6000,event:7500,legende:12000};
+const PREIS={bronze:150,silber:350,gold:900,premium:2500,spez:7500,event:9000,legende:20000};
 const MUE='<svg class="mue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b27a12"/><circle cx="12" cy="11.300" r="10.300" fill="#f7cf55"/><circle cx="12" cy="11.300" r="7.600" fill="none" stroke="#b27a12" stroke-width="1.300"/><path d="M8.300 6.500h7.400l.8 4.300H7.500z M10.800 11.500h2.400l.7 5.300h-3.800z" fill="#94630c"/></svg>';
 const zt=n=>Math.round(n).toLocaleString('de-DE'),muz=(n,c='')=>`<span class="muz ${c}">${MUE}<b>${zt(n)}</b></span>`;
 // Kaufpreis und Verkaufswert einer Karte
 const STU=[[65,60],[75,150],[80,400],[83,900],[85,1800],[87,3500],[89,7000],[91,14000],[99,25000]];
-const kPreis=p=>{const v=STU.find(s=>p.r<s[0])?.[1]||25000;return Math.round(v*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10},kWert=p=>Math.max(10,Math.round(kPreis(p)/6.5/5)*5);
+const kPreis=p=>{const v=STU.find(s=>p.r<s[0])?.[1]||25000;return Math.round(v*(p.ev?1.8:p.ik?2:p.he?1.6:1)/10)*10},kWert=p=>Math.max(10,Math.round(kPreis(p)/11/5)*5);
 const kaufbar=p=>p.ev!=='goat'&&!p.ev||evNow().some(e=>e.id===p.ev);
 const plusMu=n=>{K.mu=Math.round(K.mu+n);saveK()};
 const mehrfach=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]];return p&&n>1?[[p,n-1]]:[]}),mfWert=()=>mehrfach().reduce((a,[p,n])=>a+kWert(p)*n,0);
-// Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen
-function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?(10-(K.li?.dv??10))/3:g.m==='d'&&!g.mo&&!g.st?-1:g.st??0,w=(100+(g.win?250:a===b?100:0)+Math.min(a,8)*25+(b?0:50))*(1+st*.5);return Math.round(w/10)*10}
+// Lohn nach einem eigenen Spiel: Teilnahme, Ergebnis, Tore, mehr auf höheren Stufen. Ein 2:1 bringt 140, 420, 560 oder 700.
+// Zahlen hier oder bei den Packpreisen geändert? Mit werkzeug/muenzen.js nachmessen (werkzeug/MUENZEN.md)
+function spielMu(g){const [a,b]=g.er2,st=g.m==='l'?(10-(K.li?.dv??10))/3:g.m==='d'&&!g.mo&&!g.st?-1:g.st??0,w=(50+(g.win?200:a===b?60:0)+Math.min(a,8)*15+(b?0:30))*(1+st*.5);return Math.round(w/10)*10}
 // --- Album ---
 // Verzeichnis einmal anlegen: Liga → Verein → Karten, nach Stärke
 let ALB=null;
@@ -25,15 +26,16 @@ const hatZ=l=>l.reduce((a,p)=>a+(K.c[p.key]?1:0),0);
 const albK=()=>{const A=album();return[...A.ks,'goat','ik','he',...[...EVENTS].filter(e=>!e.im&&e.d!=='tw').sort((a,b)=>a.von<b.von?1:-1).map(e=>e.id),'tw']},albN=k=>k==='ik'?'Icons':k==='he'?'Heroes':k==='tw'?'Team der Woche':LIGN[k]||EVENTS.find(e=>e.id===k)?.n;
 const vereine=k=>Object.keys(album().L[k]||{}).sort((a,b)=>CLUB[a].localeCompare(CLUB[b],'de'));
 const fort2=(h,n)=>`<span class="afo"><i style="width:${h?Math.max(3,h/n*100):0}%"></i></span>`;
-const ALOHN=3000;
-// Verein komplett? Dann einmalig Münzen und ein Pack
-function albPruef(){const A=album();for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(!K.alb[k+v]&&l.length>10&&hatZ(l)===l.length){K.alb[k+v]=1;K.p.push('legende');plusMu(ALOHN);melde(`${CLUB[v]} komplett!`,`${zt(ALOHN)} Münzen und ein Legenden-Pack`,1)}}}
+// Verein komplett? Dann einmalig Münzen und ein Pack, je nachdem, was die Karten wert sind. Der Lohn liegt immer unter dem Kaufpreis
+// der Karten, sonst könnte man kleine Vereine kaufen und mit Gewinn in Legenden-Packs tauschen
+const albLohn=l=>{const w=l.reduce((a,p)=>a+kPreis(p),0);return[Math.min(3000,Math.round(w*.15/50)*50),w>=27e3?'legende':w>=12e3?'event':w>=4e3?'premium':w>=1600?'gold':'silber']},albTxt=l=>{const [m,t]=albLohn(l);return `${zt(m)} Münzen und ein ${PKS[t].n}`};
+function albPruef(){const A=album();for(const k in A.L)for(const v in A.L[k]){const l=A.L[k][v];if(!K.alb[k+v]&&l.length>10&&hatZ(l)===l.length){K.alb[k+v]=1;const [m,t]=albLohn(l);K.p.push(t);plusMu(m);melde(`${CLUB[v]} komplett!`,albTxt(l),1)}}}
 const akart=(l,n)=>`<div class="kgr alk">${l.slice(0,n).map(p=>{const c=K.c[p.key]||0;return `<button data-u="kg" data-v="${p.id}" data-k="a${p.id}">${vKarte(p,c>1?c+'×':'',c?'':'feh')}</button>`}).join('')}</div>`;
 function vAlbum(){const A=album(),k=UI.al&&(A.L[UI.al]||A.x[UI.al])?UI.al:'de',v=UI.av&&A.L[k]?.[UI.av]?UI.av:null;
  const strip=`<div class="alg" data-keep2>${albK().map(x=>`<button data-u="al" data-v="${x}" id="al-${x}" class="${x===k?'on':''}">${A.nat[x]&&!A.x[x]?flag(A.nat[x]):''}${albN(x)}</button>`).join('')}</div>`;
  if(A.x[k]){const l=A.x[k],h=hatZ(l),n=UI.km||60;return `${strip}<div class="akf"><div><h2>${albN(k)}</h2><p>${h} von ${l.length}</p></div>${fort2(h,l.length)}</div>${akart([...l].sort((a,b)=>!!K.c[b.key]-!!K.c[a.key]),n)}${l.length>n?'<button class="btn line wide" data-u="kmehr">Mehr zeigen</button>':''}`}
  if(v){const l=A.L[k][v],h=hatZ(l),s=A.ev[k+v]||[],vs=vereine(k),i=vs.indexOf(v),nb=(d,t)=>`<button class="rk" data-u="av" data-v="${vs[(i+d+vs.length)%vs.length]}" aria-label="${t}" style="${d>0?'scale:-1 1':''}">${svg('back')}</button>`;
-  return `<button class="link zl" data-u="avx">${albN(k)}, alle Vereine</button><div class="akf v">${nb(-1,'Voriger Verein')}${crest(CLUB[v])}<div><h2>${CLUB[v]}</h2><p>${h} von ${l.length}${K.alb[k+v]?', komplett':''}</p></div>${nb(1,'Nächster Verein')}${fort2(h,l.length)}</div>${K.alb[k+v]||l.length<11?'':`<p class="hint">Alle Karten zusammen: ${zt(ALOHN)} Münzen und ein Legenden-Pack</p>`}${s.length?`<h3 class="zw">Sonderkarten</h3>${akart(s,99)}<h3 class="zw">Kader</h3>`:''}${akart(l,99)}`}
+  return `<button class="link zl" data-u="avx">${albN(k)}, alle Vereine</button><div class="akf v">${nb(-1,'Voriger Verein')}${crest(CLUB[v])}<div><h2>${CLUB[v]}</h2><p>${h} von ${l.length}${K.alb[k+v]?', komplett':''}</p></div>${nb(1,'Nächster Verein')}${fort2(h,l.length)}</div>${K.alb[k+v]||l.length<11?'':`<p class="hint">Alle Karten zusammen: ${albTxt(l)}</p>`}${s.length?`<h3 class="zw">Sonderkarten</h3>${akart(s,99)}<h3 class="zw">Kader</h3>`:''}${akart(l,99)}`}
  const vs=vereine(k),al=vs.flatMap(x=>A.L[k][x]),h=hatZ(al);
  return `${strip}<div class="akf"><div><h2>${albN(k)}</h2><p>${zt(h)} von ${zt(al.length)} Karten</p></div>${fort2(h,al.length)}</div><div class="avl">${vs.map(x=>{const l=A.L[k][x],n=hatZ(l),t=l.filter(p=>K.c[p.key]).slice(0,3);return `<button data-u="av" data-v="${x}" class="${n===l.length?'voll':n?'':'nix'}" data-k="v${x}">${crest(CLUB[x])}<span><b>${CLUB[x]}</b><small>${n} von ${l.length}</small></span><span class="amk">${t.map(p=>face(p,'sm')).join('')}</span>${fort2(n,l.length)}</button>`}).join('')}</div>`}
 // Sammlung: Meine Karten und Album als zwei Seiten, per Wischen oder oben umschalten

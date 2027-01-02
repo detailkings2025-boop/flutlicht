@@ -41,7 +41,7 @@ function packInhalt(t){const P=PKS[t],o=[],nm=new Set(),frei=p=>!nm.has(p.n),nim
 const packOff=i=>{const t=K.p[i];if(!PKS[t])return;const c=packInhalt(t);K.p.splice(i,1);const neu=c.map(p=>{const x=!K.c[p.key];K.c[p.key]=(K.c[p.key]||0)+1;if(x)K.nu[p.key]=1;return x});saveK();
  const o=c.map((p,k)=>({id:p.id,neu:neu[k]})).sort((a,b)=>wRang(PLAYERS[b.id])-wRang(PLAYERS[a.id]));UI.po={t,c:o,s:0}};
 // Reihenfolge beim Weiteröffnen: erst alle derselben Sorte, danach vom schlechtesten zum besten (PKS ist so sortiert)
-const pkWert=t=>t==='start'?0:t==='walk'?13000:PREIS[t]||PKS[t].p||0,pkSort=()=>Object.keys(PKS).sort((a,b)=>pkWert(a)-pkWert(b));
+const pkWert=t=>t==='start'?0:t==='walk'?21000:PREIS[t]||PKS[t].p||0,pkSort=()=>Object.keys(PKS).sort((a,b)=>pkWert(a)-pkWert(b));
 const packN=t=>{const i=K.p.indexOf(t);if(i>=0)return i;const n=pkSort().find(k=>K.p.includes(k));return n?K.p.indexOf(n):-1};
 const packZ=t=>K.p.filter(x=>x===t).length,packW=(t,n)=>PKS[t].n+(n===1?'':/Pack$/.test(PKS[t].n)?'s':' (Packs)');
 const gibPack=l=>{K.p.push(...l);saveK()};
@@ -51,8 +51,8 @@ const doppelt=()=>Object.entries(K.c).flatMap(([k,n])=>{const p=PLAYERS[KKEY[k]]
 const DLOHN=[
  [['silber'],['silber'],['silber'],['silber','silber'],['gold']],
  [['silber'],['silber','silber'],['silber','gold'],['gold','gold'],['gold','premium']],
- [['gold'],['gold','gold'],['gold','premium'],['premium','premium','event'],['premium','spez','event','legende']],
- [['gold','gold'],['gold','premium'],['premium','event'],['premium','premium','spez','event'],['premium','spez','spez','event','legende','legende']]];
+ [['gold'],['gold','gold'],['gold','premium'],['premium','event'],['premium','spez','event','legende']],
+ [['gold','gold'],['gold','premium'],['premium','premium'],['premium','spez','event'],['spez','spez','event','event','legende']]];
 function draftLohn(g){const w=g.wn,l=modiLohn(g);if(g.mo==='ueb')K.s.u=Math.max(K.s.u||0,w);if(g.mo==='tag'&&K.td?.d===g.td){K.td.w=w;K.td.f=1}
  const a=G.cup.str(g,0);K.s.d++;K.s.w+=w;if(g.mo!=='ueb'&&w===4)K.s.k++;if(!g.mo&&g.st===3&&w===4)K.s.pf=(K.s.pf||0)+1;K.s.b=Math.max(K.s.b,a.all);K.dr.unshift({d:Date.now(),w,st:g.st,mo:g.mo||'',f:g.fo[0],avg:a.avg,ch:a.ch,q:g.sq[0].map(x=>x&&PLAYERS[x[0]]?.key||null)});K.dr=K.dr.slice(0,15);gibPack(l);return l}
 // --- Liga ---

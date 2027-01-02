@@ -4,7 +4,7 @@ if(!K.zz){const b=Object.values(K.bil||{}),st=K.t.flatMap(t=>Object.values(t.st|
  // Was vor den Trophäen schon gespielt wurde, zählt mit, soweit es gespeichert ist
  K.zz={sieg:(K.s.w||0)+b.reduce((a,x)=>a+x[0],0),tor:st.reduce((a,x)=>a+x[1],0)};K.s.pf??=K.dr.filter(d=>!d.mo&&d.st===3&&d.w===4).length;K.s.bo??=K.bo?.s?1:0}
 K.ek||={};
-const TAGM=[200,300,400,500,600,800,1500];
+const TAGM=[400,500,600,700,800,1000,2000];
 const ESTU=[['Bronze',500,['gold'],['#f0b27a','#a85f2a','#6b3612']],['Silber',1500,['premium'],['#ffffff','#aebbd0','#66738c']],['Gold',4000,['legende'],['#fff3b0','#f2bd2c','#9a6608']]];
 const legN=()=>{let n=0;for(const k in K.c){const p=PLAYERS[KKEY[k]];if(p&&(p.ik||p.he))n++}return n},zzv=k=>()=>K.zz[k]||0;
 // [Kennung, Name, Text (% = Zahl), Stufen, Stand, {Stufe: Trikot}]

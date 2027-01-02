@@ -26,10 +26,10 @@ const regelN=(w=wocheN())=>REGELN[((w%REGELN.length)+REGELN.length)%REGELN.lengt
 // --- Die Modi. l = Belohnung nach Siegen (0 bis 4) ---
 const MODI={
  '':{n:'Klassisch',h:'Vier Spiele bis zum Titel',t:'Für jeden Platz ziehst du fünf Karten und behältst eine. Wer verliert, ist raus.',a:'#1f8f4d',b:'#0b3b22',i:'<path d="M8 4h12v7a6 6 0 0 1-12 0zM14 17v5M9 24h10"/><path d="M8 6H4c0 4 1 6 4 6M20 6h4c0 4-1 6-4 6"/>'},
- tag:{n:'Tages-Gegner',h:'Alle gegen dieselben vier',t:'Jeder bekommt heute dieselben vier Gegner, zieht aber sein eigenes Team. Du hast einen Versuch am Tag.',a:'#2c62f0',b:'#0c1c5a',i:'<rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 12h20M9 3v5M19 3v5M10 18l3 3 5-6"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','premium','event'],['premium','event','legende']]},
+ tag:{n:'Tages-Gegner',h:'Alle gegen dieselben vier',t:'Jeder bekommt heute dieselben vier Gegner, zieht aber sein eigenes Team. Du hast einen Versuch am Tag.',a:'#2c62f0',b:'#0c1c5a',i:'<rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 12h20M9 3v5M19 3v5M10 18l3 3 5-6"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','event'],['premium','event','legende']]},
  ueb:{n:'Überleben',h:'Wie weit kommst du?',t:'Jeder Gegner ist stärker als der davor. Nach jedem Sieg sicherst du deine Packs oder riskierst alles für das nächste.',a:'#d0342c',b:'#3f0b0d',i:'<path d="M14 24S4 18 4 11a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z"/><path d="M8 14h3l2-3 2 6 2-3h3"/>'},
- klau:{n:'Klau-Draft',h:'Gewinnen und zugreifen',t:'Du startest höchstens mit 84er-Karten. Nach jedem Sieg nimmst du dem Gegner einen Spieler weg.',a:'#7a3ff2',b:'#25105c',i:'<path d="M4 9h15l-4-4M24 19H9l4 4"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','premium','event'],['premium','spez','event','legende']]},
- regel:{n:'Wochenregel',h:'',t:'',a:'#e0831a',b:'#4c2303',i:'<path d="M5 8h5l8 12h6M5 20h5l2.500-4M16 11l2-3h6M21 5l3 3-3 3M21 17l3 3-3 3"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','premium','event'],['premium','spez','event','legende']]}};
+ klau:{n:'Klau-Draft',h:'Gewinnen und zugreifen',t:'Du startest höchstens mit 84er-Karten. Nach jedem Sieg nimmst du dem Gegner einen Spieler weg.',a:'#7a3ff2',b:'#25105c',i:'<path d="M4 9h15l-4-4M24 19H9l4 4"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','event'],['premium','spez','event','legende']]},
+ regel:{n:'Wochenregel',h:'',t:'',a:'#e0831a',b:'#4c2303',i:'<path d="M5 8h5l8 12h6M5 20h5l2.500-4M16 11l2-3h6M21 5l3 3-3 3M21 17l3 3-3 3"/>',l:[['gold'],['gold','gold'],['gold','premium'],['premium','event'],['premium','spez','event','legende']]}};
 // Überleben: was jeder weitere Sieg in den Topf legt
 const TOPF=['silber','gold','gold','premium','gold','event','premium','spez','legende'],topfZu=k=>TOPF[k]||(k%2?'legende':'spez'),topf=w=>range(w).map(topfZu);
 const rdN=g=>g.mo==='ueb'?`Runde ${g.rd+1}`:RUNDE[g.rd];
@@ -50,7 +50,7 @@ function klauRein(g,id){const q=g.sq[0],r=k=>q[k]?PLAYERS[q[k][0]].r:-1,tw=PLAYE
 // --- Boss: die beste Elf aus allen Sonderkarten, die es gerade gibt. Er hat bis Montag 100 % Leben, drei Angriffe am Tag ---
 // Jedes Tor und jeder gehaltene Schuss kostet ihn Leben, ein Sieg wirft ihn sofort um. Der Schaden bleibt die ganze Woche.
 // BHC = so viel stärker als auf der Karte spielt er am Anfang. Angeschlagen verliert er das wieder
-const BVERS=3,BHC=1,BTOR=10,BSCH=2,bossHc=lp=>lp>60?BHC:lp>30?.5:0,BL=['legende','legende','spez','spez'];let BSC=null;
+const BVERS=3,BHC=1,BTOR=10,BSCH=2,bossHc=lp=>lp>60?BHC:lp>30?.5:0,BL=['legende','spez','spez'];let BSC=null;
 function bossElf(){const w=wocheN(),k=w+'.'+KARTE.length;if(BSC?.k===k)return BSC;
  const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),da=new Set(EVENTS.filter(e=>e.von<=t||e.id==='goat').map(e=>e.id)),A=KARTE.filter(p=>p.ev&&da.has(p.ev)&&!p.w);let best=null;
  const C=['4-3-3','4-2-3-1','4-3-3 Offensiv','4-4-2'].filter(f=>FORM[11][f]);
@@ -67,7 +67,7 @@ const bossSch=(L,m=999)=>L.filter(x=>x.save&&x.s===1&&x.m<=m).length;
 function bossHau(g){const B=bossK(),G1=Object.assign(Object.create(g),{mi:0}),L=Object.create(Live);L.key=null;L.ready(G1);const t=g.er2[0],s=bossSch(L.n),v=B.lp;if(B.s)return;
  B.lp=g.win?0:Math.max(0,v-t*BTOR-s*BSCH);g.bs={v,n:B.lp,t,s};
  if(v>50&&B.lp<=50){gibPack(['spez']);melde('Boss angeschlagen','Ein Spezial-Pack für dich',1)}
- if(!B.lp){B.s=1;K.s.bo=(K.s.bo||0)+1;gibPack([...BL]);melde('Boss besiegt','Zwei Legenden- und zwei Spezial-Packs für dich',1)}saveK()}
+ if(!B.lp){B.s=1;K.s.bo=(K.s.bo||0)+1;gibPack([...BL]);melde('Boss besiegt','Ein Legenden-Pack und zwei Spezial-Packs für dich',1)}saveK()}
 const vLp=(v,von,id='')=>`<div class="lpb ${v<=30?'rot':''}" role="img" aria-label="Boss hat noch ${v} Prozent Leben"><span><b>Boss</b><strong ${id?'id="blz"':''}>${v} %</strong></span><div><i ${id?'id="bli"':''} style="--v:${v/100};--w:${(von??v)/100}"></i><u></u></div></div>`;
 const vHau=g=>g.bs?`<div class="hau">${vLp(g.bs.n,g.bs.v)}<p>${g.win?'Sieg: Der Boss geht sofort zu Boden.':g.bs.v===g.bs.n?'Kein Treffer. Sein Leben bleibt gleich.':[g.bs.t?`${g.bs.t} ${g.bs.t===1?'Tor':'Tore'} −${g.bs.t*BTOR} %`:'',g.bs.s?`${g.bs.s} ${g.bs.s===1?'gehaltener Schuss':'gehaltene Schüsse'} −${g.bs.s*BSCH} %`:''].filter(Boolean).join(', ')}</p></div>`:'';
 // ===== Anzeige =====
