@@ -58,3 +58,6 @@ Nicht gemessen: Torwartfehler (die gibt es als eigenes Ereignis nicht), Wirkung 
 
 ## Regel des Besitzers für Flügel im Sturm (2. Januar 2027)
 Wer Stürmer auch als Position hat (Raphinha, Luis Díaz, Gnabry, Vinícius), ist ganz vorn vollwertig. Wer sie nicht hat (Olise, Yamal, Saka), verliert dort im 5 gegen 5 sieben Punkte. In der Auktion kommen für den Sturm nur die Ersten. Die Werte „a Flügel“ und „a Zehner“ sind deshalb mit Absicht wieder niedriger (77 und 76 %).
+
+## Abschluss der Flügel (2. Januar 2027)
+Gemessen mit spielwert.js: Flügel mit gutem Abschluss machten ihr Team schlechter (bis 0,57 Tore je Spiel), weil sie zu weit in die Mitte liefen (`TG.dia`) und dem Stürmer im Weg standen. Jetzt `dia` 0, dafür trifft ein guter Schütze außen und in der Spitze besser (`TG.fa`, `TG.sa`). Zwei gute Flügel bringen jetzt rund +0,1 Tore, ein guter Stürmer rund +0,3.

@@ -172,9 +172,9 @@ const ROLE={ZIV:'IV',ZOM:'OM',LF:'LA',RF:'RA',LM:'LA',RM:'RA',LAV:'LV',RAV:'RV',
 const F5D={l:.35,o:5,r:.43,st:44,r2:.38,l2:.55,o2:7};
 // Wie viel Schütze (s) und Torwart (g) an der Chance ändern, dazu Abschluss (a), Reflexe (t) und Strafraum (u)
 const KP={s:.03,g:.016,a:.055,t:.012,u:.006};
-const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.595,b11:.43};
+const SQ={x:6,see:.9,p:.62,e:1.2,need:1,hi:26,tap:18,v:1,far:.65,b5:.555,b11:.395};
 // Torgefahr: z0 bis z1 zieht einer am Flügel nach innen, ego = so viel besser muss der Mitspieler stehen, mut = so früh schießt er selbst
-const TG={ego:.05,egoA:.022,inn:.035,lauf:.05,mut:.006,nah:.3,dr:.01,st:.34,wg:1.35,wa:.1,dia:.05,eng:.05,fq:1.18};
+const TG={ego:.05,egoA:.022,inn:.035,lauf:.05,mut:.006,nah:.3,dr:.01,st:.34,wg:1.35,wa:.06,dia:0,eng:.05,fq:1.18,fa:.14,sa:.05,bx:.55,bxA:-.015,mv:.1,mvA:0};
 // Nur 5 gegen 5. Platztausch vorn: wf, wo, wz = wie oft Flügel, Zehner und Achter in die Spitze gehen (ein Stürmer hat 1), we und wa = Stärke und Abschluss zählen mit.
 // tq = Torwart gegen Querpass, ab = gute Verteidiger laufen schneller zurück
 const F5T={wf:.6,wo:.6,wz:.3,we:.08,wa:.06,tq:.015,ab:.03};
@@ -212,7 +212,7 @@ const Sim={N:900,NV:600,MAX:170,
    for(let i=o*n+1;i<o*n+n;i++){const e=D(px[i],py[i],x,y);if(e<nd)nd=e;const t=((px[i]-x)*(C-x)+(py[i]-y)*(gy-y))/(d*d);if(t>.05&&t<.95){const z=D(px[i],py[i],x+(C-x)*t,y+(gy-y)*t);if(z<1.5+t*1.2)bl++}}
    if(!free){v*=bl?bl>1?.42:.62:1.3;v*=nd<1.6?.62+at[j][5]*.012:nd<3?.85:1.12}
    const g=o*n,off=D(px[g],py[g],C,gy);if(off>14&&d<30)v*=1.2;if(five&&d>17)v*=SQ.far;
-   v*=clamp(1+q[j]*KP.s-q[g]*KP.g,.3,1.6)*(pos[j]==='ST'?1.06:/LA|RA/.test(pos[j])?TG.fq:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
+   v*=clamp(1+q[j]*KP.s-q[g]*KP.g,.3,1.6)*(pos[j]==='ST'?1.06+Math.max(0,at[j][1])*TG.sa:wing.test(pos[j])?(pos[j]==='OM'?1:TG.fq)+Math.max(0,at[j][1])*TG.fa:/IV|[LR]V/.test(pos[j])?.8:1);return clamp(v,.01,.86)};
   // Abschluss des Schützen gegen Reflexe des Torwarts: gleiche Chance, anderes Ergebnis
   const sk=(j,g)=>clamp(1+at[j][1]*KP.a-at[g][1]*KP.t-at[g][4]*KP.u,.55,1.75),wing=/LA|RA|OM/,BASE=five?SQ.b5:SQ.b11;
   const give=(k,j,o)=>{const s=sd(j);rd=null;if(s!==poss){tausch(s);run=0;assist=-1;since=0;const u=U(s,by);cnt=(r()<T[s].tac.cnt*.9+.1&&u<62)?70+T[s].tac.cnt*70:0;if(cnt)E(k,{t:'cnt',s,q:ix(j)})}
@@ -241,7 +241,7 @@ const Sim={N:900,NV:600,MAX:170,
   const clear=j=>{const s=sd(j),o=1-s,gy=s?100:0,u=U(s,by),d=D(bx,by,C,gy);if(GK(j)||u<50)return 0;for(let i=o*n+1;i<o*n+n;i++){if(U(s,py[i])<u+.5)continue;const t=clamp(((px[i]-bx)*(C-bx)+(py[i]-by)*(gy-by))/(d*d+.01),0,1);if(D(px[i],py[i],bx+(C-bx)*t,by+(gy-by)*t)<t*d*.75+1.5)return 0}return d};
   // Querpass vor das Tor: Wer besser steht als der Ballführende und frei anspielbar ist, bekommt den Ball. Kluge Passgeber übersehen selten einen
   const square=(k,j,v,u)=>{if(sqk===k||r()>SQ.see+at[j][2]*.02)return 0;const s=sd(j),o=(1-s)*n;const A=Math.max(0,at[j][1]),eig=v*BASE*sk(j,o)*(1+A*.02);if(eig>TG.nah+.3-A*.02)return 0;
-   let b=-1,bv=eig*SQ.need+TG.ego+A*TG.egoA,X=0,Z=0;const frei=SQ.p+A*.012;
+   let b=-1,bv=eig*SQ.need+TG.ego+(wing.test(pos[j])?0:A*TG.egoA),X=0,Z=0;const frei=SQ.p+A*.012;
    for(let i=s*n+1;i<s*n+n;i++){if(i===j)continue;const l=D(bx,by,px[i],py[i]),ui=U(s,py[i]);if(l<5||l>30||ui>Math.max(u+.3,osl2(s))||ui<72)continue;const ft=l/1.95;let dg=0;const tx=clamp(px[i]+vx[i]*ft,4,W-4),ty=clamp(py[i]+vy[i]*ft,4,96),[p]=lane(bx,by,tx,ty,s,0,1.95);dg=D(tx,ty,C,s?100:0);const fz=near(tx,ty,1-s)[1],w=fz>2.6?SQ.v-.05-Math.max(0,dg-7)*.022:xg(i,tx,ty)*BASE*1.3;if(dg<SQ.tap-1&&p>frei&&w*p>bv){bv=w*p;b=i;X=tx;Z=ty}}
    if(b<0)return 0;pass(k,j,b,X,Z,0);fl.sq=1;ev[ev.length-1].sq=1;return 1};
   // Die zwei Nächsten zum Ball laufen mit (1: gegenüber, 2: auf derselben Seite)
@@ -269,7 +269,7 @@ const Sim={N:900,NV:600,MAX:170,
       const g=val(tx,ty,i),risk=.16+(u<35?.14:0)+t.safe*.12,x=p*(g+Math.min(nd,9)*.006)-(1-p)*risk+(cnt?(U(s,ty)-u)*.004:(U(s,ty)-u)*.0014*t.dir)-(i===last2?.035:0)+at[i][2]*(u<68?.003:.001)+(/Z/.test(pos[i])?u<62?.018:U(s,ty)>71&&nd>2.5?.1+at[i][1]*.012:0:0)-(l>30?.045*(1.2-t.dir):0)-(lob?.05:0)-(GK(i)?.06:0)+(fr9&&ui>off?ABS.pass:0)+(r()-.5)*clamp(.045-q[j]*.002-at[j][2]*.003,.008,.1);
       bestX=Math.max(bestX,p*xg(i,tx,ty));if(!best||x>best.x)best={x,p,i,tx,ty,lob,m}}}}
    // Schuss: freie Schützen vor dem Tor schießen immer, sonst nur wenn kein Mitspieler klar besser steht
-   const A1=Math.max(0,at[j][1]),w8=wing.test(pos[j]),need=(cnt||run>2||w8?.15:.24)-A1*TG.mut;if(u>74&&v>.05&&square(k,j,v*1.1,u))return;if(v>.42||(v>(w8?.1-A1*.004:need)&&v>bestX*(w8?.55-A1*.02:.92-A1*.02))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
+   const A1=Math.max(0,at[j][1]),w8=wing.test(pos[j]),need=(cnt||run>2||w8?.15:.24)-A1*TG.mut;if(u>74&&v>.05&&square(k,j,v*1.1,u))return;if(v>.42||(v>(w8?TG.mv-A1*TG.mvA:need)&&v>bestX*(w8?TG.bx-A1*TG.bxA:.92-A1*.02))||(v>.1&&held>26)||(v>.05&&r()<.018)||(/Z|OM/.test(pos[j])&&v>.04&&pd>1.8&&r()<.3+at[j][1]*.04))return shoot(k,j);
    // Dribbling in freien Raum
    const dir=s?1:-1,ax=bx+clamp((u>62?(C-bx)*(w8?.6+A1*TG.inn:.35):(hx[j]-bx)*.1),-6,6),ay=clamp(by+dir*7,4,96),[,sp]=near(ax,ay,o);
    const dr=!GK(j)&&sp>4.2&&pd>1.8?here+.02+(at[j][3]+Math.max(at[j][0],0))*.002+Math.min(sp,10)*.004+(cnt?.05:0)+(u>65?.04+(w8?A1*TG.dr:0):0):-1;

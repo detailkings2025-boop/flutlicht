@@ -92,9 +92,9 @@ Die älteren Tabellen oben zu Packinhalt und Draft-Löhnen gelten nicht mehr.
 `mischung()` in js/draft.js. Gemessen mit `werkzeug/abwechslung.js`: häufigste normale Karte vorher 57 % der Drafts (Pacho), jetzt höchstens etwa 25 %. Icons und Heroes, die in 240 Drafts nie kamen: vorher 124, jetzt 5.
 
 ## Transfermarkt (js/markt.js)
-- `mWert`: Wert je Karte aus Rating (`MW`), Art, Position, Tempo und ±10 % eigenem Anteil. The GOATs 1,2 bis 1,6 Millionen. `mSp`: Preisspanne 70 % bis 125/135/150 %.
-- Verkaufen: 5 Plätze, 12 Stunden, 5 % Gebühr. Zum Wert sicher in ein bis zwei Stunden, am oberen Ende 10 %.
-- Kaufen: je Position fünf persönliche Angebote, alle 12 Stunden neu, dazu ein Star der Woche je Klub und drei Wunschplätze. Beliebige Karten direkt kaufen geht nicht mehr.
-- `mKauf`: Bei einfachen Karten verlangt der Markt deutlich mehr, als er zahlt. Sonst kauft man sich am ersten Abend ein 85er-Team.
+- `mWert` aus vier Teilen: Rating (`MW` = Gold), Kartenart samt Seltenheit (`mArt`: Event 1,9, Hero 2,2, Icon 3,3, Event-Icon 4), gemessene Spielstärke (`mSpiel`, Gewichte aus `werkzeug/spielwert.js`) und Gefragtheit (`GEFR`, grobe Stufen nach dem Verhältnis der Preise in FC 27). Dazu Position und Tempo.
+- **Keine Gelddruckmaschine:** Auf dem Markt gekaufte Karten (`K.mb`) lassen sich nie teurer einstellen als bezahlt. Ob ein überhöhter Preis klappt, wird je Karte nur einmal in der Woche gewürfelt (`mGl`). Geprüft für alle Karten: Kaufen und Verkaufen kostet immer mindestens 5 %.
+- Verkaufen: 5 Plätze, 12 Stunden, 5 % Gebühr, Spanne 70 % bis 115/120/125 %.
+- Kaufen: je Position fünf persönliche Angebote, alle 12 Stunden neu, dazu ein Star der Woche je Klub und drei Wunschplätze. `mKauf`: Einfache Karten kosten deutlich mehr, als sie bringen.
 - Regel: Der Inhalt eines Packs darf im Schnitt nicht mehr wert sein als sein Preis. Das Event-Pack rechnet seinen Preis selbst aus (`evPreis`).
-- Gemessen (aufstieg.js, mit Markt): Stunde 1 = 81, 3 = 83, 10 = 85 bis 86, 30 = 87 bis 88. Der Markt hat in 77 bis 98 % der Fälle auf einer Position jemand Besseren.
+- Gemessen (aufstieg.js, mit Markt): Stunde 1 = 81, 3 = 83, 10 = 85 bis 86, 30 = 88 bis 89. Der Markt hat in 82 bis 97 % der Fälle jemand Besseren.
